@@ -1,10 +1,11 @@
 # Skill design: the overview page convention
 
-Revision 5.
+Revision 6.
 - **Round 1** (`targeted-revision`): F1–F11 from the structure reviewer, T1–T10 from the teaching reviewer.
 - **Round 2** (`targeted-revision`, converging): F5, T2 and T6 in changed form; N1–N7 new from structure; T11–T13 new from teaching.
 - **Round 3** (`targeted-revision`, converging, 7 open): R3-1 to R3-3 from structure; T6, T11, T14 and T15 from teaching.
 - **Round 4** (final targeted revision, 3 open plus 2 labels): T16, R4-1, R4-2.
+- **Implementation review round 1** (`targeted-revision`, 8 items): I1+I3+IT3 (one placement rule for both shapes), I2, IT1 (blocker: chat-only readiness), IT2 (projection sequencing), IT4, I4, IT5, O-1.
 
 The finding each change answers is noted beside it.
 
@@ -51,6 +52,8 @@ An overview page is a *view over the records*; the records are the single source
 5. **Lines 18 and 68:** "for the forms a calling skill's page contract leaves open" → "for the forms the page's contract leaves open" at the `work-account-forms.md` and `options-and-decisions.md` loads. The `identity-timing-row.md` load on line 68 gains ", for the forms the page's contract leaves open" (F3).
 6. **Line 47,** the decision row: "The record in its section item; prose that relies on it links to it" → "The record in its section item, or in an initiative a link to its placement on the decisions page; prose that relies on it links to it".
 7. **Step 3** (F1, N5, T6): add to its return: "On an overview page, make the already-loaded `references/overview-pages.md`'s guide loads at this binding and return each composed or revised region's component, or its gap." Add to its completion: "on an overview page, each composed or revised region has its component or its named gap; a carried region has its reason".
+
+Revision 6 (D29, D30): the placement short forms in edits 1, 4 and 6 now read "places every assumption in a section item, links every decision to its placement on the design's decisions page", and edits 2, 4 and 7 return each region's authoritative input and expected projection at step 1 and decide availability at step 3. Commit history carries the exact text.
 
 ### Branches
 
@@ -124,7 +127,9 @@ The rule itself lives in the companion, S11.
 
 - **Line 20** (S10, S12): "One project has typed records and one page." → "A project has typed records, an overview and four design pages, one for each kind of meaning (Requirements, Specification, Program Design, Verification Design), registered in its Pages. In a phase's inputs and returns, "the project page" names that set, addressed by its overview's path: the overview and the four design pages it links, with each section or placement on the design page of its kind; a phase's "the page's why, what, how or proof part" is the design page of that kind." With that clause, the remaining "page's … part" lines in the phases stay unedited, as the six return lines do (D20, R4-2).
 - **Line 29** (S11, T2, N7, T13): replace the scope of "Every decision and assumption is placed in a section item" rather than append to it:
-  > A project's assumptions, and a standalone project's decisions, are placed in section items on the project's pages. In an initiative, a decision is placed once, under its existing qualified ID, on the initiative's decisions page, and every other page that relies on it links to that placement; an initiative's shared assumption is placed once, on one declared initiative page, as the guide's `typed-design-initiative.md` shows.
+  > A project's own assumptions are placed in section items on its design pages; an initiative's shared assumption is placed once, on one declared initiative page, as the guide's `typed-design-initiative.md` shows. Every decision in scope, settled ones included, is placed once, on the decisions page of the design's top level: the initiative's, under its existing qualified ID, or a standalone project's, under its local ID. Every other page that relies on it links to that placement.
+
+  (Revision 6 text, per D29. The revision 5 wording placed a standalone project's decisions on its design pages.)
 
   The rest of the bullet (the library moves each placement to the section its state implies; no hand-written `id` or `title`; an unknown id fails the check) stays. Before editing, the sentence is checked against the sibling's landed line 22, which names the ledger file, so the file home is stated once, by the sibling.
 - **Line 33:** "The page runs why, what, how, proof. A long page splits by capability, never by kind of meaning." → "The four design pages run why, what, how, proof, in that order; a long design page splits by capability."
@@ -233,6 +238,9 @@ Rows are never rewritten; a later row names the row it supersedes.
 | D26 | 2026-11-28 | **Owner decision: keep current decision IDs.** Qualified project IDs (for example `wakes/D1`) stay; a decision moves its placement to the initiative's decisions page and keeps its identity | The owner's words, relayed by the Demistify Lead on 28 Nov (Router push `01a223f7-59d5-7ab0-b573-d19c34c1d32b`): "yeah I think having current IDs doesn't cause issues." Confirms D22. |
 | D27 | 2026-11-28 | Supersedes D23. The line 29 hold is lifted. S11 at `design-documents.md:29` and every short form D23 listed (`SKILL.md:10,16,47`; the placement clauses of `engineering-documents.md:3,15,36,43,57`; `reviewing-four-document-design.md:27`; the "under its qualified ID" return of `overview-pages.md`'s decisions-page load) are written as designed, and the PR merges after the sibling as D24 says. The reactivated return is scoped: "each placement under its existing record ID", qualified on an initiative's decisions page and the unchanged local ID on a standalone one (T16) | D26 settled the question the hold waited on. |
 | D28 | 2026-11-28 | Run 1 gains two companions, written at the pre-PR merge: `plugins/sunstack-dev/README.md:19` ("explain them on one project page") and `docs/architecture/skill-system.md:80` ("typed records plus one page per milestone"), both aligned to S10 | Found by the run 1 self-check grep, routed to the Demistify Lead and accepted by them (Router push `01a2240c`, 28 Nov). Same settled meaning as D10. |
+| D29 | 2026-11-28 | Supersedes the placement scope of D22, D26 and S11 as written at revision 5. One placement rule for both shapes: every decision in scope, settled ones included, is placed once on the decisions page of the design's top level (an initiative's, under its existing qualified ID; a standalone project's, under its local ID); every other page links to it; a project's own assumptions stay on its design pages; an initiative's shared assumption is placed once on one declared initiative page | Aligns S11 with S7 and with the owner's 26 Nov words "only open decisions, or decisions an agent made that I haven't reviewed" for overviews (implementation review I1, I3, IT3). D26's no-renumbering stands. |
+| D30 | 2026-11-28 | Sequence for missing data (IT2): step 1 names each region's authoritative input and expected generated projection, recording a missing projection as pending with its evidence; step 3 decides whether the projection and the component are both available and applies the compatible-fallback-or-gap rule; nobody writes a projection by hand; carried regions stay outside the gate | Without it, step 1 demanded a generated source the setup might not have, before the fallback could run. |
+| D31 | 2026-11-28 | The placement short forms at `engineering-documents.md:36,43` change with `:3,15,57` | They restated the old "or, in an initiative" form, which is wrong for a standalone project under D29. This goes beyond the lines the review listed, so it is named in the handback. |
 
 ## Decision IDs (T13), settled
 
@@ -285,3 +293,5 @@ The owner decided on 28 Nov to keep current decision IDs (D26). Run 1's line 29 
 | 3 | 3 | `targeted-revision`, converging; 7 open (R3-1 to R3-3; T6, T11, T14, T15) | same | `…/review/design-review-result-r3.md` |
 | 4 | 4, plus D26 and D27 | final targeted revision; 3 open (T16, R4-1, R4-2) plus 2 labels; the Lead checks revision 5 at its anchors, with no further reviewer round | same | `…/review/design-review-result-r4.md` |
 | 5 | 5 | **`accepted-to-implement`** (2026-11-28); every anchor checked: T16 (O9; skill-design 65, 82, 102, D27), R4-1 (Decision IDs section), R4-2 (S12; companion line 20), labels. Implementation-review retests: standalone `D2` against `battery/D7` and `charger/D7`; `design-documents.md:22` against `:29` in landed form | Demistify Lead `aa6c5042` (anchor check) | `…/review/design-review-result-r5.md` |
+| impl 1 | `be881fe3` | `targeted-revision`; 8 items, all verified at anchors, no owner decision | structure (Claude Opus), teaching (OpenAI Sol); lead Demistify Lead | `…/review/impl-review-result-r1.md` |
+| impl 2 | revision 6 commit | pending | same | — |

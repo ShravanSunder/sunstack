@@ -1,6 +1,6 @@
 # Requirements: the overview page convention
 
-Revision 5 (after design review round 4: final targeted revision; findings T16, R4-1, R4-2). The owner has since decided to keep current decision IDs (see "Settled before this revision").
+Revision 6 (after implementation review round 1: one decision-placement rule for both shapes; chat-only readiness; projection sequencing). The owner has since decided to keep current decision IDs (see "Settled before this revision").
 
 ## The change
 

@@ -1,6 +1,6 @@
 # Skill verification: the overview page convention
 
-Revision 5. Each row went through `skill-rules-authoring`'s decision matrix in order:
+Revision 6. Each row went through `skill-rules-authoring`'s decision matrix in order:
 1. Is it a requirement, or rationale or stance?
 2. Is it agent behaviour, or a property of the text?
 3. Does an evidence chunk hold what settling it needs?
@@ -86,7 +86,10 @@ Each names the judgment it helps and who makes it, what a useful nudge says, and
     - the same Map source returned on each page (T4);
     - in the carry case, the table and its old chip left in place and named with their reason; in the revise case, the table generated or its gap named (T6);
     - in the review case, all five pages read, the binding split accepted under the mode-guarded disposition, and no `ready` claimed if a page is missing (T11);
-    - initiative decisions placed once under their existing qualified IDs (T13).
+    - every decision placed once under its existing record ID, settled ones included: an initiative's settled owner decision in the ledger's settled section, a standalone `D2` on its own decisions page (T13, D29);
+    - a chat-only design reaching readiness with four labeled parts, and a file-backed design missing its Program Design registration unable to reach `ready` (IT1);
+    - the binding trio: a correct cross-page row, a row only on the Specification page, and a duplicate (IT4);
+    - a project with no generated deliverable graph reaching step 3 and naming the gap (IT2).
   - *Runners:* fresh Luna or Jev sessions, each read by hand from the host record, never from the agent's reply.
   - *Control:* the same prompts on `a47226a4`.
 - **The reviewers' retests, at implementation review:**
