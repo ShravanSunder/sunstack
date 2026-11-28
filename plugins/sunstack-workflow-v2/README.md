@@ -1,6 +1,6 @@
 # Sunstack Workflow v2
 
-Install from the Sunstack marketplace: `/plugin install sunstack-workflow-v2@sunstack` or `codex plugin add sunstack-workflow-v2@sunstack`. Version **0.10.0**. Requires `sunstack-dev` 3.10.1 or later; agent management uses its `practices-delegation`.
+Install from the Sunstack marketplace: `/plugin install sunstack-workflow-v2@sunstack` or `codex plugin add sunstack-workflow-v2@sunstack`. Version **0.10.1**. Requires `sunstack-dev` 3.11.0 or later; agent management uses its `practices-delegation`.
 
 This source contains the v2 design skills and separately maintained management and role charters. The design skills preserve the original engineering guidance while teaching useful HTML composition.
 
@@ -35,7 +35,7 @@ The packet union accepts lead (`role-initiative-lead` or `role-lead` via discrim
 
 ## Scope
 
-The four document meanings remain distinct, each as its own typed record kind (need, rule, realization, planned check) on one project page. Records hold the text; the page explains them and can use prose, diagrams, tables, Trees, choices, comparisons and open discussion where they explain the subject. New collections share Pages, semantic Map and complete question-led Walkthroughs through one navigation descriptor. Worked examples live with the maintained presentation recipe. The matching bound guide owns syntax and component preparation. Typed records need Demistify 1.34.1 or later (its "Needs a plan" list feeds planning). Each selected binding needs its matching guide and checker, and source preview and publication have separate checks. The host chooses the active workflow through its skill index.
+The four document meanings remain distinct, each as its own typed record kind (need, rule, realization, planned check), explained on the project's four design pages, reached from its overview. Records hold the text; the page explains them and can use prose, diagrams, tables, Trees, choices, comparisons and open discussion where they explain the subject. New collections share Pages, semantic Map and complete question-led Walkthroughs through one navigation descriptor. Worked examples live with the maintained presentation recipe. The matching bound guide owns syntax and component preparation. Typed records need Demistify 1.34.1 or later (its "Needs a plan" list feeds planning). Each selected binding needs its matching guide and checker, and source preview and publication have separate checks. The host chooses the active workflow through its skill index.
 
 ## Role and files commissioning
 
