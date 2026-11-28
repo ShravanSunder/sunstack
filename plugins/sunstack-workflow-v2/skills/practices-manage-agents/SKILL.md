@@ -36,18 +36,19 @@ Classify the actual assignment. A Cross-system parent may give a helper a Local 
 
 ## Roles and forms
 
-| Role                     | Responsibility                                                                                                                | Form                           | Role skill         |
-| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------ | ------------------ |
-| 🦁 Lead                  | design, workstream plan, integration judgment and acceptance                                                                  | owner's main conversation      | `role-lead`        |
-| 🐒 Implementer           | one planned workstream's changes, product tests, repairs and combined proof                                                   | Sidekick                       | `role-implementer` |
-| 🔬 Verifier / 🔎 Checker | verification: paired proof challenge, apparatus and target observation; review: independent declared artifact and corrections | Sidekick                       | `role-checker`     |
-| 🔧 Operator              | Exact Steps: prescribed execution, watch, transform or collection                                                             | Subagent; Sidekick when needed | `role-operator`    |
+| Role                     | Responsibility                                                                                                                               | Form                                                                                      | Role skill             |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ---------------------- |
+| 🦁 Initiative Lead       | multi-project initiative milestone map, zero-orphan coverage, shared-surface deconfliction, cross-milestone seams, decision ledger, receipts | owner's main conversation                                                                 | `role-initiative-lead` |
+| 🦁 Lead                  | Project Lead or Milestone Lead: design, workstream plan, build pair, integration judgment and five-condition acceptance                      | owner's main conversation; Sidekick when a Milestone Lead is commissioned by Initiative Lead | `role-lead`            |
+| 🐒 Implementer           | one planned workstream's changes, product tests, repairs and combined proof                                                                  | Sidekick                                                                                  | `role-implementer`     |
+| 🔬 Verifier / 🔎 Checker | verification: paired proof challenge, apparatus and target observation; review: independent declared artifact, map batch, and corrections    | Sidekick                                                                                  | `role-checker`         |
+| 🔧 Operator              | Exact Steps: prescribed execution, watch, transform or collection                                                                            | Subagent; Sidekick when needed                                                            | `role-operator`        |
 
 A **Sidekick** is a persistent separately managed session. A **Subagent** is a native child managed by its parent. Worker is only a search/provider synonym. Implementer and both Checker duties remain Sidekick-only; their native tasks do not appoint extra role seats or require standalone role packets, traces or Verifier pairs.
 
 If the host cannot run the selected formal Operator model natively, choose the Operator's Sidekick form through agent-router when the route fits the existing grant.
 
-Lead commissions the owning pair. Create both sessions before starting work, make their addresses available in the governing sources, then send each its role/files call. They exchange setup, reproductions, repairs and rechecks directly. Review stays outside that loop and uses a session with no target-authoring history. A review lead may commission stage Checkers under its review procedure.
+In a multi-project initiative, the Initiative Lead (`role-initiative-lead`) coordinates short-lived Milestone Leads (`role-lead`, opened by the owner or commissioned as `role: lead` Sidekicks on the owner-chosen Lead model when host and Router support it) and commissions different-lineage `role-checker` map-batch audits. Helpers never appoint or commission a Lead. Each Project or Milestone Lead commissions the owning Implementer and Verifier pair: create both sessions before starting work, make their addresses available in the governing sources, then send each its role/files call. They exchange setup, reproductions, repairs and rechecks directly. Review stays outside that loop and uses a session with no target-authoring history. A review lead may commission stage Checkers under its review procedure.
 
 An Operator reports observations; its actual commissioner interprets them and owns any repair. Supplied collection criteria may label candidates with uncertainty, but deciding owner intent or product correctness is not collection. Delegate prescribed support when the inexpensive execution is worth the handoff. Proof associated with an agent's own changes remains that agent's responsibility.
 
@@ -97,7 +98,7 @@ Prefer a different lineage from Implementer when an eligible route is available;
 
 ### 🔎 Independent review
 
-Review Project/Milestone artifacts and affected corrections, not every private implementation task. Design/proposal review follows its owning procedure. Every review needs at least one different-lineage reviewer from Lead/author; report unavailable coverage instead of claiming it.
+Review standalone project deliveries, vertical Milestone deliveries, Initiative Lead map/milestone batches, and affected corrections, not every private implementation task. Design/proposal review follows its owning procedure. Every review needs at least one different-lineage reviewer from Lead/author; report unavailable coverage instead of claiming it.
 
 | Model       | Thinking effort |
 | ----------- | --------------- |
@@ -112,7 +113,7 @@ MUST load `sunstack-dev:practices-delegation` and return, through its execution-
 
 ### Formal role commissions
 
-1. MUST load `schemas/delegated-agent-call.ts` and return a valid `DelegatedAgentCall`: only `role` (implementer, checker or operator) and nonempty `files`. Send this shape for initial work, continuations and corrections. Keep model, effort, identity, access and correlation in launch/tool metadata; append no preamble, task paraphrase or expected answer.
+1. MUST load `schemas/delegated-agent-call.ts` and return a valid `DelegatedAgentCall`: only `role` (`lead`, `implementer`, `checker` or `operator`; `role: lead` is restricted to the Initiative Lead commissioning a Milestone Lead on the owner-chosen Lead model, and helpers never commission a Lead) and nonempty `files`. Send this shape for initial work, continuations and corrections. Keep model, effort, identity, access and correlation in launch/tool metadata; append no preamble, task paraphrase or expected answer.
 2. MUST load `sunstack-dev:practices-preflight` and return launch readiness or exact gaps before starting dependent work; an unchanged current preflight counts. Existing governing sources establish scope, actual grants, pair addresses, Checker duty, stop condition and ending checks. Record isolation or ordering when jobs share writes or service state; no new serialized full-packet file is required.
 3. Send role/files to the actual address. Each recipient reads its role and current files, then resolves/validates context through `references/recipient-startup.md` and its existing schema. Missing or conflicting authority is returned, not inferred. Correct the current governing files and continue the same session; do not replay completed effects merely because a call repeats.
 
@@ -142,4 +143,4 @@ IF uncertainty remains about a task cut, model fit or responsibility boundary, l
 
 ## Completion
 
-A formal commission has an eligible role/form/model, current governing/preflight sources at the actual address, recipient-resolved context or exact gaps, and an evidence-checked handback. A native task has a bounded assignment, eligible model/effort, supported history/access route and a parent-inspected integrated result or owned gap. No standalone native role packet, trace or Verifier pair is required. Carry unresolved proof, prerequisites and HOLDs to their responsible owners.
+A formal commission has an eligible role/form/model (with only the Initiative Lead issuing `role: lead`), current governing/preflight sources at the actual address, recipient-resolved context or exact gaps, and an evidence-checked handback. A native task has a bounded assignment, eligible model/effort, supported history/access route and a parent-inspected integrated result or owned gap. No standalone native role packet, trace or Verifier pair is required. Carry unresolved proof, prerequisites and HOLDs to their responsible owners.

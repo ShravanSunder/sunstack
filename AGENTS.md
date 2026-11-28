@@ -28,7 +28,7 @@ ai-tools/
 │   ├── dev-workflow-tools/           # Common tool skills, including Peekaboo UI testing
 │   ├── sunstack-dev/                 # Maintained engineering practices, domains and principles
 │   ├── sunstack-workflow-v1/         # Frozen legacy roles, phases and orchestration
-│   ├── sunstack-workflow-v2/         # Editable four-role design and management workflow
+│   ├── sunstack-workflow-v2/         # Editable five-role design and management workflow
 │   └── skill-authoring/              # Skill creation, rules, review, and audit
 ├── observability/                    # Shared local OpenTelemetry and Victoria stack
 ├── agent-scripts/                    # Host agent scripts (not plugin skills)

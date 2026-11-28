@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Initiative Lead, Project/Milestone Lead, and Upward Delivery Gates</title>
+  <link rel="stylesheet" href="https://demistify.getagentstudio.dev/v1/theme.css">
+  <script type="module" src="https://demistify.getagentstudio.dev/v1/runtime.js"></script>
+</head>
+<body>
+  <ex-nav for="content"></ex-nav>
+  <ex-document id="content">
+    <h1>Initiative Lead, Project/Milestone Lead, and Upward Delivery Gates</h1>
+    <p>In a typed initiative, a Project is a full-stack capability/domain design home (never a stack layer) and a Milestone is an ordered vertical chunk of <code>core</code> deliverables across projects achieving one specific runnable outcome (with zero orphan <code>core</code> deliverables and one canonical initiative-level decision ledger <code>initiative-decisions.ts</code>). Work runs in two clean Lead shapes: either a <strong>Project Lead</strong> (<code>role-lead</code> on a standalone project, retiring on ship) or a separate <strong>Initiative Lead</strong> (new <code>role-initiative-lead</code> skill: stateless, file-backed, owning the milestone map, shared-surface deconfliction, cross-milestone seams, and receipt-verified milestone status recording without building product code inside milestones) coordinating short-lived <strong>Milestone Leads</strong> (<code>role-lead</code>, opened by the owner or, when host/Router supports it, commissioned by the Initiative Lead on the owner-chosen Lead model, retiring on ship).</p>
+    <p>Eight sequential runs across <code>sunstack-workflow-v2</code> plus a single-home companion update in <code>sunstack-dev/shared-references/design-documents.md</code> establish one consistent milestone-order rule (with an explicit interim stand-in <code>docs/initiatives/&lt;slug&gt;/milestones.ts</code> until Demistify CLI ships native milestones) and upward gates: Implementer refuses product-changing commissions in typed projects that lack a <code>core</code> deliverable in the current milestone, generated brief, or plan page; Lead, plan, and Implementer enforce one canonical parity-before-deletion rule; both Lead skills enforce a 3-correction circuit breaker; and Checker gates both Initiative Lead map batches and Milestone Lead deliveries through commissioner-direct reporting while discovering target-repo <code>REVIEW.md</code> and repo-local review skills when present. Pressure testing is explicitly waived for this PR by the owner.</p>
+    <ol>
+      <li><a href="#requirements">Requirements</a>: the two-week failure signals, owner definitions, and success criteria.</li>
+      <li><a href="#specification">Specification</a>: exact changes across all eight runs and standards S1–S8 with transfer tests.</li>
+      <li><a href="#skill-design">Skill design</a>: the eight runs, new <code>role-initiative-lead</code> skill, schema updates, decisions history, and review record.</li>
+      <li><a href="#skill-verification">Skill verification</a>: requirement/standard verification routes, trigger trials, and unverified eval scope.</li>
+    </ol>
+    <ex-markdown id="requirements" label="Requirements" src="./requirements.md"></ex-markdown>
+    <ex-markdown id="specification" label="Specification" src="./specification.md"></ex-markdown>
+    <ex-markdown id="skill-design" label="Skill design" src="./skill-design.md"></ex-markdown>
+    <ex-markdown id="skill-verification" label="Skill verification" src="./skill-verification.md"></ex-markdown>
+  </ex-document>
+  <ex-presentation id="milestone-lead-walkthrough" title="From failure signals to role gates" description="Read the four parts in order.">
+    <ex-step to="requirements">Why: one long-lived Lead across 16 projects drifted and broke main; the owner settled Project Lead vs Initiative Lead + Milestone Leads and splitting role-initiative-lead out.</ex-step>
+    <ex-step to="specification">Standards S1–S8, exact ownership and order boundaries, and two-way transfer tests.</ex-step>
+    <ex-step to="skill-design">Eight runs across workflow-v2 + design-documents companion, with new role-initiative-lead and updated Lead schemas.</ex-step>
+    <ex-step to="skill-verification">Contract tests, two-skill trigger trials, sunstack lint, and the owner-waived pressure-test boundary.</ex-step>
+  </ex-presentation>
+</body>
+</html>

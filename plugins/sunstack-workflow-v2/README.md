@@ -1,6 +1,6 @@
 # Sunstack Workflow v2
 
-Install from the Sunstack marketplace: `/plugin install sunstack-workflow-v2@sunstack` or `codex plugin add sunstack-workflow-v2@sunstack`. Version **0.8.0**. Requires `sunstack-dev` 3.8.2 or later; agent management uses its `practices-delegation`.
+Install from the Sunstack marketplace: `/plugin install sunstack-workflow-v2@sunstack` or `codex plugin add sunstack-workflow-v2@sunstack`. Version **0.10.1**. Requires `sunstack-dev` 3.11.0 or later; agent management uses its `practices-delegation`.
 
 This source contains the v2 design skills and separately maintained management and role charters. The design skills preserve the original engineering guidance while teaching useful HTML composition.
 
@@ -24,13 +24,14 @@ Skill-specific references stay under their owning v2 skill. The review-only proo
 
 ## Management sources
 
-- [practices-manage-agents](skills/practices-manage-agents/SKILL.md): v2's roles, model catalog and role commissions. Launching, continuing, waiting and checking come from `sunstack-dev:practices-delegation`.
-- [role-lead](skills/role-lead/SKILL.md): design/workstreams/sequencing, inspected acceptance and outside review; no implementation changes.
+- [practices-manage-agents](skills/practices-manage-agents/SKILL.md): v2's five role skills, model catalog and role commissions. Launching, continuing, waiting and checking come from `sunstack-dev:practices-delegation`.
+- [role-initiative-lead](skills/role-initiative-lead/SKILL.md): multi-project initiative milestone map, zero-orphan coverage, shared-surface deconfliction, cross-milestone seams, decision ledger and receipt-verified status recording; no product code inside milestones.
+- [role-lead](skills/role-lead/SKILL.md): Project Lead or Milestone Lead design/workstreams/sequencing, build pair, inspected acceptance and outside review; no implementation changes.
 - [role-implementer](skills/role-implementer/SKILL.md): assigned changes, product tests and associated proof.
 - [role-operator](skills/role-operator/SKILL.md): prescribed work and guided collection.
 - [role-checker](skills/role-checker/SKILL.md): explicit verification or independent review duty.
 
-The packet union accepts only lead, implementer, operator and checker. Checker verification preserves four work modes and paired proof; review requires no author history and scope-fitting access: source-only inspection, explicitly listed checks, or independent investigation in isolated scratch. Operator alone has a helper handback; other roles return their owned result. Management owns the selected model map: Terra high restores Local implementation; verification uses Terra/Sol, review uses Sol/Opus high, and Operator is always Luna high.
+The packet union accepts lead (`role-initiative-lead` or `role-lead` via discriminated `LeadPacket`), implementer, operator and checker. Checker verification preserves four work modes and paired proof; review requires no author history and scope-fitting access: source-only inspection, explicitly listed checks, or independent investigation in isolated scratch. Operator alone has a helper handback; other roles return their owned result. Management owns the selected model map: Terra high restores Local implementation; verification uses Terra/Sol, review uses Sol/Opus high, and Operator is always Luna high.
 
 ## Scope
 
@@ -38,7 +39,7 @@ The four document meanings remain distinct, each as its own typed record kind (n
 
 ## Role and files commissioning
 
-Delegated initial work, continuations and corrections contain only `role` (implementer, checker or operator) and nonempty `files`. Launch metadata remains separate. Recipients load their role, read current referenced governing files, resolve sourced assignment context and validate it with the retained rich role schemas. Existing documents need not be rewritten as full packet files. A missing grant, pair, duty or ending check returns an exact gap. Reports and direct pair exchanges keep their existing contracts.
+Delegated initial work, continuations and corrections contain only `role` (`lead`, `implementer`, `checker` or `operator`; `role: lead` is restricted to the Initiative Lead commissioning a Milestone Lead on the owner-chosen Lead model, and helpers never commission a Lead) and nonempty `files`. Launch metadata remains separate. Recipients load their role, read current referenced governing files, resolve sourced assignment context and validate it with the retained rich role schemas. Existing documents need not be rewritten as full packet files. A missing grant, pair, duty or ending check returns an exact gap. Reports and direct pair exchanges keep their existing contracts.
 
 The strict call schema checks source-level content shape; it does not intercept Router messages, enforce permissions or prove safe live file interpretation. Agent behavior and token savings have not been evaluated.
 

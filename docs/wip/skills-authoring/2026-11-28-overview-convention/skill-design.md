@@ -278,11 +278,11 @@ The owner decided on 28 Nov to keep current decision IDs (D26). Run 1's line 29 
 
 | Run | State | Evidence |
 | --- | --- | --- |
-| 1 | reviewed | implementation review `great` at `7f7e5e6a` (impl review result r3, Demistify Lead); version, changelog, D28 companions and the R4-1 line-22 re-read wait for the pre-PR merge |
-| 2 | reviewed | implementation review `great` at `7f7e5e6a` (impl review result r3, Demistify Lead); version, changelog, D28 companions and the R4-1 line-22 re-read wait for the pre-PR merge |
-| 3 | reviewed | implementation review `great` at `7f7e5e6a` (impl review result r3, Demistify Lead); version, changelog, D28 companions and the R4-1 line-22 re-read wait for the pre-PR merge |
-| 4 | reviewed | implementation review `great` at `7f7e5e6a` (impl review result r3, Demistify Lead); version, changelog, D28 companions and the R4-1 line-22 re-read wait for the pre-PR merge |
-| 5 | reviewed | implementation review `great` at `7f7e5e6a` (impl review result r3, Demistify Lead); version, changelog, D28 companions and the R4-1 line-22 re-read wait for the pre-PR merge |
+| 1 | reviewed | implementation review `great` at `7f7e5e6a`; pre-PR merge done after #245: R4-1 not needed (landed line 22 keeps project-local decisions in project files and `initiative/D<n>` for shared, cross-project and milestone-level ones, matching line 29), D28 companions written, versions 3.11.0 / 0.10.1, changelog written |
+| 2 | reviewed | implementation review `great` at `7f7e5e6a`; pre-PR merge done after #245: R4-1 not needed (landed line 22 keeps project-local decisions in project files and `initiative/D<n>` for shared, cross-project and milestone-level ones, matching line 29), D28 companions written, versions 3.11.0 / 0.10.1, changelog written |
+| 3 | reviewed | implementation review `great` at `7f7e5e6a`; pre-PR merge done after #245: R4-1 not needed (landed line 22 keeps project-local decisions in project files and `initiative/D<n>` for shared, cross-project and milestone-level ones, matching line 29), D28 companions written, versions 3.11.0 / 0.10.1, changelog written |
+| 4 | reviewed | implementation review `great` at `7f7e5e6a`; pre-PR merge done after #245: R4-1 not needed (landed line 22 keeps project-local decisions in project files and `initiative/D<n>` for shared, cross-project and milestone-level ones, matching line 29), D28 companions written, versions 3.11.0 / 0.10.1, changelog written |
+| 5 | reviewed | implementation review `great` at `7f7e5e6a`; pre-PR merge done after #245: R4-1 not needed (landed line 22 keeps project-local decisions in project files and `initiative/D<n>` for shared, cross-project and milestone-level ones, matching line 29), D28 companions written, versions 3.11.0 / 0.10.1, changelog written |
 | 6 | proposed (optional) | D11 |
 
 ## Review record
