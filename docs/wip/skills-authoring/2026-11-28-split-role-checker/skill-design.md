@@ -62,13 +62,13 @@ Base `origin/main` `66320d69` (merged with `origin/main` `8aed799d`, PR #246); b
 
 | Run | Named skill | Status |
 |---|---|---|
-| 1 | `role-verifier` | implemented |
-| 2 | `role-reviewer` (+ delete `role-checker/`) | implemented |
-| 3 | `practices-manage-agents` (+ `design-documents.md:79`) | implemented |
-| 4 | `role-lead` | implemented |
-| 5 | `role-initiative-lead` | implemented |
-| 6 | `role-implementer` | implemented |
-| 7 | `role-operator` | implemented |
+| 1 | `role-verifier` | reviewed |
+| 2 | `role-reviewer` (+ delete `role-checker/`) | reviewed |
+| 3 | `practices-manage-agents` (+ `design-documents.md:79`) | reviewed |
+| 4 | `role-lead` | reviewed |
+| 5 | `role-initiative-lead` | reviewed |
+| 6 | `role-implementer` | reviewed |
+| 7 | `role-operator` | reviewed |
 
 ## Review record
 
@@ -77,3 +77,4 @@ Base `origin/main` `66320d69` (merged with `origin/main` `8aed799d`, PR #246); b
 | 1 | Fresh Codex Sol (`01a22414-cc4d-78b0-a270-64b41f1f2707`) + Fresh Claude Opus (`82d9b800-0426-4f90-a50b-3f5dc6c32a85`) | Both: `targeted-revision` (split itself confirmed sound; Codex 1–8; Claude F1–F10) | `revise-first` | Split Run 4 into 7 single-skill runs; added dated decisions for all sensitive surfaces; preserved `role-checker:8,10,29,33` and path rewrites; added review-lead stage-reviewer commissioning; added `openai.yaml` specs and `--hidden` grep + manifest inventory; fixed `role-reviewer` verb ("and their corrections", 199 chars); added paired transfer cases for S1–S5; expanded planned trigger trials to include adjacent neighbors (`practices-verification`, `practices-verification-maintenance`, `skill-review`, `design-review`); added `role-verifier` wording contract assertions; fixed lint wording, owner quotes, untracked sibling note, and 4-stop walkthrough in `index.source.html`. |
 | 2–4 | Same Codex Sol (`01a22414-cc4d-78b0-a270-64b41f1f2707`) + Claude Opus (`82d9b800-0426-4f90-a50b-3f5dc6c32a85`) | Round 2: Claude `great` / `accepted-to-implement`, Codex `targeted-revision` (4 bounded items); Round 4: Codex `great` / `accepted-to-implement` | `accepted-to-implement` | Moved trigger transcript path into repo-ignored `tmp/2026-11-split-role-checker/`, expanded trigger matrix to 7 neighbor-inclusive cases with `skill-verification.md` as single owner, fixed 4 line anchors, pointed `role-operator:12` at the Lead role's own boundary, added `codex plugin list` to S4, and rebuilt `index.html`. |
 | Impl-1 | Fresh Codex Sol (`01a22439-1b1d-75b2-9e49-ebad5d96e8bc`) + Fresh Claude Opus (`de034598-9786-4ca7-a120-041794aff6a0`) | Both: `targeted-revision` (Codex F1–F8; Claude F1–F6) | `revise-first` | Merged `origin/main` `8aed799d` (PR #246), re-bumped `sunstack-dev` `3.11.0 -> 3.11.1`, preserved PR #246 docs & changelog row; restored `role-verifier:51` boundary clause (`no mutation or property strategy, product-suite write grant or general verification framework follows from this role`) and `:12` main-conversation Lead clause; added explicit owner commissioning to `role-reviewer:14` and `working-with-lead.md:3`; shortened `role-verifier` `openai.yaml` `short_description` to 59 chars; removed duplicate loop sentence in `role-reviewer:18`; added `VerifierPacket` extra-`duty` rejection + recursive active v2 scan + `openai.yaml` length assertions; corrected description-only routing label, `send_message` tool counts, local manifest JSON check, and `skill-verification.md:12` lint scope. |
+| Impl-2 | Same Codex Sol (`01a22439-1b1d-75b2-9e49-ebad5d96e8bc`) + Claude Opus (`de034598-9786-4ca7-a120-041794aff6a0`) | Both: `great` (Codex: 0 findings; Claude: 0 blocking/important findings, 2 non-blocking nits) | `ready-for-pr` | All Round 1 anchors reopened and confirmed clean; runtime and test code kept unchanged from verified commit `282a9415`. |
