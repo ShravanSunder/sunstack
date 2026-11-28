@@ -9,15 +9,18 @@ const issuePaths = (input: unknown): readonly string[] => {
 };
 
 describe("delegated role/files call", () => {
-  test.each(["implementer", "checker", "operator"])("accepts only role/files for %s", (role) => {
-    // Arrange
-    const input = { ...call, role };
-    // Act
-    const parsed = DelegatedAgentCall.parse(input);
-    // Assert
-    expect(parsed).toEqual(input);
-    expect(Object.isFrozen(parsed.files)).toBe(true);
-  });
+  test.each(["lead", "implementer", "checker", "operator"])(
+    "accepts only role/files for %s",
+    (role) => {
+      // Arrange
+      const input = { ...call, role };
+      // Act
+      const parsed = DelegatedAgentCall.parse(input);
+      // Assert
+      expect(parsed).toEqual(input);
+      expect(Object.isFrozen(parsed.files)).toBe(true);
+    },
+  );
 
   test.each([
     { name: "missing role", input: { files: call.files }, path: "role" },
@@ -32,7 +35,7 @@ describe("delegated role/files call", () => {
     expect(issuePaths(input)).toEqual([path]);
   });
 
-  test.each(["lead", "advisor", "researcher", "verifier", "reviewer", "unknown"])(
+  test.each(["advisor", "researcher", "verifier", "reviewer", "unknown"])(
     "rejects %s as a delegated role",
     (role) => {
       // Arrange / Act / Assert

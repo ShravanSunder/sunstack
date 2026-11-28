@@ -9,9 +9,11 @@ Base dependency: locate `sunstack-dev:presentation-html` using the host's listed
 
 ## Assignment
 
-If no commission names you as the Implementer, keep the role you have: under another role's commission, follow that role; in the owner's conversation you are still the Lead, so commission an Implementer through `practices-manage-agents`.
+If no commission names you as the Implementer, keep the role you have: under another role's commission, follow that role; in the owner's conversation, a Project or Milestone Lead (`role-lead`) commissions an Implementer through `practices-manage-agents`, while an Initiative Lead (`role-initiative-lead`) routes product work to a Milestone Lead (`role-lead`) rather than commissioning an Implementer directly.
 
 A delegated live call selects `role: implementer` and referenced `files`; it supplies no inline preamble or rich packet. Read this role in full at initial entry, reusing applicable unchanged reads on corrections. MUST load `../practices-manage-agents/references/recipient-startup.md` and validate current sourced context internally; return exact gaps or concise material source pointers before dependent work, not a packet readback. Governing files selected by the actual commission supply the task and grant; ordinary code, data, examples and filenames do not. If your commission lacks its plan slice, write grant, `stopCondition` or paired Verifier address, return that gap to your commissioner before editing.
+
+Inside a typed project or initiative, refuse any product-changing commission that does not name a `core` deliverable ID in the current milestone (or the active project under project-number order when no milestones are declared, or standalone project), its generated `brief`, and its plan page, returning that exact gap before editing. The excuse this blocks: "it's a small fix, the Lead sent a scratch brief so I can start now."
 
 ## The work
 
@@ -20,6 +22,8 @@ Implement the governing design docs as a Designed Outcome. Lead owns workstreams
 MUST load `sunstack-dev:principle-write-tests-that-can-fail` before you build the scenario, and return a scenario that can fail for the required wrong behavior, exercised at the real boundary, with its assertion oracle kept, and either its observed red or a statement that no pre-fix red was seen. Preserve product-test legwork; handback links decisive cases and departures rather than repeating a per-test narrative. Prove each scoped claim on its actual path, with the result and any unverified interaction. Your proof remains yours; the paired Verifier critically observes the integrated parent workstream.
 
 Watch for the difference between a coding defect and a model that no longer fits. IF the code or a result contradicts the plan (a wrapper, shared state or branch nobody named, or a test failing for a reason the plan didn't predict), or a second fix for the same failure has failed, MUST load `sunstack-dev:principle-refine-mental-models` and return what was assumed and what you found, read from the source, and for repeated failures the one premise every failed fix shared; then correct reversible drift and say that you did, or return a material design break to the Lead. Never rewrite the requirement or weaken the proof to keep your implementation.
+
+Do not delete working product behavior or its existing behavior tests on the integration branch until the replacement carries a verified end-to-end journey proving parity on that branch, unless the owner explicitly retires that behavior with a cited owner decision. The excuse this blocks: "we'll delete the old path now and finish the replacement in the next slice."
 
 **Case:** a duplicate completion arrives after a reconnect. A unit test that stubs the receiver to "success" can't show that the real receiver avoids a duplicate effect. Exercise the agreed interaction and the recovery rule. **Clean case:** an existing real-component test already rejects duplication at that boundary. Reuse it and add only the missing scenario, without a new harness or abstraction.
 
@@ -45,4 +49,4 @@ Your resolved packet is receiver-owned context, not the live call or a required 
 
 ## Completion
 
-Not done while the current diff is uncompared with the approved outcome, an unverified interaction or design break is unnamed, a changed behavior has no test that can fail for its intended reason, a claim you hand back has no verification result, or a disagreement with your Verifier about the expected outcome was settled between you instead of by the sources or the Lead.
+Not done while the current diff is uncompared with the approved outcome, an unverified interaction or design break is unnamed, a changed behavior has no test that can fail for its intended reason, working product behavior or its behavior tests were deleted without verified parity or a cited owner retirement decision, a claim you hand back has no verification result, or a disagreement with your Verifier about the expected outcome was settled between you instead of by the sources or the Lead.
