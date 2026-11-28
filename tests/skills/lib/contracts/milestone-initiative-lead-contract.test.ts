@@ -14,12 +14,11 @@ const targetFiles = {
     "plugins/sunstack-workflow-v2/skills/role-initiative-lead/agents/openai.yaml",
   roleLead: "plugins/sunstack-workflow-v2/skills/role-lead/SKILL.md",
   leadReviewRef:
-    "plugins/sunstack-workflow-v2/skills/role-lead/references/working-with-checker-review.md",
+    "plugins/sunstack-workflow-v2/skills/role-lead/references/working-with-reviewer.md",
   roleImplementer: "plugins/sunstack-workflow-v2/skills/role-implementer/SKILL.md",
-  roleChecker: "plugins/sunstack-workflow-v2/skills/role-checker/SKILL.md",
-  checkerReviewDuty: "plugins/sunstack-workflow-v2/skills/role-checker/references/review-duty.md",
-  checkerReviewWithLead:
-    "plugins/sunstack-workflow-v2/skills/role-checker/references/review-with-lead.md",
+  roleReviewer: "plugins/sunstack-workflow-v2/skills/role-reviewer/SKILL.md",
+  reviewerWithLead:
+    "plugins/sunstack-workflow-v2/skills/role-reviewer/references/working-with-lead.md",
   planImplementation: "plugins/sunstack-workflow-v2/skills/plan-implementation/SKILL.md",
   manageAgents: "plugins/sunstack-workflow-v2/skills/practices-manage-agents/SKILL.md",
   recipientStartup:
@@ -120,7 +119,7 @@ describe("milestone and initiative lead contracts (S1-S8)", () => {
     const skill = readRepoFile(targetFiles.roleLead);
     const reviewRef = readRepoFile(targetFiles.leadReviewRef);
 
-    // Act: inspect Lead skill and Checker review reference.
+    // Act: inspect Lead skill and Reviewer reference.
 
     // Assert
     expect(skill).toContain(
@@ -177,25 +176,24 @@ describe("milestone and initiative lead contracts (S1-S8)", () => {
     );
   });
 
-  test("S7: role-checker covers REVIEW.md/repo review skills, scoped open choices, map-batch admission without delivery acceptance, and commissioner-direct reporting", () => {
+  test("S7: role-reviewer covers REVIEW.md/repo review skills, scoped open choices, map-batch admission without delivery acceptance, and commissioner-direct reporting", () => {
     // Arrange
-    const skill = readRepoFile(targetFiles.roleChecker);
-    const duty = readRepoFile(targetFiles.checkerReviewDuty);
-    const withLead = readRepoFile(targetFiles.checkerReviewWithLead);
+    const skill = readRepoFile(targetFiles.roleReviewer);
+    const withLead = readRepoFile(targetFiles.reviewerWithLead);
 
-    // Act: inspect Checker skill and review references.
+    // Act: inspect Reviewer skill and review-with-lead reference.
 
     // Assert
     expect(skill).toContain("(`role-lead` or `role-initiative-lead`)");
-    expect(duty).toContain(
+    expect(skill).toContain(
       "For code or diff targets, check the target repository for `REVIEW.md` and repo-local review skills (`.agents/skills/review-*` or `.claude/skills/review-*`)",
     );
-    expect(duty).toContain("The commissioned procedure keeps check selection and the report");
-    expect(duty).toContain("For an Initiative Lead map or milestone batch review");
-    expect(duty).toContain(
+    expect(skill).toContain("The commissioned procedure keeps check selection and the report");
+    expect(skill).toContain("For an Initiative Lead map or milestone batch review");
+    expect(skill).toContain(
       "active milestone map (`initiative.ts` once native milestones ship, or interim `milestones.ts`)",
     );
-    expect(duty).toContain("never filtered through a Milestone Lead under review");
+    expect(skill).toContain("never filtered through a Milestone Lead under review");
     expect(withLead).toContain(
       "every delivered change traces to a `core` deliverable ID in the current milestone (or the active project under project-number order when no milestones are declared) with no open owner choice governing those deliverables or the active scope",
     );
@@ -301,7 +299,7 @@ describe("milestone and initiative lead contracts (S1-S8)", () => {
     expect(invalidLeadResults).toEqual([false, false, false, false, false, false]);
   });
 
-  test("DelegatedAgentCall and five-role management docs/READMEs/AGENTS agree on five roles and Initiative-Lead-only role: lead", () => {
+  test("DelegatedAgentCall and six-role management docs/READMEs/AGENTS agree on six roles and Initiative-Lead-only role: lead", () => {
     // Arrange
     const manage = readRepoFile(targetFiles.manageAgents);
     const startup = readRepoFile(targetFiles.recipientStartup);
@@ -323,16 +321,18 @@ describe("milestone and initiative lead contracts (S1-S8)", () => {
     expect(manage).toContain("only the Initiative Lead issuing `role: lead`");
     expect(startup).toContain("Only the Initiative Lead may issue `role: lead`");
     expect(startup).toContain("`milestoneId`");
-    expect(readme).toContain("Version **0.10.1**");
-    expect(readme).toContain("Requires `sunstack-dev` 3.11.0 or later");
+    expect(readme).toContain("Version **0.11.0**");
+    expect(readme).toContain("Requires `sunstack-dev` 3.11.1 or later");
     expect(readme).toContain("role-initiative-lead");
-    expect(v2Agents).toContain("Management has five role skills");
+    expect(v2Agents).toContain("Management has six role skills");
     expect(v2Agents).not.toContain("selected four-role schema/model changes");
-    expect(rootReadme).toContain("Editable five-role design and management");
-    expect(rootReadme).toContain("five role skills and agent management");
-    expect(pluginsReadme).toContain("Editable v2 workflow at 0.10.1");
-    expect(pluginsReadme).toContain("five role skills (Initiative Lead, Lead, Implementer, Operator and Checker)");
-    expect(rootAgents).toContain("Editable five-role design and management workflow");
+    expect(rootReadme).toContain("Editable six-role design and management");
+    expect(rootReadme).toContain("six role skills and agent management");
+    expect(pluginsReadme).toContain("Editable v2 workflow at 0.11.0");
+    expect(pluginsReadme).toContain(
+      "six role skills (Initiative Lead, Lead, Implementer, Verifier, Reviewer and Operator)",
+    );
+    expect(rootAgents).toContain("Editable six-role design and management workflow");
   });
 
   test("changed skills contain no rejected intermediary role names", () => {
@@ -343,9 +343,8 @@ describe("milestone and initiative lead contracts (S1-S8)", () => {
       targetFiles.roleLead,
       targetFiles.leadReviewRef,
       targetFiles.roleImplementer,
-      targetFiles.roleChecker,
-      targetFiles.checkerReviewDuty,
-      targetFiles.checkerReviewWithLead,
+      targetFiles.roleReviewer,
+      targetFiles.reviewerWithLead,
       targetFiles.planImplementation,
       targetFiles.manageAgents,
       targetFiles.recipientStartup,

@@ -20,8 +20,8 @@ export const ImplementerPacket = JobBase.extend({
   }).describe(roleRequiredReadsDescription),
   limits: WriteAndExecuteAccess.describe("An Implementer always holds a named write grant"),
   planSlice: RequiredText.describe("The plan, and the slice or workstream this commission covers"),
-  pairedChecker: SessionAddress.describe(
-    "The paired Checker Sidekick on verification duty's real address",
+  pairedVerifier: SessionAddress.describe(
+    "The paired Verifier Sidekick's real address",
   ),
 });
 

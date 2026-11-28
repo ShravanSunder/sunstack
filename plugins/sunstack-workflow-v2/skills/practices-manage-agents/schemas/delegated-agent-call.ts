@@ -4,7 +4,7 @@ import * as z from "zod@4.6.5";
 
 export const DelegatedAgentCall = z.strictObject({
   role: z
-    .enum(["lead", "implementer", "checker", "operator"])
+    .enum(["lead", "implementer", "verifier", "reviewer", "operator"])
     .describe(
       "The recipient role selected by the live call; lead is restricted to the Initiative Lead commissioning a Milestone Lead",
     ),

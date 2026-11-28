@@ -52,7 +52,7 @@ Mark each claim supported, unsupported or unknown at the target. A claim that re
 
 Corrections come back as role/files in the same session. Before acting on one, reopen the current governing correction files through recipient startup, and read any file to be edited in full with the relevant contract. Reuse applicable unchanged role/practice reads instead of ceremonial preamble or whole-trace rereads. A re-pinned packet is a new target. Confirm it, then observe what the change touched, and reuse an earlier observation only where the applicability check in `sunstack-dev:practices-verification` still holds.
 
-IF a Lead response addresses a disputed expected outcome, load `../../practices-manage-agents/references/implementer-checker-pairing.md` and return its deciding source and action, or unresolved dependent hold, with your preserved prior observation and affected recheck before changing an expectation.
+IF a Lead response addresses a disputed expected outcome, load `../../practices-manage-agents/references/implementer-verifier-pairing.md` and return its deciding source and action, or unresolved dependent hold, with your preserved prior observation and affected recheck before changing an expectation.
 
 ## Examples
 

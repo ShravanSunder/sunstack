@@ -1,12 +1,9 @@
-// The Checker on verification duty's packet and its four kinds of work. Read with ../assignment-fields.ts; no other role contract is needed.
+// The Verifier's packet and its four kinds of work. Read with ../assignment-fields.ts; no other role contract is needed.
 import * as z from "zod@4.6.5";
 import {
-  InspectAccess,
-  InspectAndExecuteAccess,
   JobBase,
   RepositoryPaths,
   RequiredReads,
-  ReviewInvestigationAccess,
   RequiredText,
   SessionAddress,
   roleCharterDescription,
@@ -58,7 +55,7 @@ const VerificationSkillWork = z
       .readonly()
       .describe("The journeys the skill must drive, each named as the user would see it"),
     skillWritePaths: RepositoryPaths.describe(
-      "The only paths the Checker on verification duty may write, each also in limits.writePaths: the skill directory .agents/skills/verify-<app>/, its Claude link .claude/skills/verify-<app>, and the script of each journey in scope in the project's own scripts location; no feature code or product tests",
+      "The only paths the Verifier may write, each also in limits.writePaths: the skill directory .agents/skills/verify-<app>/, its Claude link .claude/skills/verify-<app>, and the script of each journey in scope in the project's own scripts location; no feature code or product tests",
     ),
   })
   .describe(
@@ -76,7 +73,7 @@ const VerificationScriptWork = z
     declaredReference: RequiredText.describe("The reference the script is proven against"),
     approach: RequiredText.describe("The plan or approach for the script or driver"),
     scriptWritePaths: RepositoryPaths.describe(
-      "The only paths the Checker on verification duty may write; no feature code or product tests",
+      "The only paths the Verifier may write; no feature code or product tests",
     ),
   })
   .describe(
@@ -90,7 +87,7 @@ const VerificationWork = z
     VerificationSkillWork,
     VerificationScriptWork,
   ])
-  .describe("Exactly one kind of Checker on verification duty work");
+  .describe("Exactly one kind of Verifier work");
 
 const VerificationDesignBasis = z
   .discriminatedUnion("kind", [
@@ -110,23 +107,20 @@ const VerificationDesignBasis = z
     }),
   ])
   .describe(
-    "The proof strategy the Checker on verification duty challenges before the build and observes from at delivery",
+    "The proof strategy the Verifier challenges before the build and observes from at delivery",
   );
 
-const CheckerVerificationPacket = JobBase.extend({
-  duty: z
-    .literal("verification")
-    .describe("Challenge proof or observe through verification tooling"),
+export const VerifierPacket = JobBase.extend({
   role: z
-    .literal("checker")
+    .literal("verifier")
     .describe(
-      "The Checker on verification duty: independent observation of the adopted outcome, and the verification system it runs on",
+      "The Verifier: independent observation of the adopted outcome, and the verification system it runs on",
     ),
   executionForm: z
     .literal("sidekick")
-    .describe("A Checker on verification duty always runs as a Sidekick"),
+    .describe("A Verifier always runs as a Sidekick"),
   requiredReads: RequiredReads.extend({
-    charter: z.literal("role-checker").describe(roleCharterDescription),
+    charter: z.literal("role-verifier").describe(roleCharterDescription),
   }).describe(roleRequiredReadsDescription),
   adoptedReference: RequiredText.describe(
     "The adopted correctness reference from the governing sources",
@@ -136,35 +130,4 @@ const CheckerVerificationPacket = JobBase.extend({
   work: VerificationWork,
 });
 
-const CheckerReviewPacket = JobBase.extend({
-  duty: z.literal("review").describe("Independent review preserving a declared candidate"),
-  role: z
-    .literal("checker")
-    .describe("The Checker on review duty: independent findings on a declared artifact"),
-  executionForm: z
-    .literal("sidekick")
-    .describe("A Checker on review duty always runs as a Sidekick"),
-  requiredReads: RequiredReads.extend({
-    charter: z.literal("role-checker").describe(roleCharterDescription),
-  }).describe(roleRequiredReadsDescription),
-  limits: z
-    .discriminatedUnion("access", [
-      InspectAccess,
-      InspectAndExecuteAccess,
-      ReviewInvestigationAccess,
-    ])
-    .describe(
-      "Limited source/listed-check review or independent investigation preserving candidates and using reviewer-owned scratch",
-    ),
-  reviewTarget: RequiredText.describe("The declared artifact under review, with its revision"),
-  procedure: RequiredText.describe("The review procedure that owns check selection and the report"),
-  authorHistory: z
-    .literal("none")
-    .describe("The Checker on review duty starts with no history from the author"),
-});
-
-export const CheckerPacket = z.discriminatedUnion("duty", [
-  CheckerVerificationPacket,
-  CheckerReviewPacket,
-]);
-export type CheckerPacket = z.infer<typeof CheckerPacket>;
+export type VerifierPacket = z.infer<typeof VerifierPacket>;

@@ -6,7 +6,7 @@ Expected inputs: the Implementer's address from your packet, your adopted refere
 
 Return: the target you are observing as it was declared, or the setup you still wait for, and for each observation and test finding you sent, whose action it calls for.
 
-MUST load `../../practices-manage-agents/references/implementer-checker-pairing.md` and return the governing sources the pair takes the expected outcome from, and any disagreement already waiting for the Lead.
+MUST load `../../practices-manage-agents/references/implementer-verifier-pairing.md` and return the governing sources the pair takes the expected outcome from, and any disagreement already waiting for the Lead.
 
 ## Take the setup
 

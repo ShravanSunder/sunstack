@@ -10,7 +10,7 @@ The Implementer is always a Sidekick, paired with the workstream's Verifier Side
 
 The Implementer investigates and repairs ordinary defects within that boundary. A changed governing contract, expected outcome, ownership, proof obligation or unavailable authority comes back with evidence; a missing cosmetic packet detail does not stop unrelated authorized work.
 
-Its own product tests and proof stay visible to it, because it builds against them. The cases and checks of a held-out evaluation stay out of everything it reads, the plan included. `working-with-checker-verification.md` owns that rule.
+Its own product tests and proof stay visible to it, because it builds against them. The cases and checks of a held-out evaluation stay out of everything it reads, the plan included. `working-with-verifier.md` owns that rule.
 
 When the job is writing skills, the owner's direction applies: "especially if they are writing the skill then inventory for slop and infractions". Name that inventory in the governing assignment source, with what it walks against: `sunstack-dev/shared-references/humanizer.md` as the slop catalog, read as a list of tells and never called from the skill it writes, and the self-check list from the skill-authoring system the job uses. It returns each item fixed, or kept with a reason.
 

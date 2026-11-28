@@ -36,7 +36,7 @@ Corrections come back as role/files in the same session. Before acting on one, r
 
 IF the Lead routes a review finding to you, MUST load `sunstack-dev:principle-verify-before-accepting` and return its anchor, opened before you change anything, then the fix or the evidence that it doesn't hold.
 
-IF a Lead response addresses a disputed expected outcome, load `../../practices-manage-agents/references/implementer-checker-pairing.md` and return its deciding original source or owner-authorized change, resulting action and unresolved dependent hold before changing tests or code. Send that sourced disposition directly to your Verifier.
+IF a Lead response addresses a disputed expected outcome, load `../../practices-manage-agents/references/implementer-verifier-pairing.md` and return its deciding original source or owner-authorized change, resulting action and unresolved dependent hold before changing tests or code. Send that sourced disposition directly to your Verifier.
 
 ## Examples
 

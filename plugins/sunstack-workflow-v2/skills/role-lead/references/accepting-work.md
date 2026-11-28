@@ -26,10 +26,10 @@ Provide the Reviewer reachable originals, this Lead-authored acceptance artifact
 
 ## Findings and closure
 
-Open each review finding's anchors, disposition it from evidence, and route repairs to the responsible Implementer/Verifier. A defect or false acceptance conclusion reopens only affected acceptance, proof and review coverage. Inspect the corrected result and affected evidence before returning it for the Checker's correction check; reuse valid unchanged evidence. A clean independent review requires no second wholesale acceptance ceremony. The Lead stays responsible for dispositions and unresolved obligations throughout.
+Open each review finding's anchors, disposition it from evidence, and route repairs to the responsible Implementer/Verifier. A defect or false acceptance conclusion reopens only affected acceptance, proof and review coverage. Inspect the corrected result and affected evidence before returning it for the Reviewer's correction check; reuse valid unchanged evidence. A clean independent review requires no second wholesale acceptance ceremony. The Lead stays responsible for dispositions and unresolved obligations throughout.
 
 **Missing proof:** component tests pass, but the required reconnect journey was not observed. Keep reconnect acceptance open, identify the missing observation and route it to the pair. The Reviewer is not commissioned to finish proving the delivery. **Complete proof:** a current real-path test exercises reconnect and rejects wrong delivery; inspect its run and changed boundary, explain its applicability and proceed to outside review without a duplicate journey.
 
-**Post-review repair:** the Checker finds an original owner constraint absent from the accepted retry implementation. Open that source, route the product correction and affected proof, then recheck that capability's acceptance before the same Checker verifies the correction. Unrelated accepted capabilities stay closed.
+**Post-review repair:** the Reviewer finds an original owner constraint absent from the accepted retry implementation. Open that source, route the product correction and affected proof, then recheck that capability's acceptance before the same Reviewer verifies the correction. Unrelated accepted capabilities stay closed.
 
 Complete when the five conditions have inspected support or the exact open conditions are assigned with what closes them; only the fully established candidate enters independent delivery review. A deferred prerequisite stays open until its evidence or an authorized scope decision resolves it.

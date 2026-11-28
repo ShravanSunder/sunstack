@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Split role-checker into role-verifier and role-reviewer</title>
+  <link rel="stylesheet" href="https://demistify.getagentstudio.dev/v1/theme.css">
+  <script type="module" src="https://demistify.getagentstudio.dev/v1/runtime.js"></script>
+</head>
+<body>
+  <ex-nav for="content"></ex-nav>
+  <ex-document id="content">
+    <h1>Split <code>role-checker</code> into <code>role-verifier</code> and <code>role-reviewer</code></h1>
+    <p><strong>Status:</strong> implemented and independently reviewed across all seven runs (both fresh cross-model reviewers returned <code>great</code>; live behavior pressure testing explicitly waived by owner). This cutover retires the 33-line <code>role-checker</code> duty router in <code>sunstack-workflow-v2</code> (<code>0.11.0</code>) and replaces it with two standalone Sidekick role skills — <code>role-verifier</code> (paired proof challenge, <code>verify-&lt;app&gt;</code> apparatus, test check, real-entry product proof) and <code>role-reviewer</code> (independent review with no authoring history, repo <code>REVIEW.md</code>/review-skill discovery, <code>review-investigation</code> access, map-batch and delivery gates, and direct owner / review-lead stage-reviewer commissioning) — alongside split schemas (<code>VerifierPacket</code>, <code>ReviewerPacket</code>, <code>pairedVerifier</code>, <code>DelegatedAgentCall</code>) and the deferred <code>role-operator/SKILL.md:12</code> dual-Lead fallback.</p>
+    <ol>
+      <li><a href="#requirements">Requirements</a>: why the <code>role-checker</code> router is retired, who reaches each role, and success criteria.</li>
+      <li><a href="#specification">Specification</a>: exact cutover changes across all seven runs, retained clauses, standards S1–S5, and paired transfer tests.</li>
+      <li><a href="#skill-design">Skill design</a>: seven single-skill runs, triggers and <code>openai.yaml</code> metadata, sensitive-surface decisions, and review record.</li>
+      <li><a href="#skill-verification">Skill verification</a>: schema/contract tests, <code>--hidden</code> cutover grep, neighbor trigger trials, lint route, and waived eval boundary.</li>
+    </ol>
+    <ex-markdown id="requirements" label="Requirements" src="./requirements.md"></ex-markdown>
+    <ex-markdown id="specification" label="Specification" src="./specification.md"></ex-markdown>
+    <ex-markdown id="skill-design" label="Skill design" src="./skill-design.md"></ex-markdown>
+    <ex-markdown id="skill-verification" label="Skill verification" src="./skill-verification.md"></ex-markdown>
+  </ex-document>
+  <ex-presentation id="split-role-checker-walkthrough" title="Splitting role-checker into Verifier and Reviewer" description="Walk the four parts in order.">
+    <ex-step to="requirements">Why: role-checker is a 33-line router over two duties that share zero rules, schemas, access shapes, or model rows.</ex-step>
+    <ex-step to="specification">Exact hard-cutover changes, retained role-checker clauses, standards S1–S5, and two-case transfer tests.</ex-step>
+    <ex-step to="skill-design">Seven single-skill runs, new descriptions and openai.yaml files, sensitive-surface decisions, and coordination limits.</ex-step>
+    <ex-step to="skill-verification">Zod schema checks, hidden-aware cutover grep, neighbor-inclusive trigger trials, lint accounting, and waived behavior evals.</ex-step>
+  </ex-presentation>
+</body>
+</html>
