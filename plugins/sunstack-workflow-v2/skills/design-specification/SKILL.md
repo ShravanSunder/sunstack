@@ -9,7 +9,7 @@ Base dependency: locate `sunstack-dev:presentation-html` using the host's listed
 
 IF no work reference is in context and the task qualifies, open or resume the trace through `sunstack-dev:practices-show-me-your-work` before phase work.
 
-Requirements, Specification, Program Design, and Verification Design are separate kinds of meaning, each with its own record kind on one project page (`design-documents.md`):
+Requirements, Specification, Program Design, and Verification Design are separate kinds of meaning, each with its own record kind, explained on its own design page of the project (`design-documents.md`):
 
 ```text
 Requirements (need records)
@@ -264,7 +264,7 @@ Apply any caller-supplied artifact-home policy first. Otherwise follow the repos
 
 Author top-down: begin with the smallest Why/What map a human needs to confirm the problem and intended outcome, then reveal rules, observable contracts, failures, constraints, and proof.
 
-In a file-backed set, write the need and rule records, each subject's in its own file when the project has several (`design-documents.md`), then use `sunstack-dev:presentation-html`, passing the reader's question and the record ids, to write the page's why and what sections: who is affected and why, the capability grouping, the entities readers could read differently, and the context a rule needs to be read correctly. The page shows each record by id and never restates it.
+In a file-backed set, write the need and rule records, each subject's in its own file when the project has several (`design-documents.md`), then use `sunstack-dev:presentation-html`, passing the reader's question and the record ids, to write the Requirements page's why sections and the Specification page's what sections, naming each page as the destination: who is affected and why, the capability grouping, the entities readers could read differently, and the context a rule needs to be read correctly. The page shows each record by id and never restates it.
 
 Every link the page names resolves.<!-- D004 -->
 

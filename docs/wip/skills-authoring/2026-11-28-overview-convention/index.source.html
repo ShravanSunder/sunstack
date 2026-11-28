@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Overview page convention in presentation-html</title>
+  <link rel="stylesheet" href="https://demistify.getagentstudio.dev/v1/theme.css">
+  <script type="module" src="https://demistify.getagentstudio.dev/v1/runtime.js"></script>
+</head>
+<body>
+  <ex-nav for="content"></ex-nav>
+  <ex-document id="content">
+    <h1>Overview page convention in presentation-html</h1>
+    <p>Revision 5, after round 4 review. This change teaches the owner's overview convention for three page kinds: a typed initiative's home, a typed project's overview and a decisions page. In <code>presentation-html</code>, a new step 1 branch loads one new reference, <code>references/overview-pages.md</code>. It gives each page kind its regions in order with their generated sources, and step 3 adds each composed or revised region's component, or names the gap. A region the request leaves untouched is carried with its reason, and it skips the convention's three checks (generated source, the four status words, component or gap). Its companion <code>design-documents.md</code> and four workflow-v2 runs make the rest of the system agree:</p>
+    <ul>
+      <li>a project is an overview plus four design pages;</li>
+      <li>an initiative's decisions are placed once, under their existing qualified IDs;</li>
+      <li>review reads all five pages and accepts bindings on the Program Design page.</li>
+    </ul>
+    <p>Runs 1 to 5 land in one PR after the sibling set. Optional run 6, the page nudges, starts after the components ship. Behaviour is drafted from the owner's decisions and is not yet evaluated.</p>
+    <ex-mermaid label="How the overview pages link"><script type="text/plain">
+flowchart LR
+  home["Initiative home"] --> overview["Project overview"]
+  overview --> designPages["Design pages"]
+  home --> decisions["Decisions page"]
+  overview --> decisions
+  home --> logs["Work logs"]
+  overview --> logs
+    </script></ex-mermaid>
+    <ex-callout title="Decision IDs settled by the owner" tone="decision">
+      <p>On 28 November the owner decided to keep current decision IDs: "yeah I think having current IDs doesn't cause issues." A decision keeps its qualified ID (<code>wakes/D1</code>) and moves only its placement to the initiative's decisions page (D26). The line 29 hold is lifted (D27). The sibling's line 22 still needs to say the same; the Demistify Lead carries that.</p>
+    </ex-callout>
+    <ol>
+      <li><a href="#requirements">Requirements</a>: the owner's decisions and words, the success definition and what is out of scope.</li>
+      <li><a href="#specification">Specification</a>: obligations O1 to O19 and standards S1 to S13, each with its two transfer cases.</li>
+      <li><a href="#skill-design">Skill design</a>: six runs (one PR for runs 1 to 5), the step 1 branch, the reference's outline and calls, the phase and review cutovers, the decisions history, the coordination gap and the review record.</li>
+      <li><a href="#skill-verification">Skill verification</a>: the route for each item against the configured rulebook, the deferred eval, the optional run 6 nudges and what stays unverified.</li>
+    </ol>
+    <ex-markdown id="requirements" label="Requirements" src="./requirements.md"></ex-markdown>
+    <ex-markdown id="specification" label="Specification" src="./specification.md"></ex-markdown>
+    <ex-markdown id="skill-design" label="Skill design" src="./skill-design.md"></ex-markdown>
+    <ex-markdown id="skill-verification" label="Skill verification" src="./skill-verification.md"></ex-markdown>
+  </ex-document>
+  <ex-presentation id="overview-convention-walkthrough" title="From the owner's convention to one skill branch" description="Read the four parts in order.">
+    <ex-step to="requirements">Why: agents keep hand-making overviews; the owner decided one convention on 26 to 28 November.</ex-step>
+    <ex-step to="specification">What: nineteen obligations and thirteen standards, each tested on two other cases.</ex-step>
+    <ex-step to="skill-design">How: runs 1 to 5 in one PR after the sibling; one step 1 branch and one role-named reference; every one-page and placement consumer cut over; run 6 later.</ex-step>
+    <ex-step to="skill-verification">Proof: structural checks now, a deferred eval, optional run 6 nudges later.</ex-step>
+  </ex-presentation>
+</body>
+</html>

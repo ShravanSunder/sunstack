@@ -11,7 +11,7 @@ IF no work reference is in context and the task qualifies, open or resume the tr
 
 Review is independent reconstruction of the smallest system that satisfies the confirmed goal. It is not proofreading, design by committee, or a search for mechanisms to complete.
 
-Requirements (why, for whom), Specification (what must be observably true), Program Design (how) and Verification Design (how it will be shown to hold) are four kinds of meaning, held as need, rule, realization and planned-check records for one project, with decisions and assumptions, and explained on its one page (`design-documents.md`). Review reconstructs each kind independently before judging their agreement, then the structure, seams, reader understanding and planning readiness, and reads the records, not copies of them.
+Requirements (why, for whom), Specification (what must be observably true), Program Design (how) and Verification Design (how it will be shown to hold) are four kinds of meaning, held as need, rule, realization and planned-check records for one project, with decisions and assumptions, and explained on its four design pages, reached from its overview (`design-documents.md`). Review reconstructs each kind independently before judging their agreement, then the structure, seams, reader understanding and planning readiness, and reads the records, not copies of them.
 
 A persistent 🔎 Reviewer Sidekick, commissioned through `practices-manage-agents`, reads the complete target set and governing sources, then walks the ordered checks in its own session. The Reviewer Sidekick verifies candidates against accepted requirements, Specification obligations, and the confirmed goal boundary, tests deletion before addition, and owns the coverage-bound assessment. The orchestrator disposes and routes that assessment. This skill never edits artifacts, mutates their lifecycle, plans, or accepts a design.
 
@@ -29,7 +29,7 @@ classify-review-requirement
 
 review
   mode: specification-only | program-only | four-document-design
-  targets: one project's typed records, its page, its deliverables, and the Demistify
+  targets: one project's typed records, its overview and design pages, its deliverables, and the Demistify
     check's report (`initiative check` on the initiative root for a project in an initiative)
   result: ready | needs-revision | blocked | decision-needed | not-converging
   coverage: current meaning coverage for every target; uncertain semantic effect is stale
@@ -59,7 +59,7 @@ Completion: classification returns immediately with zero reviewer dispatches.
 For operation `review`, require:
 
 ```text
-mode, the project's record files and page, or separately labeled in-chat records
+mode, the project's record files, its overview and its registered design pages, or separately labeled in-chat records
 the Demistify check's report for the project
 the project's number and the shared initiative records it relies on, for a project in an initiative
 governing sources, authority states, and coverage basis
@@ -75,7 +75,7 @@ owner-message export: path | none
 
 When prior results are unavailable, inspect the current target and governing sources, record the reason, and treat this review as the baseline; the convergence rule in `references/finding-and-reduction-schema.md`, loaded at step 6, counts from it. Reject stale, wrong-source, or unverified inputs. Route any material design break or newly exposed owner decision to its owner.
 
-MUST load `sunstack-dev/shared-references/design-documents.md` and return the records and page sections the selected mode reads, and the design-item contents, nudge labels and ranking the review applies. `specification-only` reads the need and rule records and the page's why and what parts. `program-only` adds the realization and decision records and the how part. `four-document-design` adds the planned checks and the proof part. Reuse resolvable file pointers for file-backed records; the subject files under `records/` are part of the records. Copy separately labeled in-chat records verbatim into the tmp review packet, because a fresh reviewer cannot follow a pointer into a conversation, and never into a durable combined review artifact.
+MUST load `sunstack-dev/shared-references/design-documents.md` and return the records and page sections the selected mode reads, and the design-item contents, nudge labels and ranking the review applies. `specification-only` reads the need and rule records and the Requirements and Specification pages. `program-only` adds the realization and decision records and the Program Design page. `four-document-design` adds the planned checks and the Verification Design page, with the overview. Reuse resolvable file pointers for file-backed records; the subject files under `records/` are part of the records. Copy separately labeled in-chat records verbatim into the tmp review packet, because a fresh reviewer cannot follow a pointer into a conversation, and never into a durable combined review artifact.
 
 Use the owner-confirmed requirements record and confirmed goal boundary when available. Otherwise use the last inspectable owner-accepted governing source. If neither exists, or they conflict, return the authority gap. Mutually narrowed current files never establish the accepted requirements set by themselves.
 
@@ -124,7 +124,7 @@ From the Demistify check report the reviewer takes, as candidate findings, its b
 
 From the same report, take an order warning (a deliverable depending on one in a higher-numbered project) as a candidate finding routed to the caller, for the number, or to `design-specification`, for the cut; read "Waiting on owner" as open owner questions the review must not treat as settled; and take each long-statement note as a nudge on that record's wording. A rule that no `core` deliverable scopes escapes the report's coverage gaps; take it as a candidate finding routed to `design-specification`.
 
-The design rules check that each entity defined on the page has a row under `id="bindings"` on that same page, and that each link's `#fragment` resolves to an HTML `id`. The link rule cannot yet see a record placement (`data-design-record`, or `ex-section-item record`) as an anchor, though Demistify generates one there. For each link warning, open the linked page: when it holds `data-design-record="<the fragment>"` or `ex-section-item record="<the fragment>"`, the warning is this known engine gap, so dismiss it and never ask the author to add an `id`; otherwise the record is not placed there and the link is broken. Each other warning is a candidate finding, anchored on its rule's standard and verified at its anchor in step 8. In `specification-only`, a binding-row warning is expected because Program Design has not bound the entities yet; set it aside. A pass says only that the row or link exists; the binding or link itself is still judged by the review. A run that is refused or `incomplete`, or can't start, is a coverage gap for those rules and cannot support `ready`.
+The design rules check that each entity defined on the page has a row under `id="bindings"` on that same page, and that each link's `#fragment` resolves to an HTML `id`. The link rule cannot yet see a record placement (`data-design-record`, or `ex-section-item record`) as an anchor, though Demistify generates one there. For each link warning, open the linked page: when it holds `data-design-record="<the fragment>"` or `ex-section-item record="<the fragment>"`, the warning is this known engine gap, so dismiss it and never ask the author to add an `id`; otherwise the record is not placed there and the link is broken. In `program-only` and `four-document-design`, entities are defined on the Specification page and bound on the Program Design page, which the binding rule cannot yet read across. For each binding-row warning on the Specification page, open the registered Program Design page's `bindings`: a row for the entity means the warning is this known gap, so dismiss it; no row is the finding. If that page cannot be read, that is the mode's input gap. Each other warning is a candidate finding, anchored on its rule's standard and verified at its anchor in step 8. In `specification-only`, a binding-row warning is expected because Program Design has not bound the entities yet; set it aside. A pass says only that the row or link exists; the binding or link itself is still judged by the review. A run that is refused or `incomplete`, or can't start, is a coverage gap for those rules and cannot support `ready`.
 
 Completion: the mode-complete check and every selected chunk pass have statuses, each pass lists its seam sections, and every required dimension has current coverage.
 
