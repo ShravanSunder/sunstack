@@ -99,7 +99,7 @@ Each names the judgment it helps and who makes it, what a useful nudge says, and
   - T8: each page kind opens on its own primary view.
   - T9: the milestone chain is the Mermaid form, or a named substitute.
   - T10: a long title stays one line.
-- **Run 6 posture:** each nudge is proven by `skill-rules-authoring`'s case runs on real overview pages: Neon's live home, the demo's pages, and a hand-made page from before the convention. Pending until run 6 starts.
+- **Run 6 posture:** each nudge is proven by `skill-rules-authoring`'s case runs on real overview pages: the Initiative Lead's live home, the demo's pages, and a hand-made page from before the convention. Pending until run 6 starts.
 
 ## Trigger trial
 
@@ -108,7 +108,7 @@ Each names the judgment it helps and who makes it, what a useful nudge says, and
 ## What stays unverified
 
 - Whether agents take the new branch and follow the convention: E1 is deferred.
-- Every region whose component is unreleased: G1 to G6 (Sol Lead) and Neon's P1/P0. The convention is taught against contracts that exist only as board posts and an experiment branch (`feat/demistify-overview-details`). Hosted 1.41.3 has `ex-overview-details` with author-written content and `ex-initiative-overview` grouped by number (fetched this run).
+- Every region whose component is unreleased: G1 to G6 (Sol Lead) and the Initiative Lead's P1/P0. The convention is taught against contracts that exist only as board posts and an experiment branch (`feat/demistify-overview-details`). Hosted 1.41.3 has `ex-overview-details` with author-written content and `ex-initiative-overview` grouped by number (fetched this run).
 - Whether the plain-HTML incident was a load failure or a missing convention: its session was not read; the only source is the commission.
 - The sibling's landed `design-documents.md:22` agreeing with D26 (qualified IDs kept). Run 1 re-reads it before writing line 29.
 - A binding check that reads across pages (G7): until it ships, the cross-page binding is checked by hand in review.
