@@ -2,11 +2,11 @@
 
 This is the editable v2 source, separate from the frozen v1 archive. Skill sources belong directly under `skills/`.
 `sunstack-dev` owns the engineering base and its shared references; use the base dependency lookup in each skill instead of copying base files or assuming adjacent installed caches. Keep skill-specific references with their owning skill.
-This stack's bottom layer owns the four selected design-skill copies, names and dependency destinations only. The separately assigned design agent owns design-content changes. Management and its selected four-role schema/model changes belong to the upper PR.
+Historical note: the initial v2 split introduced four roles and design-skill copies; current management uses the five-role topology below.
 Preserve unselected v1 behavior; do not restore removed roles through examples, schemas or helper imports. Do not wake Claude agents while the owner's token restriction remains in force.
 Marketplace publication is authorized; design-layout changes are not.
 
-Management has exactly four roles: Lead, Implementer, Operator and Checker. Checker commissions select verification or review duty explicitly; review independently investigates while preserving protected candidates, with writes confined to granted scratch, reports or isolated probes. Management owns the owner-selected model map, Exact Steps/Designed Outcome meanings and literal task-span eligibility; Terra high covers Local implementation and Luna high is Operator-only.
+Management has five role skills: Initiative Lead (`role-initiative-lead`), Lead (`role-lead`, Project Lead or Milestone Lead), Implementer (`role-implementer`), Operator (`role-operator`) and Checker (`role-checker`). Checker commissions select verification or review duty explicitly; review independently investigates while preserving protected candidates, with writes confined to granted scratch, reports or isolated probes. Management owns the owner-selected model map, Exact Steps/Designed Outcome meanings and literal task-span eligibility; Terra high covers Local implementation and Luna high is Operator-only.
 
 Delegated work-direction calls, including continuations/corrections, contain only role/files. Each recipient reads its own role and current referenced governing sources, resolves/validates rich context and returns exact missing-input gaps. Do not require a newly fabricated full-packet file or introduce a loader/generator. Reports and direct pair exchanges keep their existing contracts; model/effort and transport metadata remain separate.
 
