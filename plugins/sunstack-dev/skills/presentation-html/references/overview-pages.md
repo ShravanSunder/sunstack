@@ -4,9 +4,9 @@ This reference owns the page contract for three page kinds: a typed initiative's
 
 Expected inputs: the page kind; the design's records and the files the typed check generates; when revising, the existing page and what the request asks to change.
 
-Return at step 1: the page kind, then each region in order with its content, its authoritative input (the records it shows) and its expected generated projection (the file or view the typed check generates for it), with a projection that doesn't exist yet recorded as pending, with its evidence; each carried region with its reason; and the Map's source, or its pending projection. Return at step 3, through the guide loads below: for each composed or revised region, whether its projection and its component are both available, and the component, or the gap the fallback rule gives; and the Map's source or its gap.
+Return at step 1: the page kind, then each region in order with its content, its authoritative input (the records it shows) and its expected generated projection (the file or view the typed check generates for it), with a projection that doesn't exist yet recorded as pending, with its evidence; each carried region with its reason; and, on an initiative surface (the home, a member project's overview, the initiative's decisions page), the Map's source or its pending projection. Return at step 3, through the guide loads below: for each composed or revised region, whether its projection and its component are both available, and the component, or the gap the fallback rule gives; and, on an initiative surface, the Map's source or its gap.
 
-Complete when every region of the page kind is listed in order with its input and expected projection, or its carried reason; each composed or revised region has its component or a named gap; the Map has its source or its gap; and no region you composed or revised holds a fact about where the work stands that you wrote.
+Complete when every region of the page kind is listed in order with its input and expected projection, or its carried reason; each composed or revised region has its component or a named gap; on an initiative surface, the Map has its source or its gap; and no region you composed or revised holds a fact about where the work stands that you wrote.
 
 ## The model
 
@@ -107,4 +107,4 @@ Asked only to add the work-logs link to the bad page, the author adds the link, 
 
 ## Stop
 
-Complete when every region of the page kind is listed in order with its input and expected projection, or its carried reason. After step 3, each composed or revised region has its component or its named gap and uses the four words, and the Map has its source or its gap. No region you composed or revised holds a fact about where the work stands that you wrote.
+Complete when every region of the page kind is listed in order with its input and expected projection, or its carried reason. After step 3, each composed or revised region has its component or its named gap and uses the four words, and on an initiative surface the Map has its source or its gap; a standalone page has no Map obligation. No region you composed or revised holds a fact about where the work stands that you wrote.
