@@ -278,11 +278,11 @@ The owner decided on 28 Nov to keep current decision IDs (D26). Run 1's line 29 
 
 | Run | State | Evidence |
 | --- | --- | --- |
-| 1 | implemented | revision 5; diff on branch `skills-overview-convention` (see the commit that follows acceptance); version, changelog and the R4-1 line-22 re-read wait for the pre-PR merge |
-| 2 | implemented | revision 5; diff on branch `skills-overview-convention` (see the commit that follows acceptance); version, changelog and the R4-1 line-22 re-read wait for the pre-PR merge |
-| 3 | implemented | revision 5; diff on branch `skills-overview-convention` (see the commit that follows acceptance); version, changelog and the R4-1 line-22 re-read wait for the pre-PR merge |
-| 4 | implemented | revision 5; diff on branch `skills-overview-convention` (see the commit that follows acceptance); version, changelog and the R4-1 line-22 re-read wait for the pre-PR merge |
-| 5 | implemented | revision 5; diff on branch `skills-overview-convention` (see the commit that follows acceptance); version, changelog and the R4-1 line-22 re-read wait for the pre-PR merge |
+| 1 | reviewed | implementation review `great` at `7f7e5e6a` (impl review result r3, Demistify Lead); version, changelog, D28 companions and the R4-1 line-22 re-read wait for the pre-PR merge |
+| 2 | reviewed | implementation review `great` at `7f7e5e6a` (impl review result r3, Demistify Lead); version, changelog, D28 companions and the R4-1 line-22 re-read wait for the pre-PR merge |
+| 3 | reviewed | implementation review `great` at `7f7e5e6a` (impl review result r3, Demistify Lead); version, changelog, D28 companions and the R4-1 line-22 re-read wait for the pre-PR merge |
+| 4 | reviewed | implementation review `great` at `7f7e5e6a` (impl review result r3, Demistify Lead); version, changelog, D28 companions and the R4-1 line-22 re-read wait for the pre-PR merge |
+| 5 | reviewed | implementation review `great` at `7f7e5e6a` (impl review result r3, Demistify Lead); version, changelog, D28 companions and the R4-1 line-22 re-read wait for the pre-PR merge |
 | 6 | proposed (optional) | D11 |
 
 ## Review record
@@ -296,4 +296,4 @@ The owner decided on 28 Nov to keep current decision IDs (D26). Run 1's line 29 
 | 5 | 5 | **`accepted-to-implement`** (2026-11-28); every anchor checked: T16 (O9; skill-design 65, 82, 102, D27), R4-1 (Decision IDs section), R4-2 (S12; companion line 20), labels. Implementation-review retests: standalone `D2` against `battery/D7` and `charger/D7`; `design-documents.md:22` against `:29` in landed form | Demistify Lead `aa6c5042` (anchor check) | `…/review/design-review-result-r5.md` |
 | impl 1 | `be881fe3` | `targeted-revision`; 8 items, all verified at anchors, no owner decision | structure (Claude Opus), teaching (OpenAI Sol); lead Demistify Lead | `…/review/impl-review-result-r1.md` |
 | impl 2 | `38cdbae5` | `targeted-revision`; 5 fixes (R2-0, R2-1, R2-2, IR2-T1, IR2-T2) | same | `…/review/impl-review-result-r2.md` |
-| impl 3 | revision 6 + D32 commit | pending the Lead's anchor check | Demistify Lead | — |
+| impl 3 | `7f7e5e6a` | **`great`** for runs 1–5; retests at source pass (standalone `D2` end to end; binding trio incl. duplicate; chat-only design citing `D2`; standalone decisions page with no Map gap). Ship blocked only by the pre-PR merge | Demistify Lead (anchor check) | `…/review/impl-review-result-r3.md` |
