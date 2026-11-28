@@ -1,14 +1,14 @@
 # Implementation and verification pairing
 
-Rules for the Implementer and its paired Checker assigned to verification.
+Rules for the Implementer and its paired Verifier.
 
 Consumers, and only these:
 
-- `role-implementer` loads this from `../../role-implementer/references/working-with-checker-verification.md`.
-- `role-checker` on verification duty loads this from `../../role-checker/references/verification-with-implementer.md`.
-- `role-lead` loads this from `../../role-lead/references/working-with-checker-verification.md` for target handling or a disputed expected outcome.
+- `role-implementer` loads this from `../../role-implementer/references/working-with-verifier.md`.
+- `role-verifier` loads this from `../../role-verifier/references/working-with-implementer.md`.
+- `role-lead` loads this from `../../role-lead/references/working-with-verifier.md` for target handling or a disputed expected outcome.
 - `role-implementer` conditionally loads this from `../../role-implementer/references/working-with-lead.md` when a Lead response addresses a disputed expected outcome.
-- `role-checker` on verification duty conditionally loads this from `../../role-checker/references/verification-with-lead.md` for that same disputed-response decision.
+- `role-verifier` conditionally loads this from `../../role-verifier/references/working-with-lead.md` for that same disputed-response decision.
 
 Expected inputs: the governing sources your commission names, and your pair's address from your packet.
 

@@ -4,13 +4,14 @@ import type { ZodType } from "zod";
 import { describe, expect, test } from "vitest";
 import { AgentJobPacket } from "../../../../plugins/sunstack-workflow-v2/skills/practices-manage-agents/schemas/agent-job-packet.ts";
 import { RoleHandback } from "../../../../plugins/sunstack-workflow-v2/skills/practices-manage-agents/schemas/role-handback.ts";
-import { CheckerPacket } from "../../../../plugins/sunstack-workflow-v2/skills/practices-manage-agents/schemas/role-contracts/checker-contract.ts";
 import { ImplementerPacket } from "../../../../plugins/sunstack-workflow-v2/skills/practices-manage-agents/schemas/role-contracts/implementer-contract.ts";
 import { LeadPacket } from "../../../../plugins/sunstack-workflow-v2/skills/practices-manage-agents/schemas/role-contracts/lead-contract.ts";
 import {
   OperatorHandback,
   OperatorPacket,
 } from "../../../../plugins/sunstack-workflow-v2/skills/practices-manage-agents/schemas/role-contracts/operator-contract.ts";
+import { ReviewerPacket } from "../../../../plugins/sunstack-workflow-v2/skills/practices-manage-agents/schemas/role-contracts/reviewer-contract.ts";
+import { VerifierPacket } from "../../../../plugins/sunstack-workflow-v2/skills/practices-manage-agents/schemas/role-contracts/verifier-contract.ts";
 import { AgentJobPacket as OriginalPacket } from "../../../../plugins/sunstack-workflow-v1/skills/practices-manage-agents/schemas/agent-job-packet.ts";
 
 type Fields = Record<string, unknown>;
@@ -41,7 +42,7 @@ const lead = (): Fields => ({
   ...common("role-lead"),
   role: "lead",
   executionForm: "main",
-  ownerIntent: "Four roles with concrete duty contracts",
+  ownerIntent: "Six role skills with concrete role contracts",
   governingContext: "docs/specs/export.md",
 });
 const implementer = (): Fields => ({
@@ -50,7 +51,7 @@ const implementer = (): Fields => ({
   executionForm: "sidekick",
   limits: writeGrant,
   planSlice: "Implement the export boundary",
-  pairedChecker: address,
+  pairedVerifier: address,
 });
 const operator = (): Fields => ({
   ...common("role-operator"),
@@ -62,10 +63,9 @@ const operator = (): Fields => ({
     steps: [{ action: "pnpm test", expectedObservation: "Suite completes" }],
   },
 });
-const review = (): Fields => ({
-  ...common("role-checker"),
-  role: "checker",
-  duty: "review",
+const reviewer = (): Fields => ({
+  ...common("role-reviewer"),
+  role: "reviewer",
   executionForm: "sidekick",
   reviewTarget: "export source at declared head",
   procedure: "independent source review",
@@ -76,10 +76,9 @@ const observation: Fields = {
   target: { locator: "export build at declared head" },
   observationProcedure: "Drive the export journey",
 };
-const verification = (work: Fields = observation): Fields => ({
-  ...common("role-checker"),
-  role: "checker",
-  duty: "verification",
+const verifier = (work: Fields = observation): Fields => ({
+  ...common("role-verifier"),
+  role: "verifier",
   executionForm: "sidekick",
   adoptedReference: "docs/specs/export.md",
   verificationDesign: { kind: "pointer", location: "docs/specs/export-verification.md, U1" },
@@ -99,14 +98,14 @@ const roleCases = [
     role: "implementer",
     schema: ImplementerPacket,
     packet: implementer(),
-    required: "pairedChecker",
+    required: "pairedVerifier",
   },
   { role: "operator", schema: OperatorPacket, packet: operator(), required: "procedure" },
-  { role: "checker review", schema: CheckerPacket, packet: review(), required: "reviewTarget" },
+  { role: "reviewer", schema: ReviewerPacket, packet: reviewer(), required: "reviewTarget" },
   {
-    role: "checker verification",
-    schema: CheckerPacket,
-    packet: verification(),
+    role: "verifier",
+    schema: VerifierPacket,
+    packet: verifier(),
     required: "adoptedReference",
   },
 ];
@@ -161,14 +160,17 @@ describe("v2 packet union and local charters", () => {
   });
 
   test.each(["worker", "subagent"])(
-    "both Checker duties reject native %s role seats",
+    "Verifier and Reviewer reject native %s role seats",
     (executionForm) => {
       // Arrange
-      const packets = [review(), verification()];
+      const cases = [
+        { schema: ReviewerPacket, packet: reviewer() },
+        { schema: VerifierPacket, packet: verifier() },
+      ];
       // Act / Assert
-      for (const packet of packets) {
-        expect(paths(CheckerPacket, packet)).toEqual([]);
-        expect(paths(CheckerPacket, { ...packet, executionForm })).toEqual(["executionForm"]);
+      for (const { schema, packet } of cases) {
+        expect(paths(schema, packet)).toEqual([]);
+        expect(paths(schema, { ...packet, executionForm })).toEqual(["executionForm"]);
         expect(paths(AgentJobPacket, { ...packet, executionForm })).toEqual(["executionForm"]);
       }
     },
@@ -199,7 +201,7 @@ describe("v2 packet union and local charters", () => {
     expect(paths(AgentJobPacket, packet)).toEqual([]);
   });
 
-  test.each(["advisor", "researcher", "verifier", "reviewer"])(
+  test.each(["advisor", "researcher"])(
     "rejects otherwise valid original %s packets",
     (role) => {
       // Arrange
@@ -222,16 +224,6 @@ describe("v2 packet union and local charters", () => {
           approach: "Trace source writes",
           investigation: "bounded-question",
         },
-        verifier: {
-          ...without(verification(), "duty"),
-          role,
-          requiredReads: { charter: `role-${role}`, practices: [], principles: [] },
-        },
-        reviewer: {
-          ...without(review(), "duty"),
-          role,
-          requiredReads: { charter: `role-${role}`, practices: [], principles: [] },
-        },
       };
       const original = originals[role];
       // Act / Assert
@@ -239,11 +231,27 @@ describe("v2 packet union and local charters", () => {
       expect(paths(AgentJobPacket, original)).toEqual(["role"]);
     },
   );
+
+  test("rejects retired checker role in v2 AgentJobPacket", () => {
+    // Arrange
+    const retired = {
+      ...reviewer(),
+      role: "checker",
+      duty: "review",
+      requiredReads: { charter: "role-checker", practices: [], principles: [] },
+    };
+    // Act / Assert
+    expect(paths(AgentJobPacket, retired)).toEqual(["role"]);
+  });
 });
 
-const checkerSchemas = [
+const verifierSchemas = [
   { name: "union", schema: AgentJobPacket },
-  { name: "direct Checker", schema: CheckerPacket },
+  { name: "direct Verifier", schema: VerifierPacket },
+];
+const reviewerSchemas = [
+  { name: "union", schema: AgentJobPacket },
+  { name: "direct Reviewer", schema: ReviewerPacket },
 ];
 const workCases = [
   {
@@ -276,13 +284,13 @@ const workCases = [
   },
 ];
 
-for (const { name, schema } of checkerSchemas) {
-  describe(`${name} Checker duty boundaries`, () => {
+for (const { name, schema } of verifierSchemas) {
+  describe(`${name} Verifier boundaries`, () => {
     test.each(workCases)(
       "accepts $mode and rejects its missing work input",
       ({ work, required }) => {
         // Arrange
-        const packet = { ...verification(work), limits: writeGrant };
+        const packet = { ...verifier(work), limits: writeGrant };
         const missing = { ...packet, work: without(work, required) };
         // Act / Assert
         expect(paths(schema, packet)).toEqual([]);
@@ -294,42 +302,17 @@ for (const { name, schema } of checkerSchemas) {
       "requires verification %s",
       (field) => {
         // Arrange
-        const packet = verification();
+        const packet = verifier();
         // Act / Assert
         expect(paths(schema, packet)).toEqual([]);
         expect(paths(schema, without(packet, field))).toEqual([field]);
       },
     );
 
-    test.each(["reviewTarget", "procedure", "authorHistory"])("requires review %s", (field) => {
-      // Arrange
-      const packet = review();
-      // Act / Assert
-      expect(paths(schema, packet)).toEqual([]);
-      expect(paths(schema, without(packet, field))).toEqual([field]);
-    });
-
-    test("rejects missing or unknown duty, review author history and product writes", () => {
-      // Arrange
-      const packet = review();
-      // Act / Assert
-      expect(paths(schema, packet)).toEqual([]);
-      expect(paths(schema, without(packet, "duty"))).toEqual(["duty"]);
-      expect(paths(schema, { ...packet, duty: "guess" })).toEqual(["duty"]);
-      expect(paths(schema, { ...packet, authorHistory: "author" })).toEqual(["authorHistory"]);
-      expect(paths(schema, { ...packet, limits: writeGrant })).toEqual(["limits.access"]);
-      expect(
-        paths(schema, {
-          ...packet,
-          limits: { access: "inspect-and-execute", allowedCommands: ["pnpm test"] },
-        }),
-      ).toEqual([]);
-    });
-
     test("preserves proof basis alternatives and delivery procedure requirements", () => {
       // Arrange
       const noDesign = {
-        ...verification(),
+        ...verifier(),
         verificationDesign: { kind: "none", reason: "Schema-only source work" },
       };
       // Act / Assert
@@ -337,15 +320,43 @@ for (const { name, schema } of checkerSchemas) {
       expect(paths(schema, { ...noDesign, verificationDesign: { kind: "none" } })).toEqual([
         "verificationDesign.reason",
       ]);
-      expect(paths(schema, { ...verification(), verificationDesign: { kind: "pointer" } })).toEqual(
-        ["verificationDesign.location"],
-      );
-      expect(paths(schema, verification(without(observation, "observationProcedure")))).toEqual([
+      expect(paths(schema, { ...verifier(), verificationDesign: { kind: "pointer" } })).toEqual([
+        "verificationDesign.location",
+      ]);
+      expect(paths(schema, verifier(without(observation, "observationProcedure")))).toEqual([
         "work.observationProcedure",
       ]);
-      expect(paths(schema, verification({ ...observation, target: {} }))).toEqual([
+      expect(paths(schema, verifier({ ...observation, target: {} }))).toEqual([
         "work.target.locator",
       ]);
+    });
+  });
+}
+
+for (const { name, schema } of reviewerSchemas) {
+  describe(`${name} Reviewer boundaries`, () => {
+    test.each(["reviewTarget", "procedure", "authorHistory"])("requires review %s", (field) => {
+      // Arrange
+      const packet = reviewer();
+      // Act / Assert
+      expect(paths(schema, packet)).toEqual([]);
+      expect(paths(schema, without(packet, field))).toEqual([field]);
+    });
+
+    test("rejects review author history, extra duty field, and product writes", () => {
+      // Arrange
+      const packet = reviewer();
+      // Act / Assert
+      expect(paths(schema, packet)).toEqual([]);
+      expect(paths(schema, { ...packet, authorHistory: "author" })).toEqual(["authorHistory"]);
+      expect(paths(schema, { ...packet, limits: writeGrant })).toEqual(["limits.access"]);
+      expect(schema.safeParse({ ...packet, duty: "review" }).success).toBe(false);
+      expect(
+        paths(schema, {
+          ...packet,
+          limits: { access: "inspect-and-execute", allowedCommands: ["pnpm test"] },
+        }),
+      ).toEqual([]);
     });
   });
 }
@@ -404,7 +415,7 @@ const reviewInvestigation = {
 };
 
 describe("Reviewer investigation stays distinct from verification authority", () => {
-  test.each(checkerSchemas)(
+  test.each(reviewerSchemas)(
     "$name accepts all three deliberate review access shapes",
     ({ schema }) => {
       // Arrange
@@ -415,7 +426,7 @@ describe("Reviewer investigation stays distinct from verification authority", ()
       ];
       // Act / Assert
       for (const limits of limitsCases) {
-        expect(schema.safeParse({ ...review(), limits }).success).toBe(true);
+        expect(schema.safeParse({ ...reviewer(), limits }).success).toBe(true);
       }
     },
   );
@@ -446,16 +457,16 @@ describe("Reviewer investigation stays distinct from verification authority", ()
     },
   ])("rejects $name on the real review validators", ({ limits }) => {
     // Arrange
-    const input = { ...review(), limits };
+    const input = { ...reviewer(), limits };
     // Act / Assert
-    for (const { schema } of checkerSchemas) {
+    for (const { schema } of reviewerSchemas) {
       expect(schema.safeParse(input).success).toBe(false);
     }
   });
 
-  test("does not extend Lead, Implementer, Operator or verification access", () => {
+  test("does not extend Lead, Implementer, Operator or Verifier access", () => {
     // Arrange
-    const packets = [lead(), implementer(), operator(), verification()];
+    const packets = [lead(), implementer(), operator(), verifier()];
     // Act / Assert
     for (const packet of packets) {
       expect(AgentJobPacket.safeParse(packet).success).toBe(true);
@@ -464,17 +475,17 @@ describe("Reviewer investigation stays distinct from verification authority", ()
       );
     }
     expect(
-      CheckerPacket.safeParse({ ...verification(), limits: reviewInvestigation }).success,
+      VerifierPacket.safeParse({ ...verifier(), limits: reviewInvestigation }).success,
     ).toBe(false);
   });
 });
 
 test("retains paired Implementer contact rather than a collapsed Lead substitute", () => {
   // Arrange
-  const valid = verification();
+  const valid = verifier();
   const collapsed = { ...without(valid, "pairedImplementer"), implementationLead: address };
   // Act / Assert
-  for (const { schema } of checkerSchemas) {
+  for (const { schema } of verifierSchemas) {
     expect(schema.safeParse(valid).success).toBe(true);
     expect(schema.safeParse(collapsed).success).toBe(false);
     expect(schema.safeParse({ ...valid, implementationLead: address }).success).toBe(false);

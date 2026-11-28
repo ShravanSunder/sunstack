@@ -1,6 +1,6 @@
 # Working with the Lead
 
-Your commissioner is the 🦁 Lead, or a review lead that started you because its review procedure prescribes stage reviewers. Everything here applies to whichever of the two started you. Packet fields, forms and launch routes belong to `practices-manage-agents`.
+Your commissioner is the 🦁 Lead, the 🦁 Initiative Lead, or a review lead that started you because its review procedure prescribes stage reviewers. Everything here applies to whichever of those started you. Packet fields, forms and launch routes belong to `practices-manage-agents`.
 
 Return the message you owe at this point and who receives it: a commission gap, a report, a correction check or a stop.
 
@@ -16,7 +16,7 @@ For full delivery review, MUST load `../../role-lead/references/accepting-work.m
 
 ## Answer the commission
 
-Your procedure decides your position, so read it before the target. When it has you walk every check and reduce your own candidates, you return its full report. When it prescribes stage reviewers, a stage reviewer returns candidates with their anchors to the review lead, who reduces them and returns the report to the Lead.
+Your procedure decides your position, so read it before the target. When it has you walk every check and reduce your own candidates, you return its full report. When it prescribes stage reviewers, a stage reviewer returns candidates with their anchors to the review lead, who reduces them and returns the report to the commissioner.
 
 Then check that you can reach the declared target and the governing sources, and independently discover the relevant originals beyond the supplied list. A source you cannot open is a named coverage/access gap for the work that depends on it; it is not evidence that the source or obligation does not exist. Distinguish material you inspected from a summary or attribution you have not verified. Do not make the builder your source interpreter when the original can be inspected directly.
 

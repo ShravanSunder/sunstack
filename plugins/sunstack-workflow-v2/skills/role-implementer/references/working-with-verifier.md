@@ -6,7 +6,7 @@ Expected inputs: the Verifier's address from your packet, your plan slice, and t
 
 Return: the setup and target you sent your Verifier, and for each observation it returns, whose action it calls for.
 
-MUST load `../../practices-manage-agents/references/implementer-checker-pairing.md` and return the governing sources the pair takes the expected outcome from, and any disagreement already waiting for the Lead.
+MUST load `../../practices-manage-agents/references/implementer-verifier-pairing.md` and return the governing sources the pair takes the expected outcome from, and any disagreement already waiting for the Lead.
 
 ## Start the pair
 

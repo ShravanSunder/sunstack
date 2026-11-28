@@ -1,6 +1,6 @@
-# Working with the Checker
+# Working with the Reviewer
 
-This is your side of commissioning an independent review and disposing of what it finds. One Checker role serves design, spec, code and skill review; the review procedure you name owns the method for that kind of target. `practices-manage-agents` owns the form, model, lineage policy and packet. Return the target, revision and procedure you gave the review lead, then a disposition for each finding at its anchor, or the owner decision a `not-converging` result requires.
+This is your side of commissioning an independent review and disposing of what it finds. One Reviewer role (`role-reviewer`) serves design, spec, code, skill and map-batch review; the review procedure you name owns the method for that kind of target. `practices-manage-agents` owns the form, model, lineage policy and packet. Return the target, revision and procedure you gave the review lead, then a disposition for each finding at its anchor, or the owner decision a `not-converging` result requires.
 
 ## Commission
 
@@ -12,7 +12,7 @@ Different-lineage independent review gates both Initiative Lead map/milestone ba
 
 Start the review lead in a fresh session with no authoring history. Never fork or resume a conversation that wrote the target, and that includes yours when you wrote the design or the plan. Its procedure decides whether it starts stage reviewers, and each of those also starts with no authoring history. Follow the lineage rule in `practices-manage-agents`: at least one reviewer per review comes from a different lineage than the author or you. For the how and why practices the writers were Claude, so a review lead on OpenAI Sol supplied it.
 
-Reference governing files that name the target and revision, procedure and review inputs; send only checker/files:
+Reference governing files that name the target and revision, procedure and review inputs; send only `reviewer`/`files`:
 - **Full delivery review inputs:** original owner decisions and complete scoped requirements/specification/design/verification material and workstream plan, current target/diff, the original Verifier report and deciding proof, your five-condition acceptance artifact with its completed checklist, unresolved-items state, and review scope. Your assessment is a claim under review, not governing authority. The Reviewer checks admission and returns `review-not-started` for missing Lead work; it does not author that acceptance or obtain missing basic proof.
 - **Map-batch / initiative-direction review inputs:** `initiative.ts`, the active milestone map (`initiative.ts` once native milestones ship, or interim `milestones.ts`), the zero-orphan pass output, `initiative-decisions.ts`, the integration-branch target and revision, and the review scope (no five-condition delivery acceptance artifact or Verifier report required).
 
@@ -30,7 +30,7 @@ Dispose of each finding at its anchor. Open the anchor, then accept it and route
 
 An inherited design or implementation defect is in scope when it invalidates this delivery's approved obligation or claim; unrelated old defects remain separate observations. If the Reviewer still shows a failure after your rejection, preserve its anchored conclusion and the disputed state. Your disposition cannot turn that into a clean review. Settle it through deciding evidence or bring an unresolved owner-meaning, scope or proof-waiver decision to the owner with both readings; do not substitute your own interpretation of correctness.
 
-For accepted findings, route product/test repairs to Implementer and apparatus repairs to Verifier, then recheck only affected acceptance and deciding proof first. Record the whole correction pass in its governing file as the procedure defines, then send only checker/files back to the same review lead once. It keeps its review history and verifies the corrected anchors against it. A new reviewer would start the review over and can't tell a fixed finding from a new one.
+For accepted findings, route product/test repairs to Implementer and apparatus repairs to Verifier, then recheck only affected acceptance and deciding proof first. Record the whole correction pass in its governing file as the procedure defines, then send only `reviewer`/`files` back to the same review lead once. It keeps its review history and verifies the corrected anchors against it. A new reviewer would start the review over and can't tell a fixed finding from a new one.
 
 ## When to stop
 

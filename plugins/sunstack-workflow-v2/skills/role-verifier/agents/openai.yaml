@@ -1,0 +1,6 @@
+interface:
+  display_name: "Role: Verifier"
+  short_description: "Challenge proof, maintain verify-<app>, and observe declared targets"
+  default_prompt: "Use $role-verifier to challenge proof, maintain verification apparatus, or observe the declared target with your paired Implementer."
+policy:
+  allow_implicit_invocation: true
