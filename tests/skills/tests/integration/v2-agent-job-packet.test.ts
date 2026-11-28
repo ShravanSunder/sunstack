@@ -329,6 +329,7 @@ for (const { name, schema } of verifierSchemas) {
       expect(paths(schema, verifier({ ...observation, target: {} }))).toEqual([
         "work.target.locator",
       ]);
+      expect(schema.safeParse({ ...verifier(), duty: "verification" }).success).toBe(false);
     });
   });
 }

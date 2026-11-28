@@ -119,7 +119,7 @@ describe("milestone and initiative lead contracts (S1-S8)", () => {
     const skill = readRepoFile(targetFiles.roleLead);
     const reviewRef = readRepoFile(targetFiles.leadReviewRef);
 
-    // Act: inspect Lead skill and Checker review reference.
+    // Act: inspect Lead skill and Reviewer reference.
 
     // Assert
     expect(skill).toContain(
@@ -322,7 +322,7 @@ describe("milestone and initiative lead contracts (S1-S8)", () => {
     expect(startup).toContain("Only the Initiative Lead may issue `role: lead`");
     expect(startup).toContain("`milestoneId`");
     expect(readme).toContain("Version **0.11.0**");
-    expect(readme).toContain("Requires `sunstack-dev` 3.10.2 or later");
+    expect(readme).toContain("Requires `sunstack-dev` 3.11.1 or later");
     expect(readme).toContain("role-initiative-lead");
     expect(v2Agents).toContain("Management has six role skills");
     expect(v2Agents).not.toContain("selected four-role schema/model changes");

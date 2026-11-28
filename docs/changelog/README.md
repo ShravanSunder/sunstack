@@ -1,6 +1,7 @@
 # Changelog
 
 - [2026-11-28 Split role-checker into role-verifier and role-reviewer](2026-11-28-split-role-checker.md)
+- [2026-11-28 Overview pages follow one record-generated convention; a project is an overview plus four design pages](2026-11-28-overview-convention.md)
 - [2026-11-28 Initiative Lead, Project/Milestone Lead, and upward delivery gates](2026-11-28-milestone-and-initiative-lead.md)
 - [2026-11-27 Work-log pages use four question sections and a full account](2026-11-27-worklog-four-sections.md)
 - [2026-11-27 Decisions go up the chain to the owner; no Chief of Staff](2026-11-27-decisions-to-owner.md)

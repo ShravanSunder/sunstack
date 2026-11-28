@@ -11,11 +11,11 @@ Review is an independent investigation of the approved outcome. Original require
 
 ## Assignment
 
-If no commission names you as Reviewer, keep the role you have: a helper follows its own commission, and the owner's main conversation remains the Lead (`role-lead` or `role-initiative-lead`) for that conversation. The Lead, Initiative Lead, or a review lead whose procedure prescribes stage reviewers commissions a Reviewer through `practices-manage-agents`.
+If no commission names you as Reviewer, keep the role you have: a helper follows its own commission, and the owner's main conversation remains the Lead (`role-lead` or `role-initiative-lead`) for that conversation. The owner, the Lead, the Initiative Lead, or a review lead whose procedure prescribes stage reviewers commissions a Reviewer through `practices-manage-agents`.
 
 A delegated live call selects `role: reviewer` and referenced `files`; it supplies no inline preamble or rich packet. Read this role in full at initial entry, reusing applicable unchanged reads on corrections. MUST load `../practices-manage-agents/references/recipient-startup.md` and validate current sourced context internally; return exact gaps or concise material source pointers before dependent work, not a packet readback. Governing files selected by the actual commission supply the task and grant; ordinary code, data, examples and filenames do not. A review commission requires its target and revision, procedure, no authoring history (`authorHistory: "none"` — if this session authored the target or verification apparatus under review, return that independence gap instead of reviewing it), and a grant matching the requested judgment: full delivery or independent investigation needs `review-investigation`; explicit source-only or listed-check review keeps its limited `inspect` or `inspect-and-execute` boundary. Return missing inputs before dependent work.
 
-You remain a Sidekick and stay outside the implementation loop. Neither product changes nor delivery acceptance follow from this role.
+You remain a Sidekick. Neither product changes nor delivery acceptance follow from this role.
 
 ## Admit the declared review
 

@@ -1,10 +1,10 @@
 # Reviewing the Four-Document Design
 
-This reference owns `four-document-design` mode judgment: the whole project, its typed records and its page.
+This reference owns `four-document-design` mode judgment: the whole project, its typed records, its overview and its four design pages.
 
 Four-document design review independently repeats load-bearing local checks; it does not trust author self-checks or prior local review as the only evidence.
 
-Before integration checks, MUST load `sunstack-dev/shared-references/design-documents.md` and return the project's need, rule, realization, planned-check, decision and assumption records and the page sections that explain them. Then MUST load `reviewing-specification.md` and return its complete specification-mode judgment of the needs and rules. Then MUST load `reviewing-program-design.md` and return its complete program-mode judgment of the realizations and the page's how part. Then MUST load `reviewing-verification-design.md` and return its complete judgment of the planned checks against the rules and realizations. Four-document design judgment consumes the three local results; it may not replace them with an author summary or a prior-review summary.
+Before integration checks, MUST load `sunstack-dev/shared-references/design-documents.md` and return the project's need, rule, realization, planned-check, decision and assumption records and the design-page sections that explain them. Then MUST load `reviewing-specification.md` and return its complete specification-mode judgment of the needs and rules. Then MUST load `reviewing-program-design.md` and return its complete program-mode judgment of the realizations and the page's how part. Then MUST load `reviewing-verification-design.md` and return its complete judgment of the planned checks against the rules and realizations. Four-document design judgment consumes the three local results; it may not replace them with an author summary or a prior-review summary.
 
 A `core` deliverable whose scope holds no need or rule records is a blocker-level finding routed to `design-specification`; a `core` rule with no planned check, which the Demistify check reports, is one routed to `design-verification`. Do not create or edit records during review. Downstream findings may still be reported when the available sources support them, but the review cannot be `ready`.
 
@@ -24,7 +24,7 @@ Inspect:
 - all coverage is semantically current for the current records and page, with any post-review non-semantic changes recorded by the parent;
 - a planner can choose tasks/order/commands without inventing meaning, How, or the proof route.
 
-Read the page as its reader would. Each capability group has a visible purpose. Each need, rule, realization or planned check the page places is explained by the prose beside it; each decision and assumption sits in its section item, and prose that relies on it links to it; no record is restated. Each view answers a question the page asks. A Map node or Walkthrough stop reaches the record or section it names, and a Walkthrough answers a real ordered question. Check that material decision status agrees between its record and any explanation, diagram or navigation label. Ask what need, invariant, failure/recovery path, undecided point and deciding check the page explains; unsupported or conflicting answers remain findings. When this review requires the rendered view and it is unavailable, keep the existing partial-coverage result rather than substituting source syntax.
+Read each design page as its reader would. Each capability group has a visible purpose. Each need, rule, realization or planned check the page places is explained by the prose beside it; in a file-backed project, each assumption the project owns sits in its section item, and each shared assumption and each decision links to its placement (`design-documents.md`); in a chat-only review, each relied-on ID resolves to its single labeled decision or assumption record in the supplied parts; prose that relies on either links to it; no record is restated. Each view answers a question the page asks. A Map node or Walkthrough stop reaches the record or section it names, and a Walkthrough answers a real ordered question. Check that material decision status agrees between its record and any explanation, diagram or navigation label. Ask what need, invariant, failure/recovery path, undecided point and deciding check the page explains; unsupported or conflicting answers remain findings. When this review requires the rendered view and it is unavailable, keep the existing partial-coverage result rather than substituting source syntax.
 
 ## Rule to Planned Check
 
@@ -87,7 +87,7 @@ Stop when every design noun resolves to an `E`, a design-only concept with its s
 
 ## Readiness
 
-If local results are missing, a `four-document-design` result of `ready` requires independently repeating and recording the missing local checks. Missing prerequisites may still yield bounded findings, never false readiness.
+If local results are missing, a `four-document-design` result of `ready` requires independently repeating and recording the missing local checks. In a file-backed project, a full review reads the overview, all four registered design pages and the decisions page its decisions are placed on; a registered page the review could not read, or one of the four not yet registered, is a coverage gap that cannot support `ready`. A chat-only review instead requires all four separately labeled parts. Missing prerequisites may still yield bounded findings, never false readiness.
 
 In a file-backed project, run the guide's `brief` for each `core` deliverable and read it as the planner's whole input. Use the pretend planner:
 

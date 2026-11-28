@@ -8,7 +8,7 @@ Return in workflow order: first the artifact structure decision, artifact identi
 
 ## Choose Structure for the Reader
 
-Apply the record and page layout returned from `design-documents.md` before choosing sections: need and rule records, and the page's why and what parts. For chat-only work, keep separately labeled Requirements and Specification parts.
+Apply the record and page layout returned from `design-documents.md` before choosing sections: need and rule records, the Requirements page's why parts and the Specification page's what parts. For chat-only work, keep separately labeled Requirements and Specification parts.
 
 A substantial specification normally needs homes for:
 
@@ -31,7 +31,7 @@ open decisions and evidence gaps
 
 Records hold the needs, rules, decisions and assumptions; the page sections hold the rest. These are not mandatory headings. When the capability map fires, group the page's what sections by capability: each `R` is shown once, under its home capability. Entities stay one section that every capability links to. Within a capability, and in a one-concern set, organize by journey, protocol, domain, or decision when that better preserves the specification spine. Use concrete reader questions to check whether the group purpose, invariant, failure, open decision and deciding proof remain understandable.
 
-An `R` takes its home from the `U` rows it traces to. When those rows sit in different capabilities, home it in the capability whose reader would look for it first and name the others under "also serves". An obligation with no `U` row, such as a platform constraint, takes the capability whose behavior it constrains. A cross-cutting obligation, such as one audit rule over every capability, takes the home of the need that asked for it and lists the rest under "also serves". `E` and `R` identifiers never encode a capability, so regrouping renumbers nothing. A long page splits by capability, never by kind of meaning.
+An `R` takes its home from the `U` rows it traces to. When those rows sit in different capabilities, home it in the capability whose reader would look for it first and name the others under "also serves". An obligation with no `U` row, such as a platform constraint, takes the capability whose behavior it constrains. A cross-cutting obligation, such as one audit rule over every capability, takes the home of the need that asked for it and lists the rest under "also serves". `E` and `R` identifiers never encode a capability, so regrouping renumbers nothing. Each kind of meaning has its own page; a long design page splits by capability.
 
 Keep these workflow and process details out of the design artifact:
 
