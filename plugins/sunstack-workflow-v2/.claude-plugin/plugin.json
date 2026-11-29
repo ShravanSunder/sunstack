@@ -1,6 +1,6 @@
 {
   "name": "sunstack-workflow-v2",
-  "version": "0.14.0",
+  "version": "0.15.0",
   "description": "Editable v2 workflow: four design skills, planning, six role skills, and agent management. Requires sunstack-dev. Does not replace frozen v1.",
   "author": {
     "name": "Shravan Sunder"

@@ -36,7 +36,7 @@ When the host's workflow defines a call shape for its roles, send that shape. Ot
 - isolation or ordering against other running jobs;
 - when to stop and ask you, and where to report.
 
-A brief points into its sources instead of retelling them. A helper that finds a missing input returns it before doing work that depends on it.
+A brief points into its sources instead of retelling them. Every brief instructs the helper to send an explicit completion message as its final step (never stopping silently) and to write bulky logs, diffs, or full open-point lists to a linked file so inline report truncation never hides caveats. A helper that finds a missing input returns it before doing work that depends on it.
 
 ## Launch, continue and wait
 

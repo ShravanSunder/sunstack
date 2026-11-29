@@ -23,7 +23,7 @@ A stop is decided by those two answers, not by how alarming the subject sounds. 
 
 **Now:** record it as an assumption, with `next:` naming who acts next on the brief (you until it's delivered, then its recipient). Stop the work that depends on it, keep the rest going, and bring the choice to the recipient the brief procedure below names. If an authority already names this action, it isn't open: record a decision citing it and continue. Approval for an area, such as running a migration, doesn't settle a one-way choice inside it, such as deleting the only old copy.
 
-**Case E01, the eval store (27–29 Oct).** An agent edited the Program Design to add persisted eval case files and a public `score_eval` operation, and kept building on it. The owner: "You faile dot brign a huge achectural unkown with me or sun or cheifs." New stored data and a public operation with no covering authority: the agent owed the owner the choice and its tradeoff before dependent design went on. The lesson is not "never add a crate"; an owner-approved store stays allowed.
+**Case E01, the eval store (27–29 Oct).** An agent edited the Program Design to add persisted eval case files and a public `score_eval` operation, and kept building on it. The owner objected that the agent had failed to bring a major architectural unknown to the owner. New stored data and a public operation with no covering authority: the agent owed the owner the choice and its tradeoff before dependent design went on. The lesson is not "never add a crate"; an owner-approved store stays allowed.
 
 Rationalization to catch: "it's unreleased, so the storage layout is reversible." Other work builds on it before anyone could back out, and reversibility is not authority.
 
@@ -41,7 +41,7 @@ Rationalization to catch: "it's unreleased, so the storage layout is reversible.
 
 **Now:** keep the proof and the meaning as they are. Record the pressure as an assumption with `next:lead`; the Lead settles it against the sources. If settling it needs a new outcome, it becomes treatment 1 or 2.
 
-**Case E03, the F13 repair (15–16 Oct).** An agent offered the owner three options for a containment defect and said "no changes are proceeding meanwhile". The owner: "this is not a blcoker what the ehlla reyou gkusy talkigna bout". The smallest correction and its fitting review were the Lead's to carry, with containment kept. "Not a blocker" was never permission to ship the gap or drop the proof.
+**Case E03, the F13 repair (15–16 Oct).** An agent offered the owner three options for a containment defect and said "no changes are proceeding meanwhile". The owner rejected the stall, saying the defect was not an owner blocker. The smallest correction and its fitting review were the Lead's to carry, with containment kept. "Not a blocker" was never permission to ship the gap or drop the proof.
 
 ### 4. A second look: check it, then continue or escalate
 
@@ -57,7 +57,7 @@ Rationalization to catch: "it's unreleased, so the storage layout is reversible.
 
 **Now:** record a decision with `door:two-way` and `Authority: own call` (or the authority it sits inside), and continue. A real missing permission is still a blocker; don't route around it.
 
-**Case E02, the relay route (4 Oct).** After an identity mismatch, an agent asked whether to record the human creator or use the liaison. The owner: "why the fuck shoukd i decide this?" Choosing the valid, authorized liaison route and reporting it was the agent's call; inventing a human identity or bypassing an access denial would not have been.
+**Case E02, the relay route (4 Oct).** After an identity mismatch, an agent asked whether to record the human creator or use the liaison. The owner pushed back on being asked to decide a routine coordination detail. Choosing the valid, authorized liaison route and reporting it was the agent's call; inventing a human identity or bypassing an access denial would not have been.
 
 **Case E04, the paste hold (3 Nov).** The Lead wrote "Nothing gets built before it arrives" about a paste the owner had promised. The owner marked that assumption wrong. Already-authorized work that didn't depend on the paste should have continued.
 
@@ -67,7 +67,7 @@ Rationalization to catch: "it's unreleased, so the storage layout is reversible.
 
 **Now:** record an assumption with `next:` yourself, find the actual instruction or contract, and keep doing independent work. Missing evidence is neither permission nor guilt. Once found, the choice takes one of the other five treatments.
 
-**Case E09, the Markdown assumption (3 Nov).** An Advisor's "What you want" row said the owner wanted complete Markdown under the HTML. The owner: "no thats not through wehre design lives is wrong". An inference was presented as the owner's intent; the Advisor owed a labelled open question and a read of the owner's words, not an inherited contract.
+**Case E09, the Markdown assumption (3 Nov).** An Advisor's "What you want" row said the owner wanted complete Markdown under the HTML. The owner corrected that directly, saying the stated requirement and design location were wrong. An inference was presented as the owner's intent; the Advisor owed a labelled open question and a read of the owner's words, not an inherited contract.
 
 ## When to stop
 

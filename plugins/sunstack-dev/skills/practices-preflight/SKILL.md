@@ -1,6 +1,6 @@
 ---
 name: practices-preflight
-description: "Use when about to start an orchestration, implement a plan or commission an agent: checking inputs, access, credentials, services, tools, assigned agents and disk. Not for checking finished work or choosing who takes a job."
+description: "Use when starting an orchestration, plan, commission, or unattended/overnight run: checking inputs, access, credentials, services, tools, agents, disk, prompt safety. Not for finished work or choosing who takes a job."
 ---
 
 # Practices: Preflight
@@ -44,9 +44,13 @@ A gap you know about and call "later" comes back as a block in the middle of the
 
    Completion: each merged worktree of this work that the trace names is removed or held with its reason; free disk covers the work's needs, or the shortfall left after cleanup is a gap in the list; when neither condition holds, nothing was loaded.
 
+5. Run the unattended gate when the owner is stepping away. IF the owner is stepping away or starting an overnight or AFK run, load `references/unattended-readiness.md` and return `unattended-ready` (with the read-back, collision pushback, prompt-risk audit, wake expiry, and helper finish-message check) or `unattended-gaps` (with each gap and parked lane).
+
+   Completion: when unattended, `unattended-ready` or `unattended-gaps` is returned with every gap resolved or parked under Waiting on owner; when not unattended, nothing was loaded.
+
 ## Return
 
-`ready`, or the gap list, with the checked list either way: each need, its check, its result, and each gap's disposition and waiting gates. Pass that list in the commission. A credential appears by name, with how the next agent loads it (an environment variable, `op run` or a repository wrapper); its value and item reference stay out.
+`ready`, or the gap list (including any `unattended-gaps` from step 5), with the checked list either way: each need, its check, its result, and each gap's disposition and waiting gates. Pass that list in the commission. A credential appears by name, with how the next agent loads it (an environment variable, `op run` or a repository wrapper); its value and item reference stay out.
 
 ## Worked example: the key that was "later"
 
@@ -56,4 +60,4 @@ Preflight lists what the hosted-proof gate needs, so the key goes on the list by
 
 ## Completion
 
-Not ready while a required gate has an unlisted need, a need counts as met from memory or another agent's word, a credential a required gate needs is deferred to later, a timed-out check counts as met, or a stand-in counts toward a gate.
+Not ready while a required gate has an unlisted need, a need counts as met from memory or another agent's word, a credential a required gate needs is deferred to later, a timed-out check counts as met, a stand-in counts toward a gate, or an unattended run started without `unattended-ready` (read-back, collision check, prompt-risk audit, wake expiry, and helper finish-message check) or with an `unattended-gaps` gap that is neither resolved nor parked under Waiting on owner.

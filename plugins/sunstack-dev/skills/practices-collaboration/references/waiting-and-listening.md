@@ -9,7 +9,7 @@ A board post alone does not wake an assignee; send the assignment directly. An a
 | Dependency | Path |
 | --- | --- |
 | Board activity or a reply in a separate conversation | Arm the supported listener for the exact thread once, retain its identity, report it active, and yield. Session-delivered notifications need no additional wait call. When session delivery is unavailable, use a bounded process or call wait on that listener. |
-| A future event, deadline, or follow-up | Save an authorized wake to the existing recipient, retaining the recipient, expiry, and saved wake id. A wake schedules a later turn; it is not a passive wait. |
+| A future event, deadline, or follow-up | Save an authorized wake to the existing recipient, retaining the recipient, explicit expiry, and saved wake id. Cancel session-owned obsolete wakes on session retirement (preserving any owner-requested standing reminder). A wake schedules a later turn; it is not a passive wait. |
 | An owner decision | Record the checkpoint in the work's record through `practices-show-me-your-work`, post its notice on the work thread, and yield. |
 
 For a separate conversation without a board listener, use its supported reply or event notification or an authorized wake, or report the capability gap. A Claude background command counts only when the host also delivers a native completion notification; `&` alone does not wake anyone. When a supported listener exists, do not substitute periodic wakes or list polls.
@@ -18,13 +18,14 @@ When a collaborator still owns remaining work and you have nothing independent l
 
 ## While waiting
 
-Watching selects future activity; listening delivers it. Neither shows that the recipient understood or finished anything. Activity is batched and debounced, so a short silence is not a failure, and a heartbeat needs no action.
+Watching selects future activity; listening delivers it. Neither shows that the recipient understood or finished anything. Activity is batched and debounced, so a short silence is not a failure, and a heartbeat needs no action. A scheduled wake cannot interrupt a tool call stalled on an interactive prompt.
 
 Process received activity before acknowledging its exact scope. Fetching a page, receiving a batch, and acknowledging it are separate steps. Your own posts and the watch start boundary change what appears unread; use history for older context.
 
 | Red flag | Required action |
 | --- | --- |
 | "just a quick check"; "the reply is probably in by now"; "one more list won't hurt" | Do not list, inspect, or fetch only to look for a reply. Keep the active wait; re-arm only after it ends and waiting is still required. |
+| "the recurring wake will unstick it if a command prompts" | A wake cannot interrupt a waiting tool call; never rely on wakes to rescue a prompt-risk command. |
 | stopping while a collaborator owns remaining work, with no saved wake or armed listener reported | Save the wake or keep the listener, say so, then yield. Do not inspect the other session to keep this conversation alive. |
 | a second listener for the same dependency | Keep the first; cancel the duplicate. |
 
