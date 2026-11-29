@@ -13,7 +13,7 @@ DEPLOYED="$(bash "${ROOT}/deploy-home-hook.sh")"
 [[ "${DEPLOYED}" == "${CODEX_STOP_REVIEW_DEPLOY_ROOT}" ]]
 [[ "$("${DEPLOYED}/sunstack" --version)" == "sunstack 0.24.0" ]]
 for file in deploy-home-hook.sh stop-review-hook.sh stop-review-rollout.jq \
-  stop-review-request.jq stop-review-decision.jq stop-review-sunstack.json; do
+  stop-review-router.jq stop-review-request.jq stop-review-decision.jq stop-review-sunstack.json; do
   cmp "${ROOT}/${file}" "${DEPLOYED}/${file}"
 done
 [[ "$(printf '%s\n' '{}' | bash "${DEPLOYED}/deploy-home-hook.sh" --run-hook)" == '{}' ]]

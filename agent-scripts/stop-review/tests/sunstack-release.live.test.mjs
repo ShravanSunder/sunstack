@@ -1,4 +1,5 @@
 import { expect, test } from "bun:test";
+import { fixtureSessionState } from "./fixture-session-state.mjs";
 
 const runtime = new URL("../", import.meta.url);
 
@@ -9,10 +10,10 @@ test.skipIf(Bun.env.CODEX_STOP_REVIEW_LIVE_EVALS !== "1")(
     if (!sunstack) throw new Error("Set CODEX_STOP_REVIEW_SUNSTACK to the Sunstack binary.");
 
     const fixtures = await Bun.file(new URL("./fixtures/authorized-release-stop-evals.json", import.meta.url)).json();
-    const { judgment } = await Bun.file(new URL("stop-review-sunstack.json", runtime)).json();
+    const config = await Bun.file(new URL("stop-review-sunstack.json", runtime)).json();
     const decisions = await Promise.all(fixtures.map(async (fixture) => {
-      const request = structuredClone(judgment);
-      request.input.request.state.session = fixture.session;
+      const request = structuredClone(config.judgment);
+      request.input.request.state.session = fixtureSessionState(fixture.session, config);
       const run = Bun.spawn([sunstack, "exec"], {
         stdin: Buffer.from(JSON.stringify(request)),
         stdout: "pipe",

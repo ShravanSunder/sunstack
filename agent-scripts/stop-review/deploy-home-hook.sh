@@ -10,6 +10,7 @@ SUNSTACK_VERSION="0.24.0"
 RUNTIME_FILES=(
   deploy-home-hook.sh
   stop-review-rollout.jq
+  stop-review-router.jq
   stop-review-request.jq
   stop-review-decision.jq
   stop-review-sunstack.json
