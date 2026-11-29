@@ -60,7 +60,9 @@ describe("practices-manage-agents Neon and Hydrogen model catalog contract", () 
     ]);
     expect(manage).toContain("Luna and Hydrogen remain Operator-only.");
     expect(manage).not.toContain("Luna remains Operator-only.");
-    expect(operatorSkill).toContain("Luna high or Hydrogen high");
+    // Operator charter owns Exact Steps behavior, not model selection
+    expect(operatorSkill).toContain("Run Exact Steps:");
+    expect(operatorSkill).not.toMatch(/\b(?:Luna|Hydrogen|Terra|Sol|Opus|Neon)\b/);
 
     // Implementation: exact section-scoped rows (no Sol medium, no Opus high)
     const implSection = sliceSection(manage, "### 🐒 Implementation");
