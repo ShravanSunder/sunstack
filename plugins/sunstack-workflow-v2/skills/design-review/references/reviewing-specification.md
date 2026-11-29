@@ -2,7 +2,7 @@
 
 This reference owns `specification-only` mode judgment.
 
-MUST load `sunstack-dev/shared-references/design-documents.md` and return the need and rule records and the page's why and what sections before judging their meaning.
+Using `design-documents.md` as loaded at `SKILL.md` step 2, read the need and rule records and the page's why and what sections before judging their meaning.
 
 Review the needs and the rules separately:
 
@@ -25,8 +25,6 @@ Inspect:
 - hidden structural How or unresolved product meaning;
 - each record placed on the page is explained beside it and never restated;
 - each entity two readers could read differently is defined.
-
-A `core` deliverable whose scope holds no need or rule records is a blocker-level finding. Return `needs-revision` with the smallest correction routed to `design-specification`. Do not write or edit records during review. Other findings are bounded by the sources that actually exist, and the result cannot be `ready`.
 
 Good: every rule names the needs it serves, every rule has observable behavior and cases a wrong build would fail, and Program Design can proceed without inventing meaning.
 

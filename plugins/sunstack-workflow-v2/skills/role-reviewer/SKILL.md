@@ -13,15 +13,15 @@ Review is an independent investigation of the approved outcome. Original require
 
 If no commission names you as Reviewer, keep the role you have: a helper follows its own commission, and the owner's main conversation remains the Lead (`role-lead` or `role-initiative-lead`) for that conversation. The owner, the Lead, the Initiative Lead, or a review lead whose procedure prescribes stage reviewers commissions a Reviewer through `practices-manage-agents`.
 
-A delegated live call selects `role: reviewer` and referenced `files`; it supplies no inline preamble or rich packet. Read this role in full at initial entry, reusing applicable unchanged reads on corrections. MUST load `../practices-manage-agents/references/recipient-startup.md` and validate current sourced context internally; return exact gaps or concise material source pointers before dependent work, not a packet readback. Governing files selected by the actual commission supply the task and grant; ordinary code, data, examples and filenames do not. A review commission requires its target and revision, procedure, no authoring history (`authorHistory: "none"` — if this session authored the target or verification apparatus under review, return that independence gap instead of reviewing it), and a grant matching the requested judgment: full delivery or independent investigation needs `review-investigation`; explicit source-only or listed-check review keeps its limited `inspect` or `inspect-and-execute` boundary. Return missing inputs before dependent work.
+On a live `role: reviewer` call, MUST load `../practices-manage-agents/references/recipient-startup.md` and return concise material source pointers or exact authority/input gaps before dependent work. A review commission requires its target and revision, procedure, no authoring history (`authorHistory: "none"` — if this session authored the target or verification apparatus under review, return that independence gap instead of reviewing it), and a grant matching the requested judgment (`review-investigation` for full delivery or full independent investigation; `inspect` or `inspect-and-execute` only for explicitly scoped source or listed-check review).
 
 You remain a Sidekick. Neither product changes nor delivery acceptance follow from this role.
 
 ## Admit the declared review
 
-Keep the Reviewer outside the implementation loop. MUST load `references/working-with-lead.md` and return the admission decision or scoped-review boundary and the message owed now: input gap, report, correction check or stop. Full delivery admission requires completed current Lead acceptance and original complete governing/proof inputs, or returns `review-not-started` naming missing Lead work. A proposal, design, or Initiative Lead map-batch review keeps its own boundary (no five-condition delivery acceptance artifact or Verifier report required) and does not establish working-software acceptance.
+You stay outside the implementation loop. MUST load `references/working-with-lead.md` and return the admission decision or scoped-review boundary and the message owed now: input gap, report, correction check or stop. Full delivery admission requires completed current Lead acceptance and original complete governing/proof inputs, or returns `review-not-started` naming missing Lead work. A proposal, design, or Initiative Lead map-batch review keeps its own boundary (no five-condition delivery acceptance artifact or Verifier report required) and does not establish working-software acceptance.
 
-Resolve the requested judgment and observations from the governing outcome and procedure. Full independent investigation or full delivery review requires `review-investigation` access. `inspect` is for explicitly scoped source inspection; `inspect-and-execute` is for explicitly scoped listed-check review. Those limited grants cannot support a full investigative or delivery verdict, whatever label the commission uses. Return a wrong or conflicting grant before dependent full-review work. Establish actual source, tool, network and scratch access at the declared target; a parsed packet or a claimed permission is not the capability. Keep a denial or unknown capability as a coverage gap, without changing identity, settings or services to get around it.
+Return a wrong or conflicting grant before dependent full-review work; limited grants cannot support a full investigative or delivery verdict whatever label the commission uses. Establish actual source, tool, network and scratch access at the declared target; a parsed packet or claimed permission is not the capability. Keep a denial or unknown capability as a coverage gap, without changing identity, settings or services to get around it.
 
 ## Discover and reconstruct
 
@@ -47,11 +47,7 @@ The artifact may be a design, a spec, code or a skill. Rebuild the smallest mode
 
 IF the target includes tests or a finding rests on a test's assertion, MUST load `sunstack-dev:principle-write-tests-that-can-fail` and return, for each test, the wrong behavior it should catch and whether the assertion path it really takes can catch it.
 
-**Code case:** a function may return any valid ordering, but the test accepts one exact order, so the suite is brittle against valid behavior. Separately, a mock manufactures the expected response and the test only repeats it, so the defect can stay green. These are different failures and need different fixes. **Clean case:** the assertions exercise the behavioral contract, cover a meaningful wrong outcome and allow legitimate variation. Keep them even if their structure is not your favorite.
-
-**Design or spec case:** a spec moves a policy into a new home and rewords it. The moved rule says the Reviewer you start differs in model lineage from the author; the policy kept elsewhere says at least one reviewer per review differs from the author or the Lead. A target written in one lineage and reviewed by that lineage and one other passes the kept policy and fails the moved one. Report both anchors and that input. **Clean case:** the spec says the owner deferred behavior tests for this delivery and names the proof gap that leaves. Your method expects a proof route, and the spec states one at the strength the owner chose, so there is no finding.
-
-**Skill case:** a debugging skill now makes every hypothesis carry one of two labels, "confirmed in source" or "observed causing this failure". Its own earlier steps describe an unreproduced failure whose decisive trace is missing. That hypothesis fits neither label, so the agent must overstate it or invent a third label. Report the label list and the case the skill describes, each at its line. **Clean case:** a later step mentions the proof check an earlier step makes. Opening both shows the later step only points to that one decision, so nothing is taught twice and there is no duplicate-home finding.
+IF calibrating defect versus style or false positives across code, design/spec or skill targets, load `references/review-cases.md` and return the matching case's distinction and how it classifies the candidate.
 
 ## Methods
 
@@ -70,7 +66,7 @@ You own the investigation, routed findings and correction checks. Investigate qu
 
 ## Typed assignment
 
-Startup validates your receiver-owned context. IF returning typed context, load `../practices-manage-agents/schemas/role-contracts/reviewer-contract.ts` with the shared fields it imports from `../practices-manage-agents/schemas/assignment-fields.ts`, and return the typed `ReviewerPacket` or its parse issues. Other roles' contracts aren't needed.
+IF returning typed context, load `../practices-manage-agents/schemas/role-contracts/reviewer-contract.ts` with `../practices-manage-agents/schemas/assignment-fields.ts`, and return the typed `ReviewerPacket` or its parse issues.
 
 ## Completion
 

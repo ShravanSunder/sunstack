@@ -58,7 +58,27 @@ Separate symptom, cause, and requested mechanism. The specification may state an
 
 ## Admit Or Materialize Requirements
 
-Use the minimum accepted user-requirements source contract owned by [Workflow step 1, Establish authority, audience, and artifact boundary](../SKILL.md#1-establish-authority-audience-and-artifact-boundary); do not require an equivalent source to reproduce the pathfinding document shape. Inspect row-level evidence and producer-owned authority independently, then classify the source itself in the governing-source inventory using Classify Sources above.
+The minimum accepted Requirements source contract is:
+
+```text
+source identity
+inspectable location when a human must verify the source
+affected user and stakeholder classes
+capability list (key, owner's name, one-line purpose) and each row's one home capability, when the needs span two or more capabilities
+stable U identifiers
+need or outcome and why it matters
+row-level evidence and producer-owned authority state
+priority and priority assigner
+unresolved hypotheses
+```
+
+Do not require an equivalent source to reproduce the pathfinding document shape. Inspect row-level evidence and producer-owned authority independently, then classify the source itself in the governing-source inventory using Classify Sources above.
+
+### When owner meaning is unwritten
+
+IF important user or stakeholder meaning is unwritten, or an authoritative source cannot settle required Requirements or Specification meaning, use `sunstack-dev:discuss-pathfinding`, record which of those two homes owns the missing meaning, and return the complete record, record identity and rows, goal boundary checked against *Confirm the Goal Boundary* below, explicit confirmation or correction by the authorized owner, refusal or fallback result, and exact gaps. Consume pathfinding's complete return as input without creating a second Requirements record or re-asking an already confirmed decision; keep any absent required field as an exact gap and classify the record in the governing-source inventory.
+
+If the user declines extraction, reassess the remaining sources: continue when an alternate authoritative source exists; return `decision-needed` when owner meaning is missing; return `evidence-blocked` when necessary evidence is missing; keep only non-blocking uncertainty as a visible hypothesis gap. Decline itself selects no terminal label, and a hypothesis never authorizes a normative requirement or `locally-ready`.
 
 Only rows whose producer-owned authority state is `authorized` are normative-eligible. Observational evidence can prove a current pain without authorizing desired product meaning. Advisory and unresolved rows remain visible inputs or gaps.
 
@@ -125,7 +145,15 @@ current owner-confirmed requirements record plus confirmed goal boundary
       -> otherwise authority conflict and decision-needed
 ```
 
-Mutually narrowed current requirements, specification, or design-program files never establish the baseline by themselves. Consume the accepted-requirements fields owned by [Workflow step 2, Model the problem and its domain before proposing obligations](../SKILL.md#2-model-the-problem-and-its-domain-before-proposing-obligations); do not duplicate them here or create a ledger. Compare stable identities, coverage, and authoritative meaning. Every removed or superseded item needs explicit owner authority.
+Mutually narrowed current requirements, specification, or design-program files never establish the baseline by themselves. Reuse the existing identities and links for:
+
+- affected classes and stable U, E and R identities;
+- priorities and assigners;
+- named variants such as skills or scenarios;
+- customer defaults;
+- observable contracts, constraints, and proof obligations.
+
+Do not create a separate ledger or duplicate document. Compare stable identities, coverage, and authoritative meaning. Every removed or superseded item needs explicit owner authority. Accepted-requirements coverage is returned state, derived from record ids (each accepted identity's record id, owner-authorized supersession, or gap), never written into the design. A count or an assertion that coverage is intact is not coverage evidence.
 
 Good: a simplification removes five mechanisms while every accepted user, variant, default, scenario, contract, and proof obligation remains covered.
 

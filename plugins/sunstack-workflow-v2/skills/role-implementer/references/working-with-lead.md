@@ -8,9 +8,7 @@ Return: the commission gaps you sent back before editing, or none, and what your
 
 ## Read the commission
 
-Follow the phase or method your packet's `returnContract.owner` names, such as `implement-plan`, and return its result. When the `outcome` isn't a result you can tell done from not done, ask before editing. A change that needs a write or command outside your packet's `limits` goes to the Lead as a question.
-
-Keep your named role Sidekick-only. You may use native helper subagents inside your workstream without appointing more Implementer seats or Verifier pairs. Resolve execution steps, ordinary defects and integrations inside scope; a missing pair or actual grant is an input gap for dependent work.
+Follow the phase, method, or step contract your packet's `returnContract.owner` names, and return its result. When the `outcome` isn't a result you can tell done from not done, ask before editing. A change that needs a write or command outside your packet's `limits` goes to the Lead as a question.
 
 ## While you work
 

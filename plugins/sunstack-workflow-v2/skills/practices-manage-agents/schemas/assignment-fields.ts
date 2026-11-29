@@ -125,7 +125,7 @@ export const OwnedResultContract = z
   .strictObject({
     kind: z.literal("owned-result").describe("An existing phase or method owns the result"),
     owner: RequiredText.describe(
-      "The phase or method whose result shape the helper returns, such as implement-plan",
+      "The phase, method, or contract whose result shape the helper returns, such as design-review or practices-verification",
     ),
   })
   .describe(

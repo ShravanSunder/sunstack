@@ -8,8 +8,6 @@ Expected inputs: review context plus one complete navigation medium: the enumera
 
 Prerequisites: the complete target/source set exists, and its navigation medium is inspectable. File-backed work has enumerable artifact files. Chat-only work has complete separately labeled records, explicit entry order or the exact entry-order ambiguity, and identifiable authority homes.
 
-Check boundary: read-only.
-
 ## Inspection
 
 Read from the entry artifact or labeled record as a fresh program designer or planner:

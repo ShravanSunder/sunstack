@@ -1,14 +1,6 @@
 # Implementation and verification pairing
 
-Rules for the Implementer and its paired Verifier.
-
-Consumers, and only these:
-
-- `role-implementer` loads this from `../../role-implementer/references/working-with-verifier.md`.
-- `role-verifier` loads this from `../../role-verifier/references/working-with-implementer.md`.
-- `role-lead` loads this from `../../role-lead/references/working-with-verifier.md` for target handling or a disputed expected outcome.
-- `role-implementer` conditionally loads this from `../../role-implementer/references/working-with-lead.md` when a Lead response addresses a disputed expected outcome.
-- `role-verifier` conditionally loads this from `../../role-verifier/references/working-with-lead.md` for that same disputed-response decision.
+Rules for the Implementer and its paired Verifier (and Lead when pinning targets or settling disputed expectations).
 
 Expected inputs: the governing sources your commission names, and your pair's address from your packet.
 

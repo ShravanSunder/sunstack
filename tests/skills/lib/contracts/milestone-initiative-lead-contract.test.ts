@@ -163,7 +163,7 @@ describe("milestone and initiative lead contracts (S1-S8)", () => {
 
     // Assert
     expect(skill).toContain(
-      "an Initiative Lead (`role-initiative-lead`) routes product work to a Milestone Lead (`role-lead`) rather than commissioning an Implementer directly",
+      "an Initiative Lead (`role-initiative-lead`) routes product work to a Project Lead under project-number order or a Milestone Lead under milestone order (`role-lead`) rather than commissioning an Implementer directly",
     );
     expect(skill).toContain(
       "Inside a typed project or initiative, refuse any product-changing commission that does not name a `core` deliverable ID in the current milestone (or the active project under project-number order when no milestones are declared, or standalone project), its generated `brief`, and its plan page, returning that exact gap before editing.",
@@ -321,14 +321,14 @@ describe("milestone and initiative lead contracts (S1-S8)", () => {
     expect(manage).toContain("only the Initiative Lead issuing `role: lead`");
     expect(startup).toContain("Only the Initiative Lead may issue `role: lead`");
     expect(startup).toContain("`milestoneId`");
-    expect(readme).toContain("Version **0.11.0**");
+    expect(readme).toContain("Version **0.12.0**");
     expect(readme).toContain("Requires `sunstack-dev` 3.11.1 or later");
     expect(readme).toContain("role-initiative-lead");
     expect(v2Agents).toContain("Management has six role skills");
     expect(v2Agents).not.toContain("selected four-role schema/model changes");
     expect(rootReadme).toContain("Editable six-role design and management");
     expect(rootReadme).toContain("six role skills and agent management");
-    expect(pluginsReadme).toContain("Editable v2 workflow at 0.11.0");
+    expect(pluginsReadme).toContain("Editable v2 workflow at 0.12.0");
     expect(pluginsReadme).toContain(
       "six role skills (Initiative Lead, Lead, Implementer, Verifier, Reviewer and Operator)",
     );

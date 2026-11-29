@@ -6,10 +6,6 @@ Predicate: an observation or enforcement seam is disputed, cross-layer, visual, 
 
 Expected inputs: review context plus material obligations, the seams the Program Design names for them, and the real/fake boundary.
 
-Prerequisites: complete target/source set exists.
-
-Check boundary: read-only.
-
 ## Inspection
 
 For each selected obligation, reconstruct:

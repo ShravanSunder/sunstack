@@ -6,10 +6,6 @@ Predicate: normative sources conflict, product meaning is load-bearing, or a req
 
 Expected inputs: review context plus the specification claims and authority sources in scope.
 
-Prerequisites: complete target/source set exists.
-
-Check boundary: read-only.
-
 ## Inspection
 
 For each load-bearing claim, trace:

@@ -52,14 +52,8 @@ Put the design, workstream, grant, pair and ending check in current governing so
 { "role": "implementer", "files": ["docs/specs/search/plan.md", "docs/wip/search-assignment.md"] }
 ```
 
-The recipient reads its role, opens current files and resolves/validates context. A verification call selects `role: verifier`, and an independent review call selects `role: reviewer`. Missing pair, target, procedure or grant is returned before dependent work.
-
-For a correction, select the current correction source and send role/files to the same session. Direct pair reports/reproductions keep their existing exchange contracts. A repeated call does not replay completed effects.
-
-A parent-owned native implementation or verification task instead receives bounded task/source context through the host interface with model/effort metadata. It skips formal role startup and adds no role packet, trace or Verifier pair. The parent inspects its changes/evidence and owns the combined result. A native Operator follows the formal route above.
+The same shape carries continuations and corrections (`role: verifier`, `role: reviewer`, etc.) against current files. A parent-owned native implementation or verification task instead receives bounded task/source context through the host interface with model/effort metadata, with no formal role startup; a native Operator still uses the formal `role`/`files` object above.
 
 ## Acceptance before outside review
 
-After required proof, Lead opens the actual changes and original verification evidence and authors its five-condition acceptance. The outside Reviewer receives that artifact, complete scoped originals, current target and proof. Missing acceptance or an unresolved required HOLD returns review-not-started; Reviewer does not perform the missing Lead work.
-
-Findings return for affected repair, proof, Lead acceptance recheck and affected review. Clean review starts no second wholesale acceptance ceremony. A prescribed push/watch/publish procedure may go to a Luna high Operator; readiness judgment stays with Lead and merge authority with the owner.
+After required proof, Lead inspects changes and original verification evidence and authors five-condition acceptance before outside review. A prescribed push/watch/publish procedure after clean review may go to a Luna high Operator; readiness judgment stays with Lead and merge authority with the owner.

@@ -26,27 +26,16 @@ A run that broke before the subject did the work, such as output cut off by a si
 
 ## Report
 
-Around the result of the method your commission named, give the Lead:
+Around the result of the method your commission named, organize your report in these sections using the existing tasks/checklist surface or concise Markdown (no new tracker or schema):
 
-- the target as you observed it, meaning its commit, build or install location, configuration and client, and whether it matched the pinned or declared one;
-- for each outcome in the adopted reference, its observation, a reused observation with why it still applies, or a named gap;
-- for an observation, the test check: each offered test you found weak with the wrong behavior it misses, and each obligation, negative or edge case, or interaction the offered set leaves uncovered;
-- for an observation, the product's own proof: what you drove through the real entry point on the target and where its evidence lives, or the gap that left the product unobserved;
-- each probe you promoted and whether it landed, and each probe no row covers with what you did with it;
-- each harness failure with its rerun;
-- each check you narrowed, with its reason and both results;
-- each observation and finding you sent your Implementer with what it did about it, and each disagreement waiting on the Lead.
+- **Scoped outcomes**: the target as observed (commit, build or install location, configuration, client, and whether it matched the pinned or declared target); for each adopted-reference outcome, its supported/unsupported/unknown result, deciding observation or justified reuse, or named gap/HOLD; for `delivery-observation`, the test check (weak tests with missed wrong behavior, uncovered obligations, edge cases or interactions) and the product's own proof (real entry point driven and evidence location, or the gap); plus any harness failures with reruns, narrowed checks with reason and both results, and promoted or uncovered probes.
+- **Needs Implementer**: product/test repairs, reproductions, exchanges already sent, what the Implementer did about each, and recheck status.
+- **Needs Verifier repair**: apparatus defects and their independent reruns.
+- **Needs Lead** ("Needs you" means the recipient Lead): unresolved disagreements, design/authority decisions, missing `verify-<app>` coverage or unlanded promotions, and blockers. Lead investigates discoverable engineering questions and brings owner-controlled choices to the owner.
 
-Use these sections in the existing tasks/checklist surface or concise Markdown, without a new tracker/schema:
+Each open task names owner, observed failure or missing fact, next action and closure evidence. Preserve the original report so Lead can inspect it rather than receiving a paraphrase. A blocked report retains its unsupported/unknown results and is not all green.
 
-- Scoped outcomes: target, supported/unsupported/unknown result and deciding evidence, including missing proof and HOLDs.
-- Needs Implementer: product/test repairs, their reproductions and recheck status.
-- Needs Verifier repair: apparatus defects and their independent rerun.
-- Needs Lead ("Needs you" means the recipient Lead): unresolved design/authority decisions and blockers. Lead investigates discoverable engineering questions and brings owner-controlled choices to the owner.
-
-Each open task names owner, observed failure/missing fact, next action and what closes it. Preserve the original report so Lead can inspect it rather than receiving a paraphrase. A blocked report must retain its unsupported/unknown results; it is not all green.
-
-Mark each claim supported, unsupported or unknown at the target. A claim that rests only on a passing suite stays unknown until you observe it there. Your report is evidence for the Lead's decision. Your Implementer's agreement and your own are facts in it, and neither is acceptance.
+Mark each claim supported, unsupported or unknown at the target. For a product journey in scope, a passing suite without a real-entry observation on the declared target (manual or a checked real-path test driving that entry) leaves the claim unknown; otherwise a suite status without the test check stays unknown. Your report is evidence for the Lead's decision; neither your Implementer's agreement nor yours is acceptance.
 
 ## When the Lead answers
 

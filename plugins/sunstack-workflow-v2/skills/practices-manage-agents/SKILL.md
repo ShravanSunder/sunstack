@@ -13,7 +13,7 @@ This practice owns v2's roles, its model catalog and its role commissions. `suns
 
 ## Bound the assignment
 
-Bound each job with the work levels and ending checks in `sunstack-dev:practices-delegation`.
+MUST load `sunstack-dev:practices-delegation` and return the job's work level, write/command limits, and ending check.
 
 ### Task guidance
 
@@ -45,7 +45,7 @@ Classify the actual assignment. A Cross-system parent may give a helper a Local 
 | 🔎 Reviewer        | independent review of declared code, diffs, designs, specs, skills, map batches and their corrections                                        | Sidekick                                                                                     | `role-reviewer`        |
 | 🔧 Operator        | Exact Steps: prescribed execution, watch, transform or collection                                                                            | Subagent; Sidekick when needed                                                               | `role-operator`        |
 
-A **Sidekick** is a persistent separately managed session. A **Subagent** is a native child managed by its parent. Worker is only a search/provider synonym. Implementer, Verifier and Reviewer remain Sidekick-only; their native tasks do not appoint extra role seats or require standalone role packets, traces or Verifier pairs.
+A **Sidekick** is a persistent separately managed session. A **Subagent** is a native child managed by its parent. Worker is only a search/provider synonym. Implementer, Verifier and Reviewer remain Sidekick-only; their native tasks do not appoint extra role seats.
 
 If the host cannot run the selected formal Operator model natively, choose the Operator's Sidekick form through agent-router when the route fits the existing grant.
 
@@ -108,6 +108,8 @@ Review standalone project deliveries, vertical Milestone deliveries, Initiative 
 
 ## Launch and hand off
 
+IF assessing an existing handback rather than launching or continuing work, skip this section and go to Check the result.
+
 If the caller requested only role, form and model selection, return those choices or the capability gap here.
 
 MUST load `sunstack-dev:practices-delegation` and return, through its execution-forms reference, the supported route, lifecycle and history boundary, with the formal role/model or native task/model/grant. An unavailable model, tool or isolation is a capability gap, not authority to widen access.
@@ -144,4 +146,4 @@ IF uncertainty remains about a task cut, model fit or responsibility boundary, l
 
 ## Completion
 
-A formal commission has an eligible role/form/model (with only the Initiative Lead issuing `role: lead`), current governing/preflight sources at the actual address, recipient-resolved context or exact gaps, and an evidence-checked handback. A native task has a bounded assignment, eligible model/effort, supported history/access route and a parent-inspected integrated result or owned gap. No standalone native role packet, trace or Verifier pair is required. Carry unresolved proof, prerequisites and HOLDs to their responsible owners.
+A formal commission has an eligible role/form/model (with only the Initiative Lead issuing `role: lead`), current governing/preflight sources at the actual address, recipient-resolved context or exact gaps, and an evidence-checked handback. A native task has a bounded assignment, eligible model/effort, supported history/access route and a parent-inspected integrated result or owned gap. Carry unresolved proof, prerequisites and HOLDs to their responsible owners.
