@@ -9,15 +9,18 @@ const issuePaths = (input: unknown): readonly string[] => {
 };
 
 describe("delegated role/files call", () => {
-  test.each(["implementer", "checker", "operator"])("accepts only role/files for %s", (role) => {
-    // Arrange
-    const input = { ...call, role };
-    // Act
-    const parsed = DelegatedAgentCall.parse(input);
-    // Assert
-    expect(parsed).toEqual(input);
-    expect(Object.isFrozen(parsed.files)).toBe(true);
-  });
+  test.each(["lead", "implementer", "verifier", "reviewer", "operator"])(
+    "accepts only role/files for %s",
+    (role) => {
+      // Arrange
+      const input = { ...call, role };
+      // Act
+      const parsed = DelegatedAgentCall.parse(input);
+      // Assert
+      expect(parsed).toEqual(input);
+      expect(Object.isFrozen(parsed.files)).toBe(true);
+    },
+  );
 
   test.each([
     { name: "missing role", input: { files: call.files }, path: "role" },
@@ -32,7 +35,7 @@ describe("delegated role/files call", () => {
     expect(issuePaths(input)).toEqual([path]);
   });
 
-  test.each(["lead", "advisor", "researcher", "verifier", "reviewer", "unknown"])(
+  test.each(["checker", "advisor", "researcher", "unknown"])(
     "rejects %s as a delegated role",
     (role) => {
       // Arrange / Act / Assert
@@ -83,10 +86,10 @@ describe("delegated role/files call", () => {
       returnContract: { kind: "owned-result", owner: "implement-plan" },
       workLog: { kind: "noRecord", gap: "Fixture returns proof to commissioner" },
       planSlice: "docs/specs/export/plan.md, slice 1",
-      pairedChecker: {
+      pairedVerifier: {
         serviceId: "fixture-service",
         endpointId: "codex-local",
-        sessionId: "fixture-checker",
+        sessionId: "fixture-verifier",
       },
     };
     const liveContent = { ...context, files: call.files };

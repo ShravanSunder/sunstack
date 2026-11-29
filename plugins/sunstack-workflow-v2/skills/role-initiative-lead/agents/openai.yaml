@@ -1,0 +1,6 @@
+interface:
+  display_name: "Role: Initiative Lead"
+  short_description: "Own milestone map, seams, deconfliction and receipts"
+  default_prompt: "Use $role-initiative-lead to maintain the initiative milestone map, deconflict shared surfaces, coordinate Milestone Leads, and record receipt-verified status."
+policy:
+  allow_implicit_invocation: true

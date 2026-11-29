@@ -1,0 +1,6 @@
+interface:
+  display_name: "Role: Reviewer"
+  short_description: "Independently review code, designs, skills, or map batches"
+  default_prompt: "Use $role-reviewer for independent review with no authoring history, preserving protected candidates and scope-fitting access."
+policy:
+  allow_implicit_invocation: true

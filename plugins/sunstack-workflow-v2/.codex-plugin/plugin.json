@@ -1,7 +1,7 @@
 {
   "name": "sunstack-workflow-v2",
-  "version": "0.5.1",
-  "description": "Editable v2 workflow: four design skills, four roles, and agent management. Requires sunstack-dev. Does not replace frozen v1.",
+  "version": "0.11.0",
+  "description": "Editable v2 workflow: four design skills, planning, six role skills, and agent management. Requires sunstack-dev. Does not replace frozen v1.",
   "author": {
     "name": "Shravan Sunder"
   },
@@ -15,8 +15,8 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "Sunstack Workflow v2",
-    "shortDescription": "Editable four-role design and management workflow",
-    "longDescription": "Editable v2 workflow: design-specification, design-program, design-verification, design-review, practices-manage-agents, and Lead, Implementer, Operator and Checker roles. Requires sunstack-dev. The host selects the active workflow through its skill index.",
+    "shortDescription": "Editable six-role design and management workflow",
+    "longDescription": "Editable v2 workflow: design-specification, design-program, design-verification, design-review, plan-implementation, practices-manage-agents, and Initiative Lead, Lead, Implementer, Verifier, Reviewer and Operator roles. Requires sunstack-dev. The host selects the active workflow through its skill index.",
     "developerName": "Shravan Sunder",
     "category": "Developer Tools",
     "capabilities": [
@@ -25,10 +25,12 @@
     ],
     "defaultPrompt": [
       "Use practices-manage-agents to choose a helper's role, form and model, then commission, monitor, or assess its work.",
-      "Use role-lead to own design, workstreams, sequencing and inspected acceptance.",
+      "Use role-initiative-lead to maintain a multi-project initiative's milestone map, deconflict shared surfaces, coordinate Milestone Leads, and record receipt-verified status.",
+      "Use role-lead to own design, workstreams, sequencing and inspected acceptance for a project or milestone.",
       "Use role-implementer to make assigned changes, product tests and associated proof.",
+      "Use role-verifier to challenge proof, maintain verify-<app> apparatus, or observe the declared target with your paired Implementer.",
+      "Use role-reviewer for independent review with no authoring history, preserving protected candidates and scope-fitting access.",
       "Use role-operator to execute prescribed work and guided collection.",
-      "Use role-checker for explicit verification or independent review duty.",
       "Use design-specification to preserve authorized Why and observable What.",
       "Use design-program to define structural How against this specification.",
       "Use design-verification to say how each requirement will be proven.",

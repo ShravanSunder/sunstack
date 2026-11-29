@@ -52,7 +52,7 @@ Put the design, workstream, grant, pair and ending check in current governing so
 { "role": "implementer", "files": ["docs/specs/search/plan.md", "docs/wip/search-assignment.md"] }
 ```
 
-The recipient reads its role, opens current files and resolves/validates context. A Checker call selects `role: checker`; referenced sources explicitly select verification or review duty. Missing pair, duty or grant is returned before dependent work.
+The recipient reads its role, opens current files and resolves/validates context. A verification call selects `role: verifier`, and an independent review call selects `role: reviewer`. Missing pair, target, procedure or grant is returned before dependent work.
 
 For a correction, select the current correction source and send role/files to the same session. Direct pair reports/reproductions keep their existing exchange contracts. A repeated call does not replay completed effects.
 
