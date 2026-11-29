@@ -88,9 +88,10 @@ Every row takes a **Designed Outcome**. A child uses its own task's span, not th
 | Model        | Thinking effort | Span                       |
 | ------------ | --------------- | -------------------------- |
 | OpenAI Terra | high            | Local                      |
-| Claude Opus  | medium          | Cross-domain, Cross-system |
 | OpenAI Sol   | high            | Cross-domain, Cross-system |
-| Gemini Neon  | medium          | Local, Cross-domain        |
+| Claude Opus  | medium          | Cross-domain               |
+| Claude Opus  | high            | Cross-domain, Cross-system |
+| Gemini Neon  | medium          | Cross-domain               |
 | Gemini Neon  | high            | Cross-domain, Cross-system |
 
 ### 🔬 Verification
@@ -102,6 +103,7 @@ Route by system span, without task-guidance classification.
 | OpenAI Terra | high            | Local, Cross-domain        |
 | OpenAI Sol   | high            | Cross-domain, Cross-system |
 | Gemini Neon  | medium          | Local, Cross-domain        |
+| Gemini Neon  | high            | Cross-system               |
 
 Prefer a different lineage from Implementer when an eligible route is available; name its absence without dropping verification. The owner currently selects no Opus verification row.
 

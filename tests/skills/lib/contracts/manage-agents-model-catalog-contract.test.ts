@@ -64,22 +64,24 @@ describe("practices-manage-agents Neon and Hydrogen model catalog contract", () 
     expect(operatorSkill).toContain("Run Exact Steps:");
     expect(operatorSkill).not.toMatch(/\b(?:Luna|Hydrogen|Terra|Sol|Opus|Neon)\b/);
 
-    // Implementation: exact section-scoped rows (no Sol medium, no Opus high)
+    // Implementation: exact section-scoped rows (Terra Local, Sol high, Opus and Neon medium/high with matching spans)
     const implSection = sliceSection(manage, "### 🐒 Implementation");
     expect(parseTableRows(implSection)).toEqual([
       ["OpenAI Terra", "high", "Local"],
-      ["Claude Opus", "medium", "Cross-domain, Cross-system"],
       ["OpenAI Sol", "high", "Cross-domain, Cross-system"],
-      ["Gemini Neon", "medium", "Local, Cross-domain"],
+      ["Claude Opus", "medium", "Cross-domain"],
+      ["Claude Opus", "high", "Cross-domain, Cross-system"],
+      ["Gemini Neon", "medium", "Cross-domain"],
       ["Gemini Neon", "high", "Cross-domain, Cross-system"],
     ]);
 
-    // Verification: exact section-scoped rows (Terra high UI/browser, Sol high, Neon medium; no Opus)
+    // Verification: exact section-scoped rows (Terra high UI/browser, Sol high, Neon medium/high; no Opus)
     const verifySection = sliceSection(manage, "### 🔬 Verification");
     expect(parseTableRows(verifySection)).toEqual([
       ["OpenAI Terra", "high", "Local, Cross-domain"],
       ["OpenAI Sol", "high", "Cross-domain, Cross-system"],
       ["Gemini Neon", "medium", "Local, Cross-domain"],
+      ["Gemini Neon", "high", "Cross-system"],
     ]);
     expect(verifySection).toContain("no Opus verification row");
     expect(verifySection).toContain("Terra high is particularly useful for UI/browser verification.");

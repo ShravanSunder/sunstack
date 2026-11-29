@@ -16,7 +16,7 @@ The design defines a search API and settings behavior. Lead supplies workstreams
 
 Use the whole assignment's real span to choose the owning Sidekicks. For a Cross-domain workstream, the current catalog allows Sol high or Opus medium implementation paired with Neon medium verification (different lineage); when only a same-lineage verifier is available, name that coverage limit rather than omitting verification. Helpers below use their own task's span:
 
-- A Local component inside the settled interface can go to Terra high or Neon medium as a Designed Outcome. Give its relevant design section, write paths and ending check; inspect its changes and tests before integration.
+- A Local component inside the settled interface can go to Terra high as a Designed Outcome. Give its relevant design section, write paths and ending check; inspect its changes and tests before integration.
 - A separable Cross-domain change can use its corresponding implementation row. Disjoint writes may run concurrently; coupled interfaces remain with the parent or run in order.
 - Prescribed log extraction or a CI watch can go to a Luna high or Hydrogen high Operator as Exact Steps. Even as a native Subagent, it uses formal role/files and current recipient startup. Its observations support the parent's proof.
 
