@@ -33,20 +33,18 @@ A Why sentence explains a consequence, pain or tradeoff; a heading paraphrase ad
 | What happens along this user or system journey? | sequence, state or flow diagram | why the journey matters, important transitions, outcomes and failure/recovery behavior |
 | What calls what? | the source-derived call path (nested trace, `views.md`) or a sequence diagram | inputs, boundary shapes, effects and error returns |
 | How will we know? | the planned check records, a Tree of need, rules and checks from the records, and an observation-path diagram when the route is not obvious | what stays unverified |
-| What must I decide? | explained alternatives, `ex-compare` when topics correspond, then a link to the choice's placement on the decisions page | recommendation, tradeoffs, payer and consequence of waiting |
+| What must I decide? | on a design page, why the decision matters to this section with a link to `decisions.html#D#` (and optional `<span data-design-status="D#"></span>`); on `decisions.html`, the current-model picture, `ex-compare`, and `ex-choice` inside `<template data-record-body>` (`../../practices-decisions/references/html-decisions.md`) | why this section depends on the decision (on the design page); recommendation, tradeoffs, payer, and consequence of waiting (on `decisions.html`) |
 | What is still open? | an explicit open-question section with ordinary prose and Comments | exact unknown, decision/evidence owner and affected work |
 
 The owning design phase decides which views are required and what they mean. This recipe chooses their presentation; the guide supplies the actual API. One view answers one question, and one component groups one thing the reader names.
 
 ## Choices, discussion and decisions
 
-Explain the problem before offering options: what we know, what is uncertain, the credible alternatives and what each costs. Use a native choice only when the reader needs to answer a bounded question; a discussion asking for qualifications uses ordinary prose and Comments. The choice is placed on the decisions page; the affected explanation links to it.
-
-The recommended option is a recommendation, never a preselected answer or a claimed owner decision. An unanswered question stays open. Comments and selected answers are local reader state until explicitly handed back; do not claim that selecting an option notified an agent or confirmed the design. After an actual owner answer, the decision record carries it and the sections it governs are reconciled.
+`../../practices-decisions/SKILL.md` (`references/html-decisions.md` and `references/record-and-settle.md`) owns framing owner choices, arranging `decisions.html` (`<ex-section>`, `<ex-section-item>`, `<ex-choice>`, `<template data-record-body>`, option summaries/details), keeping recommendations distinct from owner acceptance, and settling or superseding records. On an engineering design page, keep open questions without two credible options in ordinary prose with Comments, and link any relied-on decision to its placement on `decisions.html` (with optional `<span data-design-status="D#"></span>`) instead of duplicating the choice control.
 
 ## Navigation
 
-Use ordinary links and stable section IDs alongside the page outline. Pages, the Map and Walkthroughs are declared with the records, a node or stop targeting a record by id, as the guide's `typed-design.md` shows; load it, and the guide's `navigation.md` and `tours.md` for their reader behavior, before authoring navigation, and return the actual targets used. `SKILL.md` step 2 owns when a Map or a Walkthrough earns its place. Never manufacture a page, route or record to fill a gap in a partially authored design. An unreleased candidate uses its matching local guide and assets and is reported as source preview.
+Use ordinary links and stable section IDs alongside the page outline. Pages, the Map, and Walkthroughs are declared with the records, each node or stop targeting a record by id. Before authoring navigation, IF declaring Pages, Map, or Walkthroughs, load `../../../vendor/demistify/references/typed-design.md`, `../../../vendor/demistify/references/navigation.md`, and `../../../vendor/demistify/references/tours.md` for their reader behavior and return the actual targets used. `SKILL.md` step 2 owns when a Map or a Walkthrough earns its place. Never manufacture a page, route or record to fill a gap in a partially authored design. An unreleased candidate uses its matching local guide and assets and is reported as source preview.
 
 ## Call paths
 

@@ -19,7 +19,7 @@ If the user asked for an exact format or a terse answer, or the whole reply fits
 4. For a difficult system, investigation, implementation, or design, pick a disclosure sequence before detail (`diagram-semantics.md` owns the sequence).
 5. Render research as handed-over lanes plus parent synthesis (`diagram-semantics.md`'s ledger step owns the rendering shape); presentation does not run agents or decide acceptance.
 6. Place each visual next to the short text it supports; one medium per point.
-7. IF the response asks the owner to choose between options, MUST load `../principle-name-the-tradeoffs/SKILL.md` and return each option (doing nothing among them, when it is credible) with its concrete gain, its cost and who pays it; the assumption that would flip the choice and its cheapest check; one recommended, with the signal that would reopen it; and whether the choice is a one-way door the owner decides or a reversible call you make and record.
+7. IF the response asks the owner to choose between options, MUST load `../practices-decisions/SKILL.md` and return the authority and door classification, and either the recorded two-way decision or the seven-part decision brief with the current model drawn before options and the recommendation with its falsifier and revisit signal.
 
 ## Media selection
 

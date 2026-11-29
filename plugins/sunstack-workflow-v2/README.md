@@ -1,6 +1,6 @@
 # Sunstack Workflow v2
 
-Install from the Sunstack marketplace: `/plugin install sunstack-workflow-v2@sunstack` or `codex plugin add sunstack-workflow-v2@sunstack`. Version **0.13.0**. Requires `sunstack-dev` 3.11.1 or later; agent management uses its `practices-delegation`.
+Install from the Sunstack marketplace: `/plugin install sunstack-workflow-v2@sunstack` or `codex plugin add sunstack-workflow-v2@sunstack`. Version **0.14.0**. Requires `sunstack-dev` 3.12.0 or later; agent management uses its `practices-delegation`.
 
 This source contains the v2 design skills and separately maintained management and role charters. The design skills preserve the original engineering guidance while teaching useful HTML composition.
 
@@ -19,7 +19,7 @@ The engineering baseline is the four design phases from before PR #205, at `b374
 ## Dependency ownership
 
 `sunstack-dev` remains the engineering base. Its shared references, principles, domains and practices are referenced in place; no base-owned files are copied here.
-Locate the host-advertised `sunstack-dev:presentation-html` skill, then go up `../..` to its plugin root; resolve `sunstack-dev/shared-references/<file>` under that root and `sunstack-dev:<skill>` as `skills/<skill>/SKILL.md`. Independently versioned plugin caches need not be adjacent.
+Locate the host-advertised `sunstack-dev:presentation-html` skill, then go up `../..` to its plugin root; resolve `sunstack-dev/shared-references/<file>` and `sunstack-dev/vendor/<path>` under that root and `sunstack-dev:<skill>` as `skills/<skill>/SKILL.md`. Read vendored guides under `sunstack-dev/vendor/demistify/` locally; their remote-fetch lines do not apply for ordinary `v1/` pages. Independently versioned plugin caches need not be adjacent.
 Skill-specific references stay under their owning v2 skill. The review-only proof-command procedure belongs under `design-review/references/`; it has no base copy.
 
 ## Management sources

@@ -7,7 +7,7 @@ import { describe, expect, test } from "vitest";
 // this one reads the maintained files directly.
 const repoRoot = path.resolve(import.meta.dirname, "../../../..");
 const maintainedRouteFiles = {
-  brief: "plugins/sunstack-dev/shared-references/owner-decision-brief.md",
+  brief: "plugins/sunstack-dev/skills/practices-decisions/SKILL.md",
   stopTreatments:
     "plugins/sunstack-dev/skills/practices-show-me-your-work/references/stop-treatments.md",
   designProgram: "plugins/sunstack-workflow-v2/skills/design-program/SKILL.md",
@@ -92,13 +92,13 @@ describe("maintained owner-decision routing", () => {
       "Approval for an area, such as running a migration, doesn't settle a one-way choice inside it",
     );
     expect(stopTreatments).toContain(
-      "load `../../../shared-references/owner-decision-brief.md` and deliver the full brief to the recipient it names.",
+      "load `../../practices-decisions/SKILL.md` and deliver the full brief to the recipient it names, returning the brief's recipient and delivery state.",
     );
     expect(designProgram).toContain(
-      "Return the decision owner and falsifiers. IF returning `decision-needed`, load `sunstack-dev/shared-references/owner-decision-brief.md` and return the brief for the recipient that reference names.",
+      "Return the decision owner and falsifiers. IF returning `decision-needed`, load `sunstack-dev:practices-decisions` and return the brief for the recipient that skill names.",
     );
     expect(codeStandards).toContain(
-      "IF the Standards section or its governing line is missing, neither the repository's standards nor its practice settles a choice, a clause conflicts with the selected set, or a linked standards skill cannot load, load `../../shared-references/owner-decision-brief.md` and deliver the brief to its named recipient.",
+      "IF the Standards section or its governing line is missing, neither the repository's standards nor its practice settles a choice, a clause conflicts with the selected set, or a linked standards skill cannot load, load `../practices-decisions/SKILL.md` and deliver the brief to its named recipient, returning the brief's recipient and delivery state.",
     );
     expect(codeStandards).toContain(
       "Return the governing set and quote the line that selects it, or report the brief's recipient and delivery state.",

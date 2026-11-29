@@ -20,7 +20,7 @@ This section holds two kinds of item: each owner choice open at the cutoff, and 
 - **Open at the cutoff.** A choice or ask is open only if no row before the cutoff closes, answers or withdraws it. A row that records the ask closed, answered or withdrawn closes it, even when no later row confirms the outcome. A handoff closes it only when the record shows the handoff itself fulfils the ask. Explain a closed or settled one under What changed and why, if it is material.
 - **Deferred is not a choice.** An item that the source defers, withdraws as a question, or leaves to be decided later, with no question now put to the owner, is not an open choice. Mention it where its work stands.
 - **Order.** Choices that block work come first.
-- **No comparison here.** The view compares no alternatives and carries no answer control. The decision page compares the alternatives and collects the answer.
+- **No comparison here.** The view compares no alternatives and carries no answer control. The linked decision page (`../../practices-decisions/SKILL.md` and `references/html-decisions.md`) compares the alternatives and collects the answer.
 - **Consequence badge.** Add one whenever the source states that work waits (`risk`) or can proceed meanwhile (`note`), and only then. When the source states a consequence that is neither, such as how far a proposal would reach, write it as prose.
 - **Recommendations.** A recommendation is named as its recommender's, such as "The Lead recommends …". A recommendation never becomes the owner's decision.
 

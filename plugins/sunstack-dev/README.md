@@ -2,7 +2,7 @@
 
 Install from the Sunstack marketplace: `/plugin install sunstack-dev@sunstack`.
 
-`sunstack-dev` 3.11.1 contains 44 maintained engineering skills. The 23 legacy roles and workflow phases live in [sunstack-workflow-v1](../sunstack-workflow-v1/README.md), an independently versioned frozen archive.
+`sunstack-dev` 3.12.0 contains 45 maintained engineering skills. The 23 legacy roles and workflow phases live in [sunstack-workflow-v1](../sunstack-workflow-v1/README.md), an independently versioned frozen archive.
 
 ## Boundary
 
@@ -34,6 +34,7 @@ V1 retains authoritative Markdown, including newly authored v1 records and optio
 - [`ops-observability-stack`](skills/ops-observability-stack/SKILL.md)
 - [`practices-cleanup`](skills/practices-cleanup/SKILL.md)
 - [`practices-collaboration`](skills/practices-collaboration/SKILL.md)
+- [`practices-decisions`](skills/practices-decisions/SKILL.md)
 - [`practices-delegation`](skills/practices-delegation/SKILL.md)
 - [`practices-how`](skills/practices-how/SKILL.md)
 - [`practices-preflight`](skills/practices-preflight/SKILL.md)
@@ -69,8 +70,10 @@ V1 retains authoritative Markdown, including newly authored v1 records and optio
 
 `practices-show-me-your-work` tracks and resumes the log without creating HTML. Only an explicit owner request invokes `presentation-show-worklog` to create or refresh a page; subsequent checkpoints do not refresh it. The requested page uses four question sections, a view for each topic only when its evidence earns one, and a full account, through `presentation-html`.
 
-## Shared references
+## Shared references and vendored guides
 
-Four presentation references belong only to base. Six references remain here and have frozen v1 copies: diagram-rendering-and-fallbacks, humanizer, owner-decision-brief, design-documents, canonical-implementation-plan and phase-return-tokens. Editing a base original does not synchronize the archive.
+Four presentation references belong only to base. Five references remain here and have frozen v1 copies: diagram-rendering-and-fallbacks, humanizer, design-documents, canonical-implementation-plan and phase-return-tokens (`owner-decision-brief` retired into `practices-decisions`; frozen v1 retains its local copy). Editing a base original does not synchronize the archive.
+
+The verbatim `@sunstack/demistify` `1.41.4` authoring guide lives outside `skills/` at `vendor/demistify/` (pinned by `vendor/demistify/VERSION` and synchronized with `skills/presentation-html/scripts/sync-demistify-guide.ts`). Frozen `sunstack-workflow-v1/shared-references/diagram-rendering-and-fallbacks.md:27` still cites `presentation-html` step 4 (now step 3); v1 stays untouched until removal in the follow-up PR.
 
 The [combined phase composition map](docs/phase-composition.md) is a maintained source view of both packages, not a runtime instruction.

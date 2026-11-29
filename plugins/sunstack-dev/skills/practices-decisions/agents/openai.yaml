@@ -1,0 +1,4 @@
+interface:
+  display_name: "Practices: Decisions"
+  short_description: "Frame owner decisions, sort doors, and arrange decision pages"
+  default_prompt: "Use practices-decisions to check authority and door class, frame one decision brief with a drawn current model and tradeoffs, or arrange and settle decisions on a page."

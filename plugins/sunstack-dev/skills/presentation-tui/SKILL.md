@@ -22,7 +22,7 @@ If the response is short, or the user asked for a normal markdown document or an
 9. Keep rows readable; wrap prose instead of shrinking or cramming.
 10. Keep sections visually distinct, but do not nest frames deeply.
 11. Verify the rendered shape before sending: alignment, overflow, row rhythm, right edges.
-12. IF the response asks the owner to choose between options, MUST load `../principle-name-the-tradeoffs/SKILL.md` and return each option (doing nothing among them, when it is credible) with its concrete gain, its cost and who pays it; the assumption that would flip the choice and its cheapest check; one recommended, with the signal that would reopen it; and whether the choice is a one-way door the owner decides or a reversible call you make and record.
+12. IF the response asks the owner to choose between options, MUST load `../practices-decisions/SKILL.md` and return the authority and door classification, and either the recorded two-way decision or the seven-part decision brief with the current model drawn before options and the recommendation with its falsifier and revisit signal.
 
 ## Shape picker
 

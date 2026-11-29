@@ -1,5 +1,6 @@
 # Changelog
 
+- [2026-11-29 Add practices-decisions, vendor Demistify 1.41.4, and slim presentation-html](2026-11-29-practices-decisions-and-slim-presentation-html.md)
 - [2026-11-28 Add Gemini Neon and Hydrogen to workflow-v2 model catalog](2026-11-28-manage-agents-neon-hydrogen-catalog.md)
 - [2026-11-28 Tighten workflow-v2 design, planning, and role skills from audit](2026-11-28-v2-workflow-skills-audit-fixes.md)
 - [2026-11-28 Split role-checker into role-verifier and role-reviewer](2026-11-28-split-role-checker.md)
