@@ -285,6 +285,45 @@ test("a Markdown heading inside an island between the section heading and the ch
   expect(outcomes.get("island-heading")).toBe("uncertain");
 });
 
+test("M001 finding points to practices-decisions, and typed ex-section-item choices emit uncertain (exit 5)", () => {
+  // Arrange: one standalone choice without a picture (finding) and one typed ex-section-item choice (uncertain).
+  const standaloneSections = [
+    decisionSection("bare-choice", "Pick a retry policy", "<p>No picture precedes this choice.</p>"),
+  ];
+
+  const typedDecisionsSections = [
+    '<ex-section id="open" title="For you to decide" holds="needs-owner"></ex-section>',
+    '<ex-section-item record="D5">',
+    "  <ex-choice>",
+    "    <template data-record-body><p>Shared explanation.</p></template>",
+    '    <ex-option data-option="a"><template slot="summary">Option A.</template></ex-option>',
+    '    <ex-option data-option="b"><template slot="summary">Option B.</template></ex-option>',
+    "  </ex-choice>",
+    "</ex-section-item>",
+  ];
+
+  // Act
+  const standalone = lintGeneratedPage(standaloneSections);
+  const typed = lintGeneratedPage(typedDecisionsSections);
+
+  // Assert: standalone finding references practices-decisions (not retired owner-decision-brief/options-and-decisions).
+  expect(standalone.output.status, standalone.output.stderr).toBe(0);
+  const m001Findings = standalone.report.findings.filter(
+    (finding) => finding.rule === "owner-decision.picture-before-control",
+  );
+  expect(m001Findings).toHaveLength(1);
+  expect(m001Findings[0]?.message).toContain("practices-decisions/SKILL.md");
+  expect(m001Findings[0]?.message).toContain("practices-decisions/references/html-decisions.md");
+  expect(m001Findings[0]?.message).not.toContain("owner-decision-brief.md");
+  expect(m001Findings[0]?.message).not.toContain("options-and-decisions.md");
+
+  // Assert: typed decisions page without a direct sibling h1..h6 emits uncertain (exit 5).
+  expect(typed.output.status, typed.output.stderr).toBe(5);
+  const typedResults = typed.report.results.filter((result) => result.marker === "M001");
+  expect(typedResults).toHaveLength(1);
+  expect(typedResults[0]?.outcome).toBe("uncertain");
+});
+
 const observationSchema = z.object({
   corpus_revision: z.literal(frozenRevision),
   cases: z.array(
@@ -369,8 +408,8 @@ test.skipIf(externalInputs.corpus === undefined && externalInputs.observations =
       expect(finding.message).toContain("Worth checking");
       expect(finding.message).toContain("may not need a picture");
       expect(finding.message).toContain("another heading");
-      expect(finding.message).toContain("owner-decision-brief.md");
-      expect(finding.message).toContain("options-and-decisions.md");
+      expect(finding.message).toContain("practices-decisions/SKILL.md");
+      expect(finding.message).toContain("practices-decisions/references/html-decisions.md");
     }
   },
 );

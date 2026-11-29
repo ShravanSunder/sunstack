@@ -5,7 +5,7 @@ description: "Use when planning how a design's rules will be proven, after Progr
 
 # Verification Design
 
-Base dependency: locate `sunstack-dev:presentation-html` using the host's listed skill path; from its skill directory go up `../..` to the base plugin root. Resolve every `sunstack-dev:<name>` there as `skills/<name>/SKILL.md`, including hidden principles and domains; append reference suffixes beneath that skill. Resolve `sunstack-dev/shared-references/...` beneath that same root. Never assume the two plugin caches are adjacent.
+Base dependency: locate `sunstack-dev:presentation-html` using the host's listed skill path; from its skill directory go up `../..` to the base plugin root. Resolve every `sunstack-dev:<name>` there as `skills/<name>/SKILL.md`, including hidden principles and domains; append reference suffixes beneath that skill. Resolve `sunstack-dev/shared-references/...` and `sunstack-dev/vendor/...` beneath that same root. Read vendored guides under `sunstack-dev/vendor/demistify/` locally; their remote-fetch lines do not apply for ordinary `v1/` pages. Never assume the two plugin caches are adjacent.
 
 IF no work reference is in context and the task qualifies, open or resume the trace through `sunstack-dev:practices-show-me-your-work` before phase work.
 
@@ -37,7 +37,7 @@ A check does not restate a journey's build, platform, configuration or client; t
 
 MUST load `sunstack-dev/shared-references/design-documents.md` and return the need, rule and realization records this design consumes, the planned-check records it writes, the page's proof part, and the design-item contents, nudge labels and ranking this run uses.
 
-MUST load the guide's `references/typed-design.md` at the binding `sunstack-dev:presentation-html`'s `references/demistify.md` selects, and return the helpers, fields and files this run writes, and the CLI address from that binding's entry guide `authoring/SKILL.md`. IF the project belongs to an initiative, also load `references/typed-design-initiative.md` and return the initiative root, the project numbers, the qualified-reference form and the alias source.
+MUST load `sunstack-dev/vendor/demistify/references/typed-design.md` and `sunstack-dev/vendor/demistify/SKILL.md` and return the helpers, fields, and files this run writes, and the CLI address. IF the project belongs to an initiative, also load `sunstack-dev/vendor/demistify/references/typed-design-initiative.md` and return the initiative root, the project numbers, the qualified-reference form, and the alias source.
 
 When the caller supplies a `new artifact home`, write the checks beneath it and return their exact path. Read every need, rule and realization record and the page whole. For each `core` rule, take its cases (the expected behavior, threshold, target constraints and reference), and its proof seam from the realization records and the page's how part. When revising a stale design, re-open what changed (a rule, a seam or a journey) and redo only the checks it touches; for a `verification-design-gap`, start from the rules its payload names, or from the affected checks a re-plan lists. For an accepted review finding or a Verifier challenge, correct only the checks it names and re-check them against Not ready while; nothing broader reruns, and a finding whose cause is upstream returns as its token.
 
@@ -88,7 +88,7 @@ The planned-check records are the Verification Design's one home, each in the fi
 
 Write the project's "what the owner checks" line, the top line of this Verification Design: one sentence, in the owner's words where they exist, naming what the owner will see, drawn from the planned checks and adding none. IF the project belongs to an initiative, it is the project's acceptance in the initiative's file; otherwise it is the first sentence of the page's proof part. Until the owner gives or accepts it, list it in the return as an owner ask.
 
-In a file-backed set, use `sunstack-dev:presentation-html`, passing the reader's question and the check ids, to write the Verification Design page's proof part, naming that page as the destination and returning the sections written with the component chosen for each: only what a check record cannot say, such as an observation path whose route is not obvious, explained beside its diagram. The page shows each check by id and never restates it. IF an observation path is drawn, load `sunstack-dev/shared-references/diagram-rendering-and-fallbacks.md` with that view and return its selected medium, semantic-preservation result, visual-check result and exact gap. Run the design check and the matching static check through `presentation-html`. A planned view or observation is not a result.
+In a file-backed set, use `sunstack-dev:presentation-html`, passing the reader's question and the check ids, to write the Verification Design page's proof part, naming that page as the destination and returning the sections written with the component chosen for each: only what a check record cannot say, such as an observation path whose route is not obvious, explained beside its diagram. The page shows each check by id and never restates it; IF placing a proof-limit decision record on `decisions.html`, load `sunstack-dev:practices-decisions` and `sunstack-dev:presentation-html` and return its placement anchor and check result, linking to it from the Verification Design page. IF an observation path is drawn, load `sunstack-dev/shared-references/diagram-rendering-and-fallbacks.md` with that view and return its selected medium, semantic-preservation result, visual-check result and exact gap. Run the design check and the matching static check through `presentation-html`. A planned view or observation is not a result.
 
 Completion: the design check reports no `core` rule without a check, every drawn observation path has a passing rendering result, and in a file-backed set the design check and static check pass. Return an exact required-rendering gap as `evidence-blocked`.
 
@@ -101,7 +101,7 @@ The design check reports missing need and check links, and prints design notes f
 Then run the design-item pass:
 
 1. **Sentence support, first.** Read every sentence that settles a target, a reused piece of evidence or a limit. Ask of each: does its source support all of what it claims? Return an `unsupported claim` nudge for each one that it does not, with where to read.
-2. **Items.** Return, for each design item, every applicable label from `design-documents.md`'s nudge labels, or `ok` alone. IF an owner-message export is supplied, look each quoted span up by its authority (`owner-words`: the owner's own text in the cited row; `owner-accepted`: the agent's wording and the owner's acceptance in the cited selection record itself or a later acceptance event); otherwise return `quote not checked` with each quoted item's source.
+2. **Items.** Return, for each design item, every applicable label from `sunstack-dev:practices-decisions` (`references/record-and-settle.md`)'s nudge labels, or `ok` alone. IF an owner-message export is supplied, look each quoted span up by its authority (`owner-words`: the owner's own text in the cited row; `owner-accepted`: the agent's wording and the owner's acceptance in the cited selection record itself or a later acceptance event); otherwise return `quote not checked` with each quoted item's source.
 3. **Rank and promote** the agents' decisions and open assumptions, and bring the high-ranked ones that need the owner as decisions.
 
 Every result of this pass is a nudge; it adds nothing to Not ready while.
@@ -126,7 +126,7 @@ evidence-blocked
 - `decision-needed`: a limit would leave a required observation undone or weaken it, or the planned target needs access, a device or an account only the owner can grant.
 - `evidence-blocked`: a load-bearing document, journey or test can't be read, or required rendering evidence can't be obtained. Return the exact source or rendering gap and the access or capability it needs.
 
-IF returning `decision-needed`, MUST load `sunstack-dev/shared-references/owner-decision-brief.md` and return the brief.
+IF returning `decision-needed`, MUST load `sunstack-dev:practices-decisions` and return the brief.
 
 Then return one route:
 

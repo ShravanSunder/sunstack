@@ -1,10 +1,10 @@
 # Overview pages: the initiative home, a project overview and a decisions page
 
-This reference owns the page contract for three page kinds: a typed initiative's home, a typed project's overview, and a decisions page (the initiative's, or a standalone project's). It says which regions each page holds, in which order, what each shows and where its content is generated from. It defines no element or attribute. The guide at step 3's binding owns those, so each region here is named by its role, such as "the generated milestone view" or "the details card a node opens".
+This reference owns the page contract for three page kinds: a typed initiative's home, a typed project's overview, and a decisions page (the initiative's, or a standalone project's). It says which regions each page holds, in which order, what each shows and where its content is generated from. It defines no element or attribute. The vendored Demistify guide at step 2's binding owns those, so each region here is named by its role, such as "the generated milestone view" or "the details card a node opens".
 
 Expected inputs: the page kind; the design's records and the files the typed check generates; when revising, the existing page and what the request asks to change.
 
-Return at step 1: the page kind, then each region in order with its content, its authoritative input (the records it shows) and its expected generated projection (the file or view the typed check generates for it), with a projection that doesn't exist yet recorded as pending, with its evidence; each carried region with its reason; and, on an initiative surface (the home, a member project's overview, the initiative's decisions page), the Map's source or its pending projection. Return at step 3, through the guide loads below: for each composed or revised region, whether its projection and its component are both available, and the component, or the gap the fallback rule gives; and, on an initiative surface, the Map's source or its gap.
+Return at step 1: the page kind, then each region in order with its content, its authoritative input (the records it shows) and its expected generated projection (the file or view the typed check generates for it), with a projection that doesn't exist yet recorded as pending, with its evidence; each carried region with its reason; and, on an initiative surface (the home, a member project's overview, the initiative's decisions page), the Map's source or its pending projection. Return at step 2, through the guide loads below: for each composed or revised region, whether its projection and its component are both available, and the component, or the gap the fallback rule gives; and, on an initiative surface, the Map's source or its gap.
 
 Complete when every region of the page kind is listed in order with its input and expected projection, or its carried reason; each composed or revised region has its component or a named gap; on an initiative surface, the Map has its source or its gap; and no region you composed or revised holds a fact about where the work stands that you wrote.
 
@@ -49,7 +49,7 @@ On the initiative's pictures, a milestone or project node carries its title on o
 
 When the initiative declares no milestones where `design-documents.md` says they live, leave out the Milestones region and the milestone grouping in project cards. That is a deliberate omission, not a gap. When milestones are declared but the binding cannot show them, leave the region out and return the gap.
 
-IF the page is an initiative home or the initiative's decisions page, load the guide's `references/typed-design-initiative.md` at step 3's binding and return the released component for each composed or revised region, or its gap. A standalone decisions page uses the `typed-design.md` read `demistify.md` already makes.
+IF the page is an initiative home or the initiative's decisions page, load `../../../vendor/demistify/references/typed-design-initiative.md` at step 2's binding and return the released component for each composed or revised region, or its gap. A standalone decisions page uses `../../../vendor/demistify/references/typed-design.md`.
 
 ## The sidebar cards
 
@@ -57,7 +57,7 @@ Clicking a milestone opens its card in the sidebar, with its deliverables groupe
 
 A card holds, in order: the title with its status tag, a one-line summary, the ring, the deliverables under each group with their status chips, then the link. The title appears once, and the card adds no frame of its own inside the panel. The library owns the panel's look: its width, its header and its greys.
 
-IF the page has sidebar details cards, load the guide's `references/inspection.md` at step 3's binding and return the details-card component and what its content takes.
+IF the page has sidebar details cards, load `../../../vendor/demistify/references/inspection.md` at step 2's binding and return the details-card component and what its content takes.
 
 ## The project overview
 
@@ -74,13 +74,13 @@ A standalone project has no home and no milestone layer. Its overview links its 
 
 The decisions page is the one placement for every decision in its scope, settled ones included, in the guide's decision components, each in the section item its state implies. Its open choices and the agent decisions the owner has not reviewed are its prominent views. Each decision keeps its existing record ID, and nothing is renumbered to move it. On an initiative's decisions page that is its project- or initiative-qualified ID as it is (`billing/D7`, `initiative/D3`); on a standalone decisions page, its unchanged local ID (`D2`). In an initiative, the page filters by project and by milestone, and hides archived and superseded items from open choices by default. Every other page that relies on a decision links to its placement here. An overview shows only pending decisions (open owner choices, and agent decisions the owner has not reviewed) as links.
 
-IF the page is a decisions page, load `../../../shared-references/design-documents.md` and return each decision's placement in its section item under its existing record ID (on an initiative's decisions page, the project- or initiative-qualified ID as it is; on a standalone decisions page, the unchanged local ID such as `D2`), and the sections the page declares.
+IF the page is a decisions page, load `../../practices-decisions/references/html-decisions.md` (unless already supplied by `practices-decisions`) and return each decision's placement in its section item under its existing record ID (on an initiative's decisions page, the project- or initiative-qualified ID as it is; on a standalone decisions page, the unchanged local ID such as `D2`), its `<template data-record-body>` contents, and the sections the page declares.
 
 ## When a projection or a component is missing
 
 Never write a status, count, ring, membership, dependency or list by hand in a region you compose or revise. The excuse to catch: "the component isn't released yet, so I'll build this region by hand for now." A hand-built region is a second copy of the records. It is stale at the next record change, and nobody regenerates it.
 
-At step 3, a region's generated projection may not exist yet, or the binding may have no component for it. Never write or edit the projection file by hand. Either way, reuse a released generated view only for the obligation it actually preserves, and place a whole-page generated view at most once. When no compatible view exists, leave the region out and return its gap, for example "this binding has no generated milestone chain; the region is left out". Never fill the region with a screenshot or an export of another page's picture.
+At step 2, a region's generated projection may not exist yet, or the binding may have no component for it. Never write or edit the projection file by hand. Either way, reuse a released generated view only for the obligation it actually preserves, and place a whole-page generated view at most once. When no compatible view exists, leave the region out and return its gap, for example "this binding has no generated milestone chain; the region is left out". Never fill the region with a screenshot or an export of another page's picture.
 
 These checks (generated source, the four status words, component or gap) apply to the regions the request asks you to compose or change. A region the page already carries and the request leaves untouched is carried: name it with its reason, and none of those checks applies to it. The binding's ordinary page checks still run on the whole page. Migrate a carried region only when its generated view ships and a request asks for it.
 
@@ -107,4 +107,4 @@ Asked only to add the work-logs link to the bad page, the author adds the link, 
 
 ## Stop
 
-Complete when every region of the page kind is listed in order with its input and expected projection, or its carried reason. After step 3, each composed or revised region has its component or its named gap and uses the four words, and on an initiative surface the Map has its source or its gap; a standalone page has no Map obligation. No region you composed or revised holds a fact about where the work stands that you wrote.
+Complete when every region of the page kind is listed in order with its input and expected projection, or its carried reason. After step 2, each composed or revised region has its component or its named gap and uses the four words, and on an initiative surface the Map has its source or its gap; a standalone page has no Map obligation. No region you composed or revised holds a fact about where the work stands that you wrote.

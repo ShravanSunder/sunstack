@@ -53,7 +53,7 @@ Some kinds add `core`, `door:two-way`, `state:` or `next:`, as the table says.
 | Kind tag | Logs | Its fixed parts, after the first line |
 | --- | --- | --- |
 | `action` | what happened | none; say what was done and where: the commit, path or command |
-| `decision` | a choice made | `Choice:`, `Authority:` (the owner's words quoted with where they were said, the contract or design it rests on with its path, or `own call`). Add `core` when it changes or fills in the design or plan; add `door:two-way` for a reversible choice inside existing authority, made without asking |
+| `decision` | a choice made | `Choice:`, `Authority:` (the owner's words quoted with where they were said, the contract or design it rests on with its path, or `own call`; `../../practices-decisions/SKILL.md` owns authority and door classification). Add `core` when it changes or fills in the design or plan; add `door:two-way` for a reversible choice inside existing authority, made without asking |
 | `assumption` | something taken as true and not yet settled | `Assumed:`, `What depends on it:`; tags `state:open` and `next:<role>` for who acts next (`next:owner`, `next:lead`, `next:advisor`, or the role of the agent checking it), set by its stop treatment |
 | `shortcut` | a departure from the plan, the design or a required step | `Planned:` (what the plan, design or rule said), `Did instead:`, `Why:`, `Authority:` (`none` when nothing covered it). Older rows tagged `design-change` read as shortcuts |
 | `proof` | a material verification result supporting one claim; related checks may share it | `Claim:`, `Check:` (what ran, on which commit or revision), `Result:` (exit code or counts), `Not covered:`. Add `Ran by:` when you didn't run it yourself |

@@ -75,4 +75,4 @@ Done when the entry names one treatment and the action it causes now: what stops
 
 ## Bring an owner choice
 
-IF treatment 1 or 2 needs an owner choice, load `../../../shared-references/owner-decision-brief.md` and deliver the full brief to the recipient it names. Render HTML only on an explicit owner request for a page.
+IF treatment 1 or 2 needs an owner choice, load `../../practices-decisions/SKILL.md` and deliver the full brief to the recipient it names, returning the brief's recipient and delivery state. Render HTML only on an explicit owner request for a page.
