@@ -63,13 +63,23 @@ Workhorse means prescribed or bounded execution; Daily driver means execution re
 
 Resolve the exact id with the exact-id rule in `sunstack-dev:practices-delegation`.
 
-### 🔧 Operator
+### 🦁 Lead
 
-Always **Exact Steps**. No span selector.
+Owner-chosen defaults for Milestones and Projects; also governs Initiative Lead commissioning a Milestone Lead (`role: lead`). The owner may also pick OpenAI Sol.
 
 | Model       | Thinking effort |
 | ----------- | --------------- |
-| OpenAI Luna | high            |
+| Claude Opus | high            |
+| Gemini Neon | high            |
+
+### 🔧 Operator
+
+Always **Exact Steps** (prescribed work or quick bounded tasks). No span selector.
+
+| Model           | Thinking effort |
+| --------------- | --------------- |
+| OpenAI Luna     | high            |
+| Gemini Hydrogen | high            |
 
 ### 🐒 Implementation
 
@@ -78,20 +88,22 @@ Every row takes a **Designed Outcome**. A child uses its own task's span, not th
 | Model        | Thinking effort | Span                       |
 | ------------ | --------------- | -------------------------- |
 | OpenAI Terra | high            | Local                      |
-| OpenAI Sol   | medium          | Cross-domain               |
-| OpenAI Sol   | high            | Cross-domain, Cross-system |
+| OpenAI Sol   | high            | Cross-domain               |
 | Claude Opus  | medium          | Cross-domain               |
 | Claude Opus  | high            | Cross-domain, Cross-system |
+| Gemini Neon  | medium          | Cross-domain               |
+| Gemini Neon  | high            | Cross-domain, Cross-system |
 
 ### 🔬 Verification
 
 Route by system span, without task-guidance classification.
 
-| Model        | Thinking effort | System span         |
-| ------------ | --------------- | ------------------- |
-| OpenAI Terra | high            | Local, Cross-domain |
-| OpenAI Sol   | medium          | Cross-domain        |
-| OpenAI Sol   | high            | Cross-system        |
+| Model        | Thinking effort | System span                |
+| ------------ | --------------- | -------------------------- |
+| OpenAI Terra | high            | Local, Cross-domain        |
+| OpenAI Sol   | high            | Cross-domain, Cross-system |
+| Gemini Neon  | medium          | Local, Cross-domain        |
+| Gemini Neon  | high            | Cross-system               |
 
 Prefer a different lineage from Implementer when an eligible route is available; name its absence without dropping verification. The owner currently selects no Opus verification row.
 
@@ -99,12 +111,13 @@ Prefer a different lineage from Implementer when an eligible route is available;
 
 ### 🔎 Independent review
 
-Review standalone project deliveries, vertical Milestone deliveries, Initiative Lead map/milestone batches, and affected corrections, not every private implementation task. Design/proposal review follows its owning procedure. Every review needs at least one different-lineage reviewer from Lead/author; report unavailable coverage instead of claiming it.
+Review standalone project deliveries, vertical Milestone deliveries, Initiative Lead map/milestone batches, and affected corrections, not every private implementation task. Design/proposal review follows its owning procedure. Every delivery review needs a reviewer from a family other than the Implementer's lineage, and every review (including design, proposal, and map-batch reviews) needs at least one different-lineage reviewer from Lead/author; report unavailable coverage instead of claiming it.
 
 | Model       | Thinking effort |
 | ----------- | --------------- |
 | OpenAI Sol  | high            |
 | Claude Opus | high            |
+| Gemini Neon | high            |
 
 ## Launch and hand off
 
@@ -134,7 +147,7 @@ Implementer and Verifier may decompose independent work without per-child Lead a
 
 If a parent-owned native task cannot run with the selected model or access, return the capability gap to the parent.
 
-The parent's grant bounds every child. Implementer owns product changes/tests and combined integration proof; Verifier owns permitted observations/apparatus, never product repairs, an altered oracle or independent proof of its own implementation. Keep held-out cases from implementation authors. Parallel checks need isolated fixtures/evidence when they mutate the same state. Host limits still apply; Luna remains Operator-only.
+The parent's grant bounds every child. Implementer owns product changes/tests and combined integration proof; Verifier owns permitted observations/apparatus, never product repairs, an altered oracle or independent proof of its own implementation. Keep held-out cases from implementation authors. Parallel checks need isolated fixtures/evidence when they mutate the same state. Host limits still apply; Luna and Hydrogen remain Operator-only.
 
 Native tasks require no standalone role packet, trace or pair; the workstream Verifier still reports on the integrated target. Only the Operator runs as a formal role in native form. Its native message carries only the serialized role/files object, and an Operator running prescribed review proof starts with no parent history, so the reviewer's history stays out.
 
