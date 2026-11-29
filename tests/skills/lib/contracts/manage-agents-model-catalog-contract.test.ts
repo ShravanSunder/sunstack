@@ -64,11 +64,11 @@ describe("practices-manage-agents Neon and Hydrogen model catalog contract", () 
     expect(operatorSkill).toContain("Run Exact Steps:");
     expect(operatorSkill).not.toMatch(/\b(?:Luna|Hydrogen|Terra|Sol|Opus|Neon)\b/);
 
-    // Implementation: exact section-scoped rows (Terra Local, Sol high, Opus and Neon medium/high with matching spans)
+    // Implementation: exact section-scoped rows (Terra Local, Sol high Cross-domain, Opus and Neon medium/high with matching spans)
     const implSection = sliceSection(manage, "### 🐒 Implementation");
     expect(parseTableRows(implSection)).toEqual([
       ["OpenAI Terra", "high", "Local"],
-      ["OpenAI Sol", "high", "Cross-domain, Cross-system"],
+      ["OpenAI Sol", "high", "Cross-domain"],
       ["Claude Opus", "medium", "Cross-domain"],
       ["Claude Opus", "high", "Cross-domain, Cross-system"],
       ["Gemini Neon", "medium", "Cross-domain"],

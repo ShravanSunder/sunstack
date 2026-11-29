@@ -88,7 +88,7 @@ Every row takes a **Designed Outcome**. A child uses its own task's span, not th
 | Model        | Thinking effort | Span                       |
 | ------------ | --------------- | -------------------------- |
 | OpenAI Terra | high            | Local                      |
-| OpenAI Sol   | high            | Cross-domain, Cross-system |
+| OpenAI Sol   | high            | Cross-domain               |
 | Claude Opus  | medium          | Cross-domain               |
 | Claude Opus  | high            | Cross-domain, Cross-system |
 | Gemini Neon  | medium          | Cross-domain               |
