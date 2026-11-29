@@ -1,0 +1,10 @@
+# 2026-11-28 Add Gemini Neon and Hydrogen to workflow-v2 model catalog
+
+- **Plugin:** `sunstack-workflow-v2` bumped `0.12.0` → `0.13.0` across Claude, Codex, and Cursor plugin/marketplace manifests, `plugins/README.md`, and `plugins/sunstack-workflow-v2/README.md`.
+- **Affected skills, docs & tests:** `practices-manage-agents` (`SKILL.md`, `references/delegation-examples.md`), `role-operator/SKILL.md`, `role-lead/references/working-with-reviewer.md`, `plugins/sunstack-workflow-v2/AGENTS.md`, `plugins/sunstack-workflow-v2/README.md`, and new contract test `tests/skills/lib/contracts/manage-agents-model-catalog-contract.test.ts`.
+- **User-visible changes:**
+  - Added Lead defaults (`Claude Opus high`, `Gemini Neon high`, with owner-chosen `OpenAI Sol` also permitted) and added `Gemini Hydrogen high` to Operator alongside `OpenAI Luna high` (`Luna and Hydrogen remain Operator-only`).
+  - Updated Implementation to `OpenAI Terra high` (Local), `Claude Opus medium` (Cross-domain/Cross-system), `OpenAI Sol high` (Cross-domain/Cross-system), and `Gemini Neon medium` / `high`; updated Verification to `OpenAI Terra high` (Local/Cross-domain, UI/browser & computer control), `OpenAI Sol high` (Cross-domain/Cross-system), and `Gemini Neon medium` (Local/Cross-domain); added `Gemini Neon high` as a third Review lineage alongside `OpenAI Sol high` and `Claude Opus high`, requiring a non-Implementer family on delivery reviews and at least one different-lineage reviewer from Lead/author on all reviews (dropping the stale partial paraphrase in `role-lead/references/working-with-reviewer.md`).
+  - Kept exact per-host model IDs and work-only overlays out of public skills (owned by the host's model map per `sunstack-dev:practices-delegation`).
+- **Validation:** `pnpm --dir tests/skills typecheck` (exit 0); `pnpm --dir tests/skills test` (38/38 files, 365 passed, 2 skipped); `claude plugin validate .` (passed); `sunstack lint` on all 4 edited skill markdown files (`14` pass, `1` pre-existing uncertain at `working-with-reviewer.md:9`, 0 warnings, 0 errors, 0 cuts).
+- **Caches:** Not refreshed yet (pending PR merge).

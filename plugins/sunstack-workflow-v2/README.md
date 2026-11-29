@@ -1,6 +1,6 @@
 # Sunstack Workflow v2
 
-Install from the Sunstack marketplace: `/plugin install sunstack-workflow-v2@sunstack` or `codex plugin add sunstack-workflow-v2@sunstack`. Version **0.12.0**. Requires `sunstack-dev` 3.11.1 or later; agent management uses its `practices-delegation`.
+Install from the Sunstack marketplace: `/plugin install sunstack-workflow-v2@sunstack` or `codex plugin add sunstack-workflow-v2@sunstack`. Version **0.13.0**. Requires `sunstack-dev` 3.11.1 or later; agent management uses its `practices-delegation`.
 
 This source contains the v2 design skills and separately maintained management and role charters. The design skills preserve the original engineering guidance while teaching useful HTML composition.
 
@@ -32,7 +32,7 @@ Skill-specific references stay under their owning v2 skill. The review-only proo
 - [role-reviewer](skills/role-reviewer/SKILL.md): independent review of code, diffs, designs, specs, skills, map batches and their corrections.
 - [role-operator](skills/role-operator/SKILL.md): prescribed work and guided collection.
 
-The packet union accepts lead (`role-initiative-lead` or `role-lead` via discriminated `LeadPacket`), implementer, verifier, reviewer and operator. Verifier preserves four work modes and paired proof; Reviewer requires no author history and scope-fitting access: source-only inspection, explicitly listed checks, or independent investigation in isolated scratch. Operator alone has a helper handback; other roles return their owned result. Management owns the selected model map: Terra high restores Local implementation; verification uses Terra/Sol, review uses Sol/Opus high, and Operator is always Luna high.
+The packet union accepts lead (`role-initiative-lead` or `role-lead` via discriminated `LeadPacket`), implementer, verifier, reviewer and operator. Verifier preserves four work modes and paired proof; Reviewer requires no author history and scope-fitting access: source-only inspection, explicitly listed checks, or independent investigation in isolated scratch. Operator alone has a helper handback; other roles return their owned result. Management owns the selected model map: Lead defaults are Opus/Neon high (or owner-chosen Sol); Implementation uses Terra high (Local), Opus medium, Sol high, and Neon medium/high; Verification uses Terra high (UI/browser & computer control), Sol high, and Neon medium; Review uses Sol/Opus/Neon high under the catalog's lineage rules (non-Implementer family on delivery reviews, different lineage from Lead/author on all reviews); Operator uses Luna high or Hydrogen high.
 
 ## Scope
 
@@ -46,7 +46,7 @@ The strict call schema checks source-level content shape; it does not intercept 
 
 ## Responsibility and completion
 
-Lead supplies design docs and a workstream plan: contracts, dependencies, sequencing and completion conditions. Implementer receives a **Designed Outcome**, choosing the detailed changes, tests and helper decomposition inside each step the plan names, integrating proof and working directly with its 🔬 Verifier. **Exact Steps** follows a supplied procedure; Operator always uses that route on Luna high.
+Lead supplies design docs and a workstream plan: contracts, dependencies, sequencing and completion conditions. Implementer receives a **Designed Outcome**, choosing the detailed changes, tests and helper decomposition inside each step the plan names, integrating proof and working directly with its 🔬 Verifier. **Exact Steps** follows a supplied procedure; Operator always uses that route on Luna high or Hydrogen high.
 
 Implementer and Verifier may use native subagents for separable tasks within their actual grants, choosing models from the shared catalog by each task's own span. Parent inspects changes/evidence and owns the combined result. Terra and Sol are preferred for fitting browser/computer-control work, particularly Terra high for UI/browser verification, without implying tool access. Formal Implementer, Verifier and Reviewer remain Sidekicks; native tasks add no role packet, trace or Verifier pair. Worker is only a search/provider synonym.
 

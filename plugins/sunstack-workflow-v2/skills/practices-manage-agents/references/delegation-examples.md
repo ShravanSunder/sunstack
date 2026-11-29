@@ -6,7 +6,7 @@ Inputs: the task, governing design/proof sources, actual grant and supported hos
 
 Lead needs owner decisions about review rounds from old session notes. “Tell me what the owner decided” requires interpreting authorship and adoption: pasted agent proposals are not owner decisions.
 
-Give a Luna high Operator Exact Steps: run the named extraction procedure, return matching excerpts with file/line/context and candidate labels under supplied criteria, and mark ambiguous material. Lead opens decisive originals and determines adoption. A zero-exit scraper returning a login page reports missing content, not successful extraction. On a host without native Luna, use the supported Operator Sidekick route; do not substitute a coding model for the procedure or invent a continuing-research role.
+Give an Operator (Luna high or Hydrogen high) Exact Steps: run the named extraction procedure, return matching excerpts with file/line/context and candidate labels under supplied criteria, and mark ambiguous material. Lead opens decisive originals and determines adoption. A zero-exit scraper returning a login page reports missing content, not successful extraction. On a host without a native Operator model, use the supported Operator Sidekick route; do not substitute a coding model for the procedure or invent a continuing-research role.
 
 For repeated questions about storage ownership, Lead keeps the investigation and design judgment. An Operator can collect prescribed source excerpts; it does not choose a probe or redesign storage.
 
@@ -14,11 +14,11 @@ For repeated questions about storage ownership, Lead keeps the investigation and
 
 The design defines a search API and settings behavior. Lead supplies workstreams, the shared contract, dependencies, sequencing and completion proof. The owning Implementer reads those docs as a Designed Outcome, chooses code/test order, and works directly with its Verifier.
 
-Use the whole assignment's real span to choose the owning Sidekicks. For a Cross-domain workstream, the current catalog allows Sol medium implementation and Sol medium verification; same-lineage verification remains a named coverage limit, never a reason to omit it. Helpers below use their own task's span:
+Use the whole assignment's real span to choose the owning Sidekicks. For a Cross-domain workstream, the current catalog allows Sol high or Opus medium implementation paired with Neon medium verification (different lineage); when only a same-lineage verifier is available, name that coverage limit rather than omitting verification. Helpers below use their own task's span:
 
-- A Local component inside the settled interface can go to Terra high as a Designed Outcome. Give its relevant design section, write paths and ending check; inspect its changes and tests before integration.
+- A Local component inside the settled interface can go to Terra high or Neon medium as a Designed Outcome. Give its relevant design section, write paths and ending check; inspect its changes and tests before integration.
 - A separable Cross-domain change can use its corresponding implementation row. Disjoint writes may run concurrently; coupled interfaces remain with the parent or run in order.
-- Prescribed log extraction or a CI watch can go to a Luna high Operator as Exact Steps. Even as a native Subagent, it uses formal role/files and current recipient startup. Its observations support the parent's proof.
+- Prescribed log extraction or a CI watch can go to a Luna high or Hydrogen high Operator as Exact Steps. Even as a native Subagent, it uses formal role/files and current recipient startup. Its observations support the parent's proof.
 
 The implementation jobs are native tasks, not extra Implementer Sidekicks or role packets. A completed helper does not prove the settings screen uses the real search API; Implementer integrates it and the workstream Verifier observes that interaction.
 
@@ -56,4 +56,4 @@ The same shape carries continuations and corrections (`role: verifier`, `role: r
 
 ## Acceptance before outside review
 
-After required proof, Lead inspects changes and original verification evidence and authors five-condition acceptance before outside review. A prescribed push/watch/publish procedure after clean review may go to a Luna high Operator; readiness judgment stays with Lead and merge authority with the owner.
+After required proof, Lead inspects changes and original verification evidence and authors five-condition acceptance before outside review (choosing a Reviewer from Sol, Opus, or Neon high under the catalog's different-lineage rules from Implementer and Lead/author). A prescribed push/watch/publish procedure after clean review may go to a Luna high or Hydrogen high Operator; readiness judgment stays with Lead and merge authority with the owner.
