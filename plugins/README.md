@@ -20,9 +20,9 @@ AI tools distributed through the local marketplaces in this repository.
 Client install IDs:
 
 ```text
-Codex       scaffold-project@sunstack   dev-workflow-tools@sunstack   sunstack-dev@sunstack   sunstack-workflow-v1@sunstack   sunstack-workflow-v2@sunstack   skill-authoring@sunstack   agent-router@sunstack   agentstudio@sunstack
-Claude Code scaffold-project@sunstack   dev-workflow-tools@sunstack   sunstack-dev@sunstack   sunstack-workflow-v1@sunstack   sunstack-workflow-v2@sunstack   skill-authoring@sunstack   agent-router@sunstack   agentstudio@sunstack
-Cursor      local plugins via `.cursor-plugin/` manifests, including agent-router and agentstudio
+Codex       scaffold-project@sunstack   dev-workflow-tools@sunstack   sunstack-dev@sunstack   sunstack-workflow-v1@sunstack   sunstack-workflow-v2@sunstack   skill-authoring@sunstack   agentstudio@sunstack
+Claude Code scaffold-project@sunstack   dev-workflow-tools@sunstack   sunstack-dev@sunstack   sunstack-workflow-v1@sunstack   sunstack-workflow-v2@sunstack   skill-authoring@sunstack   agentstudio@sunstack
+Cursor      local plugins via `.cursor-plugin/` manifests, including agentstudio
 ```
 
 Cursor can load these plugins from `.cursor-plugin/marketplace.json` plus each
@@ -58,7 +58,7 @@ troubleshooting and headless mode.
 
 ### [sunstack-dev](sunstack-dev/)
 
-The maintained engineering base at 3.12.0: 45 skills for practices (including `practices-decisions`), principles, language standards, research, debugging, verification, discussion, docs, operations and presentation, plus the vendored `@sunstack/demistify` `1.41.4` authoring guide under `vendor/demistify/`.
+The maintained engineering base at 3.12.0: 46 skills for practices (including `practices-decisions`), principles, language standards, research, debugging, verification, discussion, docs, operations, presentation, and bundled `demistify-explainer` (`@sunstack/demistify` `1.41.4`, pinned in `plugin-sources.json`).
 
 ### [sunstack-workflow-v1](sunstack-workflow-v1/)
 
@@ -66,7 +66,7 @@ Frozen legacy workflow, independently versioned at 1.0.0: 23 roles, orchestrator
 
 ### [sunstack-workflow-v2](sunstack-workflow-v2/)
 
-Editable v2 workflow at 0.14.0: four design skills, `plan-implementation`, `practices-manage-agents`, and six role skills (Initiative Lead, Lead, Implementer, Verifier, Reviewer and Operator). Requires `sunstack-dev` 3.12.0 or later. Install as `sunstack-workflow-v2@sunstack`. Frozen v1 remains the archived legacy workflow.
+Editable v2 workflow at 0.14.0: four design skills, `plan-implementation`, `practices-manage-agents`, six role skills (Initiative Lead, Lead, Implementer, Verifier, Reviewer and Operator), and bundled `agent-collaboration` (pinned in `plugin-sources.json`; replaces standalone `agent-router`). Requires `sunstack-dev` 3.12.0 or later. Install as `sunstack-workflow-v2@sunstack`. Frozen v1 remains the archived legacy workflow.
 
 ### [skill-authoring](skill-authoring/)
 
@@ -83,8 +83,6 @@ Skill authoring for any repository, standalone from the workflow plugin. Provide
 - **decision-model-review** skill -- independent review of any decision model
 - **skill-review** skill -- independent review of a skill change's design set or skill files by several reviewer agents
 - **skill-audit** skill -- audits current skills, session evidence, and upstream inspirations; sends each flagged skill to skill-review and uses its verdict and accepted findings in create/update/merge/skip decisions
-
-- [agent-router plugin](agent-router/) — agent collaboration, shared message boards, wake-ups and schedules; canonical skill maintained in codex-router.
 
 ### [agentstudio](agentstudio/)
 

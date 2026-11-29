@@ -2,13 +2,13 @@
 
 Install from the Sunstack marketplace: `/plugin install sunstack-dev@sunstack`.
 
-`sunstack-dev` 3.12.0 contains 45 maintained engineering skills. The 23 legacy roles and workflow phases live in [sunstack-workflow-v1](../sunstack-workflow-v1/README.md), an independently versioned frozen archive.
+`sunstack-dev` 3.12.0 contains 46 maintained engineering skills (including `practices-decisions` and vendored `demistify-explainer`). The 23 legacy roles and workflow phases live in [sunstack-workflow-v1](../sunstack-workflow-v1/README.md), an independently versioned frozen archive.
 
 ## Boundary
 
 The base owns engineering practices, principles, language standards, discussion, presentation, debugging, documentation, audits and operations. It does not own the archived role or phase files. This is a packaging split, not a new topology.
 
-The base names no workflow skill. A base skill that hands work to a design, planning or review step returns a token from `shared-references/phase-return-tokens.md`, and the caller maps it through the host's skill index. A base skill that delegates loads `practices-delegation`, which takes roles and models from the host's agent-management practice when there is one. A workflow plugin may depend on the base; the base never depends on a workflow. The retained design-documents and phase-return-tokens references preserve the owner-approved migration scope. Removing those dependencies is separate future work.
+The base names no workflow skill. A base skill that hands work to a design, planning or review step returns a token from `shared-references/phase-return-tokens.md`, and the caller maps it through the host's skill index. A base skill that delegates loads `practices-delegation`, which takes roles and models from the host's agent-management practice when there is one. A workflow plugin may depend on the base; the base never depends on a workflow, except that collaboration practices (`practices-collaboration`, `practices-delegation`, and `work-trail` helpers) require `sunstack-workflow-v2` (bundled `agent-collaboration`) now that standalone `agent-router` is retired. The retained design-documents and phase-return-tokens references preserve the owner-approved migration scope. Removing those dependencies is separate future work.
 
 ## v1 compatibility anchor
 
@@ -22,6 +22,7 @@ V1 retains authoritative Markdown, including newly authored v1 records and optio
 
 - [`audit-security-review`](skills/audit-security-review/SKILL.md)
 - [`debug-investigation`](skills/debug-investigation/SKILL.md)
+- [`demistify-explainer`](skills/demistify-explainer/SKILL.md)
 - [`discuss-clarify-mental-models`](skills/discuss-clarify-mental-models/SKILL.md)
 - [`discuss-pathfinding`](skills/discuss-pathfinding/SKILL.md)
 - [`docs-maintain`](skills/docs-maintain/SKILL.md)
@@ -70,10 +71,10 @@ V1 retains authoritative Markdown, including newly authored v1 records and optio
 
 `practices-show-me-your-work` tracks and resumes the log without creating HTML. Only an explicit owner request invokes `presentation-show-worklog` to create or refresh a page; subsequent checkpoints do not refresh it. The requested page uses four question sections, a view for each topic only when its evidence earns one, and a full account, through `presentation-html`.
 
-## Shared references and vendored guides
+## Shared references and vendored skills
 
 Four presentation references belong only to base. Five references remain here and have frozen v1 copies: diagram-rendering-and-fallbacks, humanizer, design-documents, canonical-implementation-plan and phase-return-tokens (`owner-decision-brief` retired into `practices-decisions`; frozen v1 retains its local copy). Editing a base original does not synchronize the archive.
 
-The verbatim `@sunstack/demistify` `1.41.4` authoring guide lives outside `skills/` at `vendor/demistify/` (pinned by `vendor/demistify/VERSION` and synchronized with `skills/presentation-html/scripts/sync-demistify-guide.ts`). Frozen `sunstack-workflow-v1/shared-references/diagram-rendering-and-fallbacks.md:27` still cites `presentation-html` step 4 (now step 3); v1 stays untouched until removal in the follow-up PR.
+`demistify-explainer` is vendored byte-for-byte from `sunstack-tools` (`packages/demistify/skill` at `@sunstack/demistify` `1.41.4`), pinned in [`plugin-sources.json`](../../plugin-sources.json) and synced or verified with `node scripts/sync-skills.ts --skill demistify-explainer --source-repo <sunstack-tools-dir> [--check]`. Frozen `sunstack-workflow-v1/shared-references/diagram-rendering-and-fallbacks.md:27` still cites `presentation-html` step 4 (now step 3); v1 stays untouched until removal in the follow-up PR.
 
 The [combined phase composition map](docs/phase-composition.md) is a maintained source view of both packages, not a runtime instruction.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Demistify Explainer"
+  short_description: "Write and check Demistify HTML components and design records"
+  default_prompt: "Use demistify-explainer for Demistify component syntax, attributes, layouts, Markdown/Mermaid islands, and typed design records."

@@ -5,7 +5,7 @@ description: "Use when planning how a design's rules will be proven, after Progr
 
 # Verification Design
 
-Base dependency: locate `sunstack-dev:presentation-html` using the host's listed skill path; from its skill directory go up `../..` to the base plugin root. Resolve every `sunstack-dev:<name>` there as `skills/<name>/SKILL.md`, including hidden principles and domains; append reference suffixes beneath that skill. Resolve `sunstack-dev/shared-references/...` and `sunstack-dev/vendor/...` beneath that same root. Read vendored guides under `sunstack-dev/vendor/demistify/` locally; their remote-fetch lines do not apply for ordinary `v1/` pages. Never assume the two plugin caches are adjacent.
+Base dependency: locate `sunstack-dev:presentation-html` using the host's listed skill path; from its skill directory go up `../..` to the base plugin root. Resolve every `sunstack-dev:<name>` there as `skills/<name>/SKILL.md`, including hidden principles and domains; append reference suffixes beneath that skill. Resolve `sunstack-dev/shared-references/...` beneath that same root. Read `sunstack-dev:demistify-explainer` locally; its remote-fetch lines do not apply for ordinary `v1/` pages. Never assume the two plugin caches are adjacent.
 
 IF no work reference is in context and the task qualifies, open or resume the trace through `sunstack-dev:practices-show-me-your-work` before phase work.
 
@@ -37,7 +37,7 @@ A check does not restate a journey's build, platform, configuration or client; t
 
 MUST load `sunstack-dev/shared-references/design-documents.md` and return the need, rule and realization records this design consumes, the planned-check records it writes, the page's proof part, and the design-item contents, nudge labels and ranking this run uses.
 
-MUST load `sunstack-dev/vendor/demistify/references/typed-design.md` and `sunstack-dev/vendor/demistify/SKILL.md` and return the helpers, fields, and files this run writes, and the CLI address. IF the project belongs to an initiative, also load `sunstack-dev/vendor/demistify/references/typed-design-initiative.md` and return the initiative root, the project numbers, the qualified-reference form, and the alias source.
+MUST load `sunstack-dev:demistify-explainer` (`references/typed-design.md` and `SKILL.md`) and return the helpers, fields, and files this run writes, and the CLI address. IF the project belongs to an initiative, also load `sunstack-dev:demistify-explainer` (`references/typed-design-initiative.md`) and return the initiative root, the project numbers, the qualified-reference form, and the alias source.
 
 When the caller supplies a `new artifact home`, write the checks beneath it and return their exact path. Read every need, rule and realization record and the page whole. For each `core` rule, take its cases (the expected behavior, threshold, target constraints and reference), and its proof seam from the realization records and the page's how part. When revising a stale design, re-open what changed (a rule, a seam or a journey) and redo only the checks it touches; for a `verification-design-gap`, start from the rules its payload names, or from the affected checks a re-plan lists. For an accepted review finding or a Verifier challenge, correct only the checks it names and re-check them against Not ready while; nothing broader reruns, and a finding whose cause is upstream returns as its token.
 

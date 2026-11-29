@@ -5,7 +5,7 @@ description: "Use when authoring or revising Requirements from settled meaning, 
 
 # Spec Design
 
-Base dependency: locate `sunstack-dev:presentation-html` using the host's listed skill path; from its skill directory go up `../..` to the base plugin root. Resolve every `sunstack-dev:<name>` there as `skills/<name>/SKILL.md`, including hidden principles and domains; append reference suffixes beneath that skill. Resolve `sunstack-dev/shared-references/...` and `sunstack-dev/vendor/...` beneath that same root. Read vendored guides under `sunstack-dev/vendor/demistify/` locally; their remote-fetch lines do not apply for ordinary `v1/` pages. Never assume the two plugin caches are adjacent.
+Base dependency: locate `sunstack-dev:presentation-html` using the host's listed skill path; from its skill directory go up `../..` to the base plugin root. Resolve every `sunstack-dev:<name>` there as `skills/<name>/SKILL.md`, including hidden principles and domains; append reference suffixes beneath that skill. Resolve `sunstack-dev/shared-references/...` beneath that same root. Read `sunstack-dev:demistify-explainer` locally; its remote-fetch lines do not apply for ordinary `v1/` pages. Never assume the two plugin caches are adjacent.
 
 IF no work reference is in context and the task qualifies, open or resume the trace through `sunstack-dev:practices-show-me-your-work` before phase work.
 
@@ -117,7 +117,7 @@ Accept an optional call-scoped `new artifact home` policy. When the caller suppl
 
 MUST load `sunstack-dev/shared-references/design-documents.md` and return the need and rule records this run writes, the page sections that explain them, the ids downstream phases consume, and the design-item contents, nudge labels and ranking this run uses.
 
-MUST load `sunstack-dev/vendor/demistify/references/typed-design.md` and `sunstack-dev/vendor/demistify/SKILL.md` and return the helpers, fields, and files this run writes, and the CLI address. IF the project belongs to an initiative, also load `sunstack-dev/vendor/demistify/references/typed-design-initiative.md` and return the initiative root, the project numbers, the qualified-reference form, and the alias source.
+MUST load `sunstack-dev:demistify-explainer` (`references/typed-design.md` and `SKILL.md`) and return the helpers, fields, and files this run writes, and the CLI address. IF the project belongs to an initiative, also load `sunstack-dev:demistify-explainer` (`references/typed-design-initiative.md`) and return the initiative root, the project numbers, the qualified-reference form, and the alias source.
 
 IF the project belongs to an initiative, read the initiative's file and return the project's number, what it achieves, what the owner checks, and the shared decisions and assumptions it relies on. Rely on a shared record by its qualified id and never write a project copy of it.
 

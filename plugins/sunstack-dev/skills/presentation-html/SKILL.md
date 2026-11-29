@@ -5,7 +5,7 @@ description: "Use when creating or revising a standalone HTML file for a technic
 
 # Presentation: HTML
 
-Every view on a page earns its place by answering a reader question or exposing a relationship prose would hide. `practices-*` owns thinking and framing (`practices-decisions`, `practices-how`, `practices-why`, `practices-show-me-your-work`), this skill owns choosing and composing Sunstack views around that meaning, and the vendored Demistify guide (`../../vendor/demistify/`) owns the component API, styling, and interaction.
+Every view on a page earns its place by answering a reader question or exposing a relationship prose would hide. `practices-*` owns thinking and framing (`practices-decisions`, `practices-how`, `practices-why`, `practices-show-me-your-work`), this skill owns choosing and composing Sunstack views around that meaning, and the bundled `demistify-explainer` skill (`../demistify-explainer/`) owns the component API, styling, and interaction.
 
 A skill that names a view (a capability map, a call path, "proven by" lines) owns what that view must show. A page contract (a calling skill's, or step 1's overview convention) decides the forms it names; this skill chooses the remaining forms and composes within the contract. On an engineering design page, typed records hold the text of needs, rules, realizations, planned checks, decisions, and assumptions; the page places each need, rule, realization, and planned check by id, places every project-owned assumption in a section item, links every shared assumption and every decision to its placement, and supplies the explanation and diagrams around them.
 
@@ -48,7 +48,7 @@ Skip Sunstack view and diagram selection only in delivery-only mode; otherwise c
 
 Bind the Demistify guide (all runs, including delivery-only):
 
-- MUST load `../../vendor/demistify/SKILL.md` (the vendored guide pinned at `../../vendor/demistify/VERSION`; override both its step-1 remote-fetch line and its step-4 "published guide" CLI-URL fetch line: read locally from `../../vendor/demistify/references/<topic>.md` and copy the CLI address from vendored step 4 for every ordinary `v1/` page; fetch a remote guide or read a local source preview ONLY when the page targets a different release or local preview) and return the trusted binding, the component references and confirmed constructs for the chosen views, the preparation/delivery route, and the CLI check address.
+- MUST load `../demistify-explainer/SKILL.md` (pinned in `plugin-sources.json`; override both its step-1 remote-fetch line and its step-4 "published guide" CLI-URL fetch line: read locally from `../demistify-explainer/references/<topic>.md` and copy the CLI address from vendored step 4 for every ordinary `v1/` page; fetch a remote guide or read a local source preview ONLY when the page targets a different release or local preview) and return the trusted binding, the component references and confirmed constructs for the chosen views, the preparation/delivery route, and the CLI check address.
 - On an overview page, resolve `references/overview-pages.md`'s guide loads at this binding and return each composed or revised region's released component or named gap.
 - IF writing any element, attribute, tone, or icon, MUST load `../principle-read-ground-truth-first/SKILL.md` before writing and return each construct confirmed in the loaded Demistify reference. Missing API is a named gap, never an invented attribute.
 
@@ -72,7 +72,7 @@ Completion: all requested content appears once, carried content keeps its meanin
 
 ### 4. Check and return
 
-Run the typed design check (`demistify initiative check` or `demistify design check`, read-only then `--write`) or the standalone static check (`demistify check`) using the exact CLI address in `../../vendor/demistify/SKILL.md`.
+Run the typed design check (`demistify initiative check` or `demistify design check`, read-only then `--write`) or the standalone static check (`demistify check`) using the exact CLI address in `../demistify-explainer/SKILL.md`.
 
 MUST load `rules/README.md`, run `rules/presentation-html.config.json` nudges once on the final page, decide each nudge, and return the artifact link, opening method, companion files or network dependencies, check results, and nudge calls. Routine authoring ends with this static check and nudges; open a browser only when explicitly requested, separately required by a calling phase, or diagnosing a concrete rendering defect, and never claim visual or interaction proof from source lint.
 

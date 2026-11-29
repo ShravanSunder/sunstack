@@ -1,6 +1,6 @@
 # Record, rank, and settle design decisions
 
-This reference owns how typed design decisions, rulings, and assumptions are recorded with honest authority, checked for sentence support, ranked for owner attention, and settled or superseded. It is the single authority for decision recording across `design-documents.md` and design phases; `vendor/demistify/references/typed-design.md` and `typed-design-initiative.md` own the TypeScript helper and CLI syntax.
+This reference owns how typed design decisions, rulings, and assumptions are recorded with honest authority, checked for sentence support, ranked for owner attention, and settled or superseded. It is the single authority for decision recording across `design-documents.md` and design phases; `../../demistify-explainer/references/typed-design.md` and `typed-design-initiative.md` own the TypeScript helper and CLI syntax.
 
 Expected inputs: the design records and prose under review or authorship, cited owner messages or contracts (plus any owner-message export), and any owner review handback or supersession request.
 

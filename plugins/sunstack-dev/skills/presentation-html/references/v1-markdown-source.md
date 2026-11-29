@@ -2,7 +2,7 @@
 
 This reference owns the route for a human HTML view over a `sunstack-workflow-v1` Markdown-source design, including a newly authored v1 set. Expected inputs: the v1 set's Markdown files and the views its documents name. Return: the authoritative Markdown identities, the reading view with each named view's form, and the delivery route with its check.
 
-Keep its Markdown files authoritative and use the ordinary external-include delivery branch in `../../../vendor/demistify/SKILL.md` (`references/content.md` and `references/double-click.md`). This includes newly authored v1 sets: skip the engineering-design recipe and the design check for that view. Carry this source mode through later view loads: use their generic forms, while their engineering-page exceptions do not apply. Source mode does not depend on when the documents were written.
+Keep its Markdown files authoritative and use the ordinary external-include delivery branch in `../../demistify-explainer/SKILL.md` (`references/content.md` and `references/double-click.md`). This includes newly authored v1 sets: skip the engineering-design recipe and the design check for that view. Carry this source mode through later view loads: use their generic forms, while their engineering-page exceptions do not apply. Source mode does not depend on when the documents were written.
 
 ## Views a v1 Markdown-source design names
 
