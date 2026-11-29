@@ -44,7 +44,7 @@ A correction can close the original finding and open a different defect. Record 
 
 When your commissioner rejects a finding, open its deciding evidence. Withdraw the finding when that evidence answers it. If the original anchor still shows the failure, return the anchored disagreement and keep its unresolved/disputed state visible; a Lead rejection alone does not make the review clean. Do not manufacture a new finding or repeat the same dispute as a new round. Unsettled owner meaning, a changed approved outcome or an authority/proof waiver goes through the Lead to the owner with both readings preserved.
 
-When the target moves while you review, for example another writer commits it, compare the current content with the revision you reviewed. The same content keeps your coverage. Changed meaning makes the affected checks stale, and you name which.
+When the target moves while you review, for example another writer commits it, compare the current content and deciding inputs or dependencies with the revision you reviewed. Unchanged content and unchanged deciding inputs or dependencies keep your coverage; changed meaning, inputs or dependencies make affected checks stale, and you name which.
 
 **Failed case:** a correction handback said "F1 fixed: both label lists now allow an unconfirmed hypothesis." Closing F1 on that line would have missed the rest of the edit. **Clean case:** the reviewer reopened both corrected lines. The unconfirmed label was there, so F1 closed. A new trailing clause also pushed every inferred hypothesis down to that label, including a mechanism the code confirms. The reviewer recorded that as a new finding with its own anchor, kept F1 closed, and compared the open count under the convergence rule.
 

@@ -6,9 +6,7 @@ Predicate: auth, secrets, untrusted input, parsing, filesystem, network, subproc
 
 Expected inputs: review context plus sensitive surfaces, security obligations/non-goals, and relevant source anchors.
 
-Prerequisites: complete target/source set exists.
-
-Check boundary: read-only. This is a design-review check, not a standalone security scan.
+Check boundary: read-only; this is a design-review check, not a standalone security scan.
 
 ## Inspection
 

@@ -1,5 +1,6 @@
 # Changelog
 
+- [2026-11-28 Tighten workflow-v2 design, planning, and role skills from audit](2026-11-28-v2-workflow-skills-audit-fixes.md)
 - [2026-11-28 Split role-checker into role-verifier and role-reviewer](2026-11-28-split-role-checker.md)
 - [2026-11-28 Overview pages follow one record-generated convention; a project is an overview plus four design pages](2026-11-28-overview-convention.md)
 - [2026-11-28 Initiative Lead, Project/Milestone Lead, and upward delivery gates](2026-11-28-milestone-and-initiative-lead.md)

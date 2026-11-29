@@ -1,10 +1,10 @@
 # Working with the Operator
 
-This is your side of commissioning an Operator and interpreting what it reports. `practices-manage-agents` owns its form, model, route and packet, and its Direction table tells you whether a job is exact enough for an Operator. Return the procedure and expected observations you gave it, then your reading of what it reported.
+This is your side of commissioning an Operator and interpreting what it reports. `practices-manage-agents` owns its form, model, route and packet, and its Task guidance table defines the Operator's Exact Steps boundary. Return the procedure and expected observations you gave it, then your reading of what it reported.
 
 ## Commission
 
-Select existing governing assignment/plan/procedure files that establish the inputs below, then send only role/files for this role. The recipient reads its own preamble and resolves the rich context; these input obligations do not require an inline packet or a newly recreated packet file. Continuations and corrections use the same two-field content with current governing correction sources.
+Send only role/files as `practices-manage-agents` Formal role commissions says (same shape for continuations and corrections); the governing files you select must establish:
 
 Reference the exact procedure or collection criteria and required observations in its governing files: the target, each step's output, the exit code where there is one, and the stop condition. If you can't write the procedure without a judgment call between two steps, the job belongs to another role.
 

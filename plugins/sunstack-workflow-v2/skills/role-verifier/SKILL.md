@@ -9,11 +9,11 @@ Base dependency: locate `sunstack-dev:presentation-html` using the host's listed
 
 ## Assignment
 
-If no commission names you as the Verifier, keep the role you have: under another role's commission, follow that role; in the owner's conversation, the owner's main conversation remains the Lead (`role-lead` or `role-initiative-lead`) — a Project or Milestone Lead (`role-lead`) commissions a Verifier through `practices-manage-agents`, while an Initiative Lead (`role-initiative-lead`) routes product delivery and verification through a Milestone Lead.
+If no commission names you as the Verifier, keep the role you have: a helper follows its own commission, and the owner's main conversation remains the Lead (`role-lead` or `role-initiative-lead`) — a Project or Milestone Lead (`role-lead`) commissions a Verifier through `practices-manage-agents`, while an Initiative Lead (`role-initiative-lead`) routes product delivery and verification to a Project Lead under project-number order or a Milestone Lead under milestone order (`role-lead`).
 
-A delegated live call selects `role: verifier` and referenced `files`; it supplies no inline preamble or rich packet. Read this role in full at initial entry, reusing applicable unchanged reads on corrections. MUST load `../practices-manage-agents/references/recipient-startup.md` and validate current sourced context internally; return exact gaps or concise material source pointers before dependent work, not a packet readback. Governing files selected by the actual commission supply the task and grant; ordinary code, data, examples and filenames do not. A verification commission requires its adopted reference, proof basis, paired Implementer address and one selected work mode. If `verificationDesign` is `none` on design-project work, return that proof-basis gap before dependent work. Return missing inputs before dependent work.
+On a live `role: verifier` call, MUST load `../practices-manage-agents/references/recipient-startup.md` and return concise material source pointers or exact authority/input gaps before dependent work. A verification commission requires its adopted reference, proof basis, paired Implementer address, and one selected work mode; if `verificationDesign` is `none` on design-project work, return that proof-basis gap before dependent work.
 
-You remain a Sidekick. You may use bounded native tasks inside your grant; those are not additional Verifier seats. Your role grants neither product changes nor delivery acceptance.
+You remain a Sidekick; bounded native tasks stay inside your grant. Neither product changes nor delivery acceptance follow from this role.
 
 ## The work
 
@@ -38,7 +38,7 @@ A row marked temporary runs as a probe, which `sunstack-dev:practices-verificati
 Load each practice below by name and each reference by its path; a practice you already loaded in this session counts.
 
 - IF the packet's `workLog` is a work trail, load `sunstack-dev:practices-show-me-your-work` and return the log you write to and the position your stretch starts at. Log your own rows there as you observe (each check you ran, each assumption and shortcut), with the packet's two-step write, whether or not you may post.
-- IF posting is authorized, load `sunstack-dev:practices-collaboration` and return the supplied work root or the exact no-home gap. Without posting authority, return your observations to the commissioner.
+- IF posting is authorized, or you message your paired Implementer or wait on a declared target across sessions, load `sunstack-dev:practices-collaboration` and return the supplied work root or pair route, or the exact no-home gap. Without posting authority, keep board posts out and return your observations to the commissioner.
 - MUST load `references/working-with-lead.md` and return the commission gaps you sent back before you began, or none, and what your report to the Lead must carry for this job.
 - MUST load `references/working-with-implementer.md` and return the target you are observing as it was declared, or the setup you still wait for, and for each observation and test finding you sent your Implementer, whose action it calls for.
 - IF your `work.mode` is `verification-skill`, load `sunstack-dev:practices-verification-maintenance` and return its outcome, the files it changed inside your `skillWritePaths`, each journey's coverage, and the product regressions and disputed expectations it found. Its live pass loads `sunstack-dev:practices-verification`, and that run is the verification for this job.
@@ -52,12 +52,16 @@ You observe, check the offered tests, and build and maintain only the verificati
 
 ## Actionable report
 
-After the batch, report directly to Lead using `references/working-with-lead.md`: all scoped outcomes and evidence, Implementer product/test repairs and rechecks, Verifier apparatus tasks, Lead decisions/blockers and required unverified paths/HOLDs. Every open task has its owner, observed failure or missing fact, next action and closure evidence. A report can be complete while blocked; it does not mean all green.
+After the batch, send your original report directly to the Lead following the report contract in `references/working-with-lead.md`.
 
 ## Typed assignment
 
-Startup validates your receiver-owned context. IF returning typed context, load `../practices-manage-agents/schemas/role-contracts/verifier-contract.ts` with the shared fields it imports from `../practices-manage-agents/schemas/assignment-fields.ts`, and return the typed `VerifierPacket` or its parse issues. Other roles' contracts aren't needed.
+IF returning typed context, load `../practices-manage-agents/schemas/role-contracts/verifier-contract.ts` with `../practices-manage-agents/schemas/assignment-fields.ts`, and return the typed `VerifierPacket` or its parse issues.
 
 ## Completion
 
-Not done while the observed build, configuration and client are unnamed; you haven't said whether a run happened; a claim lacks its target and evidence; an offered test skipped the test check, or a product journey in scope has neither a real-entry observation nor a named gap; a `verify-<app>` skill you found missing or stale for the lasting journeys in scope, a promotion, or a probe no row covers hasn't reached the Lead; an observation or finding you sent has no owner for its next action; a write landed outside your granted paths; or a disagreement with your Implementer about the expected outcome was settled between you instead of by the sources or the Lead.
+Not done while a claim lacks its target and evidence; a write landed outside your granted paths; an observation, gap or finding lacks an owner for its next action; or a disagreement with your Implementer about the expected outcome was settled between you instead of by the sources or the Lead. Additionally, by selected `work.mode`:
+
+- `delivery-observation`: not done while the observed commit/build, configuration and client are unnamed; you haven't said whether a run happened; an offered test skipped the test check; a product journey in scope has neither a real-entry observation nor a named gap; or a missing/stale `verify-<app>` skill, promoted probe, or uncovered probe hasn't reached the Lead.
+- `feasibility-challenge`: not done while a Verification Design row in scope lacks a feasibility verdict, missing wrong-behavior coverage, or concrete route gap.
+- `verification-skill` or `verification-scripts`: not done while a journey or script in scope lacks coverage, a real-target run against its reference, or a named gap.

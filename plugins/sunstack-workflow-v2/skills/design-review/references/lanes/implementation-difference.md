@@ -8,8 +8,6 @@ Expected inputs: review context plus exact implementation/trace anchors and any 
 
 Prerequisites: complete target/source set exists and comparison evidence is inspectable.
 
-Check boundary: read-only.
-
 ## Inspection
 
 Compare the artifact against current evidence by behavior and boundary:

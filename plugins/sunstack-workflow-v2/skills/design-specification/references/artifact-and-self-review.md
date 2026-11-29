@@ -124,3 +124,12 @@ Run the result against the current artifact state. Record exact failures, not â€
 Self-check is author evidence only. It never substitutes for fresh independent review.
 
 Complete when: each need and rule has one record and no copy on the page, every capability reaches its rules or carries a named gap, the reader can navigate need to rule and its cases, every reader-facing element earns its attention cost, boundary and accepted-requirements coverage are intact, and the self-check names every known gap.
+
+## Requirements-only return
+
+For an explicitly Requirements-only request (or a needs-only hold under the single order rule), finish the need records and the Requirements page's why part before returning `deferred` for Specification:
+
+1. State the Requirements reader question at Requirements altitude (affected people, their job, current pain, and desired outcome).
+2. Apply the `capability map` row of the Required Why/What Views table in `SKILL.md` to the needs; when it fires, make the map the first view request carrying that row's need fields.
+3. MUST load `sunstack-dev/shared-references/diagram-rendering-and-fallbacks.md` with those requests and return the document medium and any page proof, the selected medium, semantic-preservation result, actual visual check, and any exact generated-image or capability gap, then compare the shown map with its table row before returning.
+4. Run no Specification-only entity or context predicates, write no rule record, open no downstream work, and invent no Specification, interface, or internal component. Record the caller's authority to stop there, the consequence that Specification and Program Design are not ready, any exact visual or capability gap, and the re-entry condition.

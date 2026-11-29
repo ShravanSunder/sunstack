@@ -6,10 +6,6 @@ Predicate: runtime, framework, tool, sandbox, browser, native UI, agent, or test
 
 Expected inputs: review context plus named platforms, supported clients, permissions, tooling, and proof claims.
 
-Prerequisites: complete target/source set exists.
-
-Check boundary: read-only.
-
 ## Inspection
 
 Translate each load-bearing instruction into:

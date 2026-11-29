@@ -16,3 +16,5 @@ remaining boundary: <none | exact unfinished coverage or blocker>
 ```
 
 For simplification, baseline recovery, or requirement subtraction, coverage returns each accepted identity's record id, owner-authorized supersession or gap. `complete` means the check finished or an optional check was not selected with its reason. `partial` names unfinished coverage; `blocked` names the missing input or access. Missing, partial, or blocked required checks prevent `ready`. The 🔧 Operator's proof result is evidence for the 🔎 Reviewer Sidekick's proof-challenge check, never a review verdict.
+
+Every selected focused check requires the complete target/source set and is read-only; individual lane files state only stricter prerequisites or narrower boundaries (`proof-challenge` alone may consume granted command observations under `../review-proof-command-execution.md`).

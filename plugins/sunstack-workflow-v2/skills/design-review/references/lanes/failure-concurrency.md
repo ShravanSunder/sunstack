@@ -6,10 +6,6 @@ Predicate: a fallible boundary, retry, partial success, cancellation, shared mut
 
 Expected inputs: review context plus state owners, flows, failure policies, and applicable specification obligations.
 
-Prerequisites: complete target/source set exists.
-
-Check boundary: read-only.
-
 ## Inspection
 
 Select the highest-risk operation and simulate:

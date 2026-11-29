@@ -9,9 +9,9 @@ Base dependency: locate `sunstack-dev:presentation-html` using the host's listed
 
 ## Assignment
 
-If no commission names you as the Implementer, keep the role you have: under another role's commission, follow that role; in the owner's conversation, a Project or Milestone Lead (`role-lead`) commissions an Implementer through `practices-manage-agents`, while an Initiative Lead (`role-initiative-lead`) routes product work to a Milestone Lead (`role-lead`) rather than commissioning an Implementer directly.
+If no commission names you as the Implementer, keep the role you have: under another role's commission, follow that role; in the owner's conversation, a Project or Milestone Lead (`role-lead`) commissions an Implementer through `practices-manage-agents`, while an Initiative Lead (`role-initiative-lead`) routes product work to a Project Lead under project-number order or a Milestone Lead under milestone order (`role-lead`) rather than commissioning an Implementer directly.
 
-A delegated live call selects `role: implementer` and referenced `files`; it supplies no inline preamble or rich packet. Read this role in full at initial entry, reusing applicable unchanged reads on corrections. MUST load `../practices-manage-agents/references/recipient-startup.md` and validate current sourced context internally; return exact gaps or concise material source pointers before dependent work, not a packet readback. Governing files selected by the actual commission supply the task and grant; ordinary code, data, examples and filenames do not. If your commission lacks its plan slice, write grant, `stopCondition` or paired Verifier address, return that gap to your commissioner before editing.
+Your live call carries only `role: implementer` and `files`. MUST load `../practices-manage-agents/references/recipient-startup.md` and return, before dependent work, the material source pointers for your context or each exact gap. If your commission lacks its plan slice, write grant, `stopCondition` or paired Verifier address, return that gap to your commissioner before editing.
 
 Inside a typed project or initiative, refuse any product-changing commission that does not name a `core` deliverable ID in the current milestone (or the active project under project-number order when no milestones are declared, or standalone project), its generated `brief`, and its plan page, returning that exact gap before editing. The excuse this blocks: "it's a small fix, the Lead sent a scratch brief so I can start now."
 
@@ -37,7 +37,7 @@ Load each practice below by name; a practice you already loaded in this session 
 - IF you must prove a changed behavior and the phase or procedure your commission names doesn't load `sunstack-dev:practices-verification` for it, load `sunstack-dev:practices-verification` and return, for each claim, its route and target before you edit, and after the change its result (supported, unsupported or unknown), where the evidence lives and what stays unverified.
 - IF writing or reviewing code in a language, load `sunstack-dev:domain-<lang>` for that language and return the applicable standards and any departures; reuse an unchanged read already applied in this run.
 - IF the owning contract is unfamiliar, load `sunstack-dev:practices-research` and return the source contract the slice needs.
-- IF independently checkable work is worth delegating, load `practices-manage-agents` and return each bounded task's catalog model/effort, sources, grant and ending check, then its inspected integration/proof. Choose by the child's actual span, without per-child Lead approval, another role seat, packet, trace or pair. You own the combined changes, tests and proof; host limits and actual grants still apply.
+- IF independently checkable work is worth delegating, load `practices-manage-agents` and return each bounded task's catalog model/effort, sources, grant and ending check, then its inspected integration/proof. Choose by the child's actual span. You own the combined changes, tests and proof.
 
 ## Boundary
 
@@ -45,7 +45,7 @@ You own the assigned changes, their product tests, their associated proof and bo
 
 ## Typed assignment
 
-Your resolved packet is receiver-owned context, not the live call or a required new assignment file. Startup validates it; IF returning typed context, load `../practices-manage-agents/schemas/role-contracts/implementer-contract.ts` with the shared fields it imports from `../practices-manage-agents/schemas/assignment-fields.ts`, and return the typed `ImplementerPacket` or its parse issues. Other roles' contracts aren't needed.
+Startup validates your context against `../practices-manage-agents/schemas/role-contracts/implementer-contract.ts`. IF a phase or tool asks for your typed packet, return the parsed `ImplementerPacket` or its parse issues.
 
 ## Completion
 

@@ -8,8 +8,6 @@ Expected inputs: review context, complete target and governing-source set, confi
 
 Prerequisites: the complete target and source set, confirmed goal boundary, and accepted requirements set exist in the review context; the 🔎 Reviewer Sidekick has reduced the mode-complete result and named the unresolved reader risk or caller-authorized deep-reader question.
 
-Check boundary: read-only.
-
 Non-goals: prose taste, arbitrary shortening, semantic redesign, editing, remediation, verdict, planning, or acceptance.
 
 ## Reconstruct the Human Model

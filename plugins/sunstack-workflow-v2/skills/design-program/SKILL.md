@@ -1,6 +1,6 @@
 ---
 name: design-program
-description: "Use when defining or revising structural How: entities' owners, homes and schemas; components, interfaces, state, flows, failure, trust boundaries, proof seams. Not for what entities mean or other Why/What (design-specification)."
+description: "Use when designing structural How for a fixed Specification: entity bindings, components, interfaces, state, failure, trust and proof seams. Not for Why/What (design-specification)."
 ---
 
 # Program Design
@@ -81,9 +81,7 @@ evidence-blocked | deferred -> stop with the exact reason
 
 Before recommending a skill, inspect that destination's declared inputs and return a compact pointer-based handoff containing relevant artifact and governing-source pointers, the phase result and current boundary status, the exact gap or decision, and why that destination owns the next work. A Verification Design handoff includes the project page, the rule and realization record ids, confirmed goal boundary and accepted requirements set, the proof seams and their gaps, and constraints/non-goals. Exclude copied artifacts, unrelated implementation history, and orchestration counters. A direct design-program invocation carries no cycle budget.
 
-## Workflow
-
-### 1. Validate authoritative Why/What
+## 1. Validate authoritative Why/What
 
 Accept an optional call-scoped `new artifact home` policy. When the caller supplies `<repository-root>/docs/specs/`, create any new file-backed Program Design beneath that home and return its exact path. Otherwise follow the repository's documented location; failing that, a project in an initiative is created inside that initiative's `projects/` folder, wherever the repository keeps the initiative, and a standalone project in `docs/specs/<project>/`. Preserve an authoritative pre-existing Program Design elsewhere; do not relocate or reject it because of the policy. The artifact-home policy applies only to a new output in the current call and is not persisted as workflow state.
 
@@ -101,7 +99,7 @@ For a semantic correction to a structural view, reload current-system evidence a
 
 Completion: the need and rule records, confirmed goal boundary, accepted requirements set, entity definitions, non-goals, fixed observable contract, correction class, and route-back gaps are explicit.
 
-### 2. Build the current-system model from sources
+## 2. Build the current-system model from sources
 
 MUST load `sunstack-dev:practices-how` and return the source-backed current behavior model for each load-bearing behavior the Specification's obligations change or depend on: anchored entry-to-effect paths with their return and error edges, the owners and state on them, their boundary crossings, the test or harness path wherever its wiring differs from production, observed and inferred edges, and the edges left unresolved. Delegated parts of that walk go through the current-system-explorer lane under Bounded Evidence Help.
 
@@ -113,13 +111,13 @@ Completion: each load-bearing current behavior has an anchored entry-to-effect p
 
 Two questions are always answered: anything that stores or sends says what happens when it fails, and anything that crosses a trust boundary says who is trusted with what. Write every other dimension (components, interfaces, state, calls/flows, concurrency/consistency, compatibility/cutover, and proof) only where it applies, for `core` rules; record no not-applicable judgment. The forced list is the owner's to extend. Never invent a store, protocol, retry policy, migration, governance surface, or other subsystem merely to fill a dimension.
 
-### 3. State the crux and forces
+## 3. State the crux and forces
 
 MUST load `references/alternatives-and-crux.md` for stages 3-4 and return the crux, forces, and evidence gaps that block credible alternatives. Apply its structural-crux, forces, alternatives, tradeoff, falsifier, and selection method in working state. Surface only an evidence gap that blocks credible alternatives.
 
 Completion: the design problem is expressed as falsifiable structural choices rather than generic quality goals.
 
-### 4. Generate viable alternatives
+## 4. Generate viable alternatives
 
 Start with the existing foundation and its minimal-change realization. Use clean-boundary, pragmatic, and risk perspectives only when they produce a materially different credible structure. Compare alternatives only when a real choice exists; do not manufacture an architecture to fill the alternatives stage.
 
@@ -135,21 +133,17 @@ Write the selected direction as a choice record whose options are the credible a
 
 Completion: the selected direction names what improves, where cost moves, accepted debt/payer, complexity spent, and evidence that would reopen the choice; the Re-anchor comparison is aligned, has deleted unsupported machinery, or has returned the exact expansion decision; and the actual choice and tradeoff are explained in ordinary language.
 
-### 5. Bind the domain model
+## 5. Bind the domain model
 
 IF the design targets TypeScript, Python or Rust, load `sunstack-dev:domain-<lang>` for each such language and return the rules the design's types, interfaces, module boundaries and concurrency follow; the repository's own conventions win where they differ.
 
-MUST load `references/components-ownership-interfaces.md` for stages 5-8 and return, first, the entity binding table: one row per `E` giving its semantic owner, package or module home (`new | modified | existing`, with the code name on `existing` rows), schema/type home, shape at each boundary it crosses, `persisted | derived | cached`, the type convention it follows or `none found`, and, for a persisted home, its storage engine or driver and migration tool, each `existing | new`. A home that must work on more than one runtime names its injected storage boundary and each runtime's driver, each `existing | new`. That reference owns convention discovery, the filled binding-and-shape template, and the existing-code rules.
-
-A `new` storage engine, driver or migration tool, or a second one for a job the repository already does one way, is material scope under stage 4's rule and returns `decision-needed`, so the owner chooses it on the design page before planning. Choosing the injected storage boundary for a home on more than one runtime is also the owner's decision on the design page, even when every driver already exists: return `decision-needed` for it unless the design reuses unchanged a boundary the owner already settled. Engines chosen separately per runtime, with no shared injected boundary, are a design gap to close before `locally-ready`.
+MUST load `references/components-ownership-interfaces.md` for stages 5-8 and return, first, the entity binding table: one row per `E`, every cell filled or `gap: <why>`. That reference owns the columns, convention discovery, the storage-engine and runtime-boundary rules that return `decision-needed`, the filled template, and the existing-code rules.
 
 Build the entity binding table in working state before selecting a component tree. For the final artifact, use the overview/views-first reading order in stages 15-16. Write each shape in the repository's type conventions; with none found, write fields, nullability, and discriminant. Results and decisions are closed variants with bounded reasons. Disclose by depth: the binding table, then each code shape. Schemas, homes, and payload fields are this step's output even when a request assigns them to planning. Package detail stops at the binding table; exact files stay with planning.
 
-Every design-only concept names the `E` or `R` it serves. An existing type with a different name is a binding recorded in the home cell, never a synonym or a rename. An identity or cardinality mismatch with existing code is a structural choice, and `decision-needed` when resolving it exceeds the confirmed goal boundary. Only a missing noun or a conflicting meaning returns `specification-gap`.
-
 Completion: every `E` has a binding row with every cell filled or marked `gap: <why>`; every persisted row names its engine or driver and migration tool, each `existing | new`; every boundary crossing has a shape in the found convention or a field list with nullability and discriminant; every result or decision contract is a closed variant; and every design-only concept names the `E` or `R` it serves.
 
-### 6. Select the target composition
+## 6. Select the target composition
 
 Using the already-loaded `references/components-ownership-interfaces.md`, apply its target-tree, ownership, dependency, and behavioral-interface method in working state.
 
@@ -159,13 +153,13 @@ IF the design adds a new component, state store, identity, interface, contract, 
 
 Completion: each component has one job, reason to change, consumers, owned behavior, and justified interface.
 
-### 7. Assign ownership and dependency direction
+## 7. Assign ownership and dependency direction
 
 Name one authoritative owner for each material truth, invariant, lifecycle, and side effect. Define allowed and forbidden edges plus how violations are detected.
 
 Completion: no second source of truth or unexplained shared responsibility remains.
 
-### 8. Define interfaces as behavioral boundaries
+## 8. Define interfaces as behavioral boundaries
 
 Specify caller-visible guarantees, not only signatures. Derive at least one representative interaction from consumer needs while hiding owner policy. Write result and decision contracts as closed variants in the conventions step 5 found.
 
@@ -173,7 +167,7 @@ Using the already-loaded `references/components-ownership-interfaces.md`, comple
 
 Completion: a planner can later locate implementation surfaces without deciding interface semantics.
 
-### 9. Model state and lifecycle
+## 9. Model state and lifecycle
 
 MUST load `references/state-calls-and-flows.md` for stages 9-10 and return the applicable state/lifecycle model and current-to-proposed call-path comparison procedure. Apply its state/lifecycle, current-to-proposed call-path, flow, and migration/cutover method in working state.
 
@@ -181,7 +175,7 @@ Use a state machine or table when timing/order changes correctness. Distinguish 
 
 Completion: every write path reaches one owner and illegal transitions have defined handling.
 
-### 10. Draw normal control, data, and call flows
+## 10. Draw normal control, data, and call flows
 
 Trace each material requirement from consumer to owner and observable outcome. Include async/background, event, persistence, cache, and proof-harness paths when they alter semantics.
 
@@ -189,13 +183,13 @@ Using the already-loaded `references/state-calls-and-flows.md`, return the state
 
 Completion: there is no “and then magic happens” hop; every applicable runtime-behavior design has a visible call path and marked delta edges; every boundary-crossing edge names its shape or a `gap: <why>`; migration phases each name authority, version skew, transition, rollback/reconciliation, failure, and proof.
 
-### 11. Design failure, partial success, and recovery
+## 11. Design failure, partial success, and recovery
 
 MUST load `references/failure-concurrency-recovery.md` for stages 11-12 and return the failure/recovery and partial-success map. Apply its detection, containment, retry, idempotency, timeout/cancellation, cleanup, partial-success, recovery, ordering, and consistency method in working state.
 
 Completion: failure flows are as explicit as happy paths and every recovery action has one owner.
 
-### 12. Design concurrency and consistency
+## 12. Design concurrency and consistency
 
 Model overlap only when multiple actors, processes, renders, requests, events, or retries can interact. State ordering, atomicity, conflict resolution, duplicates/out-of-order behavior, mechanism class, and backpressure where applicable.
 
@@ -203,7 +197,7 @@ Using the already-loaded `references/failure-concurrency-recovery.md`, return th
 
 Completion: every material interleaving preserves invariants or has defined conflict/failure behavior.
 
-### 13. Realize cross-cutting obligations
+## 13. Realize cross-cutting obligations
 
 MUST load `references/cross-cutting-realization.md` to map each applicable quality obligation and return its structural owner, mechanism/boundary, failure or degradation behavior, and proof seam.
 
@@ -211,7 +205,7 @@ Standalone security scans remain separate; ordinary trust-boundary architecture 
 
 Completion: each applicable obligation has structural How, and anything that crosses a trust boundary says who is trusted with what.
 
-### 14. Define proof architecture, structural enforcement, and the realization records
+## 14. Define proof architecture, structural enforcement, and the realization records
 
 MUST load `references/proof-architecture-and-traceability.md` to return the realization records, proof seams, real/fake boundary decisions, enforcement classes, and one illegality decision per material invalid state: unrepresentable, or rejected at the trusted entry. Each realization record says in one sentence how its owner realizes the rules it names. Add each realization id to the scope of the `core` deliverables that build it. A realization that addresses another project's rule names that rule by qualified id. A structural decision that several projects share is an initiative decision, written once there. The trace is the records' links; the design check computes it.
 
@@ -221,9 +215,9 @@ Do not choose exact test files, commands, or execution order. Completion of this
 
 Completion: each rule the design check's note lists with no realization has been judged to need no new structure, or now has one; a seam, real/fake boundary or enforcement choice that is not obvious is recorded as a decision; and a rule with no way to observe it is a recorded gap.
 
-### 15. Trace, simplify, and author the artifact
+## 15. Trace, simplify, and author the artifact
 
-Apply the Required Views predicates. For each selected view, state the reader question it answers: where each entity lives, who owns what, how a request reaches its effect and returns a result, what shape crosses each boundary, how state changes, or how failure is contained or recovered. IF one or more predicates fire, or the substantial per-document visual obligation applies even when no precise-view predicate fires, load `sunstack-dev/shared-references/diagram-rendering-and-fallbacks.md` before the local artifact reference. Supply the selected precise views plus the per-document explanatory-visual obligation when applicable, and return the document medium and any page proof, plus each view's selected medium, fallback decision, semantic-preservation result, visual-check result, and exact capability or preview gap.
+Apply the Required Views predicates. For each selected view, state the reader question it answers. IF one or more predicates fire, or the substantial per-document visual obligation applies even when no precise-view predicate fires, load `sunstack-dev/shared-references/diagram-rendering-and-fallbacks.md` before the local artifact reference, supply the selected precise views plus any per-document explanatory-visual obligation, and return its per-view rendering result and any page proof.
 
 A newly authored or substantively revised substantial Program Design renders each fired structural view through the shared rendering owner, which chooses every medium. A screen the user will see also gets a UI view grounded in the current app, beside its structural views, not instead of them. `sunstack-dev/shared-references/generated-document-visuals.md` owns what a generated image must pass; an image never becomes the authoritative design.
 
@@ -237,33 +231,27 @@ Keep distinct reader questions in separate views when combining them would hide 
 
 MUST load `references/artifact-and-self-review.md` with the Required Views decisions and rendering results to consume and verify the binding table and the realization records, apply view examples and pruning, and return the artifact decision, artifact identity, navigation result, view-verification result, pruned elements, and exact view gaps.
 
-For substantial or uncertain work, stage source notes, current/target comparisons, credible alternatives, and prototype component/call/state/failure views in private working state, the repository's ignored scratch convention, or `tmp/design-workflows/<date>-<slug>/`. Quick work keeps the comparison in working state. Scratch is optional evidence, never a normative home or required reading.
+For substantial or uncertain work, stage source notes, current/target comparisons, credible alternatives, and prototype views in private working state, the repository's ignored scratch convention, or `tmp/design-workflows/<date>-<slug>/`. Quick work keeps the comparison in working state. Scratch is optional evidence, never a normative home or required reading.
 
-Author top-down. Begin with a short answer-first overview through `sunstack-dev:presentation-html`, followed by the rendered fired views. The overview lets a human explain how the specified behavior works, then reveal entity homes, components, interfaces, call paths, state, flows, failure/recovery, concurrency, cutover, trust, and proof. Link through the immediate specification scenario or observable contract rather than jumping from raw customer needs directly to components.
-
-The Lead expresses every realization, entity binding, component, ownership rule, interface, state/failure policy, view, and claim. Unmapped needs return as gaps rather than becoming delegated design work.
-
-After deletion or simplification, compare coverage with the accepted requirements set. Many mechanisms may become fewer, but the complete accepted requirements set from `design-specification` (affected classes, stable identities and requirements, priorities and assigners, named variants, defaults, observable contracts, constraints, and proof obligations) may not lose any item without owner authority. Stop on a conflict with mutually narrowed current files.
+Author top-down: a short answer-first overview through `sunstack-dev:presentation-html`, then the rendered fired views, linking through the immediate specification scenario or observable contract the structure realizes.
 
 Completion: each design element serves a rule, constraint, failure policy, or proof need; after any deletion or simplification pass, the returned state names each accepted identity's record id, owner-authorized supersession or gap; and every fired Required View has a passed rendering result with its semantic fields preserved.
 
-### 16. Run the author integration self-check and record the structure decision
+## 16. Run the author integration self-check and record the structure decision
 
-Using the Integration Self-Check procedure in the already-loaded `references/artifact-and-self-review.md`, re-read the complete artifact for entity bindings and boundary shapes, term agreement with the Specification, component composition, singular ownership, dependency direction, interfaces, call-path deltas, state/flow/failure consistency, concurrency, cross-cutting realization, proof seams, the realization records and accepted-requirements coverage, process residue, obscure headings, plan leakage, and unresolved specification meaning. For each generated visual, consume its result under `sunstack-dev/shared-references/generated-document-visuals.md`, then return the integration self-check with exact gaps.
+Using the Integration Self-Check procedure in the already-loaded `references/artifact-and-self-review.md`, re-read the complete artifact; for each generated visual, consume its result under `sunstack-dev/shared-references/generated-document-visuals.md`; and return the integration self-check with exact gaps, its sentence-support nudges, every applicable label for each design item or `ok` alone, the ranking, and any decisions promoted to the owner.
 
-The design check reports missing need and check links, and prints design notes for a need no rule serves and a rule no realization names. In a file-backed set, then run the design rules over the Specification and Program Design pages with the command in `../design-review/SKILL.md` step 5, and fix or answer each warning before returning. Two warnings are engine gaps step 5 names, so leave them: a warning on a link to a record placed on that page (never add an `id`), and a binding-row warning for an entity the Specification page defines whose row the Program Design page's `bindings` holds (never add a second binding table).
+The design check reports missing need and check links, and prints design notes for a need no rule serves and a rule no realization names. In a file-backed set, then MUST load `../design-review/references/design-rules-run.md`, run it over the Specification and Program Design pages, and return each warning fixed or answered, except the engine gaps it names.
 
 Record the structure decision in the artifact: the selected structure, the credible alternatives, their tradeoffs, and the falsifiers that would reopen the choice. Then show, in this order, who does what and where the boundaries are, one representative path from entry to effect, the entity bindings, and the generated design-item list, each in the component `presentation-html` returns for it.
 
 New components and contracts and complexity spent are read from what is shown and the records; accepted-requirements coverage is returned state, derived from record ids. Saying they exist is not showing them; a read-only or chat-only run puts them in the response. When requested machinery falls outside the confirmed goal boundary, reject it and continue with the authorized design; that rejected pressure does not create a new owner decision.
 
-The integration self-check's return also carries its sentence-support nudges, every applicable label for each design item or `ok` alone, the ranking, and any decisions promoted to the owner.
-
 Then continue to step 17 in the same run. Do not ask anyone to confirm the structure: stop only when a `decision-needed` condition holds, and then with its brief.
 
 Completion: the current artifact has exact passes and gaps and records the selected structure with its alternatives, tradeoffs, and falsifiers; the views above were shown; and every accepted requirement remains covered or has owner-authorized supersession. Self-check is never independent review.
 
-### 17. Obtain fresh local review when required
+## 17. Obtain fresh local review when required
 
 Call `design-review` using `classify-review-requirement` with: requested future mode `program-only`; the project page and its need, rule, realization and decision record ids; scope and claimed semantic effect; governing-source coverage; matched material-risk predicates; and `caller requirement: required | none` (default `none`). Consume the `review-required | non-substantial` result, decision branch, basis, source coverage, caller requirement, and preserved identities.
 
@@ -280,7 +268,7 @@ Consume each accepted finding's ordered correction route: Why/What returns to `d
 
 Completion: the permitted independent review coverage and parent-verified corrections are ready under `design-review`'s policy, or the exact non-substantial basis or block is recorded.
 
-### 18. Return the local result
+## 18. Return the local result
 
 Return the project page, handed over as `design-documents.md` says, and its realization and decision record ids; confirmed goal boundary and accepted requirements set; current-system, constraint, platform, and external source identities with current applicability; structural and call-path-delta maps; the design check result; self-check; independent review; debt/gaps; and non-acceptance.
 
@@ -319,7 +307,7 @@ one bounded external question could change feasibility/structure/proof
 
 Before any optional dispatch, MUST use `practices-manage-agents` to pick the role and launch and hand off the lane.
 
-IF a predicate holds and delegation is useful, MUST load `references/lanes/lane-schema.md` and return its shared evidence packet and receipt contract. Dispatch the selected lane with the exact assignment, governing source pointers, observed predicate and prerequisites, bounded evidence question and source scope, and any instance constraint that narrows the selected lane reference. The lane reference owns the invariant mission, maximum authority, return, and stop boundary.
+IF a predicate holds and delegation is useful, MUST load `references/lanes/lane-schema.md` and return its shared evidence packet and receipt contract. Then MUST dispatch the selected lane with the exact assignment, governing source pointers, observed predicate and prerequisites, bounded evidence question and source scope, and any instance constraint that narrows the selected lane reference; return its `complete | partial | blocked` receipt, anchors and gaps for Lead verification. The lane reference owns the invariant mission, maximum authority, return, and stop boundary.
 
 The subagent loads `references/lanes/lane-schema.md` and the exact selected lane path named above.
 

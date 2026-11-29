@@ -1,6 +1,6 @@
 ---
 name: design-verification
-description: "Use when planning how a design's requirements will be proven, after Program Design or when that plan is missing or stale. Not for checking a delivered claim (practices-verification), building journeys or regression tests."
+description: "Use when planning how a design's rules will be proven, after Program Design or when that plan is missing or stale. Not for checking delivered work (practices-verification) or building journeys."
 ---
 
 # Verification Design
@@ -15,7 +15,7 @@ Four readers depend on it. The owner reads each check's "proven by" line. Review
 
 Writing it observes nothing. Running journeys, checking offered tests and the prebuild challenge are the Verifier's work with `sunstack-dev:practices-verification`. Building or repairing a journey belongs to `sunstack-dev:practices-verification-maintenance`, and product tests stay with the plan and the Implementer. Don't launch the app or run a journey to fill in a check; a check records what will be observed.
 
-The Lead writes every check. IF a bounded evidence question, such as which journeys exist or what a test actually drives, is worth delegating, load `practices-manage-agents` and return the bounded commission; open each source a check relies on yourself.
+The Lead writes every check. IF you choose to delegate a bounded multi-file or log-heavy repository/proof lookup that needs no verification-design judgment (such as which journeys exist or what a test actually drives), MUST load `practices-manage-agents` and return an evidence-only commission naming the question, sources, authority and receipt; open each source a check relies on yourself.
 
 ## The planned check
 
@@ -88,7 +88,7 @@ The planned-check records are the Verification Design's one home, each in the fi
 
 Write the project's "what the owner checks" line, the top line of this Verification Design: one sentence, in the owner's words where they exist, naming what the owner will see, drawn from the planned checks and adding none. IF the project belongs to an initiative, it is the project's acceptance in the initiative's file; otherwise it is the first sentence of the page's proof part. Until the owner gives or accepts it, list it in the return as an owner ask.
 
-In a file-backed set, use `sunstack-dev:presentation-html`, passing the reader's question and the check ids, to write the Verification Design page's proof part, naming that page as the destination: only what a check record cannot say, such as an observation path whose route is not obvious, explained beside its diagram. The page shows each check by id and never restates it. IF an observation path is drawn, load `sunstack-dev/shared-references/diagram-rendering-and-fallbacks.md` with that view and return its selected medium, semantic-preservation result, visual-check result and exact gap. Run the design check and the matching static check through `presentation-html`. A planned view or observation is not a result.
+In a file-backed set, use `sunstack-dev:presentation-html`, passing the reader's question and the check ids, to write the Verification Design page's proof part, naming that page as the destination and returning the sections written with the component chosen for each: only what a check record cannot say, such as an observation path whose route is not obvious, explained beside its diagram. The page shows each check by id and never restates it. IF an observation path is drawn, load `sunstack-dev/shared-references/diagram-rendering-and-fallbacks.md` with that view and return its selected medium, semantic-preservation result, visual-check result and exact gap. Run the design check and the matching static check through `presentation-html`. A planned view or observation is not a result.
 
 Completion: the design check reports no `core` rule without a check, every drawn observation path has a passing rendering result, and in a file-backed set the design check and static check pass. Return an exact required-rendering gap as `evidence-blocked`.
 
@@ -96,7 +96,7 @@ Completion: the design check reports no `core` rule without a check, every drawn
 
 Re-read every check as the Verifier who must challenge it before the build, against every item in Not ready while. Fix each failing check. What can't be fixed here leaves the design as one of the gap or decision results below. This self-check never replaces the integrated review.
 
-The design check reports missing need and check links, and prints design notes for a need no rule serves and a rule no realization names. In a file-backed set, then run the design rules over the page with the command in `../design-review/SKILL.md` step 5, and fix or answer each warning before returning; a warning on a link to a record placed on that page, by id or in a section item, is the engine gap step 5 names, so leave it and never add an `id`.
+The design check reports missing need and check links, and prints design notes for a need no rule serves and a rule no realization names. In a file-backed set, then MUST load `../design-review/references/design-rules-run.md`, run it over the page, and return each warning fixed or answered, except the engine gaps it names.
 
 Then run the design-item pass:
 
@@ -123,8 +123,10 @@ evidence-blocked
 - `locally-ready`: no item in Not ready while holds. Return the project page, handed over as `design-documents.md` says, and its planned-check record ids, each `core` deliverable's checks, each rule's deciding check or named limit, the project's acceptance line and whether the owner has accepted it, the journeys still needed with their lifetimes, the tests reused, the design check and rendering results, and the statement that nothing has been observed or reviewed. Lead with the "proven by" lines.
 - `specification-gap`: a rule lacks the observable outcome, reference, threshold or target constraint its check needs. Return each rule, what it lacks and the evidence. Carry any Program Design gaps in the same payload, because a changed rule can change its seam.
 - `program-design-gap`: no seam lets an observation see a rule's outcome. Return each rule, the seam its realization names, what the observation would need to see and the evidence.
-- `decision-needed`: a limit would leave a required observation undone or weaken it, or the planned target needs access, a device or an account only the owner can grant. IF returning `decision-needed`, load `sunstack-dev/shared-references/owner-decision-brief.md` and return the brief.
+- `decision-needed`: a limit would leave a required observation undone or weaken it, or the planned target needs access, a device or an account only the owner can grant.
 - `evidence-blocked`: a load-bearing document, journey or test can't be read, or required rendering evidence can't be obtained. Return the exact source or rendering gap and the access or capability it needs.
+
+IF returning `decision-needed`, MUST load `sunstack-dev/shared-references/owner-decision-brief.md` and return the brief.
 
 Then return one route:
 

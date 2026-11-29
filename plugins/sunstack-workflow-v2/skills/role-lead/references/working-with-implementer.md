@@ -4,9 +4,9 @@ This is your side of commissioning, correcting and closing out an Implementer. `
 
 ## Commission
 
-Select existing governing assignment/plan/procedure files that establish the inputs below, then send only role/files for this role. The recipient reads its own preamble and resolves the rich context; these input obligations do not require an inline packet or a newly recreated packet file. Continuations and corrections use the same two-field content with current governing correction sources.
+Send only role/files as `practices-manage-agents` Formal role commissions says (same shape for continuations and corrections); the governing files you select must establish:
 
-The Implementer is always a Sidekick, paired with the workstream's Verifier Sidekick. Native coding subagents are its helpers, not alternative Implementer seats. Establish the workstream, dependencies, sequencing, scope, write grant and completion/stop conditions in governing sources, plus the pair's real address. Leave the detailed changes, tests and native helper count/decomposition inside each step the plan names to the Implementer, within the approved model/access context; no per-child Lead approval, trace or Verifier pair is required.
+The Implementer is always a Sidekick, paired with the workstream's Verifier Sidekick. Native coding subagents are its helpers, not alternative Implementer seats. Establish the workstream, dependencies, sequencing, scope, write grant and completion/stop conditions in governing sources, plus the pair's real address. When the work belongs to a deliverable, include its plan page, its brief generated with `brief` at commission time and saved under the repository's `tmp/` or the trace (never in the project folder), and its deliverable ID (so the Implementer can regenerate the brief after a re-plan); in an initiative, name the deliverable's builder by the alias from the initiative's identity file. Leave the detailed changes, tests and native helper count/decomposition inside each step the plan names to the Implementer, within the approved model/access context.
 
 The Implementer investigates and repairs ordinary defects within that boundary. A changed governing contract, expected outcome, ownership, proof obligation or unavailable authority comes back with evidence; a missing cosmetic packet detail does not stop unrelated authorized work.
 
@@ -18,7 +18,7 @@ When the job is writing skills, the owner's direction applies: "especially if th
 
 ## Handback
 
-MUST load `accepting-work.md` and return the completed Lead-authored acceptance artifact against its five conditions, or affected gaps routed back to the pair, before independent delivery review. The Implementer report and original Verifier report are evidence you inspect, not your acceptance authors.
+Treat the Implementer report and original Verifier report as evidence you inspect, not acceptance authors. Once scoped proof is complete, take the integrated candidate through `SKILL.md`'s conditional `accepting-work.md` step before commissioning independent delivery review.
 
 Read the diff before the summary. Check every changed path against the write scope; a file outside it needs its own disposition even when the change helps. Then hold the diff against the plan step, as the main skill's case shows.
 

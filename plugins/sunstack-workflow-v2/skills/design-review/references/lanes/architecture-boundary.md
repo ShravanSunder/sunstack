@@ -6,10 +6,6 @@ Predicate: three or more components, an ownership change, a new source of truth,
 
 Expected inputs: review context plus component, interface, state, and current-system anchors.
 
-Prerequisites: complete target/source set exists.
-
-Check boundary: read-only.
-
 ## Inspection
 
 Interrogate every load-bearing noun:

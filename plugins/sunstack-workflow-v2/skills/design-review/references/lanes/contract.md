@@ -6,10 +6,6 @@ Predicate: a public UI, API, CLI, schema, configuration, or operator contract is
 
 Expected inputs: review context plus the selected contract surfaces and consumers.
 
-Prerequisites: complete target/source set exists.
-
-Check boundary: read-only.
-
 ## Inspection
 
 For each material surface, reconstruct:

@@ -1,6 +1,6 @@
 ---
 name: design-review
-description: "Use when independently reviewing a Specification, Program Design or the four-document set, including reader understanding or readability, or whether a spec- or program-only change needs review. Not for implementation review."
+description: "Use when independently reviewing a Specification, Program Design or the four-document set, its readability, or whether a spec- or program-only change needs review. Not for implementation review."
 ---
 
 # Design Review
@@ -15,7 +15,7 @@ Requirements (why, for whom), Specification (what must be observably true), Prog
 
 A persistent 🔎 Reviewer Sidekick, commissioned through `practices-manage-agents`, reads the complete target set and governing sources, then walks the ordered checks in its own session. The Reviewer Sidekick verifies candidates against accepted requirements, Specification obligations, and the confirmed goal boundary, tests deletion before addition, and owns the coverage-bound assessment. The orchestrator disposes and routes that assessment. This skill never edits artifacts, mutates their lifecycle, plans, or accepts a design.
 
-Prefer one independent review-and-correction round. After 🔎 Reviewer Sidekick verification, run further rounds only for a concrete source-backed substantive issue that remains or was introduced inside the accepted boundary; pedantic, stylistic, already-satisfied, confidence-only, and generic-freshness concerns do not qualify. IF such an issue admits a further round, load `references/finding-and-reduction-schema.md` to run rounds under its convergence rule until the review is `ready` or `not-converging`, and return that state. Each round may span several semantic owners in document order (`design-specification -> design-program -> design-verification`), with each affected artifact corrected at most once in that round and every corrected anchor verified by the Reviewer Sidekick.
+Prefer one independent review-and-correction round. IF a concrete source-backed substantive issue remains or is introduced inside the accepted boundary after 🔎 Reviewer Sidekick verification, load `references/finding-and-reduction-schema.md` to run further rounds under its convergence rule until the review is `ready` or `not-converging`, and return that state. Each round may span several semantic owners in document order (`design-specification -> design-program -> design-verification`), with each affected artifact corrected at most once in that round and every corrected anchor verified by the Reviewer Sidekick.
 
 Disposition comes before remediation. Reject pedantic, stylistic, already-satisfied, or otherwise non-semantic findings with source evidence and continue. Route each valid correction set inside the settled mental model to its semantic owner. If a finding disproves a load-bearing assumption or exposes unmade owner meaning, return the failed assumption, evidence, consequence, and exact owner as `decision-needed` or `blocked`; do not push a mental-model break through correction. The break stops current continuation and goes to the Lead for an owner brief. When the same result also contains an accepted bounded correction, preserve it explicitly as one round in document order after the owner decision, with each affected artifact corrected at most once and one parent verification against the original findings. Once the owner settles the break, review continues under the convergence rule in `references/finding-and-reduction-schema.md`.
 
@@ -41,8 +41,7 @@ review
 Review coverage follows meaning, not changed bytes. After each permitted correction round, the parent performs and records a semantic-change check before deciding whether review is complete:
 
 - if meaning changed inside the accepted correction and every accepted finding is resolved, preserve the review as the independent finding source and add parent-verified correction anchors for every accepted finding;
-- if the parent verifies that meaning did not change (for example, a formatting, link-repair, process-metadata, or typo-only edit), carry the existing semantic coverage forward without another review;
-- run further rounds for concrete source-backed substantive issues inside the accepted boundary until the review is ready or not-converging (see `references/finding-and-reduction-schema.md`); reject a rerun based only on pedantry, style, an already-satisfied finding, confidence, or generic freshness.
+- if the parent verifies that meaning did not change (for example, a formatting, link-repair, process-metadata, or typo-only edit), carry the existing semantic coverage forward without another review.
 
 Closure is established by the latest permitted review result plus parent-verified correction evidence for the current artifacts. Keep this call-scoped record out of durable design artifacts and do not add persistent review bookkeeping.
 
@@ -105,7 +104,7 @@ Completion: exactly one mode and its complete required artifact set are selected
 
 The caller completes classification and admission. For an admitted substantive review, MUST use `practices-manage-agents` to commission or resume one persistent 🔎 Reviewer Sidekick, and tell it not to write code or design files. Resume that exact Reviewer Sidekick through corrections. Candidate findings never become final disposition without its verification.
 
-A later semantic change outside an accepted correction invalidates affected check coverage. Further rounds follow the convergence rule in `references/finding-and-reduction-schema.md`.
+A later semantic change outside an accepted correction invalidates affected check coverage.
 
 ## 5. Walk the Mode and Chunk Checks
 
@@ -118,13 +117,11 @@ MUST load `references/lanes/lane-schema.md` and record `complete | partial | blo
 1. MUST load `references/lanes/mode-complete-reviewer.md` and return its check result. MUST load `references/reviewing-common-method.md` and return coverage, reconstructed claims/model slice, authority/traceability evidence, crux evidence, candidate findings, gaps, and stop boundary. MUST load the selected mode reference and return its whole-mode judgment. Reconstruct and judge the whole mode from complete artifacts.
 2. IF the plan composes chunks, load `references/lanes/chunk-reviewer.md` to walk the chunk passes sequentially and return each pass's seam coverage. Reopen each complete artifact and the overlap seam in each pass. A chunk pass supplies seam coverage and never replaces mode-complete coverage.
 
-In a file-backed project, the 🔎 Reviewer Sidekick also runs, read-only, the Demistify check (`demistify initiative check` for an initiative, `demistify design check` for a standalone project) and the design rules, keeping reports outside the workspace: `pnpm dlx @sunstack/cli@0.11.0 lint --config <this plugin's root>/skills/design-review/rules/design-documents.config.json --root <the project's root> --report <scratch>/design-lint.json <the project folder>`.
+In a file-backed project, the 🔎 Reviewer Sidekick also runs, read-only, the Demistify check (`demistify initiative check` for an initiative, `demistify design check` for a standalone project), and MUST load `references/design-rules-run.md` to run the design rules and return each warning as a dismissed engine gap with the placement or binding opened, an expected pre-Program warning set aside in `specification-only` review, or a candidate finding verified at its anchor in step 8 (and any refusal or `incomplete` run as a coverage gap).
 
 From the Demistify check report the reviewer takes, as candidate findings, its blocking gaps: a `core` rule with no need, a `core` rule with no planned check, and a need a `core` deliverable lists that none of its rules serves. It also takes the report's design notes, which hold nothing: for a need no rule serves, the reviewer judges whether that need is really out of scope; for a rule no realization names, whether that rule truly needs no new structure. Everything else stays the reviewer's own judgment: whether a check would decide its rules, whether a realization realizes them, and whether the page explains them.
 
 Evaluate deliverable dependencies under the single order rule in `sunstack-dev/shared-references/design-documents.md`. When milestones are declared, inspect the active milestone map (`initiative.ts` once native milestones ship, or interim `milestones.ts`) and each deliverable's declared dependencies directly (do not rely solely on `demistify initiative check` warnings, since the current CLI checks project-number order only): take any unmet dependency on a deliverable in a milestone that is neither this one nor one of its prerequisites as a candidate finding routed to the caller (for milestone assignment) or to `design-specification` (for the cut), and record any CLI project-number warning between two deliverables in the same milestone as the known interim Demistify CLI gap. When no milestones are declared, take an order warning from the report (a dependency on a higher-numbered project) as a candidate finding routed to the caller or `design-specification`. Read "Waiting on owner" as open owner questions the review must not treat as settled, and take each long-statement note as a nudge on that record's wording. A rule that no `core` deliverable scopes escapes the report's coverage gaps; take it as a candidate finding routed to `design-specification`.
-
-The design rules check that each entity defined on the page has a row under `id="bindings"` on that same page, and that each link's `#fragment` resolves to an HTML `id`. The link rule cannot yet see a record placement (`data-design-record`, or `ex-section-item record`) as an anchor, though Demistify generates one there. For each link warning, open the linked page: when it holds `data-design-record="<the fragment>"` or `ex-section-item record="<the fragment>"`, the warning is this known engine gap, so dismiss it and never ask the author to add an `id`; otherwise the record is not placed there and the link is broken. In `program-only` and `four-document-design`, entities are defined on the Specification page and bound on the Program Design page, which the binding rule cannot yet read across. Whatever the rule reports, check each entity the Specification page defines against the registered Program Design page's `bindings`: a row there is its binding, and the rule's warning on the Specification page is this known gap, so dismiss it; no row there is the finding, even when a row on the Specification page made the rule pass. Whatever the rule reports, a second binding row for the entity on the Specification page is a duplicate binding home, and is a finding. If that page cannot be read, that is the mode's input gap. Each other warning is a candidate finding, anchored on its rule's standard and verified at its anchor in step 8. In `specification-only`, a binding-row warning is expected because Program Design has not bound the entities yet; set it aside. A pass says only that the row or link exists; the binding or link itself is still judged by the review. A run that is refused or `incomplete`, or can't start, is a coverage gap for those rules and cannot support `ready`.
 
 Completion: the mode-complete check and every selected chunk pass have statuses, each pass lists its seam sections, and every required dimension has current coverage.
 
@@ -182,15 +179,7 @@ For each material proof claim, compare the claimed outcome with the supplied evi
 
 Classify each requested correction by the concept it affects: `Requirements`, `Specification`, `Program Design`, `Verification Design`, or a named combination. A correction to one kind of meaning preserves the kinds upstream of it unless the owner explicitly changes them.
 
-Route accepted corrections by semantic owner:
-
-- `Requirements` returns to `design-specification`, using `sunstack-dev:discuss-pathfinding` when owner meaning is missing;
-- `Specification` returns to `design-specification`;
-- `Program Design` returns to `design-program`;
-- `Verification Design` returns to `design-verification`;
-- any correction spanning Requirements or Specification plus Program Design returns to `design-specification` first, then `design-program` after the observable contract is settled.
-- a correction that also touches Verification Design returns to `design-verification` last, after the kinds of meaning it depends on are settled.
-- `caller` returns the exact owner/caller decision; review does not resume until that decision is resolved.
+Route accepted corrections under the loaded schema's *Phase-Guided Route And Handoff*: the most upstream semantic owner first (`design-specification -> design-program -> design-verification`, using `sunstack-dev:discuss-pathfinding` when Requirements owner meaning is missing), Verification Design last, and caller-owned decisions to the caller (review does not resume until resolved).
 
 Reject prose taste without reader or design effect. Missing evidence is `unverified`. Preserve real disagreement as contested. Scope expansion and `absent`-mapped elements take the dispositions the loaded schema gives them.
 
