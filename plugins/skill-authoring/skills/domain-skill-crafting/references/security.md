@@ -21,7 +21,7 @@ This list is the one owner of the term set. A change's sensitive surfaces are an
 - third-party source or skill adoption
 - private auth material, tokens or sensitive-value paths
 - privileged actions
-- an installed Codex or Claude cache refresh
+- an installed plugin cache refresh (across any supported harness)
 - home-level writes
 
 Plugin manifests and versioning are not sensitive surfaces; they are platform surfaces.

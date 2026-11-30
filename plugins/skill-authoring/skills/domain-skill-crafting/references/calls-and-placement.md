@@ -24,6 +24,9 @@ Placement:
 Calls:
 
 - Each load or dispatch call says when to go, where, what to do there, and what to bring back.<!-- K001 -->
+- Every load target uses a portable form resolved from the calling file: a relative path for a local reference (`references/<file>.md`) or same-plugin sibling skill or shared reference (`../<skill>/SKILL.md`, `../../shared-references/<file>.md`), or a qualified cross-plugin name (`<plugin>:<skill>`, `<plugin>:<skill>/<subpath>`, or `<plugin>/shared-references/<file>.md`) resolved by `platform.md`'s base-root anchor contract.
+- When a reference's filename alone does not tell the agent whether the call's condition holds, the call site includes a short inline content cue naming the scenarios, topics, or decision kinds inside that file before the agent opens it.
+- An operative load of a reference, sibling skill, or hidden skill uses an explicit load form with an exact resolvable target, an observable condition (or `MUST` at an all-run step), and a concrete return, never a bare parenthetical link or an assumed adjacent plugin cache; sibling citations inside a principle remain the sole pointer-only form.
 - Every call site uses exactly one form: a load or a dispatch; a principle's call is a principle load, and a citation is only a principle's pointer to a sibling principle.
 - A reference call opens with exactly one literal load form, `MUST load` or `IF <observable condition>, load`.
 - A dispatch is only for a prescribed procedure: a command, a watch or a mechanical transform with an observed result; review checks, research and every other judgment are loaded and performed by the current agent.
@@ -158,6 +161,18 @@ IF a principle load's moment is a condition rather than a point in a step, load 
 
 The near miss for dispatch: a known check skipped under pressure is still a check. It is loaded and performed as a step, never turned into a dispatch on the grounds that a helper would be "independent".
 
+## Target resolution
+
+Every operative load names its target in one of three portable ways, resolved from the file that holds the call:
+
+1. **Local reference (same skill):** relative path from the calling file — `` `references/<file>.md` `` from `SKILL.md`, or `` `<sibling>.md` `` / `` `../<subdir>/<file>.md` `` from inside `references/`.
+2. **Same-plugin sibling skill or shared reference:** relative path from the calling file — `` `../<skill>/SKILL.md` `` or `` `../../shared-references/<file>.md` `` from `SKILL.md` (adding one `../` per directory level when calling from inside `references/`).
+3. **Cross-plugin skill, hidden skill, subpath, or shared reference:** qualified name (`` `<plugin>:<skill>` ``, `` `<plugin>:<skill>/references/<file>.md` ``, or `` `<plugin>/shared-references/<file>.md` ``) resolved by `platform.md`'s base-root anchor contract, never an assumed adjacent plugin path (such as `../../../<other-plugin>/skills/...`) or a hardcoded host cache path.
+
+Every operative load also follows this discipline: operative reads use `MUST load` or `IF <observable condition>, load` with an exact target and concrete return, never a bare parenthetical link (which agents treat as optional background). When a reference's filename alone does not tell the agent whether a conditional load applies, include a short inline content cue naming its scenarios or decision kinds before opening it (for example, ``IF the migration touches live traffic, load `references/patterns.md` (online backfill, expand-contract, and dual-write rollback) and return the chosen pattern and rollback boundary``).
+
+IF any call crosses plugin boundaries, or the change hides a skill or changes how a hidden skill is reached, load `platform.md` and return the base-root anchor lookup, target-plugin layout contract, and host-unlisted fallback rules that apply.
+
 ## The caller and the opened reference
 
 What the caller writes at the call:
@@ -220,4 +235,4 @@ Where those answers are weak, inline the detail with its actual owner, merge ove
 
 ## When to stop
 
-Complete when each meaning has one owner, every caller is complete, every opened reference can finish its local work without claiming its own entry route, and in a skill meant for any repository, every step, branch and load that names a product has been read against the product-workflow questions. Return each standard above that applies as kept or broken, with the line that shows it.
+Complete when each meaning has one owner, every caller is complete, every load target uses a portable resolvable form, every opened reference can finish its local work without claiming its own entry route, and in a skill meant for any repository, every step, branch and load that names a product has been read against the product-workflow questions. Return each standard above that applies as kept or broken, with the line that shows it.

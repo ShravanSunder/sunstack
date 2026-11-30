@@ -1,0 +1,77 @@
+{
+  "K001": {
+    "name": "platform.no-hardcoded-host-cache-path",
+    "evidence": "section",
+    "decision": {
+      "start": "has_host_cache_path",
+      "steps": {
+        "has_host_cache_path": {
+          "mechanical_check": {
+            "tool": "regex",
+            "field": "body",
+            "pattern": "(?:~|\\$\\{?HOME\\}?|/(?:Users|home)/[^/\\s`]+)/(?:\\.(?:claude|codex|cursor)/plugins|\\.gemini/config/plugins)(?:/|\\b)|\\$\\{?(?:CODEX_HOME|CLAUDE_CONFIG_DIR)\\}?/plugins(?:/|\\b)"
+          },
+          "yes": {
+            "finding": "Section contains a hardcoded host plugin cache path; resolve cross-plugin reads through the target plugin's base-root anchor or host-native install metadata instead.",
+            "at": "body"
+          },
+          "no": "pass"
+        }
+      }
+    },
+    "severity": "error"
+  },
+  "K002": {
+    "name": "platform.no-cross-plugin-relative-traversal",
+    "evidence": "section",
+    "decision": {
+      "start": "has_cross_plugin_traversal",
+      "steps": {
+        "has_cross_plugin_traversal": {
+          "mechanical_check": {
+            "tool": "regex",
+            "field": "body",
+            "pattern": "(?:\\.\\./){2,}(?:plugins/|[a-z0-9][a-z0-9-]*/(?:skills|shared-references)/)"
+          },
+          "yes": {
+            "finding": "Section uses a multi-level .. relative path into another plugin's directory; resolve cross-plugin reads through the target plugin's base-root anchor instead.",
+            "at": "body"
+          },
+          "no": "pass"
+        }
+      }
+    },
+    "severity": "warn"
+  },
+  "K003": {
+    "name": "platform.cross-plugin-load-declares-base-root-anchor",
+    "evidence": "skill_document",
+    "decision": {
+      "start": "has_cross_plugin_load",
+      "steps": {
+        "has_cross_plugin_load": {
+          "mechanical_check": {
+            "tool": "regex",
+            "field": "body",
+            "pattern": "\\b(?:load|dispatch|through)\\s+`[a-z0-9][a-z0-9-]*(?::[a-z0-9][a-z0-9-]*(?:/[^`]+)?|/shared-references/[^`]+)`"
+          },
+          "yes": "declares_base_root_anchor",
+          "no": "not_applicable"
+        },
+        "declares_base_root_anchor": {
+          "mechanical_check": {
+            "tool": "regex",
+            "field": "body",
+            "pattern": "(?is)(?:\\.\\./\\.\\..{0,200}(?:plugin\\s+root|base\\s+root|installed\\s+root)|(?:base\\s+dependency|base[- ]root|anchor\\s+skill).{0,200}\\.\\./\\.\\.)"
+          },
+          "yes": "pass",
+          "no": {
+            "finding": "Skill invokes or loads a cross-plugin skill or shared reference without declaring a base-root anchor lookup (walking ../.. from an advertised anchor skill to the target plugin root).",
+            "at": "body"
+          }
+        }
+      }
+    },
+    "severity": "warn"
+  }
+}

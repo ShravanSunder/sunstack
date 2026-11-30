@@ -64,8 +64,8 @@ IF step 5 returned `accepted-for-independent-review` and the change is behavior-
 
 IF shipping, load `../domain-skill-crafting/references/platform.md` and return the facts and standards for each platform surface the change touches. Then carry out the shipping actions for those surfaces, and return a report line for each in that topic's reporting form:
 
-- Run the validators: the Codex quick validator for the target skill, the Codex `skill-creator`'s validation scripts when they fit the repository, and Claude plugin validation when the owning plugin supports Claude.
-- Move the versions as that topic's version standard calls for: the source plugin's, and the Claude manifest's and the Claude marketplace's with it.
+- Run each applicable validator from that topic: the Codex quick validator for the target skill, the Codex `skill-creator`'s validation scripts when they fit the repository, and Claude plugin validation when the owning plugin supports Claude; report harnesses with no standalone validator CLI (such as Cursor and Antigravity) in that topic's reporting form.
+- Move the versions as that topic's version standard calls for, across every client manifest and marketplace entry the owning plugin ships.
 - Write the dated changelog entry.
 - IF the user scoped release or readback, refresh the installed caches, and report the refresh on its own line.
 
