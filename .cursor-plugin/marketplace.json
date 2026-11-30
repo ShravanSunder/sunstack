@@ -24,7 +24,7 @@
       "name": "sunstack-dev",
       "source": "sunstack-dev",
       "description": "Shared engineering practices, principles, language standards, research, debugging, docs, operations and presentation.",
-      "version": "3.11.1"
+      "version": "3.12.0"
     },
     {
       "name": "sunstack-workflow-v1",
@@ -35,20 +35,14 @@
     {
       "name": "sunstack-workflow-v2",
       "source": "sunstack-workflow-v2",
-      "description": "Editable v2 workflow: four design skills, planning, six role skills, and agent management. Requires sunstack-dev. Does not replace frozen v1.",
-      "version": "0.13.0"
+      "description": "Editable v2 workflow: four design skills, planning, six role skills, agent management, and bundled agent-collaboration. Requires sunstack-dev. Does not replace frozen v1.",
+      "version": "0.14.0"
     },
     {
       "name": "skill-authoring",
       "source": "skill-authoring",
       "description": "Skill authoring for any repository: design skill changes, write their files, turn their standards into checked rules, review them with independent agents, and audit which skills to create, update, merge, or skip.",
       "version": "0.14.0"
-    },
-    {
-      "name": "agent-router",
-      "source": "agent-router",
-      "description": "Agent collaboration, shared message boards, wake-ups and scheduled workflows through Codex Router.",
-      "version": "0.18.1"
     },
     {
       "name": "agentstudio",

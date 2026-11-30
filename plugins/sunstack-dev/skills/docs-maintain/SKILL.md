@@ -35,7 +35,7 @@ docs request
 - Do not let old plans/specs/debug notes displace current source-of-truth docs by inertia.
 - Design, design review, implementation review, PR wrap-up and `debug-investigation` own their active work. Use `../../shared-references/phase-return-tokens.md` to return a token when its condition and payload fit. For other requests, return the action and affected artifact to the caller so it can route them through the host's skill index.
 - Before purging or rewriting docs, propose the change and say what will be preserved.
-- When code and docs disagree, identify the driver and, IF it is not obvious, load `../../shared-references/owner-decision-brief.md` and return a brief of both versions.
+- When code and docs disagree, identify the driver and, IF it is not obvious, load `../practices-decisions/SKILL.md` and return a brief of both versions.
 - The parent owns final doc edits; bounded inventory and stale-doc collection go to helpers under prescribed criteria, through `practices-delegation`, and the parent judges what is stale.
 - Use `practices-delegation` only for model-agent call/session mechanics; keep doc roles, staleness, and source-of-truth classification here.
 - Use progressive disclosure: load only the workflow reference that matches the docs job.

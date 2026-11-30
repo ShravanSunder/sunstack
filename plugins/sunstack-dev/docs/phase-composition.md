@@ -22,9 +22,10 @@ Regenerate it in the same change as any skill edit: run `pnpm --dir tests/skills
 | orchestrator-design | 101 | `design-documents`, `sunstack-dev:practices-show-me-your-work`, `sunstack-dev:practices-preflight`, `phase-return-tokens` | `practices-manage-agents`, `owner-decision-brief`, `orchestrator-implementation-goal` | none | `ready-for-implementation`, `ready-for-planning` |
 | orchestrator-implementation-goal | 53 | `practices-manage-agents`, `sunstack-dev:practices-show-me-your-work`, `sunstack-dev:practices-preflight`, `goal-contract-and-routing`, `phase-return-tokens` | `implementation-pr-wrapup`, `plan-implementation`, `owner-decision-brief` | none | none |
 | debug-investigation | 126 | `principle-read-ground-truth-first` | `principle-refine-mental-models`, `practices-cleanup`, `background-monitoring` | none | none |
+| demistify-explainer | 121 | `content` | `runtime-trust`, `local-review`, `double-click`, `render-check` | none | none |
 | discuss-clarify-mental-models | 162 | `diagram-rendering-and-fallbacks` | `model-shapes`, `provenance-decomposition` | none | none |
 | discuss-pathfinding | 188 | `question-craft`, `decisions-and-docs` | `design-documents`, `user-requirements-extraction`, `diagram-rendering-and-fallbacks` | none | `program-design-gap`, `verification-design-gap`, `specification-gap` |
-| docs-maintain | 121 | `doc-roles`, `staleness-and-purge` | `owner-decision-brief`, `humanizer`, `diagram-rendering-and-fallbacks`, `workflows`, `changelog-runbooks`, `source-inspiration-catalog` | none | none |
+| docs-maintain | 121 | `doc-roles`, `staleness-and-purge` | `practices-decisions`, `humanizer`, `diagram-rendering-and-fallbacks`, `workflows`, `changelog-runbooks`, `source-inspiration-catalog` | none | none |
 | implement-plan | 46 | `canonical-implementation-plan`, `execution-and-proof`, `sunstack-dev:practices-preflight`, `sunstack-dev:practices-verification` | `practices-manage-agents`, `implementer-verifier-pairing`, `sunstack-dev:practices-cleanup` | none | none |
 | implementation-handoff | 96 | `handoff-template`, `copy-paste-prompts` | `canonical-implementation-plan` | none | none |
 | implementation-pr-wrapup | 114 | `local-branch-state`, `public-artifact-safety`, `github-pr-state`, `monitor-loop`, `practices-manage-agents`, `code-review-feedback-handling`, `merge-gates` | `merge-cleanup`, `pr-outline-views` | none | none |
@@ -174,6 +175,18 @@ flowchart LR
 - Cites in its references: none
 - Returns: none
 
+### demistify-explainer
+
+- Lines: 121
+- Always loads:
+  - own reference: `references/content.md`
+- Loads when a condition holds:
+  - own reference: `references/runtime-trust.md`, `references/local-review.md`, `references/double-click.md`, `references/render-check.md`
+- Named without a load call: `references/layouts.md`, `references/cards-and-callouts.md`, `references/choices-and-comments.md`, `references/small-parts.md`, `references/typed-design.md`, `references/navigation.md`, `references/inspection.md`, `references/diagrams.md`, `references/code.md`, `references/maps.md`, `references/pictures.md`, `references/tours.md`, `references/comparisons.md`, `references/trees.md`, `references/traces.md`, `references/stories.md`, `references/call-paths.md`, `references/tables.md`, `references/optional-detail.md`, `references/explorers.md`
+- Cites in `SKILL.md`: none
+- Cites in its references: none
+- Returns: none
+
 ### discuss-clarify-mental-models
 
 - Lines: 162
@@ -205,7 +218,8 @@ flowchart LR
 - Always loads:
   - own reference: `references/doc-roles.md`, `references/staleness-and-purge.md`
 - Loads when a condition holds:
-  - shared reference: `../../shared-references/owner-decision-brief.md`, `../../shared-references/humanizer.md`, `../../shared-references/diagram-rendering-and-fallbacks.md`
+  - practice: `../practices-decisions/SKILL.md`
+  - shared reference: `../../shared-references/humanizer.md`, `../../shared-references/diagram-rendering-and-fallbacks.md`
   - own reference: `references/workflows.md`, `references/changelog-runbooks.md`
   - outside this plugin: `../../docs/source-inspiration-catalog.md`
 - Named without a load call: `practices-show-me-your-work`, `debug-investigation`, `../../shared-references/phase-return-tokens.md`, `practices-delegation`

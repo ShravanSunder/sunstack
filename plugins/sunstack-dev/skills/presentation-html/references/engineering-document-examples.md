@@ -81,34 +81,43 @@ stateDiagram-v2
 
 Keep exact guards and failure behavior in the owning text. Optional evidence can follow in a native disclosure; a critical guard stays visible.
 
-## Compare alternatives, then ask for a decision
+## Link a decision from a design page; place the choice on `decisions.html`
 
-Explain the actual choice and its effect first. A comparison aligns the same topics; a native choice asks the owner to select. Neither makes the recommendation an accepted policy.
+A design page explains why a decision matters and links to its placement on `decisions.html` (optionally with `<span data-design-status="D5"></span>`). The decisions page holds the empty `<ex-section>` declarations and the single `<ex-section-item record="D5">` placement, keeping the shared current-model picture and `<ex-compare>` inside `<template data-record-body>` directly inside `<ex-choice>` so the explanation moves with the choice when its state changes. (`../../practices-decisions/references/html-decisions.md` owns this arrangement.)
 
 ```html
-<!-- Once per page, as the guide's "Sections and Map" shows; add holds="assumed" when the page has assumptions. -->
+<!-- On program-design.html: explain why D5 matters and link to decisions.html#D5 -->
+<section id="running-cancellation">
+  <h2>Cancelling a running job</h2>
+  <p>This boundary sets the completion contract and the proof we need (<a href="./decisions.html#D5">D5</a> <span data-design-status="D5"></span>).</p>
+</section>
+```
+
+```html
+<!-- On decisions.html: declare reachable sections once, kept empty; place D5 once beside them -->
 <ex-section id="for-you" title="For you to decide" icon="user" holds="needs-owner"></ex-section>
 <ex-section id="decided" title="You decided" icon="user" holds="settled"></ex-section>
 <ex-section id="agent-decisions" title="Decided without you" icon="robot" holds="decided-by-agent"></ex-section>
 
-<section id="running-cancellation">
-  <h2>Cancelling a running job</h2>
-  <p>It determines the completion contract and the proof we need (<a href="#D5">D5</a>).</p>
-  <ex-compare label="Running-job cancellation">
-    <section label="Finish without publishing">
-      <section data-compare-row="behavior"><p>Execution may finish, but its result stays unpublished.</p></section>
-      <section data-compare-row="cost"><p>The publication boundary must enforce the cancellation state.</p></section>
-    </section>
-    <section label="Stop execution">
-      <section data-compare-row="behavior"><p>The worker attempts to stop the running operation.</p></section>
-      <section data-compare-row="cost"><p>The design must handle partial effects and failed interruption.</p></section>
-    </section>
-  </ex-compare>
-  <p>Use Comments to qualify your answer, then explicitly hand the answer back to the agent.</p>
-</section>
-
 <ex-section-item record="D5">
   <ex-choice>
+    <template data-record-body>
+      <p>Today, a worker runs to completion and writes its result directly to the job store. Choosing how cancellation interrupts a running job changes both the worker lifecycle and the publication boundary.</p>
+      <ex-mermaid id="d5-current-worker" label="Current worker completion and publication"><script type="text/plain">
+flowchart LR
+  Worker["Worker (runs to completion)"] --> Store["JobStore (publishes result)"]
+      </script></ex-mermaid>
+      <ex-compare label="Running-job cancellation">
+        <section label="Finish without publishing">
+          <section data-compare-row="behavior"><p><strong>Behavior</strong></p><p>Execution may finish, but its result stays unpublished.</p></section>
+          <section data-compare-row="cost"><p><strong>Cost</strong></p><p>The publication boundary must enforce the cancellation state.</p></section>
+        </section>
+        <section label="Stop execution">
+          <section data-compare-row="behavior"><p><strong>Behavior</strong></p><p>The worker attempts to stop the running operation.</p></section>
+          <section data-compare-row="cost"><p><strong>Cost</strong></p><p>The design must handle partial effects and failed interruption.</p></section>
+        </section>
+      </ex-compare>
+    </template>
     <ex-option data-option="suppress-result">
       <template slot="summary">Keeps execution simple; publication must honor cancellation.</template>
     </ex-option>
@@ -132,7 +141,7 @@ defineChoice({
 });
 ```
 
-The options are illustrative: another project's policy comes from its owner. Nothing is selected in this source. D5 is an open choice record: it supplies the question, the option titles and the recommendation, and the library places it under "For you to decide"; the author writes the explanation and each option's summary. When the owner answers, the record carries the chosen option and the accepted wording (an option the owner selects is wording the owner accepted), the item moves to "You decided", and every option stays, rather than treating the control's current value as durable authority.
+The options are illustrative: another project's policy comes from its owner. Nothing is selected in this source. D5 is an open choice record: it supplies the question, the option titles and the recommendation, and the library places it under "For you to decide"; the author writes the explanation inside `<template data-record-body>` and each option's summary. When the owner answers, the record carries the chosen option and the accepted wording (an option the owner selects is wording the owner accepted), the item moves to "You decided" along with its record body, and every option stays intact; the record is the durable authority, not the control's browser state.
 
 ## Keep an open discussion open
 

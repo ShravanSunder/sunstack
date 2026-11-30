@@ -33,7 +33,7 @@ The `capability map` below is the caller's explanatory view, distinct from the c
 | --- | --- | --- | --- |
 | research ledger (lanes and the parent's synthesis) | The parent's verdict first, then an `ex-tree` of lane → claim, with tones from the parent's status. | No lane reads as accepted truth. | A lane's claim shown as the verdict. |
 | review findings | `ex-note` on the code line for code findings; otherwise an `ex-card` or `ex-callout` per blocking finding, with nits grouped in one list. | Each finding sits next to its evidence. | A card per nit. |
-| owner decision brief | the form in `options-and-decisions.md` | The current model is drawn before the options. | Options with no picture of today. |
+| owner decision brief | the brief and HTML decision arrangement in `../../practices-decisions/SKILL.md` (`references/html-decisions.md`) | The current model is drawn before the options. | Options with no picture of today. |
 | debug narrative | `ex-trace`: symptom → suspected boundary → proof → decision → next validation. | Observed results are distinct from inferred ones. | An inference labeled as observed. |
 
 ## Plan views

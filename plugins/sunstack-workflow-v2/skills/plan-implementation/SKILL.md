@@ -5,7 +5,7 @@ description: "Use when writing or revising the implementation plan for one deliv
 
 # Plan Implementation
 
-Base dependency: locate `sunstack-dev:presentation-html` using the host's listed skill path; from its skill directory go up `../..` to the base plugin root. Resolve every `sunstack-dev:<name>` there as `skills/<name>/SKILL.md`, including hidden principles and domains; append reference suffixes beneath that skill. Resolve `sunstack-dev/shared-references/...` beneath that same root. Never assume the two plugin caches are adjacent.
+Base dependency: locate `sunstack-dev:presentation-html` using the host's listed skill path; from its skill directory go up `../..` to the base plugin root. Resolve every `sunstack-dev:<name>` there as `skills/<name>/SKILL.md`, including hidden principles and domains; append reference suffixes beneath that skill. Resolve `sunstack-dev/shared-references/...` beneath that same root. Read `sunstack-dev:demistify-explainer` locally; its remote-fetch lines do not apply for ordinary `v1/` pages. Never assume the two plugin caches are adjacent.
 
 IF no work reference is in context and the task qualifies, open or resume the trace through `sunstack-dev:practices-show-me-your-work` before phase work.
 
@@ -15,7 +15,7 @@ A deliverable is one node of the delivery graph: a scope over its project's revi
 
 ### 1. Admit the deliverable
 
-MUST load `sunstack-dev/shared-references/design-documents.md` and return the deliverable's scope fields and the plan home it points to. MUST load the guide's `references/typed-design.md` at the binding `presentation-html`'s `references/demistify.md` selects, and return the deliverable module's fields and the CLI address from that binding's entry guide `authoring/SKILL.md`. IF the project belongs to an initiative, also load the guide's `references/typed-design-initiative.md` and return the initiative root and the qualified-reference form.
+MUST load `sunstack-dev/shared-references/design-documents.md` and return the deliverable's scope fields and the plan home it points to. MUST load `sunstack-dev:demistify-explainer` (`references/typed-design.md` and `SKILL.md`) and return the deliverable module's fields and the CLI address. IF the project belongs to an initiative, also load `sunstack-dev:demistify-explainer` (`references/typed-design-initiative.md`) and return the initiative root and the qualified-reference form.
 
 The input is one deliverable id (qualified in an initiative), its project's current `ready` four-document review with parent-verified corrections, and the requested terminal, `plan-only` or `pr-ready-unmerged`. When the request leaves the terminal ambiguous, ask once, here. A missing or stale review returns `revision-requested` naming `design-review`. A `core` deliverable added after the review, scoping only records that review covered, is planned under it; one that adds or changes a record needs a new review.
 

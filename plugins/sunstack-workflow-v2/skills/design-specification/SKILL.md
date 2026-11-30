@@ -5,7 +5,7 @@ description: "Use when authoring or revising Requirements from settled meaning, 
 
 # Spec Design
 
-Base dependency: locate `sunstack-dev:presentation-html` using the host's listed skill path; from its skill directory go up `../..` to the base plugin root. Resolve every `sunstack-dev:<name>` there as `skills/<name>/SKILL.md`, including hidden principles and domains; append reference suffixes beneath that skill. Resolve `sunstack-dev/shared-references/...` beneath that same root. Never assume the two plugin caches are adjacent.
+Base dependency: locate `sunstack-dev:presentation-html` using the host's listed skill path; from its skill directory go up `../..` to the base plugin root. Resolve every `sunstack-dev:<name>` there as `skills/<name>/SKILL.md`, including hidden principles and domains; append reference suffixes beneath that skill. Resolve `sunstack-dev/shared-references/...` beneath that same root. Read `sunstack-dev:demistify-explainer` locally; its remote-fetch lines do not apply for ordinary `v1/` pages. Never assume the two plugin caches are adjacent.
 
 IF no work reference is in context and the task qualifies, open or resume the trace through `sunstack-dev:practices-show-me-your-work` before phase work.
 
@@ -100,7 +100,7 @@ Produce terminal labels by observable condition:
 - `evidence-blocked`: required governing or observational evidence is missing, inaccessible, stale, or contradictory enough that a truthful obligation cannot be derived; return the exact evidence and access/state change needed.
 - `deferred`: an authorized caller explicitly postpones scoped work, or the owner's project numbers hold this project to its needs (step 1), after its consequence is recorded; return completed coverage, deferred scope, authority for deferral, consequence, and re-entry condition.
 
-IF returning `decision-needed`, MUST load `sunstack-dev/shared-references/owner-decision-brief.md` and return the brief.
+IF returning `decision-needed`, MUST load `sunstack-dev:practices-decisions` and return the brief.
 
 After producing the terminal result, return exactly one phase-guided route:
 
@@ -117,7 +117,7 @@ Accept an optional call-scoped `new artifact home` policy. When the caller suppl
 
 MUST load `sunstack-dev/shared-references/design-documents.md` and return the need and rule records this run writes, the page sections that explain them, the ids downstream phases consume, and the design-item contents, nudge labels and ranking this run uses.
 
-MUST load the guide's `references/typed-design.md` at the binding `sunstack-dev:presentation-html`'s `references/demistify.md` selects, and return the helpers, fields and files this run writes, and the CLI address from that binding's entry guide `authoring/SKILL.md`. IF the project belongs to an initiative, also load `references/typed-design-initiative.md` and return the initiative root, the project numbers, the qualified-reference form and the alias source.
+MUST load `sunstack-dev:demistify-explainer` (`references/typed-design.md` and `SKILL.md`) and return the helpers, fields, and files this run writes, and the CLI address. IF the project belongs to an initiative, also load `sunstack-dev:demistify-explainer` (`references/typed-design-initiative.md`) and return the initiative root, the project numbers, the qualified-reference form, and the alias source.
 
 IF the project belongs to an initiative, read the initiative's file and return the project's number, what it achieves, what the owner checks, and the shared decisions and assumptions it relies on. Rely on a shared record by its qualified id and never write a project copy of it.
 
@@ -169,7 +169,7 @@ Completion: each goal has an observable success condition, each material non-goa
 
 Search legitimate sources before asking. Ask only when product meaning, public behavior, irreversible compatibility, policy, or cost/risk tolerance remains undecidable.
 
-Ask one load-bearing decision at a time: load `sunstack-dev/shared-references/owner-decision-brief.md` and return the brief, including foreclosed choices. Delegation, vague assent, silence, or a topic change is not decision authority.
+IF a load-bearing decision remains undecidable, load `sunstack-dev:practices-decisions` and return the brief, including foreclosed choices, one decision at a time. Delegation, vague assent, silence, or a topic change is not decision authority.
 
 When you write a sentence that settles a choice or rests on something you have not checked, write its design item in the same edit: a decision with its authority first, or, when you cannot show it, what `design-documents.md` says to write instead; an assumption as open. Words you wrote that the owner selected or said yes to are the owner's acceptance of your wording: quote them as "the owner selected the option worded …" or "the owner accepted the wording …", and mark any reading you take beyond them as your own assumption. Three excuses skip this; each fails:
 
@@ -223,11 +223,11 @@ Apply any caller-supplied artifact-home policy first. Otherwise follow the repos
 
 Author top-down: begin with the smallest Why/What map a human needs to confirm the problem and intended outcome, then reveal rules, observable contracts, failures, constraints, and proof.
 
-In a file-backed set, write the need and rule records, each subject's in its own file when the project has several (`design-documents.md`), then use `sunstack-dev:presentation-html`, passing the reader's question and the record ids, to write the Requirements page's why sections and the Specification page's what sections, naming each page as the destination and returning the sections written with the component chosen for each: who is affected and why, the capability grouping, the entities readers could read differently, and the context a rule needs to be read correctly. The page shows each record by id and never restates it.
+In a file-backed set, write the need and rule records, each subject's in its own file when the project has several (`design-documents.md`), then use `sunstack-dev:presentation-html`, passing the reader's question and the record ids, to write the Requirements page's why sections and the Specification page's what sections, naming each page as the destination and returning the sections written with the component chosen for each: who is affected and why, the capability grouping, the entities readers could read differently, and the context a rule needs to be read correctly. The page shows each record by id and never restates it; IF placing decision records on `decisions.html`, load `sunstack-dev:practices-decisions` and `sunstack-dev:presentation-html` and return each decision's placement anchor and check result, linking to them from the design pages instead of duplicating choice controls.
 
 Every link the page names resolves.<!-- D004 -->
 
-The design-item list is generated from the records. Keep unanswered owner questions as `design-documents.md` says: prose until credible options exist, then an open choice record; `presentation-html` chooses how they and every other piece are shown, and its `engineering-documents.md` owns how a section's answer and its view sit together. The why part's views introduce no internal components or enforcement, and no view becomes the only home of a rule. Run the design check and the matching static check through `presentation-html`.
+The design-item list is generated from the records. Keep unanswered owner questions as `design-documents.md` and `sunstack-dev:practices-decisions` say: prose until credible options exist, then an open choice record placed once on `decisions.html` (returning its placement anchor and check result) and linked from the sections that rely on it. `presentation-html` and its `engineering-documents.md` own how a section's answer and its view sit together. The why part's views introduce no internal components or enforcement, and no view becomes the only home of a rule. Run the design check and the matching static check through `presentation-html`.
 
 Completion: each need and rule has one record and no copy on the page; every normative claim has one home; a stranger can navigate from need through problem, rule, observable behavior, and proof; every accepted identity has a record or owner-authorized supersession; and the design check reports no `core` rule without a need.
 

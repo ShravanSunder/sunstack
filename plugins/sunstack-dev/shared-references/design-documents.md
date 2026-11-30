@@ -63,98 +63,17 @@ When a material decision changes, reconcile the records it governs, any explanat
 
 ## Choices, open discussions and settled meaning
 
-An open question names the missing meaning or evidence, who can settle it and which work depends on it. Discuss it in normal page flow with its evidence. Once at least two credible options exist, each saying what it gains and what it costs, and an owner answer is needed, it becomes an open choice record. Options nobody would pick, or options without consequences, are not credible; until real ones exist the question stays in prose, naming what is missing and who can settle it. A comparison explains matching tradeoffs, and Comments carry qualifications. Keep the recommendation, the author's selected answer and the owner's decision distinct. Nothing becomes authorized because an agent preselected it or the reader was silent.
+An open question names the missing meaning or evidence, who can settle it and which work depends on it. Discuss it in normal page flow with its evidence. Once at least two credible options exist, each saying what it gains and what it costs, and an owner answer is needed, it becomes an open choice record. Options nobody would pick, or options without consequences, are not credible; until real ones exist the question stays in prose, naming what is missing and who can settle it. Keep the recommendation, the author's selected answer and the owner's decision distinct; nothing becomes authorized because an agent preselected it or the reader was silent.
 
-When the owner answers a choice, record it on the same choice: the chosen option, one sentence stating what was decided, and the owner's words or the accepted wording. When the owner approves an agent's decision, its authority becomes the owner's, from `owner-accepted`, quoting the approval and where it was given; nothing else marks it approved. When the owner overturns a decision, write a new decision that supersedes it, as the guide shows. Reconcile what the decision governs and leave remaining unknowns explicit. A choice keeps every option it offered, so the owner can see what was not chosen; the guide teaches how options and their Details are written.
+`../skills/practices-decisions/SKILL.md` owns authority checks, door classification, the owner-decision brief, HTML placement on `decisions.html` (`references/html-decisions.md`), and the full recording, auditing, ranking, and settlement procedure (`references/record-and-settle.md`).
 
 ## Assumptions and decisions the author made
 
-An agent's words are not the owner's words, and the moment to say whose they are is the moment you write them. A design is mostly the author's own text. The owner can tell which parts they settled only when each decision says where its authority came from and each assumption is recorded as open until something confirms it. Naming that authority while writing is meant to make the author notice that it is assuming. In one design set, by an agent's own later account, a page put the author's "a goal and a done-when" right beside a quote the account attributes to the owner, "i meant initiative is orthogonal"; every page then carried the addition, and in the account's words it "passed five review rounds, because every page carried the same invented claim."
+An agent's words are not the owner's words, and the moment to say whose they are is the moment you write them. Each relied-on choice (`D<n>`), ruling (`D<n>`), or assumption (`A<n>`) is written as a typed record in the same edit as the statement it governs, with stable id, kind, and source-backed authority (for decisions) or open/resolved status (for assumptions); open assumptions hold acceptance of dependent work. `../skills/practices-decisions/references/record-and-settle.md` (loaded below) owns the exact authority states, actor roles, weights, sentence triggers, nudge labels, ranking, and settlement rules.
 
-Terms:
-
-- **Design item:** one choice, ruling or assumption record the design relies on. A decision carries its authority; an assumption carries its status.
-- **Assumption:** something the design treats as true that nobody checked or authorized for this design, and that some record or section depends on. A stand-in or unverified environment fact the design relies on is an assumption; a seam chosen where a capable reader could choose differently is a decision. An open assumption holds acceptance of the work that relies on it, and that is intended: work proven against a stand-in is not accepted until the real thing confirms the assumption.
-- **Decision:** a call where a capable reader of the same sources could have decided differently and still claimed to follow them. It is recorded as a **choice** when the decider weighed credible alternatives, which it keeps as the choice's options, and as a **ruling** when there were none to weigh: an owner directive, a contract, or one credible option.
-- **Authority:** what a decision record carries. A choice may be open: the owner has not answered it. A decided choice or a ruling is the owner's decision or an agent's. The owner's decision names its source: `owner-words` (the owner's own words, quoted, with where they were said) or `owner-accepted` (wording an agent wrote that the owner selected, said yes to or approved, quoted, with where it was written and accepted). An agent's decision names the agent by its alias (in an initiative, the one the initiative's identity file gives it), with its role, its rationale, its date, its weight and its source: `contract` (an existing contract or demonstrated constraint, with its location) or `author` (the agent's own call). An agent records only decisions inside its own authority; a decision that changes another kind's meaning returns that kind's gap instead. A helper does not write design records: the Lead records a helper's decision that it adopts, with the helper named in `by` and a rationale that says it was adopted from the helper's handback. The role is the agent's: `lead`, `implementer`, `verifier`, `reviewer` or `advisor`; an operator records none. A claim whose authority cannot be shown is an open choice when credible options exist, and otherwise an assumption, with the question in prose.
-- **Weight:** how much an agent's decision matters to the owner. `design` when it changes what the system does, stores or exposes, or its structure: who owns what, the boundaries and contracts between parts, or a new dependency; `process` when it changes only how the work is carried out; `minor` when it changes neither. Size is not weight: a one-line change that drops a retry is `design`. An assumption takes the weight of what rests on it. The owner is shown an agent's `design` decision from its own call as not reviewed by them.
-- **Nudge:** a check result that names what it saw, where, and where else to read. It leaves the judgment to the author or reviewer and is never a pass/fail verdict.
-
-The standards:
-
-- Every assumption and decision the design relies on is a design item, written in the same edit as the statement it governs.
-- A design item is a typed record carrying its stable identifier and its kind, and a decision also its authority, so a tool can find it without reading prose; the records that depend on it name it.
-- An assumption carries no authority label. It stays open until a resolution confirms or refutes it; the resolution links where that happened, with the excerpt.
-- A decision's authority is named from its source, never inferred from a plan, a review, another page or a page the author wrote; when it cannot be shown, the claim is an open choice when credible options exist, and otherwise an assumption, with the question in prose.
-- Words an agent wrote and the owner accepted are the owner's acceptance of agent wording, never the owner's words, however the acceptance happened.
-- A reading that goes beyond the quoted or accepted words is the author's own assumption, recorded separately and naming the item whose words it reads.
-- The author ranks the agents' decisions and the open assumptions, brings the high-ranked ones that need the owner as decisions, and leaves the rest recorded.
-- The list of design items is generated from the records; nobody writes it by hand.
-- The author writes each record's fields, the item's own text and the page's explanation; the library derives the section an item sits in and every chip, state and date shown on the page. Nothing the library shows is also written by hand.
-- A sentence that names a design item links to it and says why it matters here, never what it says.
-- A rationale answers "why" in one or two plain sentences. An open assumption's "what settles it" names the observation that would settle it.
-
-### Write the item with the statement
-
-Assumptions hide in ordinary sentences. Stop and write an item when a sentence carries:
-
-- a number: a threshold, count, limit or retention ("jobs expire after 24 hours");
-- a default ("exports run nightly");
-- a name given to a part the sources never named;
-- "always" or "never";
-- a paraphrase beside a quote;
-- a "settled", "decided" or "confirmed" label;
-- a seam or stand-in ("payment is proven against a mocked provider").
-
-Write the item in the same edit: a decision with its authority first, or, when you cannot show it, an open choice when credible options exist, and otherwise an assumption with the question in prose; an assumption as open. Do not leave the item out. Bad: a quote attributed to the owner ("i meant initiative is orthogonal") followed in the same paragraph by the author's sentence that an initiative has a goal and a done-when, with no item. Good: the quote as its own decision citing where the owner said it, and the goal-and-done-when sentence as its own open assumption, ranked first because it settles owner meaning.
-
-### What an item carries
-
-The matching guide owns each record kind's fields. Whatever the syntax, an item carries:
-
-| Carries | Required when |
-| --- | --- |
-| `A<n>` for an assumption, `D<n>` for a choice or ruling; unique across the design, never renumbered | always |
-| its kind: choice, ruling or assumption | always |
-| its question, at least two options, and the recommended option with who recommends it, or none | a choice |
-| its authority: open (a choice only), the owner's decision with source kind `owner-words` or `owner-accepted`, or an agent's decision with source kind `contract` or `author` | a choice or ruling |
-| the date it was decided | a decided choice or ruling |
-| the chosen option and one sentence stating what was decided | a decided choice |
-| who decided, by alias and role; the rationale; the weight | an agent's decision |
-| who assumed it and its weight; its status: `open`, `confirmed` or `refuted`; while open, what settles it; once confirmed or refuted, who settled it and a resolution linking where, with the excerpt; optional sources | an assumption |
-| where the words were said, or the wording written and accepted, or the contract lives: export file and row time, session and time, review id, path and anchor | a decision with `owner-words`, `owner-accepted` or `contract` |
-| the quoted span, exact and contiguous, characters untouched (curly apostrophes stay curly); an omission goes outside the quote | a decision with `owner-words` or `owner-accepted` |
-| the id of the item whose words this reading interprets, in its sources | an assumption that reads quoted or accepted words |
-
-For example, D4 records that every document rule gets its evidence the same way. It is a decided choice whose record keeps the options the owner chose between: `owner-decided` from `owner-accepted` wording, citing the owner-message export's row at `2026-11-13T01:35:13.655Z`, quoting the option the owner selected, "Every rule, J1 and the core-skill rules alike, gets candidates, then a Jev selection, then units the same way." The same message continues in the owner's own words, which would be a separate `owner-words` item. A7 is the author's reading of D4, "a Jev selection" as Jev choosing where units start and end, so it is an open assumption by the author, weight `design`, whose sources name D4; R12 and R13 name A7 as an assumption they rely on.
-
-### Nudge labels
-
-A self-check or review gives each item every label that describes it, or `ok` alone.
-
-| Label | What it saw | Where else to read |
-| --- | --- | --- |
-| `ok` | no other label applies | none |
-| `no source` | an `owner-words`, `owner-accepted` or `contract` item without its source | where the words were said or written, or the contract's location |
-| `no quote` | an `owner-words` or `owner-accepted` item without a non-empty quoted span | the cited source, for the exact span |
-| `quote not found` | the quoted span does not occur in the cited row | the cited row, then nearby rows |
-| `owner-words span is agent text` | the span is in the row but sits in option wording or a pasted reply | the row's structure (selected answers, a pasted block); consider `owner-accepted` |
-| `acceptance not found` | `owner-accepted` wording found, but no acceptance of it | the cited selection record itself, or a later acceptance event such as the owner's next messages |
-| `quote not checked` | an `owner-words` or `owner-accepted` item, with no owner-message export supplied | the item's source |
-| `author's call on owned meaning` | an agent's decision from `author` settles meaning another kind or the owner owns | the phase's existing `decision-needed` route |
-| `unsupported claim` | a sentence settles meaning and its source does not support all of it | the source it cites, or the nearest one that could |
-
-Every label is a nudge; `author's call on owned meaning` points at an existing route and adds no block. The labels cover a decision's authority, source and quotation states, and an assumption's sources. The design check covers a missing id or kind, and a confirmed or refuted assumption without its resolution.
-
-### Rank, then promote
-
-Rank each agent's decision and each open assumption on three questions, highest first:
-
-1. **Whose meaning does it settle?** Meaning the owner or an upstream kind owns ranks above meaning this phase owns.
-2. **How hard is it to undo?** Stored data, a public contract or ownership ranks above an internal default.
-3. **How much rests on it?** More dependent records or sections rank higher.
-
-A product-meaning default with one dependent ranks above an internal default with many. Weight is what the owner is shown; rank decides what is brought to the owner now. A `design` decision from the agent's own call starts high on question 2. Bring each high-ranked item that needs the owner as a decision through `owner-decision-brief.md`, one at a time; leave the rest recorded.
+- **List generation:** the list of design items and every chip, section placement, state, and date are generated from the records; nobody writes them by hand.
+- **One home:** prose that relies on a design item links to it and says why it matters here, never restating what it says.
+- **Full recording, nudge, ranking, and settlement rules:** MUST load `../skills/practices-decisions/references/record-and-settle.md` and return each item's authority, weight, sentence-support check, nudge labels (`ok` or applicable labels), priority ranking, and settlement or supersession edit. Bring high-ranked items that need the owner as decisions through `../skills/practices-decisions/SKILL.md`, one at a time.
 
 ## Call paths
 

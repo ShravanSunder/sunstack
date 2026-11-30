@@ -78,7 +78,7 @@ Explain the material decisions agents made and the assumptions the work relies o
 - its authority, or the evidence gap where none is recorded;
 - the work that depends on it.
 
-Whether one also appears under For you to decide follows the membership rule in `section-views.md`. Name missing rationale or cost evidence rather than inventing it. Keep later corrections and settlements current; incomplete source coverage is a named gap. An agent's core design choice belongs here as much as a routine one. Name each material correction and each relied-on assumption individually; a category such as "other corrections" explains none of them.
+Whether one also appears under For you to decide follows the membership rule in `section-views.md`. Authority classification and any linked decision page belong to `../practices-decisions/SKILL.md`; this view explains recorded decisions and links to their decision page rather than hosting choice controls. Name missing rationale or cost evidence rather than inventing it. Keep later corrections and settlements current; incomplete source coverage is a named gap. An agent's core design choice belongs here as much as a routine one. Name each material correction and each relied-on assumption individually; a category such as "other corrections" explains none of them.
 
 Work in this order:
 

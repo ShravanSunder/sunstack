@@ -1,6 +1,6 @@
 # Sunstack Workflow v2
 
-Install from the Sunstack marketplace: `/plugin install sunstack-workflow-v2@sunstack` or `codex plugin add sunstack-workflow-v2@sunstack`. Version **0.13.0**. Requires `sunstack-dev` 3.11.1 or later; agent management uses its `practices-delegation`.
+Install from the Sunstack marketplace: `/plugin install sunstack-workflow-v2@sunstack` or `codex plugin add sunstack-workflow-v2@sunstack`. Version **0.14.0**. Requires `sunstack-dev` 3.12.0 or later; agent management uses its `practices-delegation`.
 
 This source contains the v2 design skills and separately maintained management and role charters. The design skills preserve the original engineering guidance while teaching useful HTML composition.
 
@@ -19,7 +19,7 @@ The engineering baseline is the four design phases from before PR #205, at `b374
 ## Dependency ownership
 
 `sunstack-dev` remains the engineering base. Its shared references, principles, domains and practices are referenced in place; no base-owned files are copied here.
-Locate the host-advertised `sunstack-dev:presentation-html` skill, then go up `../..` to its plugin root; resolve `sunstack-dev/shared-references/<file>` under that root and `sunstack-dev:<skill>` as `skills/<skill>/SKILL.md`. Independently versioned plugin caches need not be adjacent.
+Locate the host-advertised `sunstack-dev:presentation-html` skill, then go up `../..` to its plugin root; resolve `sunstack-dev/shared-references/<file>` under that root and `sunstack-dev:<skill>` as `skills/<skill>/SKILL.md` (including `sunstack-dev:demistify-explainer`). Read `sunstack-dev:demistify-explainer` locally; its remote-fetch lines do not apply for ordinary `v1/` pages. Independently versioned plugin caches need not be adjacent.
 Skill-specific references stay under their owning v2 skill. The review-only proof-command procedure belongs under `design-review/references/`; it has no base copy.
 
 ## Management sources
@@ -31,6 +31,7 @@ Skill-specific references stay under their owning v2 skill. The review-only proo
 - [role-verifier](skills/role-verifier/SKILL.md): paired proof challenge, `verify-<app>` apparatus, test check and real-entry observation.
 - [role-reviewer](skills/role-reviewer/SKILL.md): independent review of code, diffs, designs, specs, skills, map batches and their corrections.
 - [role-operator](skills/role-operator/SKILL.md): prescribed work and guided collection.
+- [agent-collaboration](skills/agent-collaboration/SKILL.md): vendored tool manual for the agent-router MCP and `agent-collaboration` CLI (canonical source in `codex-router`, pinned in [`plugin-sources.json`](../../plugin-sources.json) and synced via `node scripts/sync-skills.ts --skill agent-collaboration --source-repo <codex-router-dir> [--check]`).
 
 The packet union accepts lead (`role-initiative-lead` or `role-lead` via discriminated `LeadPacket`), implementer, verifier, reviewer and operator. Verifier preserves four work modes and paired proof; Reviewer requires no author history and scope-fitting access: source-only inspection, explicitly listed checks, or independent investigation in isolated scratch. Operator alone has a helper handback; other roles return their owned result. Management owns the selected model map: Lead defaults are Opus/Neon high (or owner-chosen Sol); Implementation uses Terra high (Local), Sol high, Opus medium/high, and Neon medium/high; Verification uses Terra high (UI/browser & computer control), Sol high, and Neon medium/high; Review uses Sol/Opus/Neon high under the catalog's lineage rules (non-Implementer family on delivery reviews, different lineage from Lead/author on all reviews); Operator uses Luna high or Hydrogen high.
 

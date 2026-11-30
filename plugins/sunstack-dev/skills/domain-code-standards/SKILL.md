@@ -27,7 +27,7 @@ Under either set:
 - A statement of how a language or tool behaves still holds. A choice between valid options follows the selected set.
 - Run and obey the repository's own commands and tool configs. A language skill's commands are the fallback where the repository defines none.
 
-IF the Standards section or its governing line is missing, neither the repository's standards nor its practice settles a choice, a clause conflicts with the selected set, or a linked standards skill cannot load, load `../../shared-references/owner-decision-brief.md` and deliver the brief to its named recipient. Name any linked skill that could not load in the brief, rather than rebuilding it from memory. Hold every dependent choice until the owner decides.
+IF the Standards section or its governing line is missing, neither the repository's standards nor its practice settles a choice, a clause conflicts with the selected set, or a linked standards skill cannot load, load `../practices-decisions/SKILL.md` and deliver the brief to its named recipient, returning the brief's recipient and delivery state. Name any linked skill that could not load in the brief, rather than rebuilding it from memory. Hold every dependent choice until the owner decides.
 
 Return the governing set and quote the line that selects it, or report the brief's recipient and delivery state.
 

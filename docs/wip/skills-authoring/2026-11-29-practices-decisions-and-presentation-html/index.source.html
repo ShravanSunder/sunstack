@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Design Set: practices-decisions, slim presentation-html, and vendored Demistify</title>
+  <link rel="stylesheet" href="https://demistify.getagentstudio.dev/v1/theme.css">
+  <script type="module" src="https://demistify.getagentstudio.dev/v1/runtime.js"></script>
+</head>
+<body>
+  <ex-nav for="content"></ex-nav>
+  <ex-document id="content">
+    <h1><code>practices-decisions</code>, slim <code>presentation-html</code>, and generic skill vendoring</h1>
+    <p>This 15-run change creates <code>sunstack-dev:practices-decisions</code> as the single owner of decision authority, one-way/two-way doors, seven-part decision framing, and HTML decision-page arrangement; slims <code>presentation-html</code> into a thin HTML presentation layer that delegates domain thinking to <code>practices-*</code>; extends <code>plugin-sources.json</code> with one generic TypeScript <code>scripts/sync-skills.ts</code> script to bundle <code>demistify-explainer</code> (<code>@sunstack/demistify</code> <code>1.41.4</code>) in <code>sunstack-dev</code> and move <code>agent-collaboration</code> into <code>sunstack-workflow-v2</code> (retiring standalone <code>plugins/agent-router/</code>); retires <code>shared-references/owner-decision-brief.md</code>; and updates all active callers in <code>sunstack-dev</code> and <code>sunstack-workflow-v2</code>.</p>
+    <ex-callout title="Follow-up scope" tone="note">
+      <p>Deleting frozen <code>sunstack-workflow-v1</code> and <code>presentation-html/references/v1-markdown-source.md</code> stays deferred to a stacked follow-up PR.</p>
+    </ex-callout>
+    <p>Terms: a <strong>one-way door</strong> is a decision that cannot be undone cheaply once other work or data depends on it; a <strong>two-way door</strong> is a reversible call inside existing authority; the <strong>vendored skills</strong> are verbatim commit-pinned copies in <code>plugin-sources.json</code> synced and checked by <code>scripts/sync-skills.ts</code> while preserving local <code>agents/openai.yaml</code> metadata.</p>
+    <h2 id="walkthrough">Walkthrough</h2>
+    <ol>
+      <li><a href="#requirements">Requirements</a>: why the change exists, who reaches the skills, grounded evidence, authoring basis, and non-goals.</li>
+      <li><a href="#specification">Specification</a>: one-sentence obligations (O1–O9), six stated standards (S1–S6), and two-case transfer tests for each rule.</li>
+      <li><a href="#skill-design">Skill design</a>: all 15 runs in sequence, per-surface security gate, triggers, main paths, references, defaults table (D1–D8), and coordination.</li>
+      <li><a href="#skill-verification">Skill verification</a>: decision-matrix routes, proof plan, two-prompt trigger trial, and what stays unverified.</li>
+    </ol>
+    <ex-markdown id="requirements" label="Requirements" src="./requirements.md"></ex-markdown>
+    <ex-markdown id="specification" label="Specification" src="./specification.md"></ex-markdown>
+    <ex-markdown id="skill-design" label="Skill design" src="./skill-design.md"></ex-markdown>
+    <ex-markdown id="skill-verification" label="Skill verification" src="./skill-verification.md"></ex-markdown>
+  </ex-document>
+</body>
+</html>

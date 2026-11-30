@@ -1,11 +1,24 @@
 {
   "skills": {
+    "demistify-explainer": {
+      "status": "current",
+      "repository": "https://github.com/ShravanSunder/sunstack-tools",
+      "commit": "891589eb1a363d69afd6a08716a63ddcad4506db",
+      "sourcePath": "packages/demistify/skill",
+      "destinationPath": "plugins/sunstack-dev/skills/demistify-explainer",
+      "preservePaths": [
+        "agents/openai.yaml"
+      ]
+    },
     "agent-collaboration": {
       "status": "current",
       "repository": "https://github.com/ShravanSunder/codex-router",
       "commit": "95ab03b56fa4580eeff0dae7ac18c6f7e03d7d34",
       "sourcePath": "agent-skills/agent-collaboration",
-      "destinationPath": "plugins/agent-router/skills/agent-collaboration"
+      "destinationPath": "plugins/sunstack-workflow-v2/skills/agent-collaboration",
+      "preservePaths": [
+        "agents/openai.yaml"
+      ]
     },
     "agentstudio": {
       "status": "current",

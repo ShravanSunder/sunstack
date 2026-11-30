@@ -5,7 +5,7 @@ description: "Use when independently reviewing a Specification, Program Design o
 
 # Design Review
 
-Base dependency: locate `sunstack-dev:presentation-html` using the host's listed skill path; from its skill directory go up `../..` to the base plugin root. Resolve every `sunstack-dev:<name>` there as `skills/<name>/SKILL.md`, including hidden principles and domains; append reference suffixes beneath that skill. Resolve `sunstack-dev/shared-references/...` beneath that same root. Never assume the two plugin caches are adjacent.
+Base dependency: locate `sunstack-dev:presentation-html` using the host's listed skill path; from its skill directory go up `../..` to the base plugin root. Resolve every `sunstack-dev:<name>` there as `skills/<name>/SKILL.md`, including hidden principles and domains; append reference suffixes beneath that skill. Resolve `sunstack-dev/shared-references/...` beneath that same root. Read `sunstack-dev:demistify-explainer` locally; its remote-fetch lines do not apply for ordinary `v1/` pages. Never assume the two plugin caches are adjacent.
 
 IF no work reference is in context and the task qualifies, open or resume the trace through `sunstack-dev:practices-show-me-your-work` before phase work.
 
@@ -110,7 +110,7 @@ A later semantic change outside an accepted correction invalidates affected chec
 
 The 🔎 Reviewer Sidekick reads the complete target set and governing sources first, every artifact whole. MUST load `references/coordination-and-chunking.md` and return a sequential chunk-pass plan with complete seam text and overlap, or one mode-complete pass when the whole target fits.
 
-IF the guide at the page's binding is not loaded this session, load its `references/typed-design.md` at the binding `presentation-html`'s `references/demistify.md` selects, and return the CLI address from that binding's entry guide `authoring/SKILL.md` and, in an initiative, the initiative root.
+IF `sunstack-dev:demistify-explainer` is not loaded this session, load `sunstack-dev:demistify-explainer` (`references/typed-design.md` and `SKILL.md`) and return the CLI address and, in an initiative, the initiative root.
 
 MUST load `references/lanes/lane-schema.md` and record `complete | partial | blocked` for every check. Return the per-check status block before the verdict. Record an unselected optional check as `complete` with `not selected: <reason>`. A missing, partial, or blocked check cannot support `ready`.
 
