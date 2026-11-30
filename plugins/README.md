@@ -66,7 +66,7 @@ Frozen legacy workflow, independently versioned at 1.0.0: 23 roles, orchestrator
 
 ### [sunstack-workflow-v2](sunstack-workflow-v2/)
 
-Editable v2 workflow at 0.15.0: four design skills, `plan-implementation`, `practices-manage-agents`, six role skills (Initiative Lead, Lead, Implementer, Verifier, Reviewer and Operator), and bundled `agent-collaboration` (pinned in `plugin-sources.json`; replaces standalone `agent-router`). Requires `sunstack-dev` 3.12.0 or later. Install as `sunstack-workflow-v2@sunstack`. Frozen v1 remains the archived legacy workflow.
+Editable v2 workflow at 0.15.1: four design skills, `plan-implementation`, `practices-manage-agents`, six role skills (Initiative Lead, Lead, Implementer, Verifier, Reviewer and Operator), and bundled `agent-collaboration` (pinned in `plugin-sources.json`; replaces standalone `agent-router`). Requires `sunstack-dev` 3.12.0 or later. Install as `sunstack-workflow-v2@sunstack`. Frozen v1 remains the archived legacy workflow.
 
 ### [skill-authoring](skill-authoring/)
 
