@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Owner Decisions: Lead Design Ownership &amp; Ground-Truth Reads (D3 &amp; D4)</title>
+  <link rel="stylesheet" href="https://demistify.getagentstudio.dev/v1/theme.css">
+  <script type="module" src="https://demistify.getagentstudio.dev/v1/runtime.js"></script>
+</head>
+<body>
+  <ex-nav for="content"></ex-nav>
+  <ex-document id="content">
+    <h1>Owner Decisions: Lead Design Ownership &amp; Ground-Truth Reads</h1>
+    <p>Two narrow design defaults (<strong>D3</strong> and <strong>D4</strong>) in the Priority #2 stacked PR (<code>feat/lead-design-ownership-and-ground-truth</code>, stacked on PR #251) need your keep-or-strike call before Claude Opus high closes Stage-1 design review as <code>accepted-to-implement</code>.</p>
+
+    <ex-callout title="Two open choices hold Priority #2 implementation" tone="question" icon="clock">
+      <p><strong>Not decided.</strong> Priority #1 (<code>skill-authoring</code> PR #254) is already open and unaffected. Pick one option for D3 and one for D4 below (or add notes in Comments and paste the handoff back into chat).</p>
+    </ex-callout>
+
+    <h2>D3: How should a Lead commission a read-only code survey?</h2>
+    <p><strong>Why it is open:</strong> You asked that Leads "always read code or get someone competent to tell them what's there" — and pointed out that Leads already have native subagents. In <code>practices-manage-agents/SKILL.md:144</code> today, <em>Parent-owned native tasks</em> only names <strong>Implementer and Verifier</strong>, while Lead-only reads default to an <code>exact-steps</code> <strong>Operator</strong> (Luna / Hydrogen), which <code>working-with-operator.md:9</code> forbids from making judgment calls between steps.</p>
+
+    <ex-mermaid id="d3-current-model" label="Current v2 roles and why Lead native surveys are undocumented"><script type="text/plain">
+flowchart LR
+  lead["Lead<br/>Owns design &amp; reading"] --> direct["Reads touched code<br/>directly in full"]
+  lead --> op["Operator (Luna / Hydrogen)<br/>exact-steps collection only"]
+  lead -. "Not listed in<br/>Parent-owned native tasks" .-> sub["Lead native read-only<br/>survey subagent"]
+  implVer["Implementer &amp; Verifier"] --> nat["Parent-owned native tasks<br/>(already documented)"]
+  class lead slot1
+  class direct slot6
+  class op slot2
+  class sub slot5
+  class implVer slot3
+  class nat slot3
+    </script></ex-mermaid>
+
+    <ex-compare label="D3 options: read-only code survey route" data-width="canvas">
+      <section id="d3-opt-a" label="Option A: Lead native read-only subagent + Operator exact-steps (Recommended)" icon="users">
+        <section data-compare-row="picture">
+          <p><strong>How it changes today</strong></p>
+          <ex-mermaid id="d3-opt-a-flow" label="Option A flow"><script type="text/plain">
+flowchart LR
+  leadA["Lead<br/>Owns design"] -->|"Open-ended survey<br/>(read-only)"| subA["Lead native subagent<br/>(research/explore, read-only)"]
+  leadA -->|"Prescribed extraction<br/>(logs, lists)"| opA["Operator (Luna / Hydrogen)<br/>exact-steps"]
+  subA --> anchorsA["Returns file:line map<br/>&amp; component inventory"]
+  opA --> anchorsA
+  anchorsA --> leadOpenA["Lead opens decisive<br/>file:line anchors itself"]
+  class leadA slot1
+  class subA slot4
+  class opA slot2
+  class leadOpenA slot6
+          </script></ex-mermaid>
+        </section>
+        <section data-compare-row="change">
+          <p><strong>Change to workflow-v2</strong></p>
+          <p><strong>Proposed:</strong> Keep the 6 formal roles unchanged. Extend <em>Parent-owned native tasks</em> in <code>practices-manage-agents/SKILL.md:144</code> so a <strong>Lead</strong> may spawn a bounded <strong>read-only native survey subagent</strong> (capable model, never edits or designs) for open-ended code/spec discovery, while keeping <code>exact-steps</code> Operator (Luna / Hydrogen) for prescribed extraction. In both cases, the Lead opens decisive <code>file:line</code> anchors itself before designing or claiming.</p>
+        </section>
+        <section data-compare-row="gains">
+          <p><strong>Gains</strong></p>
+          <ul>
+            <li>Matches how Leads actually work in hosts with native research/explore subagents.</li>
+            <li>Zero new formal roles, Sidekick seats, or packet schemas.</li>
+            <li>Handles multi-hop codebase discovery cleanly without forcing the Lead to guess file paths upfront, while keeping cheap Luna/Hydrogen Operators for scripted extraction.</li>
+          </ul>
+        </section>
+        <section data-compare-row="costs">
+          <p><strong>Costs &amp; who pays</strong></p>
+          <p><strong>Lead</strong> must still inspect decisive <code>file:line</code> anchors itself (never design from a subagent summary alone); read-only native subagent spends Daily-driver/Frontier tokens instead of Workhorse tokens when used.</p>
+        </section>
+        <section data-compare-row="assumption">
+          <p><strong>Load-bearing assumption &amp; revisit signal</strong></p>
+          <p>Read-only grant + "Lead opens decisive anchors itself" prevents Leads from delegating architecture to a survey subagent. Revisit if Leads start copying subagent designs uninspected.</p>
+        </section>
+      </section>
+
+      <section id="d3-opt-b" label="Option B: Operator exact-steps only (no Lead native subagents)" icon="robot">
+        <section data-compare-row="picture">
+          <p><strong>How it changes today</strong></p>
+          <ex-mermaid id="d3-opt-b-flow" label="Option B flow"><script type="text/plain">
+flowchart LR
+  leadB["Lead<br/>Writes search criteria"] --> opB["Operator (Luna / Hydrogen)<br/>Runs exact-steps inventory"]
+  opB --> excerptsB["Returns file:line excerpts<br/>&amp; PR/branch list"]
+  excerptsB --> leadOpenB["Lead opens decisive<br/>file:line anchors itself"]
+  class leadB slot1
+  class opB slot2
+  class leadOpenB slot6
+          </script></ex-mermaid>
+        </section>
+        <section data-compare-row="change">
+          <p><strong>Change to workflow-v2</strong></p>
+          <p><strong>Proposed:</strong> Keep <em>Parent-owned native tasks</em> restricted to Implementer and Verifier. Leads either read code directly or write explicit extraction criteria for an <code>exact-steps</code> Operator (Luna / Hydrogen), then open decisive anchors themselves.</p>
+        </section>
+        <section data-compare-row="gains">
+          <p><strong>Gains</strong></p>
+          <ul>
+            <li>Zero change to <em>Parent-owned native tasks</em>.</li>
+            <li>Lowest token cost (Workhorse models only for surveys).</li>
+          </ul>
+        </section>
+        <section data-compare-row="costs">
+          <p><strong>Costs &amp; who pays</strong></p>
+          <p><strong>Lead</strong> cannot delegate open-ended multi-hop exploration in unfamiliar repos; either burns Lead context reading everything directly or struggles to write upfront Operator criteria.</p>
+        </section>
+        <section data-compare-row="assumption">
+          <p><strong>Load-bearing assumption &amp; revisit signal</strong></p>
+          <p>Assumes Leads always know enough to write upfront search criteria. Revisit the first time a Lead needs multi-hop discovery in an unfamiliar module.</p>
+        </section>
+      </section>
+    </ex-compare>
+
+    <p><strong>Where agents stand:</strong> Claude Opus flagged in Round 1 that <code>practices-manage-agents</code> currently gave native subagents only to Implementer/Verifier and only Operator to Lead. Extending <em>Parent-owned native tasks</em> to allow <strong>Lead read-only native survey subagents</strong> (Option A) resolves that gap directly without adding a 7th role. Deferring holds Priority #2 implementation.</p>
+
+    <ex-choice id="decision-d3" title="D3: How should a Lead commission a read-only code survey?">
+      <ex-option id="d3-lead-native-subagent-plus-operator" title="Option A: **Lead read-only native subagent + Operator `exact-steps`** (Recommended)">
+        <template slot="summary">
+Allow Leads to spawn bounded **read-only native survey subagents** (under *Parent-owned native tasks*, never editing or designing) for open-ended codebase discovery, alongside `exact-steps` Operator (Luna / Hydrogen) for prescribed extraction.
+
+- Zero new formal roles or Sidekick seats.
+- Lead still opens decisive `file:line` anchors itself before designing or making claims.
+        </template>
+      </ex-option>
+      <ex-option id="d3-operator-only" title="Option B: **Operator `exact-steps` only** (no Lead native subagents)">
+        <template slot="summary">
+Keep *Parent-owned native tasks* for Implementer and Verifier only; Leads read code directly or send explicit criteria to an `exact-steps` Operator (Luna / Hydrogen).
+
+- Cheaper tokens, but no open-ended multi-hop survey delegation for Leads.
+        </template>
+      </ex-option>
+    </ex-choice>
+
+    <h2>D4: When should a Lead check open PRs and unmerged branches?</h2>
+    <p><strong>Why it is open:</strong> Today <code>role-lead/SKILL.md</code> has no open-PR or unmerged-branch check, so Leads have claimed "nothing exists yet" and duplicated work sitting on another branch. Checking PRs and branches on <em>every</em> question vs. scoping it to existence/absence claims and new surfaces is a real usability tradeoff.</p>
+
+    <ex-mermaid id="d4-current-model" label="Current Lead state-question path"><script type="text/plain">
+flowchart LR
+  q["Owner asks state question<br/>or Lead starts a design"] --> skim["Lead skims one file<br/>(no PR or branch check)"]
+  skim --> miss["Misses existing component<br/>or in-flight PR/branch"]
+  class q slot1
+  class skim slot2
+  class miss slot5
+    </script></ex-mermaid>
+
+    <ex-compare label="D4 options: open-PR and unmerged-branch check scope" data-width="canvas">
+      <section id="d4-opt-a" label="Option A: Scoped to existence/absence &amp; new surfaces (Recommended)" icon="git-branch">
+        <section data-compare-row="picture">
+          <p><strong>How it changes today</strong></p>
+          <ex-mermaid id="d4-opt-a-flow" label="Option A branch"><script type="text/plain">
+flowchart TD
+  qA["State question / design"] --> kindA{"Existence/absence claim<br/>or new surface?"}
+  kindA -->|"Local behavior only<br/>(e.g. parseConfig edge case)"| codeOnly["Read touched code in full"]
+  kindA -->|"Existence/absence or<br/>new view/component"| fullSweep["Read touched code + prior specs<br/>+ open PRs + unmerged branches"]
+  class qA slot1
+  class codeOnly slot6
+  class fullSweep slot3
+          </script></ex-mermaid>
+        </section>
+        <section data-compare-row="change">
+          <p><strong>Change to workflow-v2</strong></p>
+          <p><strong>Proposed:</strong> Always read touched code in full via <code>principle-read-ground-truth-first</code>, and add the open-PR, unmerged-branch, and prior-spec check whenever claiming something exists or is absent or introducing a new surface.</p>
+        </section>
+        <section data-compare-row="gains">
+          <p><strong>Gains</strong></p>
+          <ul>
+            <li>Blocks "nothing exists yet" and duplicate-component failures (PR #682 &amp; Fable).</li>
+            <li>Keeps local code questions fast (no pointless <code>gh pr list</code> before checking one function).</li>
+            <li>Higher real compliance because Leads will not silently skip a noisy rule.</li>
+          </ul>
+        </section>
+        <section data-compare-row="costs">
+          <p><strong>Costs &amp; who pays</strong></p>
+          <p>The <strong>Lead</strong> must notice when a question or design touches existence/absence or a new surface.</p>
+        </section>
+        <section data-compare-row="assumption">
+          <p><strong>Load-bearing assumption &amp; revisit signal</strong></p>
+          <p>A local single-function behavior question does not need a repo-wide PR sweep unless it claims absence or introduces a surface. Revisit if Leads misuse the local branch to skip checking in-flight PRs.</p>
+        </section>
+      </section>
+
+      <section id="d4-opt-b" label="Option B: Check PRs &amp; branches on every state question" icon="shield-check">
+        <section data-compare-row="picture">
+          <p><strong>How it changes today</strong></p>
+          <ex-mermaid id="d4-opt-b-flow" label="Option B branch"><script type="text/plain">
+flowchart LR
+  qB["Every repo-state question<br/>or design"] --> sweepB["Read touched code + prior specs<br/>+ open PRs + unmerged branches"]
+  sweepB --> ansB["Answer or design"]
+  class qB slot1
+  class sweepB slot2
+  class ansB slot6
+          </script></ex-mermaid>
+        </section>
+        <section data-compare-row="change">
+          <p><strong>Change to workflow-v2</strong></p>
+          <p><strong>Proposed:</strong> Require checking prior specs, open PRs, and unmerged branches unconditionally before every repository-state question, design, or product-changing commission.</p>
+        </section>
+        <section data-compare-row="gains">
+          <p><strong>Gains</strong></p>
+          <ul>
+            <li>Zero classification judgment needed from the Lead.</li>
+            <li>Catches in-flight PR edits even on narrow single-function questions.</li>
+          </ul>
+        </section>
+        <section data-compare-row="costs">
+          <p><strong>Costs &amp; who pays</strong></p>
+          <p>Every routine code question pays extra git/GitHub CLI latency and tokens; <strong>Claude Opus</strong> flagged that unbounded sweeps encourage Leads to quietly skip the rule under fatigue.</p>
+        </section>
+        <section data-compare-row="assumption">
+          <p><strong>Load-bearing assumption &amp; revisit signal</strong></p>
+          <p>Assumes the cost of missing an in-flight PR on narrow function questions outweighs routine sweep friction and skip-under-pressure risk.</p>
+        </section>
+      </section>
+    </ex-compare>
+
+    <p><strong>Where agents stand:</strong> <strong>Claude Opus high</strong> proposed Option A in Round 1 and recommends keeping it; the <strong>Lead</strong> agrees. Deferring holds Priority #2 implementation.</p>
+
+    <ex-choice id="decision-d4" title="D4: When should a Lead check open PRs and unmerged branches?">
+      <ex-option id="d4-scoped-claims" title="Keep D4: **Scoped to existence/absence claims &amp; new surfaces** (Recommended)">
+        <template slot="summary">
+Always read touched code in full; run the prior-spec, open-PR, and unmerged-branch sweep whenever claiming something exists or is missing or introducing a new surface.
+
+- Closes the PR #682 and Fable failures without slowing down local single-function questions.
+        </template>
+      </ex-option>
+      <ex-option id="d4-every-question" title="Strike D4: **Check PRs &amp; branches on every repository-state question**">
+        <template slot="summary">
+Run the prior-spec, open-PR, and unmerged-branch sweep unconditionally before every repository-state question, design, or commission.
+
+- Zero judgment call on when to sweep, at the cost of extra CLI latency on every routine question.
+        </template>
+      </ex-option>
+    </ex-choice>
+  </ex-document>
+</body>
+</html>

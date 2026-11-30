@@ -7,7 +7,7 @@ Expected inputs: original owner decisions, complete scoped requirements/specific
 Open the governing originals and the actual changes and evidence yourself. Complete each condition with inspected support, not a forwarded helper verdict:
 
 - Scoped outcomes match the owner's intent.
-- The implementation respects the agreed ownership and contracts.
+- The implementation respects the agreed ownership and contracts — including reusing settled owners with zero unapproved parallel views or components.
 - Deciding evidence proves the required behavior on the declared target.
 - Workstreams and dependencies work together, including their interactions.
 - No required prerequisite, proof gap or HOLD remains unresolved without an explicit authorized scope decision.
@@ -26,7 +26,7 @@ Provide the Reviewer reachable originals, this Lead-authored acceptance artifact
 
 ## Findings and closure
 
-Open each review finding's anchors, disposition it from evidence, and route repairs to the responsible Implementer/Verifier. A defect or false acceptance conclusion reopens only affected acceptance, proof and review coverage. Inspect the corrected result and affected evidence before returning it for the Reviewer's correction check; reuse valid unchanged evidence. A clean independent review requires no second wholesale acceptance ceremony. The Lead stays responsible for dispositions and unresolved obligations throughout.
+Open each review finding's anchors, disposition it from evidence, and route repairs to the responsible Implementer/Verifier. A defect or false acceptance conclusion reopens only affected acceptance, proof and review coverage. Inspect the corrected result and affected evidence — confirming closure of every reported defect against the owner's original intent and approved design — before returning it for the Reviewer's correction check; reuse valid unchanged evidence. A clean independent review requires no second wholesale acceptance ceremony. The Lead stays responsible for dispositions and unresolved obligations throughout.
 
 **Missing proof:** component tests pass, but the required reconnect journey was not observed. Keep reconnect acceptance open, identify the missing observation and route it to the pair. The Reviewer is not commissioned to finish proving the delivery. **Complete proof:** a current real-path test exercises reconnect and rejects wrong delivery; inspect its run and changed boundary, explain its applicability and proceed to outside review without a duplicate journey.
 
