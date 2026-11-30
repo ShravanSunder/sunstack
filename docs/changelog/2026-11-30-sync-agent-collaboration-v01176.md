@@ -1,0 +1,7 @@
+# 2026-11-30: Sync vendored `agent-collaboration` skill to `codex-router` `v0.1.176`
+
+- **Plugin:** `sunstack-workflow-v2` `0.15.0` -> `0.15.1` (all 6 plugin/marketplace manifests + `plugins/README.md` + `plugins/sunstack-workflow-v2/README.md` + `plugin-sources.json`).
+- **Affected skill:** `plugins/sunstack-workflow-v2/skills/agent-collaboration` (`SKILL.md`, `references/mcp-usage.md`, removed stale `references/message-board.md`; preserved local `agents/openai.yaml`).
+- **Behavior change:** Updated `plugin-sources.json` pin for `agent-collaboration` from `95ab03b56fa4580eeff0dae7ac18c6f7e03d7d34` to `e47a2bf8152a3b6d7cb9e0ca5aea6ba35a07108b` (`codex-router` `v0.1.176`), bringing `settings.jsonc` provider config, Fleet direct messaging and Central board guidance, interactive vs Router-managed `agy` (`antigravity-local`) guidance, removal of retired local wakes/schedules/message-store references (`references/message-board.md`), and updated MCP usage guidance.
+- **Validation:** `node scripts/sync-skills.ts --skill agent-collaboration --source-repo <codex-router> --check` (exit 0, 2 files verified), `pnpm --dir tests/skills typecheck` (exit 0), `pnpm --dir tests/skills test` (41/41 files, 403 passed, 2 skipped), `claude plugin validate .` (passed), `codex plugin list --marketplace sunstack --available --json` (exit 0), `git diff --check` (exit 0).
+- **Caches:** Installed plugin caches not refreshed (release not in scope).
