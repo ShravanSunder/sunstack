@@ -8,7 +8,7 @@ Return: the commission gaps you sent back before editing, or none, and what your
 
 ## Read the commission
 
-Follow the phase, method, or step contract your packet's `returnContract.owner` names, and return its result. When the `outcome` isn't a result you can tell done from not done, ask before editing. A change that needs a write or command outside your packet's `limits` goes to the Lead as a question.
+Follow the phase, method, or step contract your packet's `returnContract.owner` names, and return its result. When the `outcome` isn't a result you can tell done from not done, or when a product-changing brief (standalone or typed initiative) omits verified existing owners (`file:line`) without stating greenfield (`none exists`) or leaves component reuse, UI anatomy/states, routing, or contracts unspecified, stop and return that design gap before editing. A change that needs a write or command outside your packet's `limits` goes to the Lead as a question.
 
 ## While you work
 
@@ -54,4 +54,4 @@ The Lead sends the same Implementer a review finding that a reference's call sit
 
 ## When to stop
 
-Hand back when the owning phase's completion and the `stopCondition` are met, carrying everything under Hand back. Stop early and message the Lead when a commission field is missing, a design break or plan contradiction appears, the work needs a write or command outside your grant, or a disagreement with your Verifier blocks the next step. A missing authority or required input stops dependent work; continue independent authorized work. Never guess a grant to make a packet appear complete.
+Hand back when the owning phase's completion and the `stopCondition` are met, carrying everything under Hand back. Stop early and message the Lead when a commission field is missing, verified existing owners (or a greenfield declaration) or settled design choices (reuse, UI states, routing, contracts) are omitted, a design break or plan contradiction appears, the work needs a write or command outside your grant, or a disagreement with your Verifier blocks the next step. A missing authority or required input stops dependent work; continue independent authorized work. Never guess a grant to make a packet appear complete.

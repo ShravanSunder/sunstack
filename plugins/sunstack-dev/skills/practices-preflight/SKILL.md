@@ -30,7 +30,7 @@ A gap you know about and call "later" comes back as a block in the middle of the
    unset value
    ```
 
-   IF you check a service, MUST load `../principle-design-for-failure/SKILL.md` and return the operation the gate depends on, exercised under a deadline, with a timeout or an unclear answer counted as a gap, because a service that answers a ping can still fail the call your gate makes. IF the plan or commission assigns agents, load `practices-delegation` and return, for each, its checked route or the route gap. For a Sidekick, the route is its address, with the model and effort read back from a session found or created without starting work. A native Worker has no address until its spawn carries the job, so its route is the host's spawn encoding for its model and effort, with that model selectable by the host's spawn tool. The lookup stops before the commission and never sends the job.
+   IF you check a service, MUST load `../principle-design-for-failure/SKILL.md` and return the operation the gate depends on, exercised under a deadline, with a timeout or an unclear answer counted as a gap, because a service that answers a ping can still fail the call your gate makes. IF the plan or commission assigns agents, load `../practices-delegation/SKILL.md` and return, for each, its checked route or the route gap. For a Sidekick, the route is its address, with the model and effort read back from a session found or created without starting work. A native Worker has no address until its spawn carries the job, so its route is the host's spawn encoding for its model and effort, with that model selectable by the host's spawn tool. The lookup stops before the commission and never sends the job.
 
    Completion: each need has the check you ran and its result: met, or a gap.
 
@@ -40,7 +40,7 @@ A gap you know about and call "later" comes back as a block in the middle of the
 
    Completion: each gap is resolved, asked, or covered by a stand-in with the gates that wait on it.
 
-4. Clear your merged worktrees and make room. IF the trace names a worktree of this work whose PR GitHub shows as merged, load `practices-cleanup` with its path and PR number and return it removed or held with its reason, whatever the free disk. IF free disk is below what the work needs, load `practices-cleanup` and return the space reclaimed and what was held.
+4. Clear your merged worktrees and make room. IF the trace names a worktree of this work whose PR GitHub shows as merged, load `../practices-cleanup/SKILL.md` with its path and PR number and return it removed or held with its reason, whatever the free disk. IF free disk is below what the work needs, load `../practices-cleanup/SKILL.md` and return the space reclaimed and what was held.
 
    Completion: each merged worktree of this work that the trace names is removed or held with its reason; free disk covers the work's needs, or the shortfall left after cleanup is a gap in the list; when neither condition holds, nothing was loaded.
 

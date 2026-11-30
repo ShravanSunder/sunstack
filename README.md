@@ -27,12 +27,11 @@ codex plugin add <name>@sunstack
 
 | Plugin | Description |
 |--------|-------------|
-| [`sunstack-dev`](plugins/sunstack-dev/) | 42 maintained engineering practices, principles, domains, discussion, presentation, debugging, docs and operations |
+| [`sunstack-dev`](plugins/sunstack-dev/) | 46 maintained engineering practices (including `practices-decisions` and vendored `demistify-explainer`), principles, domains, discussion, presentation, debugging, docs and operations |
 | [`sunstack-workflow-v1`](plugins/sunstack-workflow-v1/) | 23 frozen legacy roles, orchestrators, design/planning/delivery phases and handoffs; requires sunstack-dev |
-| [`sunstack-workflow-v2`](plugins/sunstack-workflow-v2/) | Editable v2: four design skills, planning, six role skills and agent management; requires sunstack-dev; does not replace frozen v1 |
+| [`sunstack-workflow-v2`](plugins/sunstack-workflow-v2/) | Editable v2: four design skills, planning, six role skills and agent management, plus bundled `agent-collaboration`; requires sunstack-dev; does not replace frozen v1 |
 | [`dev-workflow-tools`](plugins/dev-workflow-tools/) | Common development tool skills, including native macOS UI testing with Peekaboo CLI |
 | [`scaffold-project`](plugins/ai-scaffold/) | AI Scaffold project scaffolding with standard dev configs (biome, ruff, vitest, pytest, cursor rules, claude hooks) |
-| [`agent-router`](plugins/agent-router/) | Agent collaboration, shared message boards, wake-ups, and schedules; install as `agent-router@sunstack` (Cursor Personal marketplace too) |
 
 See [`plugins/`](plugins/) for full details.
 
@@ -82,8 +81,8 @@ ai-tools/
 │   ├── dev-workflow-tools/      # Common tool skills, including Peekaboo UI testing
 │   └── ai-scaffold/             # Project scaffolding
 ├── observability/               # Shared local OTel/Victoria stack
+├── scripts/sync-skills.ts       # Generic vendoring sync/check driven by plugin-sources.json
+├── plugin-sources.json          # Upstream commit pins for vendored skills
 ├── AGENTS.md                    # Maintainer and agent instructions
 └── CLAUDE.md                    # Claude Code alias for AGENTS.md
 ```
-
-- [Agent Router plugin](plugins/agent-router/) — agent collaboration, shared message boards, wake-ups and schedules; canonical skill maintained in Router.

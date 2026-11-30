@@ -127,14 +127,15 @@ provider calls.
 contents. Human output gives short file:line summaries and result IDs. Open one
 result with `sunstack lint show <file> <id>`; no second model run is needed.
 
-The active rulebook has three mechanical description checks and the asking R02
+The active rulebook has six mechanical checks (three description checks and three
+multi-harness platform-loading checks) and the asking R02
 `load-call.names-when-where-and-result`, using full caller evidence and the evaluated
 `typesafe/jev-1.14-20261014` model. R02 moved byte-for-byte from its frozen held entry
 after the Lead accepted its held-out counts: 3 warnings right, 4 quiet right,
 4 quiet unsure, zero false warnings or misses. Ordinary lint needs an authorized
 credential; `--all --prepare <file>` builds its requests without dispatch.
 
-The kind filter and K002 remain unchanged under `rules/held/`, outside active
+The kind filter and `general-skill` K002 remain unchanged under `rules/held/`, outside active
 pairs. Its README retains their development history and limitations. Original
 unconfigured entries keep their marked standards and JSON, even where a new
 active entry now checks the same standard. Teaching elsewhere can evolve independently.

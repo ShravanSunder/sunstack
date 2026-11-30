@@ -1,0 +1,12 @@
+{
+  "id": "skill-document",
+  "language": "Markdown",
+  "files": ["**/SKILL.md"],
+  "rule": {
+    "kind": "section",
+    "has": {
+      "kind": "atx_heading",
+      "regex": "^# [^#]"
+    }
+  }
+}

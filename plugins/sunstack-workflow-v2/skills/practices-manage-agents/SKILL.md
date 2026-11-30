@@ -7,7 +7,7 @@ description: "Use when delegating to or coordinating sidekicks or subagents (wor
 
 Base dependency: locate `sunstack-dev:presentation-html` using the host's listed skill path; from its skill directory go up `../..` to the base plugin root. Resolve every `sunstack-dev:<name>` there as `skills/<name>/SKILL.md`, including hidden principles and domains; append reference suffixes beneath that skill. Resolve `sunstack-dev/shared-references/...` beneath that same root. Never assume the two plugin caches are adjacent.
 
-One accountable parent owns each result. Lead supplies design docs and a plan of workstreams, contracts, dependencies, sequencing and completion conditions. Implementer chooses implementation steps and integrates the changes; Verifier owns critical verification. Both may use bounded native subagents and must inspect their results. Lead accepts only after required proof, before outside review.
+One accountable parent owns each result. Lead supplies design docs and a plan of workstreams, contracts, dependencies, sequencing and completion conditions. Implementer chooses internal code layout, private helpers, product tests and native helper decomposition inside the settled design and integrates the changes; Verifier owns critical verification. Any parent (Lead, Implementer or Verifier) may use bounded non-role native subagents within its own grant and must inspect their results. Lead accepts only after required proof, before outside review.
 
 This practice owns v2's roles, its model catalog and its role commissions. `sunstack-dev:practices-delegation` owns the mechanics every delegation shares: bounding the job, briefing, launching, continuing, waiting and checking the result. Role defines responsibility; form defines conversation lifecycle; neither widens a grant.
 
@@ -17,12 +17,12 @@ MUST load `sunstack-dev:practices-delegation` and return the job's work level, w
 
 ### Task guidance
 
-| Value            | What the agent does                                                                                                                                |
-| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Exact Steps      | Follow the supplied procedure or collection criteria and allowed branches; return observations and exceptions.                                     |
-| Designed Outcome | Implement the governing design docs within agreed contracts, constraints and grant; choose detailed implementation steps, tests and decomposition. |
+| Mode              | What the 🦁 Lead supplies                                                                                                                                      | What the helper does                                                                                             | What it forbids                                                                                                                   |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `exact-steps`     | Exact procedure, steps, files/components, or extraction criteria                                                                                               | Executes verbatim and returns outputs, observations, or exact blockers                                           | Zero improvisation, re-architecting, or inventing alternative views/paths                                                         |
+| `complete-design` | A complete, Lead-authored design: every reused component, allowed new file, UI anatomy/states (including empty/disabled/long-content), surface routing, contract, and proof condition already settled | Delivers the complete agreed outcome end-to-end (choosing only internal code layout, private helpers, and product tests) | Never designs missing parts or invents parallel views/components; if the design is incomplete, must stop and return a design gap to Lead |
 
-Missing requirements or a design contradiction return to Lead with evidence. Designed Outcome grants implementation judgment, not permission to change agreed behavior, ownership or contracts. Implementation assignments use Designed Outcome; Operator always uses Exact Steps. Verification and review have no task-guidance selector.
+**Commission scope boundary (Lead never delegates design).** Formal roles are for separate sessions (Sidekicks, plus Operator when a prescribed procedure runs natively) and do not block any parent from spawning bounded non-role native subagents inside its own grant. Every Lead-issued helper commission selects `exact-steps` (including Operator extraction under Lead-written criteria) or `complete-design`; Implementer-issued native tasks inherit their parent's settled design slice, and verification and review have no task-guidance selector. A Lead may delegate read-only codebase, spec, or PR/branch discovery to a bounded Lead-owned native survey subagent (using `sunstack-dev:practices-research`) or an `exact-steps` Operator — always opening decisive `file:line` anchors itself — and never delegates design decisions: component reuse versus new views or components, UI anatomy and states, surface routing, ownership or storage boundaries, invariants, decision trees, or verification apparatus/harness design (distinct from Implementer-owned product tests). The rationalizations this blocks: `"the implementer can match existing styling"` and `"it's a small fix, they'll figure out the missing piece"`. Operator always uses `exact-steps`; Implementer takes `complete-design` by default and `exact-steps` for surgical prescribed edits. Missing requirements or a design contradiction return to Lead with evidence.
 
 ### Span
 
@@ -43,7 +43,7 @@ Classify the actual assignment. A Cross-system parent may give a helper a Local 
 | 🐒 Implementer     | one planned workstream's changes, product tests, repairs and combined proof                                                                  | Sidekick                                                                                     | `role-implementer`     |
 | 🔬 Verifier        | paired proof challenge, `verify-<app>` apparatus, test check and real-entry target observation                                               | Sidekick                                                                                     | `role-verifier`        |
 | 🔎 Reviewer        | independent review of declared code, diffs, designs, specs, skills, map batches and their corrections                                        | Sidekick                                                                                     | `role-reviewer`        |
-| 🔧 Operator        | Exact Steps: prescribed execution, watch, transform or collection                                                                            | Subagent; Sidekick when needed                                                               | `role-operator`        |
+| 🔧 Operator        | `exact-steps`: prescribed execution, watch, transform or collection                                                                          | Subagent; Sidekick when needed                                                               | `role-operator`        |
 
 A **Sidekick** is a persistent separately managed session. A **Subagent** is a native child managed by its parent. Worker is only a search/provider synonym. Implementer, Verifier and Reviewer remain Sidekick-only; their native tasks do not appoint extra role seats.
 
@@ -74,7 +74,7 @@ Owner-chosen defaults for Milestones and Projects; also governs Initiative Lead 
 
 ### 🔧 Operator
 
-Always **Exact Steps** (prescribed work or quick bounded tasks). No span selector.
+Always **`exact-steps`** (prescribed work or quick bounded tasks). No span selector.
 
 | Model           | Thinking effort |
 | --------------- | --------------- |
@@ -83,7 +83,7 @@ Always **Exact Steps** (prescribed work or quick bounded tasks). No span selecto
 
 ### 🐒 Implementation
 
-Every row takes a **Designed Outcome**. A child uses its own task's span, not the whole parent's deliverable.
+Every row takes a **`complete-design`** by default (or **`exact-steps`** for surgical prescribed edits). A child uses its own task's span, not the whole parent's deliverable.
 
 | Model        | Thinking effort | Span                       |
 | ------------ | --------------- | -------------------------- |
@@ -143,7 +143,7 @@ Launch full investigation through supported `workspace-write` host access, never
 
 ### Parent-owned native tasks
 
-Implementer and Verifier may decompose independent work without per-child Lead approval or an arbitrary child count. Use a child when its task can be checked independently and the handoff is worthwhile; keep tightly coupled edits with the parent. Give relevant sources, task guidance where applicable, allowed paths/commands, isolation or ordering and an ending check. Choose the model/effort from the relevant catalog and supported host controls; do not paste the catalog or manufacture a formal role packet for the child.
+Formal roles belong to separate sessions (plus Operator when a prescribed procedure runs natively); they do not block any parent (Lead, Implementer, or Verifier) from using bounded non-role native subagents within its own grant. A Lead may spawn bounded read-only native subagents for codebase, spec, or PR/branch surveys (using `sunstack-dev:practices-research`) and opens decisive `file:line` anchors itself before designing or making claims; a Lead never delegates design decisions or product edits to a native subagent. Implementer and Verifier may decompose independent work without per-child Lead approval or an arbitrary child count; Implementer-issued native tasks inherit the parent's settled `complete-design` or `exact-steps` slice. Use a child when its task can be checked independently and the handoff is worthwhile; keep tightly coupled edits with the parent. Give relevant sources, task guidance where applicable, allowed paths/commands, isolation or ordering and an ending check. Choose the model/effort from the relevant catalog and supported host controls; do not paste the catalog or manufacture a formal role packet for the child.
 
 If a parent-owned native task cannot run with the selected model or access, return the capability gap to the parent.
 

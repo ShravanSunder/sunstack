@@ -60,8 +60,8 @@ describe("practices-manage-agents Neon and Hydrogen model catalog contract", () 
     ]);
     expect(manage).toContain("Luna and Hydrogen remain Operator-only.");
     expect(manage).not.toContain("Luna remains Operator-only.");
-    // Operator charter owns Exact Steps behavior, not model selection
-    expect(operatorSkill).toContain("Run Exact Steps:");
+    // Operator charter owns exact-steps behavior, not model selection
+    expect(operatorSkill).toContain("Run `exact-steps`:");
     expect(operatorSkill).not.toMatch(/\b(?:Luna|Hydrogen|Terra|Sol|Opus|Neon)\b/);
 
     // Implementation: exact section-scoped rows (Terra Local, Sol high Cross-domain, Opus and Neon medium/high with matching spans)

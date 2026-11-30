@@ -49,7 +49,7 @@ On the initiative's pictures, a milestone or project node carries its title on o
 
 When the initiative declares no milestones where `design-documents.md` says they live, leave out the Milestones region and the milestone grouping in project cards. That is a deliberate omission, not a gap. When milestones are declared but the binding cannot show them, leave the region out and return the gap.
 
-IF the page is an initiative home or the initiative's decisions page, load `../../../vendor/demistify/references/typed-design-initiative.md` at step 2's binding and return the released component for each composed or revised region, or its gap. A standalone decisions page uses `../../../vendor/demistify/references/typed-design.md`.
+IF the page is an initiative home or the initiative's decisions page, load `../../demistify-explainer/references/typed-design-initiative.md` at step 2's binding and return the released component for each composed or revised region, or its gap. A standalone decisions page uses `../../demistify-explainer/references/typed-design.md`.
 
 ## The sidebar cards
 
@@ -57,7 +57,7 @@ Clicking a milestone opens its card in the sidebar, with its deliverables groupe
 
 A card holds, in order: the title with its status tag, a one-line summary, the ring, the deliverables under each group with their status chips, then the link. The title appears once, and the card adds no frame of its own inside the panel. The library owns the panel's look: its width, its header and its greys.
 
-IF the page has sidebar details cards, load `../../../vendor/demistify/references/inspection.md` at step 2's binding and return the details-card component and what its content takes.
+IF the page has sidebar details cards, load `../../demistify-explainer/references/inspection.md` at step 2's binding and return the details-card component and what its content takes.
 
 ## The project overview
 

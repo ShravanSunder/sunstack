@@ -40,7 +40,7 @@ A brief points into its sources instead of retelling them. Every brief instructs
 
 ## Launch, continue and wait
 
-MUST load `references/execution-forms.md` and return the route, lifecycle and history boundary for this helper, with the identities you will keep. It owns the two forms (a native subagent, or a separate session through agent-router) and the provider guide for each host. If preflight called this practice to check a route, return the checked route or gap to preflight. IF about to launch dependent work with several helpers and their readiness is unchecked, load `practices-preflight` and return readiness or the exact gaps.
+MUST load `references/execution-forms.md` and return the route, lifecycle and history boundary for this helper, with the identities you will keep. It owns the two forms (a native subagent, or a separate session through agent-router) and the provider guide for each host. If preflight called this practice to check a route, return the checked route or gap to preflight. IF about to launch dependent work with several helpers and their readiness is unchecked, load `../practices-preflight/SKILL.md` and return readiness or the exact gaps.
 
 ## Check the result
 

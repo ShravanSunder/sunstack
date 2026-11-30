@@ -11,7 +11,7 @@ A task qualifies when it spans sessions, commissions another agent, crosses comp
 
 ## 1. Open or resume
 
-IF this qualifying task has no established work home in context, load `practices-collaboration` and return the exact work thread and Router project, or `no-home: <gap>`. Otherwise reuse that established home. The log is that project's work trail filtered by the work's tag; a helper's packet names it in `workLog`.
+IF this qualifying task has no established work home in context, load `../practices-collaboration/SKILL.md` and return the exact work thread and Router project, or `no-home: <gap>`. Otherwise reuse that established home. The log is that project's work trail filtered by the work's tag; a helper's packet names it in `workLog`.
 
 Choose the reading path from the context actually retained:
 
@@ -99,7 +99,7 @@ Completion: return the existing or new checkpoint/log reference and material ope
 
 ## Explicit page requests
 
-IF the owner explicitly requests a work-log HTML page or its refresh, load `presentation-show-worklog` with any already inspected source capture, scope, cutoff and open state, and return the requested snapshot and its cutoff. Rendering does not write summaries, preparation checks, audits or checkpoints back into its source trail. A generic request to show progress or inspect the log stays in the current conversation. An indirect skill load, an unanswered decision or the existence of a page never takes the rendering branch.
+IF the owner explicitly requests a work-log HTML page or its refresh, load `../presentation-show-worklog/SKILL.md` with any already inspected source capture, scope, cutoff and open state, and return the requested snapshot and its cutoff. Rendering does not write summaries, preparation checks, audits or checkpoints back into its source trail. A generic request to show progress or inspect the log stays in the current conversation. An indirect skill load, an unanswered decision or the existence of a page never takes the rendering branch.
 
 ## Completion
 

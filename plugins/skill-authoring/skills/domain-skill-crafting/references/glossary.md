@@ -13,6 +13,8 @@ Model-invocable, user-invocable, context load, cognitive load and router skills 
 
 - Trigger surface: the YAML frontmatter description, plus any router wording that decides whether the skill loads.
 - Description: the always-visible context pointer for a model-invocable skill.
+- Directed reading: the third skill-reach mechanism (distinct from implicit discovery and explicit invocation) in which a caller instructs the agent to read a skill's `SKILL.md` in full by path.
+- Base-root anchor: a host-advertised skill in a target plugin whose host-reported path locates that plugin's installed root (`../..` from the anchor skill's directory) for cross-plugin reads.
 
 ## Information hierarchy
 
@@ -30,6 +32,7 @@ Model-invocable, user-invocable, context load, cognitive load and router skills 
 - Review check: one narrow review question with its own reference in `skill-review`; reviewer agents each walk a family of checks.
 - Execution shape: an agent-loaded step or a prescribed procedure dispatched to a helper agent.
 - Context pointer: wording that names when to load a reference and what to do with it. Weak pointer wording is a variance bug.
+- Content cue: a short inline preview of what a loaded reference contains (such as its scenarios or decision kinds) placed at a call site when the filename alone does not show whether the call applies.
 - Branch predicate: the observable condition that selects a branch.
 - Return shape: the concrete result a reference pass or branch brings back to the main path, such as a verdict, filled slots, proof result, route decision, or edit boundary.
 - Check status: `complete | partial | blocked` for a selected review check; an unselected optional check is `complete` with `not selected: <reason>`.

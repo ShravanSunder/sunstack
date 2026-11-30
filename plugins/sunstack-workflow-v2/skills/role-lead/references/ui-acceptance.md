@@ -2,7 +2,7 @@
 
 This reference owns accepting a result that includes a UI or visual claim, whoever collected its proof: you, an Implementer or a Verifier.
 
-Expected inputs: the claim with the surfaces, states and widths it covers, and the proof handed back with its frames.
+Expected inputs: the claim with the surfaces, states and widths it covers, governing spec or project-required pre-code visual/render-gate requirements, open Reviewer UI findings when re-accepting after review, and the proof handed back with its frames.
 
 Return: how each deciding frame was judged, every missing cell, and the working and quality verdicts separately.
 
@@ -14,7 +14,7 @@ The claim's surfaces, states and widths make a grid, and each cell is one frame:
 
 The working verdict says whether the behavior happens: the popover opens, the message sends, the label updates. The quality verdict says whether what the user sees is readable and right in every cell. Report them separately, with the missing cells beside the quality verdict.
 
-A quality verdict of UNKNOWN, or a FAIL in any scoped cell, keeps the UI from being ready. Write "working PASS, quality UNKNOWN" and the cells that are missing, never "UI ready". A cell the owner accepts as a limit stays FAIL or UNKNOWN, recorded as the owner's decision. A complete quality result for the scoped surfaces closes the claim without a second observation.
+A quality verdict of UNKNOWN, or a FAIL in any scoped cell, keeps the UI from being ready. Write "working PASS, quality UNKNOWN" and the cells that are missing, never "UI ready". Hard-reject UI acceptance — never mark it ready — whenever a deciding frame renders a state forbidden by the governing spec, a project-required pre-code visual or render gate was skipped, or an open Reviewer UI defect remains unresolved during post-review re-acceptance. The rationalization this blocks: `"working checks pass and the visual defect is minor, so I'll call it ready"`. A cell the owner accepts as a limit stays FAIL or UNKNOWN, recorded as the owner's decision. A complete quality result for the scoped surfaces closes the claim without a second observation.
 
 ## Examples
 

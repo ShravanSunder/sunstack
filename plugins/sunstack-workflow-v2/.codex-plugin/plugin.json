@@ -1,7 +1,7 @@
 {
   "name": "sunstack-workflow-v2",
-  "version": "0.15.0",
-  "description": "Editable v2 workflow: four design skills, planning, six role skills, and agent management. Requires sunstack-dev. Does not replace frozen v1.",
+  "version": "0.16.0",
+  "description": "Editable v2 workflow: four design skills, planning, six role skills, agent management, and bundled agent-collaboration. Requires sunstack-dev. Does not replace frozen v1.",
   "author": {
     "name": "Shravan Sunder"
   },
@@ -16,7 +16,7 @@
   "interface": {
     "displayName": "Sunstack Workflow v2",
     "shortDescription": "Editable six-role design and management workflow",
-    "longDescription": "Editable v2 workflow: design-specification, design-program, design-verification, design-review, plan-implementation, practices-manage-agents, and Initiative Lead, Lead, Implementer, Verifier, Reviewer and Operator roles. Requires sunstack-dev. The host selects the active workflow through its skill index.",
+    "longDescription": "Editable v2 workflow: design-specification, design-program, design-verification, design-review, plan-implementation, practices-manage-agents, Initiative Lead, Lead, Implementer, Verifier, Reviewer and Operator roles, and bundled agent-collaboration. Requires sunstack-dev. The host selects the active workflow through its skill index.",
     "developerName": "Shravan Sunder",
     "category": "Developer Tools",
     "capabilities": [

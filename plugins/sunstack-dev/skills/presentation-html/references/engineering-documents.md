@@ -44,7 +44,7 @@ The owning design phase decides which views are required and what they mean. Thi
 
 ## Navigation
 
-Use ordinary links and stable section IDs alongside the page outline. Pages, the Map, and Walkthroughs are declared with the records, each node or stop targeting a record by id. Before authoring navigation, IF declaring Pages, Map, or Walkthroughs, load `../../../vendor/demistify/references/typed-design.md`, `../../../vendor/demistify/references/navigation.md`, and `../../../vendor/demistify/references/tours.md` for their reader behavior and return the actual targets used. `SKILL.md` step 2 owns when a Map or a Walkthrough earns its place. Never manufacture a page, route or record to fill a gap in a partially authored design. An unreleased candidate uses its matching local guide and assets and is reported as source preview.
+Use ordinary links and stable section IDs alongside the page outline. Pages, the Map, and Walkthroughs are declared with the records, each node or stop targeting a record by id. Before authoring navigation, IF declaring Pages, Map, or Walkthroughs, load `../../demistify-explainer/references/typed-design.md`, `../../demistify-explainer/references/navigation.md`, and `../../demistify-explainer/references/tours.md` for their reader behavior and return the actual targets used. `SKILL.md` step 2 owns when a Map or a Walkthrough earns its place. Never manufacture a page, route or record to fill a gap in a partially authored design. An unreleased candidate uses its matching local guide and assets and is reported as source preview.
 
 ## Call paths
 
