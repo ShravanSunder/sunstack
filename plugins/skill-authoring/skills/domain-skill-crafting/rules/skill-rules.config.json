@@ -7,6 +7,10 @@
     {
       "markdown": "../references/calls-and-placement.md",
       "rules": "call-completeness.rules.json"
+    },
+    {
+      "markdown": "../references/platform.md",
+      "rules": "platform.rules.json"
     }
   ],
   "marker_prefix": "K",
@@ -107,6 +111,15 @@
       "rule_question": {
         "rule": "rule-question",
         "max_chars": 6000,
+        "fields": {
+          "body": {
+            "from": "remainder"
+          }
+        }
+      },
+      "skill_document": {
+        "rule": "skill-document",
+        "max_chars": 100000,
         "fields": {
           "body": {
             "from": "remainder"

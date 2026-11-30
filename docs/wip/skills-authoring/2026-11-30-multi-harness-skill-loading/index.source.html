@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Multi-harness skill loading in skill-authoring</title>
+  <link rel="stylesheet" href="https://demistify.getagentstudio.dev/v1/theme.css">
+  <script type="module" src="https://demistify.getagentstudio.dev/v1/runtime.js"></script>
+</head>
+<body>
+  <ex-nav for="content"></ex-nav>
+  <ex-document id="content">
+    <h1>Multi-harness skill loading in <code>skill-authoring</code></h1>
+    <p>This design set integrates the repository's multi-harness skill-loading research into <code>skill-authoring</code> (<code>0.13.0</code> to <code>0.14.0</code>) across all four supported harnesses: <strong>Antigravity (<code>agy</code>)</strong>, <strong>Cursor</strong>, <strong>Codex</strong>, and <strong>Claude Code</strong>. It formalizes three reach mechanisms — implicit discovery, explicit invocation, and <em>directed reading</em> (a caller telling the agent to read a skill's <code>SKILL.md</code> by path) — defines portable cross-plugin resolution through a <em>base-root anchor</em> (one host-advertised skill in the target plugin, walking <code>../..</code> to that plugin's installed root), adds four portable call-target and <em>content-cue</em> (inline preview of what a reference holds) standards, and ships three deterministic mechanical <code>sunstack lint</code> rules paired with <code>platform.md</code> (<code>K001</code> hardcoded host cache paths, <code>K002</code> cross-plugin <code>..</code> traversals, and <code>K003</code> undeclared cross-plugin anchors) while keeping frozen R02 (<code>calls-and-placement.md:26</code>) untouched.</p>
+    <p>Three sequenced runs touch one skill each: Run 1 updates <code>domain-skill-crafting</code> (standards, four-harness fact table, Topics index, glossary, security list, and <code>platform.rules.json</code>), Run 2 adds the shared observable cross-plugin/hidden-skill branch to <code>skill-design</code> Step 4, and Run 3 aligns <code>skill-orchestrator</code> Step 7's validator and version-sync bullets with all shipped client manifests. Status: Runs 1–3 <code>reviewed</code> — Stage-2 independent implementation review closed (<code>great</code> / <code>PR-ready candidate</code>) by Claude Opus 5.5 high and second reviewer; <code>K001</code>–<code>K003</code> ready to switch on; PR open for owner merge.</p>
+    <ex-mermaid><script type="text/plain">
+flowchart LR
+  call["Skill needs another file"] --> kind{"Where does the target live?"}
+  kind -->|"Same skill"| local["Relative path:<br/>references/&lt;file&gt;.md"]
+  kind -->|"Same plugin"| sibling["Relative path:<br/>../&lt;skill&gt;/SKILL.md or<br/>../../shared-references/&lt;file&gt;.md"]
+  kind -->|"Another plugin"| anchor["Locate host-advertised<br/>base-root anchor skill"]
+  anchor --> walk["Walk ../.. to target plugin root;<br/>read skills/ or shared-references/"]
+  local --> check["Mechanical lint guards:<br/>K001 blocks host cache paths (error)<br/>K002 flags cross-plugin .. escapes (warn)<br/>K003 checks SKILL.md anchor lookup (warn)"]
+  sibling --> check
+  walk --> check
+  class call slot1
+  class anchor slot2
+  class check slot3
+</script></ex-mermaid>
+    <ol>
+      <li><a href="#requirements">Requirements</a>: the change class, baseline gaps across the four harnesses, primary research evidence, and non-goals.</li>
+      <li><a href="#specification">Specification</a>: obligations 1–11, standards P1–P9 (including narrow mechanical hosts K001–K003) and C1–C3, glossary terms, and two-case transfer tests.</li>
+      <li><a href="#skill-design">Skill design</a>: the 3 sequenced runs, 4-harness fact table, exact call sites, three mechanical <code>sunstack lint</code> rules, security gate, decisions D1–D10, test/README coordination, and Round 1 review dispositions.</li>
+      <li><a href="#skill-verification">Skill verification</a>: decision-matrix routes, repo-wide negative tally + missing real-history positive gap, Vitest edge-test matrix, small/fast-model trial policy, and what stays unverified.</li>
+    </ol>
+    <ex-markdown id="requirements" label="Requirements" src="./requirements.md"></ex-markdown>
+    <ex-markdown id="specification" label="Specification" src="./specification.md"></ex-markdown>
+    <ex-markdown id="skill-design" label="Skill design" src="./skill-design.md"></ex-markdown>
+    <ex-markdown id="skill-verification" label="Skill verification" src="./skill-verification.md"></ex-markdown>
+  </ex-document>
+  <ex-presentation id="multi-harness-loading-walkthrough" title="From multi-harness research to checked rules" description="Walk the four parts of the design set in order.">
+    <ex-step to="requirements">Start with the need and evidence: four harnesses, three reach mechanisms, cross-plugin anchor resolution, and why three mechanical rules belong in the active rulebook.</ex-step>
+    <ex-step to="specification">Review obligations 1–11, standards P1–P9 (with markers K001, K002, and K003 on platform.md) and C1–C3, and every rule's two-case transfer test.</ex-step>
+    <ex-step to="skill-design">Inspect the 3 sequenced runs, the 4-harness fact table, the exact regexes and skill_document evidence for K001–K003, the pre-write security gate, fixture/test/README coordination, and Round 1 review closures.</ex-step>
+    <ex-step to="skill-verification">Check the decision-matrix routes, the repo-wide negative tally and missing real-history positive gap, the Vitest edge-test matrix, the small/fast-model policy for trials, and what remains unverified.</ex-step>
+  </ex-presentation>
+</body>
+</html>

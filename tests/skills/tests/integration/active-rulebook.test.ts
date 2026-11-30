@@ -79,6 +79,7 @@ test("unconfigured original entries retain their JSON and marked standards while
   expect(pairs.map((pair) => pair.rules)).toEqual([
     "descriptions-and-invocation.rules.json",
     "call-completeness.rules.json",
+    "platform.rules.json",
   ]);
   // Each standard is read at its current home and compared with its home at the baseline;
   // domain-decision-models moved from sunstack-dev into skill-authoring after the baseline.
@@ -166,12 +167,27 @@ test("active R02 retains the frozen rule bytes and full caller evidence", () => 
   expect(
     existsSync(path.join(repositoryRoot, kitRelative, "held/call-completeness.rules.json")),
   ).toBe(false);
-  expect(config["evidence"]).toEqual(evaluatedConfig["evidence"]);
+  const evidence = jsonObject.parse(config["evidence"]);
+  const evaluatedEvidence = jsonObject.parse(evaluatedConfig["evidence"]);
+  const kinds = jsonObject.parse(evidence["kinds"]);
+  const evaluatedKinds = jsonObject.parse(evaluatedEvidence["kinds"]);
+  expect(evidence["ast_grep"]).toBe(evaluatedEvidence["ast_grep"]);
+  expect(Object.keys(kinds).sort()).toEqual([
+    "branch",
+    "load",
+    "rule_question",
+    "section",
+    "skill",
+    "skill_document",
+  ]);
+  for (const frozenKind of ["branch", "load", "rule_question", "section", "skill"] as const) {
+    expect(kinds[frozenKind]).toEqual(evaluatedKinds[frozenKind]);
+  }
   expect(config["limits"]).toEqual(evaluatedConfig["limits"]);
   expect(config["decision_model"]).toEqual({ model: "typesafe/jev-1.14-20261014" });
 });
 
-test("active native lint prepares three mechanical rules and R02 without model dispatch", async () => {
+test("active native lint prepares six mechanical rules and R02 without model dispatch", async () => {
   // Arrange: real historical checked text with the actual shipped config.
   const root = createRulebookFixture();
   const file = "plugins/sunstack-dev/skills/role-operator/SKILL.md";
@@ -182,7 +198,7 @@ test("active native lint prepares three mechanical rules and R02 without model d
   const output = await runNativeLint({ root, arguments: ["--prepare", prepared, file] });
   const report = nativeReportSchema.parse(readJson(prepared));
 
-  // Assert: R02 is live, and no hidden kind gate or other asking rule is selected.
+  // Assert: R02 is live alongside the six mechanical rules, with no hidden kind gate or other asking rule selected.
   expect(output.status, output.stderr).toBe(report.counts.error ? 1 : 6);
   expect(report.usage.model_requests).toBe(0);
   expect(report.requests.length).toBeGreaterThan(0);
@@ -199,6 +215,9 @@ test("active native lint prepares three mechanical rules and R02 without model d
       "skill-description.longer-than-225-characters",
       "skill-description.longer-than-300-characters",
       "load-call.names-when-where-and-result",
+      "platform.no-hardcoded-host-cache-path",
+      "platform.no-cross-plugin-relative-traversal",
+      "platform.cross-plugin-load-declares-base-root-anchor",
     ]),
   );
 });
