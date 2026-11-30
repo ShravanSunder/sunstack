@@ -1,5 +1,6 @@
 # Changelog
 
+- [2026-11-30 Lead design ownership, ground-truth reads, and exact-steps / complete-design](2026-11-30-lead-design-ownership-and-ground-truth.md)
 - [2026-11-30 Multi-harness skill loading standards and mechanical lint rules](2026-11-30-multi-harness-skill-loading.md)
 - [2026-11-29 Add practices-decisions, vendor Demistify 1.41.4, and slim presentation-html](2026-11-29-practices-decisions-and-slim-presentation-html.md)
 - [2026-11-28 Add Gemini Neon and Hydrogen to workflow-v2 model catalog](2026-11-28-manage-agents-neon-hydrogen-catalog.md)

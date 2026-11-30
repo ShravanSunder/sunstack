@@ -1,6 +1,6 @@
 # Sunstack Workflow v2
 
-Install from the Sunstack marketplace: `/plugin install sunstack-workflow-v2@sunstack` or `codex plugin add sunstack-workflow-v2@sunstack`. Version **0.14.0**. Requires `sunstack-dev` 3.12.0 or later; agent management uses its `practices-delegation`.
+Install from the Sunstack marketplace: `/plugin install sunstack-workflow-v2@sunstack` or `codex plugin add sunstack-workflow-v2@sunstack`. Version **0.15.0**. Requires `sunstack-dev` 3.12.0 or later; agent management uses its `practices-delegation`.
 
 This source contains the v2 design skills and separately maintained management and role charters. The design skills preserve the original engineering guidance while teaching useful HTML composition.
 
@@ -47,9 +47,9 @@ The strict call schema checks source-level content shape; it does not intercept 
 
 ## Responsibility and completion
 
-Lead supplies design docs and a workstream plan: contracts, dependencies, sequencing and completion conditions. Implementer receives a **Designed Outcome**, choosing the detailed changes, tests and helper decomposition inside each step the plan names, integrating proof and working directly with its 🔬 Verifier. **Exact Steps** follows a supplied procedure; Operator always uses that route on Luna high or Hydrogen high.
+Lead supplies design docs and a workstream plan: contracts, dependencies, sequencing and completion conditions, reading touched code (and relevant specs/open PRs/branches on existence/absence claims or new surfaces) first and never delegating design. Implementer receives a **`complete-design`** (or surgical **`exact-steps`**), choosing internal code layout, private helpers, product tests and helper decomposition inside the settled design, stopping on design gaps on any task, integrating proof and working directly with its 🔬 Verifier. **`exact-steps`** executes a supplied procedure verbatim; Operator always uses that route on Luna high or Hydrogen high.
 
-Implementer and Verifier may use native subagents for separable tasks within their actual grants, choosing models from the shared catalog by each task's own span. Parent inspects changes/evidence and owns the combined result. Terra and Sol are preferred for fitting browser/computer-control work, particularly Terra high for UI/browser verification, without implying tool access. Formal Implementer, Verifier and Reviewer remain Sidekicks; native tasks add no role packet, trace or Verifier pair. Worker is only a search/provider synonym.
+Formal roles belong to separate Sidekick sessions (plus Operator for native `exact-steps`) without blocking any parent from bounded non-role native subagents inside its actual grant: Lead may spawn read-only native survey subagents (opening decisive `file:line` anchors itself), and Implementer and Verifier may use native subagents for separable tasks within their actual grants, choosing models from the shared catalog by each task's own span. Parent inspects changes/evidence and owns the combined result. Terra and Sol are preferred for fitting browser/computer-control work, particularly Terra high for UI/browser verification, without implying tool access. Formal Implementer, Verifier and Reviewer remain Sidekicks; native tasks add no role packet, trace or Verifier pair. Worker is only a search/provider synonym.
 
 After required proof, the Lead authors a five-condition acceptance artifact in the existing work record: intent, ownership/contracts, deciding target evidence, integrated workstreams and resolved prerequisites/HOLDs. The outside 🔎 Reviewer admits delivery review only with that completed artifact and complete scoped original specifications/plan/proof and verification report. Missing Lead work returns review-not-started. Findings reopen affected acceptance/proof; a clean review is the last quality check and starts no second wholesale acceptance ceremony.
 

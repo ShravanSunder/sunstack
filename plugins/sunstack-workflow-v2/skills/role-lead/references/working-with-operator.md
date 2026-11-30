@@ -1,6 +1,6 @@
 # Working with the Operator
 
-This is your side of commissioning an Operator and interpreting what it reports. `practices-manage-agents` owns its form, model, route and packet, and its Task guidance table defines the Operator's Exact Steps boundary. Return the procedure and expected observations you gave it, then your reading of what it reported.
+This is your side of commissioning an Operator and interpreting what it reports. `practices-manage-agents` owns its form, model, route and packet, and its Task guidance table defines the Operator's `exact-steps` boundary. Return the procedure and expected observations you gave it, then your reading of what it reported.
 
 ## Commission
 

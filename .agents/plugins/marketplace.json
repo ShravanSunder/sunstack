@@ -69,7 +69,7 @@
         "authentication": "ON_USE"
       },
       "category": "Coding",
-      "version": "0.14.0",
+      "version": "0.15.0",
       "description": "Editable v2 workflow: four design skills, planning, six role skills, agent management, and bundled agent-collaboration. Requires sunstack-dev. Does not replace frozen v1."
     },
     {

@@ -6,27 +6,33 @@ Inputs: the task, governing design/proof sources, actual grant and supported hos
 
 Lead needs owner decisions about review rounds from old session notes. “Tell me what the owner decided” requires interpreting authorship and adoption: pasted agent proposals are not owner decisions.
 
-Give an Operator (Luna high or Hydrogen high) Exact Steps: run the named extraction procedure, return matching excerpts with file/line/context and candidate labels under supplied criteria, and mark ambiguous material. Lead opens decisive originals and determines adoption. A zero-exit scraper returning a login page reports missing content, not successful extraction. On a host without a native Operator model, use the supported Operator Sidekick route; do not substitute a coding model for the procedure or invent a continuing-research role.
+Give an Operator (Luna high or Hydrogen high) `exact-steps`: run the named extraction procedure, return matching excerpts with file/line/context and candidate labels under supplied criteria, and mark ambiguous material. Lead opens decisive originals and determines adoption. A zero-exit scraper returning a login page reports missing content, not successful extraction. On a host without a native Operator model, use the supported Operator Sidekick route; do not substitute a coding model for the procedure or invent a continuing-research role.
 
-For repeated questions about storage ownership, Lead keeps the investigation and design judgment. An Operator can collect prescribed source excerpts; it does not choose a probe or redesign storage.
+For repeated questions about storage ownership, Lead keeps the investigation and design judgment. A Lead may use a bounded read-only native survey subagent (using `sunstack-dev:practices-research`, with no formal role seat) for open-ended code/spec discovery or an `exact-steps` Operator for prescribed source excerpts, opening decisive `file:line` anchors itself before designing; neither redesigns storage.
 
 ## One owning pair, smaller native tasks
 
-The design defines a search API and settings behavior. Lead supplies workstreams, the shared contract, dependencies, sequencing and completion proof. The owning Implementer reads those docs as a Designed Outcome, chooses code/test order, and works directly with its Verifier.
+The design defines a search API and settings behavior. Lead supplies workstreams, the shared contract, dependencies, sequencing and completion proof. The owning Implementer reads those docs as a `complete-design`, chooses internal code layout, private helpers and product tests, and works directly with its Verifier.
 
 Use the whole assignment's real span to choose the owning Sidekicks. For a Cross-domain workstream, the current catalog allows Sol high or Opus medium implementation paired with Neon medium verification (different lineage); when only a same-lineage verifier is available, name that coverage limit rather than omitting verification. Helpers below use their own task's span:
 
-- A Local component inside the settled interface can go to Terra high as a Designed Outcome. Give its relevant design section, write paths and ending check; inspect its changes and tests before integration.
+- A Local component inside the settled interface can go to Terra high as a native child inheriting the parent's settled `complete-design`. Give its relevant design section, write paths and ending check; inspect its changes and tests before integration.
 - A separable Cross-domain change can use its corresponding implementation row. Disjoint writes may run concurrently; coupled interfaces remain with the parent or run in order.
-- Prescribed log extraction or a CI watch can go to a Luna high or Hydrogen high Operator as Exact Steps. Even as a native Subagent, it uses formal role/files and current recipient startup. Its observations support the parent's proof.
+- Prescribed log extraction or a CI watch can go to a Luna high or Hydrogen high Operator as `exact-steps`. Even as a native Subagent, it uses formal role/files and current recipient startup. Its observations support the parent's proof.
 
 The implementation jobs are native tasks, not extra Implementer Sidekicks or role packets. A completed helper does not prove the settings screen uses the real search API; Implementer integrates it and the workstream Verifier observes that interaction.
 
 ## A design break versus an implementation decision
 
-The plan requires deterministic shutdown proof, but the service exposes no completion signal. Adding a new signal changes a contract: Implementer opens the shutdown source and sends Lead the failed assumption, evidence and consequence before that change. Lead settles the contract and updates the governing design/plan. Implementer then chooses the internal event handling, test arrangement and any bounded native tasks as a Designed Outcome.
+The plan requires deterministic shutdown proof, but the service exposes no completion signal. Adding a new signal changes a contract: Implementer opens the shutdown source and sends Lead the failed assumption, evidence and consequence before that change. Lead settles the contract and updates the governing design/plan. Implementer then chooses the internal event handling, product tests and any bounded native tasks under the settled `complete-design`.
 
 An ordinary implementation defect inside the existing contract stays with Implementer and its Verifier. They do not route each repair through Lead or redefine the expected outcome between themselves.
+
+## Rejected vague brief versus `complete-design`
+
+**Rejected:** Lead skims the top of an existing panel file and commissions Implementer to "add an approval panel matching existing styling". The brief omits verified existing owners (`file:line`), component reuse, empty/disabled/long-content states and allowed new files, delegating UI design. Implementer stops before editing and returns the design gap to Lead instead of inventing a parallel panel.
+
+**Clean (`complete-design`):** Lead reads the existing panel file in full (or inspects decisive `file:line` anchors from a read-only native survey subagent), checks relevant prior specs and open PRs, and supplies the verified existing owner (`file:line`), reused component, zero unapproved new view files, settled empty/disabled/long-content states, routing, contract and proof condition. Implementer chooses internal code layout, private helpers and product tests inside that settled design.
 
 ## Cross-system work stays integrated
 
