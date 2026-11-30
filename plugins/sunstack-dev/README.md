@@ -2,7 +2,7 @@
 
 Install from the Sunstack marketplace: `/plugin install sunstack-dev@sunstack`.
 
-`sunstack-dev` 3.12.0 contains 46 maintained engineering skills (including `practices-decisions` and vendored `demistify-explainer`). The 23 legacy roles and workflow phases live in [sunstack-workflow-v1](../sunstack-workflow-v1/README.md), an independently versioned frozen archive.
+`sunstack-dev` 3.13.0 contains 47 maintained engineering skills (including `practices-decisions`, `practices-wrapup`, and vendored `demistify-explainer`). The 23 legacy roles and workflow phases live in [sunstack-workflow-v1](../sunstack-workflow-v1/README.md), an independently versioned frozen archive.
 
 ## Boundary
 
@@ -45,6 +45,7 @@ V1 retains authoritative Markdown, including newly authored v1 records and optio
 - [`practices-verification`](skills/practices-verification/SKILL.md)
 - [`practices-verification-maintenance`](skills/practices-verification-maintenance/SKILL.md)
 - [`practices-why`](skills/practices-why/SKILL.md)
+- [`practices-wrapup`](skills/practices-wrapup/SKILL.md)
 - [`presentation-html`](skills/presentation-html/SKILL.md)
 - [`presentation-show-worklog`](skills/presentation-show-worklog/SKILL.md)
 - [`presentation-tui`](skills/presentation-tui/SKILL.md)

@@ -1,6 +1,6 @@
 # How the skill system fits together
 
-The source is split into the maintained `sunstack-dev` base (42 skills) and frozen `sunstack-workflow-v1` (23 skills). Roles, orchestration, design, planning, delivery and handoffs described below are the preserved v1 workflow. This packaging split does not establish a new topology or prove behavioral improvement. Some base delegation branches still call v1; see the two plugin inventories.
+The source is split into the maintained `sunstack-dev` base (47 skills) and frozen `sunstack-workflow-v1` (23 skills). Roles, orchestration, design, planning, delivery and handoffs described below are the preserved v1 workflow. This packaging split does not establish a new topology or prove behavioral improvement. Some base delegation branches still call v1; see the two plugin inventories.
 
 The repository distributes instructions through plugins. An agent reads a skill when the task matches its trigger, follows its main path, opens the references that path requires, and returns the result that path defines. The skills guide an agent's decisions; the Markdown files are not an executable scheduler. Tools, scripts, schemas and tests enforce the mechanical properties they actually check.
 
@@ -17,7 +17,7 @@ The `sunstack-dev` layers separate decisions that change for different reasons. 
 | `orchestrator-*` | Routing a whole bounded job and interpreting phase returns | `orchestrator-design` carries one design cycle |
 | Phases | One engineering step, its artifact and its judgment | `spec-design`, `program-design`, `implement-plan`, `implementation-review` |
 | `role-*` | The assigned agent's responsibility, relationships and authority boundary | `role-lead`, `role-implementer`, `role-verifier` |
-| `practices-*` | Reusable methods used when the work calls for them | Research, tracing behavior, verification, collaboration and cleanup |
+| `practices-*` | Reusable methods used when the work calls for them | Research, tracing behavior, verification, collaboration, PR wrap-up (`practices-wrapup`) and cleanup |
 | `ops-*`, `audit-*`, `presentation-*` | Operational, audit and presentation methods alongside practices | Linear tracking, security review, HTML explainers |
 | Tool manuals | Exact calls, identities, receipts and errors for a tool | `agent-collaboration` |
 | `domain-*` | Subject-specific knowledge a caller loads | Shared code standards; TypeScript, Python, Rust and Swift standards |

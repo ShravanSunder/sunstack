@@ -58,7 +58,7 @@ troubleshooting and headless mode.
 
 ### [sunstack-dev](sunstack-dev/)
 
-The maintained engineering base at 3.12.0: 46 skills for practices (including `practices-decisions`), principles, language standards, research, debugging, verification, discussion, docs, operations, presentation, and bundled `demistify-explainer` (`@sunstack/demistify` `1.41.4`, pinned in `plugin-sources.json`).
+The maintained engineering base at 3.13.0: 47 skills for practices (including `practices-decisions` and `practices-wrapup`), principles, language standards, research, debugging, verification, discussion, docs, operations, presentation, and bundled `demistify-explainer` (`@sunstack/demistify` `1.41.4`, pinned in `plugin-sources.json`).
 
 ### [sunstack-workflow-v1](sunstack-workflow-v1/)
 
