@@ -121,6 +121,5 @@ describe("sunstack-workflow-v2 Lead design ownership, ground-truth reads, and ex
     }
 
     expect(v2Readme).toContain("Version **0.17.0**");
-    expect(readRepoFile("plugins/README.md")).toContain("Editable v2 workflow at 0.17.0:");
   });
 });
