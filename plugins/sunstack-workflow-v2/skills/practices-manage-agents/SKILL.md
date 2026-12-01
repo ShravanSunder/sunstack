@@ -45,7 +45,9 @@ Classify the actual assignment. A Cross-system parent may give a helper a Local 
 | 🔎 Reviewer        | independent review of declared code, diffs, designs, specs, skills, map batches and their corrections                                        | Sidekick                                                                                     | `role-reviewer`        |
 | 🔧 Operator        | `exact-steps`: prescribed execution, watch, transform or collection                                                                          | Subagent; Sidekick when needed                                                               | `role-operator`        |
 
-A **Sidekick** is a persistent separately managed session. A **Subagent** is a native child managed by its parent. Worker is only a search/provider synonym. Implementer, Verifier and Reviewer remain Sidekick-only; their native tasks do not appoint extra role seats.
+A **Sidekick** is a separate persistent session created through the collaboration transport (`agent-collaboration`). A **Subagent** is a built-in child managed by its parent. Worker is only a search/provider synonym.
+
+Implementer, Verifier, Reviewer, and commissioned Milestone Leads run as Sidekicks only. Never substitute a built-in subagent (`invoke_subagent`, `Agent`, or `Task`) or a fork of the author's conversation for one of those roles, regardless of role title, isolated worktree, or fresh context. Bounded helper subagents (read-only `sunstack-dev:practices-research` surveys, or Implementer/Verifier subtasks) and `exact-steps` Operators remain allowed, and they never satisfy a formal Sidekick seat. If the collaboration transport is unavailable, stop dependent work and report the capability gap instead of falling back to a subagent. The rationalizations this blocks: `"the Router just restarted / was down so I'll stay on native subagents"`, `"it has fresh context so it's independent"`, and `"a native subagent is faster than creating a Sidekick"`.
 
 If the host cannot run the selected formal Operator model natively, choose the Operator's Sidekick form through agent-router when the route fits the existing grant.
 
@@ -57,7 +59,7 @@ Title formal sessions `<emoji> <Role> Sidekick · <purpose>` and Operator native
 
 ## Model catalog
 
-Use these owner-selected model/effort rows for both owning Sidekicks and bounded native tasks. Select by the task's responsibility and actual span, within the parent grant and host capability. An already assigned Sidekick retains its model/effort. If no row or supported route fits, return the gap instead of silently substituting or creating another primary session. The owner may name an override; Lead's model remains owner-chosen.
+Use these owner-selected model/effort rows for both Sidekicks and native tasks. Select by responsibility and actual span, within the parent grant and host capability. An already assigned Sidekick keeps its model/effort. **Lineage** means provider family (`OpenAI`, `Claude`, or `Gemini`), so OpenAI Terra and OpenAI Sol share one lineage. If no row, transport, or different-lineage route fits, stop dependent work and report the capability gap instead of substituting a subagent or same-lineage seat. An explicit `ownerWaiver` relaxes only the lineage check, never the Sidekick rule. The owner may name an override; Lead's model remains owner-chosen.
 
 Workhorse means prescribed or bounded execution; Daily driver means execution requiring judgment; Frontier is demanding judgment and grants no additional model eligibility. The owner's selections below supply the reason for using these rows.
 
@@ -105,13 +107,13 @@ Route by system span, without task-guidance classification.
 | Gemini Neon  | medium          | Local, Cross-domain        |
 | Gemini Neon  | high            | Cross-system               |
 
-Prefer a different lineage from Implementer when an eligible route is available; name its absence without dropping verification. The owner currently selects no Opus verification row.
+Require a different lineage from Implementer (`Verifier lineage != Implementer lineage`). If no eligible Verifier Sidekick is available, stop dependent work and report the capability gap (an explicit `ownerWaiver` relaxes only lineage, never the Sidekick rule). The owner currently selects no Opus verification row.
 
 **Browser and computer control:** Terra and Sol are preferred for this work when the listed scope, effort and actual tools fit; Terra high is particularly useful for UI/browser verification. This routing preference grants no browser, desktop or write access.
 
 ### 🔎 Independent review
 
-Review standalone project deliveries, vertical Milestone deliveries, Initiative Lead map/milestone batches, and affected corrections, not every private implementation task. Design/proposal review follows its owning procedure. Every delivery review needs a reviewer from a family other than the Implementer's lineage, and every review (including design, proposal, and map-batch reviews) needs at least one different-lineage reviewer from Lead/author; report unavailable coverage instead of claiming it.
+Review standalone project deliveries, vertical Milestone deliveries, Initiative Lead map/milestone batches, and affected corrections, not every private implementation task. Design/proposal review follows its owning procedure. Every delivery review needs a reviewer from a family other than the Implementer's lineage (`Reviewer lineage != Implementer lineage`), and every design, proposal, or map-batch review needs at least one different-lineage reviewer from Lead/author. If no eligible Reviewer Sidekick is available, stop dependent review and report the capability gap (an explicit `ownerWaiver` relaxes only lineage, never the Sidekick rule).
 
 | Model       | Thinking effort |
 | ----------- | --------------- |
@@ -122,6 +124,8 @@ Review standalone project deliveries, vertical Milestone deliveries, Initiative 
 ## Launch and hand off
 
 IF assessing an existing handback rather than launching or continuing work, skip this section and go to Check the result.
+
+If your context was compacted since you last read your role charter or this practice, read them again before commissioning a formal role.
 
 If the caller requested only role, form and model selection, return those choices or the capability gap here.
 
@@ -143,7 +147,12 @@ Launch full investigation through supported `workspace-write` host access, never
 
 ### Parent-owned native tasks
 
-Formal roles belong to separate sessions (plus Operator when a prescribed procedure runs natively); they do not block any parent (Lead, Implementer, or Verifier) from using bounded non-role native subagents within its own grant. A Lead may spawn bounded read-only native subagents for codebase, spec, or PR/branch surveys (using `sunstack-dev:practices-research`) and opens decisive `file:line` anchors itself before designing or making claims; a Lead never delegates design decisions or product edits to a native subagent. Implementer and Verifier may decompose independent work without per-child Lead approval or an arbitrary child count; Implementer-issued native tasks inherit the parent's settled `complete-design` or `exact-steps` slice. Use a child when its task can be checked independently and the handoff is worthwhile; keep tightly coupled edits with the parent. Give relevant sources, task guidance where applicable, allowed paths/commands, isolation or ordering and an ending check. Choose the model/effort from the relevant catalog and supported host controls; do not paste the catalog or manufacture a formal role packet for the child.
+Formal delivery roles stay separate Sidekicks (only `Operator` runs as a formal role natively), and any parent can still use built-in subagents for helper tasks inside its own grant:
+
+- Lead and Initiative Lead may use read-only native subagents for codebase, spec, or PR surveys (`sunstack-dev:practices-research`), opening key `file:line` anchors themselves before designing or making claims. Neither delegates design decisions, product edits, verification, or review to a subagent.
+- Implementer and Verifier may split independent subtasks into native subagents without asking Lead per child (keep tightly coupled work in the parent). Implementer subtasks inherit the parent's `complete-design` or `exact-steps` slice.
+
+Use a subagent when its piece can be checked on its own and the handoff is worthwhile. Give it the relevant files, allowed paths/commands, isolation or ordering, an ending check, and a fitting catalog model. Do not paste the catalog or build a formal role packet for it.
 
 If a parent-owned native task cannot run with the selected model or access, return the capability gap to the parent.
 
@@ -155,8 +164,19 @@ Native tasks require no standalone role packet, trace or pair; the workstream Ve
 
 Open decisive changes and evidence, match them to the assigned scope and actual target, and return unsupported claims as gaps. Each parent inspects its children's results and proves or assesses the combined outcome; a child completion never closes the workstream. Use the existing work record and base logging duties, without a second helper census. Lead authors its own acceptance after required proof and before independent delivery review; a Reviewer never fills missing Lead acceptance.
 
+### Sidekick provenance
+
+Every acceptance artifact, review report, and milestone receipt records each covered seat (Lead, Implementer, Verifier, Reviewer):
+
+- `endpointId`: collaboration endpoint (such as `claude-local`, `codex-local`, `antigravity-local`), or `main` for an owner-opened Lead
+- `sessionId`: real session id from `agent-collaboration` or host metadata, never a placeholder or native subagent id (if a Sidekick cannot see its own id, mark it missing so its commissioner fills it in)
+- `model` and `lineage`: catalog model name and provider family (`OpenAI`, `Claude`, or `Gemini`)
+- `ownerWaiver`: pointer to the owner's decision, only when the owner explicitly waived a lineage check
+
+Verify Sidekick seats through `agent-collaboration` session inspection to confirm each is a real separate Sidekick session matching the recorded model and lineage (not a subagent or author fork) and that it produced the handback under review. Missing, unresolvable, or uninspectable provenance keeps acceptance and receipts open and causes delivery review admission to return `review-not-started`.
+
 IF uncertainty remains about a task cut, model fit or responsibility boundary, load `references/delegation-examples.md` and return the matching case and what it changes for this assignment.
 
 ## Completion
 
-A formal commission has an eligible role/form/model (with only the Initiative Lead issuing `role: lead`), current governing/preflight sources at the actual address, recipient-resolved context or exact gaps, and an evidence-checked handback. A native task has a bounded assignment, eligible model/effort, supported history/access route and a parent-inspected integrated result or owned gap. Carry unresolved proof, prerequisites and HOLDs to their responsible owners.
+A formal commission has an eligible role/form/model (with only the Initiative Lead issuing `role: lead`, and never a subagent or author fork for delivery roles), current governing/preflight sources at the actual address, recipient-resolved context or exact gaps, and an evidence-checked handback. Delivery commissions also carry verified `Sidekick provenance` satisfying the lineage rules (or a cited `ownerWaiver`); `Operator` keeps its route and handback checks without a provenance seat. A native task has a bounded assignment, eligible model/effort, supported history/access route and a parent-inspected integrated result or owned gap. Carry unresolved proof, prerequisites and HOLDs to their responsible owners.
