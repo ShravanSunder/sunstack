@@ -27,7 +27,7 @@ codex plugin add <name>@sunstack
 
 | Plugin | Description |
 |--------|-------------|
-| [`sunstack-dev`](plugins/sunstack-dev/) | 46 maintained engineering practices (including `practices-decisions` and vendored `demistify-explainer`), principles, domains, discussion, presentation, debugging, docs and operations |
+| [`sunstack-dev`](plugins/sunstack-dev/) | 47 maintained engineering practices (including `practices-decisions`, `practices-wrapup`, and vendored `demistify-explainer`), principles, domains, discussion, presentation, debugging, docs and operations |
 | [`sunstack-workflow-v1`](plugins/sunstack-workflow-v1/) | 23 frozen legacy roles, orchestrators, design/planning/delivery phases and handoffs; requires sunstack-dev |
 | [`sunstack-workflow-v2`](plugins/sunstack-workflow-v2/) | Editable v2: four design skills, planning, six role skills and agent management, plus bundled `agent-collaboration`; requires sunstack-dev; does not replace frozen v1 |
 | [`dev-workflow-tools`](plugins/dev-workflow-tools/) | Common development tool skills, including native macOS UI testing with Peekaboo CLI |
@@ -49,7 +49,7 @@ flowchart LR
     clarify["Discuss: Clarify Mental Models<br/>shared-model reconvergence"]
     spec["spec-*<br/>design, review, handoff"]
     plan["plan-handoff<br/>existing plan portability"]
-    impl["implementation-*<br/>PR wrap-up, handoff"]
+    impl["implementation-* / practices-wrapup<br/>handoff, PR publish, watch, readiness, merge"]
 
     pathfinding --> spec
     clarify --> spec

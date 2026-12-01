@@ -58,7 +58,7 @@ troubleshooting and headless mode.
 
 ### [sunstack-dev](sunstack-dev/)
 
-The maintained engineering base at 3.13.0: 46 skills for practices (including `practices-decisions`), principles, language standards, research, debugging, verification, discussion, docs, operations, presentation, and bundled `demistify-explainer` (`@sunstack/demistify` `1.41.4`, pinned in `plugin-sources.json`).
+The maintained engineering base at 3.14.0: 47 skills for practices (including `practices-decisions` and `practices-wrapup`), principles, language standards, research, debugging, verification, discussion, docs, operations, presentation, and bundled `demistify-explainer` (`@sunstack/demistify` `1.41.4`, pinned in `plugin-sources.json`).
 
 ### [sunstack-workflow-v1](sunstack-workflow-v1/)
 
@@ -66,7 +66,7 @@ Frozen legacy workflow, independently versioned at 1.0.0: 23 roles, orchestrator
 
 ### [sunstack-workflow-v2](sunstack-workflow-v2/)
 
-Editable v2 workflow at 0.16.0: four design skills, `plan-implementation`, `practices-manage-agents`, six role skills (Initiative Lead, Lead, Implementer, Verifier, Reviewer and Operator), and bundled `agent-collaboration` (pinned in `plugin-sources.json`; replaces standalone `agent-router`). Requires `sunstack-dev` 3.13.0 or later. Install as `sunstack-workflow-v2@sunstack`. Frozen v1 remains the archived legacy workflow.
+Editable v2 workflow at 0.16.0: four design skills, `plan-implementation`, `practices-manage-agents`, six role skills (Initiative Lead, Lead, Implementer, Verifier, Reviewer and Operator), and bundled `agent-collaboration` (pinned in `plugin-sources.json`; replaces standalone `agent-router`). Requires `sunstack-dev` 3.14.0 or later. Install as `sunstack-workflow-v2@sunstack`. Frozen v1 remains the archived legacy workflow.
 
 ### [skill-authoring](skill-authoring/)
 

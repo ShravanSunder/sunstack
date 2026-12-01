@@ -1,6 +1,6 @@
 # 2026-11-29 Post-mortem practices and Lead hardening
 
-- **Plugins:** `sunstack-dev` `3.12.0 -> 3.13.0`; `sunstack-workflow-v2` `0.15.0 -> 0.16.0`
+- **Plugins:** `sunstack-dev` `3.13.0 -> 3.14.0`; `sunstack-workflow-v2` `0.15.1 -> 0.16.0`
 - **Affected:** `practices-preflight` (+ `references/unattended-readiness.md`), `discuss-clarify-mental-models`, `practices-show-me-your-work` (+ `references/stop-treatments.md`), `practices-delegation`, `practices-collaboration/references/waiting-and-listening.md`, `practices-cleanup`, `practices-retrospective`, `role-lead`, manifests, marketplace manifests, and plugin READMEs.
 - **Behavior:**
   - `practices-preflight` adds Step 5 and `references/unattended-readiness.md` (read-back, collision pushback, prompt-risk audit, bounded wake expiry, helper finish-notice check); `role-lead` calls it before overnight or AFK runs and delegates routine mechanical work to an Operator or bounded helper.
