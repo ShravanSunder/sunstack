@@ -14,7 +14,7 @@ For repeated questions about storage ownership, Lead keeps the investigation and
 
 The design defines a search API and settings behavior. Lead supplies workstreams, the shared contract, dependencies, sequencing and completion proof. The owning Implementer reads those docs as a `complete-design`, chooses internal code layout, private helpers and product tests, and works directly with its Verifier.
 
-Use the whole assignment's real span to choose the owning Sidekicks. For a Cross-domain workstream, the current catalog allows Sol high or Opus medium implementation paired with Neon medium verification (different lineage); when only a same-lineage verifier is available, name that coverage limit rather than omitting verification. Helpers below use their own task's span:
+Use the whole assignment's real span to choose the owning Sidekicks. For a Cross-domain workstream, the current catalog allows Sol high or Opus medium implementation paired with Neon medium verification (different lineage); when no eligible different-lineage Verifier Sidekick is available, stop dependent work and return the exact capability gap unless the owner cites an explicit `ownerWaiver`. Helpers below use their own task's span:
 
 - A Local component inside the settled interface can go to Terra high as a native child inheriting the parent's settled `complete-design`. Give its relevant design section, write paths and ending check; inspect its changes and tests before integration.
 - A separable Cross-domain change can use its corresponding implementation row. Disjoint writes may run concurrently; coupled interfaces remain with the parent or run in order.
