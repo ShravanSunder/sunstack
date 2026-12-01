@@ -57,6 +57,21 @@ Before any commission whose work changes or proves the product (an Implementer, 
 - IF you commission a Reviewer or read its findings, load `references/working-with-reviewer.md` and return the review lead's target, revision and procedure, then each finding disposed of at its anchor, or the owner brief a `not-converging` result requires.
 - IF you commission an Operator or read its handback, load `references/working-with-operator.md` and return its procedure and expected observations, then your reading of what it reported.
 
+### Phase return tokens
+
+When a direct phase or practice returns a token from `sunstack-dev/shared-references/phase-return-tokens.md`, map it to the next owner below. Mapping names the next owner and does not widen the requested task:
+
+| Token | Next owner |
+| --- | --- |
+| `requirements-gap` | `sunstack-dev:discuss-pathfinding` |
+| `specification-gap` | `design-specification` |
+| `program-design-gap` | `design-program` |
+| `verification-design-gap` | `design-verification` |
+| `ready-for-planning` | `plan-implementation` |
+| `plan-defect` | the plan's `originating planner` |
+| `ready-for-implementation` | assign the 🐒 Implementer and 🔬 Verifier through `practices-manage-agents` |
+| `ready-for-review` | `design-review` for a design; a 🔎 Reviewer through `practices-manage-agents` for code |
+
 ## Active work
 
 Follow helpers through the existing board, task or checklist status, without relaying routine exchanges between the Implementer and the Verifier. Blockers and mental-model breaks reach you immediately.

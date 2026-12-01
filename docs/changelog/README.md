@@ -1,5 +1,6 @@
 # Changelog
 
+- [2026-11-30 Move research routing, monorepo root, and v2 return-token dispatch into owning skills](2026-11-30-phase1-skill-owned-moves.md)
 - [2026-11-30 Sync vendored agent-collaboration skill to codex-router v0.1.176](2026-11-30-sync-agent-collaboration-v01176.md)
 - [2026-11-30 Lead design ownership, ground-truth reads, and exact-steps / complete-design](2026-11-30-lead-design-ownership-and-ground-truth.md)
 - [2026-11-30 Multi-harness skill loading standards and mechanical lint rules](2026-11-30-multi-harness-skill-loading.md)

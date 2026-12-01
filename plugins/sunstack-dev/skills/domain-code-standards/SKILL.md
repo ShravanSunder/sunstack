@@ -52,6 +52,7 @@ IF you are about to create a file or module, MUST load `../principle-separate-th
 
 In a monorepo:
 
+- Operate from the monorepo root directory and target subdirectories directly (for example `uv run pytest subfolder` or `pnpm run test packages/frontend`); never `cd subfolder && ...`.
 - Python projects manage dependencies with uv and run commands through `uv run`, as a uv workspace: `services/py_*/pyproject.toml` for services and `packages/py_*/pyproject.toml` for shared libraries, each with its importable package root. TypeScript projects manage dependencies with pnpm and run commands through `pnpm run`, as a pnpm workspace. Where the repository defines its own command, that command still wins.
 - `models/` hold pure data models: no business logic, no dependency on repos or services, and no database-specific DDL. `repos/` interact with the database or external data sources.
 - Imports are absolute, from the project or package root; never `../` or `./`.
