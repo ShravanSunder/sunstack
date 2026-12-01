@@ -63,4 +63,19 @@ describe("Phase 1 skill-owned moves from global prompt into active skills", () =
       "maps the token through its role's phase-token table or the host's skill index",
     );
   });
+
+  test("practices-wrapup owns gh stack publication workflow and honors owner watch cadence overrides", () => {
+    const publishPr = readRepoFile(
+      "plugins/sunstack-dev/skills/practices-wrapup/references/publish-pr.md",
+    );
+    const watchGithub = readRepoFile(
+      "plugins/sunstack-dev/skills/practices-wrapup/references/watch-github.md",
+    );
+
+    expect(publishPr).toContain("## 4. Stacked PRs (`gh stack`)");
+    expect(publishPr).toContain("gh stack submit --auto");
+    expect(publishPr).toContain("gh pr ready");
+    expect(watchGithub).toContain("Honor any explicit host or owner cadence override");
+    expect(watchGithub).toContain("--interval 600");
+  });
 });

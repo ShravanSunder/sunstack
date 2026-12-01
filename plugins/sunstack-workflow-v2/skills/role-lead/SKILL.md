@@ -60,7 +60,7 @@ Before any commission whose work changes or proves the product (an Implementer, 
 
 ### Phase return tokens
 
-IF a direct phase or practice returns a phase token, load `sunstack-dev/shared-references/phase-return-tokens.md` (token payload definitions and single-token rules) and return the mapped next owner and payload below without widening the requested task. Active v2 phases emit the five gap/plan tokens below; the three `ready-*` tokens apply only when emitted by a standalone base practice such as `sunstack-dev:discuss-clarify-mental-models` (v2 design and planning phases return `ready` directly under `## Methods`):
+IF a direct phase or practice returns a phase token, load `sunstack-dev/shared-references/phase-return-tokens.md` (token payload definitions and single-token rules) and return the mapped next owner and payload below without widening the requested task. v2 phases and base practices emit the gap and plan tokens below; the three `ready-*` tokens come only from standalone base practices such as `sunstack-dev:discuss-clarify-mental-models` (v2 design and planning phases return `ready` directly, which `## Methods` routes):
 
 | Token | Next owner |
 | --- | --- |

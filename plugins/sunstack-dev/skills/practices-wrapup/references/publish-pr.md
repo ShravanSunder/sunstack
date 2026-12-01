@@ -46,3 +46,10 @@ Follow repository-specific PR templates when the repository requires one; otherw
 2. **Diagram preview:** preview Mermaid rendering where local tooling supports it; note plainly if no renderer was available rather than claiming visual verification.
 3. **Structured publication:** pass the reviewed body through structured inputs (`gh pr create --body-file <file>` or `gh pr edit <PR> --body-file <file>`, or stdin `--body-file -`), never unescaped shell string interpolation of untrusted text. A delegated runner may collect named evidence or publish the exact reviewed body file when granted, without rewriting Main's prose or diagram.
 4. **Live readback:** read back the published PR metadata (`gh pr view <PR> --repo <owner/repo> --json url,number,baseRefName,headRefName,headRefOid,body`) and confirm the published target, head SHA, and body match the reviewed content.
+
+## 4. Stacked PRs (`gh stack`)
+
+When a split into stacked PRs has been chosen, use a linear `gh stack` in the same repository (each PR bases on the layer below, with trunk at the bottom). Worktrees own parallel independent tracks; `gh stack` owns one dependent chain, and parallel tracks use separate stacks.
+
+- Lifecycle: `gh stack init` -> `gh stack add` per slice -> `gh stack submit`. Navigate with `view`, `up`, `down`, or `switch`. After editing a lower layer, run `gh stack rebase` then `gh stack submit` (reference: https://docs.github.com/en/pull-requests/reference/stacked-prs-cli-commands).
+- Draft state: `gh stack submit --auto` opens new PRs as drafts unless `--open` is passed. After submitting, check each PR's draft state and mark one ready with `gh pr ready` only when it is meant for review now; Main judges readiness.
