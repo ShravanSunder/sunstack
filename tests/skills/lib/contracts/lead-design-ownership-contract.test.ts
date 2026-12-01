@@ -59,7 +59,7 @@ describe("sunstack-workflow-v2 Lead design ownership, ground-truth reads, and ex
     expect(manage).toContain("| `complete-design`");
     expect(manage).toContain("Lead never delegates design");
     expect(manage).toContain("Formal roles are for separate sessions");
-    expect(manage).toContain("bounded read-only native subagents for codebase, spec, or PR/branch surveys");
+    expect(manage).toContain("read-only native subagents for codebase, spec, or PR surveys");
     expect(manage).toContain("sunstack-dev:practices-research");
     expect(manage).toContain("Implementer-issued native tasks inherit");
     expect(manage).toContain("verification apparatus/harness design (distinct from Implementer-owned product tests)");
@@ -97,7 +97,7 @@ describe("sunstack-workflow-v2 Lead design ownership, ground-truth reads, and ex
     expect(implWithLead).toContain("omits verified existing owners (`file:line`) without stating greenfield (`none exists`)");
   });
 
-  test("all six sunstack-workflow-v2 manifests and READMEs stay synced at 0.16.1", () => {
+  test("all six sunstack-workflow-v2 manifests and READMEs stay synced at 0.17.1", () => {
     const manifestFiles = [
       "plugins/sunstack-workflow-v2/.claude-plugin/plugin.json",
       "plugins/sunstack-workflow-v2/.codex-plugin/plugin.json",
@@ -105,7 +105,7 @@ describe("sunstack-workflow-v2 Lead design ownership, ground-truth reads, and ex
     ] as const;
     for (const file of manifestFiles) {
       const parsed = JSON.parse(readRepoFile(file)) as { version: string };
-      expect(parsed.version, file).toBe("0.16.1");
+      expect(parsed.version, file).toBe("0.17.1");
     }
 
     for (const file of [
@@ -117,10 +117,10 @@ describe("sunstack-workflow-v2 Lead design ownership, ground-truth reads, and ex
         plugins: Array<{ name: string; version?: string }>;
       };
       const entry = parsed.plugins.find((plugin) => plugin.name === "sunstack-workflow-v2");
-      expect(entry?.version, file).toBe("0.16.1");
+      expect(entry?.version, file).toBe("0.17.1");
     }
 
-    expect(v2Readme).toContain("Version **0.16.1**");
-    expect(readRepoFile("plugins/README.md")).toContain("Editable v2 workflow at 0.16.1:");
+    expect(v2Readme).toContain("Version **0.17.1**");
+    expect(readRepoFile("plugins/README.md")).toContain("Editable v2 workflow at 0.17.1:");
   });
 });

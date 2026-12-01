@@ -94,10 +94,10 @@ describe("practices-manage-agents Neon and Hydrogen model catalog contract", () 
       ["Gemini Neon", "high"],
     ]);
     expect(reviewSection).toContain(
-      "Every delivery review needs a reviewer from a family other than the Implementer's lineage",
+      "Every delivery review needs a reviewer from a family other than the Implementer's lineage (`Reviewer lineage != Implementer lineage`)",
     );
     expect(reviewSection).toContain(
-      "and every review (including design, proposal, and map-batch reviews) needs at least one different-lineage reviewer from Lead/author",
+      "and every design, proposal, or map-batch review needs at least one different-lineage reviewer from Lead/author",
     );
 
     // Role-lead reviewer reference points to the canonical catalog rule without stale partial paraphrase
@@ -112,7 +112,9 @@ describe("practices-manage-agents Neon and Hydrogen model catalog contract", () 
     expect(examples).not.toContain("Sol medium");
     expect(examples).toContain("Hydrogen high");
     expect(examples).toContain("Neon medium");
-    expect(examples).toContain("different-lineage rules from Implementer and Lead/author");
+    expect(examples).toContain(
+      "from a different lineage than Implementer under the catalog's Independent review rules",
+    );
 
     // Public skills keep unversioned family names only — never versioned provider model IDs
     const versionedModelIdPattern = /\b(?:gpt|gemini)-\d|\bclaude-(?:[a-z]+-)?\d/i;

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Workflow v2 Sidekick Provenance and Initiative Lead Guardrails</title>
+  <link rel="stylesheet" href="https://demistify.getagentstudio.dev/v1/theme.css">
+  <script type="module" src="https://demistify.getagentstudio.dev/v1/runtime.js"></script>
+</head>
+<body>
+  <ex-nav for="content"></ex-nav>
+  <ex-document id="content">
+    <h1>Workflow v2 Sidekick Provenance and Initiative Lead Guardrails</h1>
+    <p>Hardens four <code>sunstack-workflow-v2</code> skills (<code>practices-manage-agents</code>, <code>role-lead</code>, <code>role-reviewer</code>, and <code>role-initiative-lead</code>) for <code>0.17.0</code> (paired with companion global session invariants): Sidekick-only formal delivery roles, single-home <code>Sidekick provenance</code> + lineage enforcement, Reviewer admission refusal, and Initiative Lead delegation/receipt gates. Runs 1–4 are implemented and Stage-2 Sidekick reviewed (0 wording defects; unannounced behavioral pressure proof explicitly open for owner acceptance).</p>
+    <ol>
+      <li><a href="#requirements">Requirements</a> document the <code>b106a39a</code> observed failure and the owner's Step 3 structural guardrail.</li>
+      <li><a href="#specification">Specification</a> defines R1–R7 with two host-portable transfer cases each.</li>
+      <li><a href="#skill-design">Skill design</a> maps each gate across the four sequential runs and coordination surface.</li>
+      <li><a href="#skill-verification">Skill verification</a> defines the lint, contract-test, and combined-pressure proof plan.</li>
+    </ol>
+    <ex-markdown id="requirements" label="Requirements" src="./requirements.md"></ex-markdown>
+    <ex-markdown id="specification" label="Specification" src="./specification.md"></ex-markdown>
+    <ex-markdown id="skill-design" label="Skill design" src="./skill-design.md"></ex-markdown>
+    <ex-markdown id="skill-verification" label="Skill verification" src="./skill-verification.md"></ex-markdown>
+  </ex-document>
+  <ex-presentation id="v2-guardrails-walkthrough" title="From incident to structural gates" description="Read the four parts in order.">
+    <ex-step to="requirements">Start with the 17-compaction incident and owner-directed receipt guardrail.</ex-step>
+    <ex-step to="specification">Inspect R1–R7 and their host-portable transfer cases.</ex-step>
+    <ex-step to="skill-design">Trace the four linked gates across management, Lead acceptance, Reviewer admission, and Initiative Lead receipts.</ex-step>
+    <ex-step to="skill-verification">Review the lint, contract-test, and pressure-trial plan.</ex-step>
+  </ex-presentation>
+</body>
+</html>

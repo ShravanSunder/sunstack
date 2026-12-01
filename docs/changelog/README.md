@@ -1,6 +1,7 @@
 # Changelog
 
 - [2026-11-30 Move research routing, monorepo root, and v2 return-token dispatch into owning skills](2026-11-30-phase1-skill-owned-moves.md)
+- [2026-11-30 Sidekick-Only Formal Delivery Roles and Provenance Guardrails in sunstack-workflow-v2](2026-11-30-v2-sidekick-provenance-guardrails.md)
 - [2026-11-30 Add practices-wrapup to sunstack-dev](2026-11-30-practices-wrapup.md)
 - [2026-11-30 Sync vendored agent-collaboration skill to codex-router v0.1.176](2026-11-30-sync-agent-collaboration-v01176.md)
 - [2026-11-30 Lead design ownership, ground-truth reads, and exact-steps / complete-design](2026-11-30-lead-design-ownership-and-ground-truth.md)
