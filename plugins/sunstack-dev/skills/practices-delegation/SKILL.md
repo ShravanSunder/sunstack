@@ -36,11 +36,11 @@ When the host's workflow defines a call shape for its roles, send that shape. Ot
 - isolation or ordering against other running jobs;
 - when to stop and ask you, and where to report.
 
-A brief points into its sources instead of retelling them. A helper that finds a missing input returns it before doing work that depends on it.
+A brief points into its sources instead of retelling them. Every brief instructs the helper to send an explicit completion message as its final step (never stopping silently) and to write bulky logs, diffs, or full open-point lists to a linked file so inline report truncation never hides caveats. A helper that finds a missing input returns it before doing work that depends on it.
 
 ## Launch, continue and wait
 
-MUST load `references/execution-forms.md` and return the route, lifecycle and history boundary for this helper, with the identities you will keep. It owns the two forms (a native subagent, or a separate session through agent-router) and the provider guide for each host. If preflight called this practice to check a route, return the checked route or gap to preflight. IF about to launch dependent work with several helpers and their readiness is unchecked, load `practices-preflight` and return readiness or the exact gaps.
+MUST load `references/execution-forms.md` and return the route, lifecycle and history boundary for this helper, with the identities you will keep. It owns the two forms (a native subagent, or a separate session through agent-router) and the provider guide for each host. If preflight called this practice to check a route, return the checked route or gap to preflight. IF about to launch dependent work with several helpers and their readiness is unchecked, load `../practices-preflight/SKILL.md` and return readiness or the exact gaps.
 
 ## Check the result
 

@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Design Set: Post-Mortem Practices &amp; Lead Hardening (Track B)</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.55; max-width: 56rem; margin: 0 auto; padding: 1.25rem; color: #1a1a1a; background: #fff; }
+    .answer { background: #f4f7fb; border-left: 4px solid #2b6cb0; padding: 0.9rem 1.1rem; border-radius: 4px; margin: 1rem 0 1.5rem; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #f8f9fa; border: 1px solid #e2e8f0; border-radius: 6px; padding: 1rem; font-size: 0.9rem; line-height: 1.5; }
+    h2 { margin-top: 2rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.3rem; }
+    a { color: #2b6cb0; }
+  </style>
+</head>
+<body>
+  <h1>Design Set: Post-Mortem Practices &amp; Lead Hardening (Track B)</h1>
+  <div class="answer">
+    <p><strong>The answer first:</strong> This design set (<strong>Track B</strong>, post-mortem practice hardening) updates <strong>8 existing skills</strong> across <code>sunstack-dev</code> (7) and <code>sunstack-workflow-v2</code> (1): adding an Unattended/Overnight Gate inside <code>practices-preflight</code>, adding frustration/reversal triggers plus a read-only Turn-1 Hot-Turn Candid Reset and session-rotation exit route to <code>discuss-clarify-mental-models</code>, scrubbing raw profane/typo-riddled quotes from <code>stop-treatments.md</code> (lines 26, 44, 60, 70), applying bounded operational hardening to <code>practices-delegation</code>, <code>practices-collaboration</code>, <code>practices-cleanup</code>, <code>practices-retrospective</code>, and <code>role-lead</code>, and converting all 19 bare same-plugin sibling calls in those touched files to portable relative loads per <code>skill-authoring 0.14.0</code>.</p>
+    <p><strong>Status &amp; coordination:</strong> Merged with <code>origin/main</code> (<code>da92d955</code>, including PRs #251, #254, and #255), bumping to <code>sunstack-dev 3.13.0</code> and <code>sunstack-workflow-v2 0.16.0</code>. Verified against <code>sunstack lint</code> (including <code>K001</code>-<code>K003</code> platform rules), <code>claude plugin validate .</code>, Vitest contract/integration suite, fresh-session trigger trials (6/6), and independent review including Claude Opus 5.5 high. Behavioral pressure testing is explicitly waived by the owner, and optional user-only commands are deferred.</p>
+  </div>
+  <h2>Walkthrough</h2>
+  <ol>
+    <li><a href="#requirements"><strong>1. Requirements</strong></a> - Scope, evidence from Lead 2352c15e &amp; memory audit, owner decisions, and explicit non-goals.</li><li><a href="#specification"><strong>2. Specification</strong></a> - Ten single-sentence obligations and nine generalized rules with two-case transfer tests.</li><li><a href="#skill-design"><strong>3. Skill Design</strong></a> - Per-run surface allocation across 8 skills, exact call/placement shapes, security-gate labels, decisions, and Track A coordination.</li><li><a href="#skill-verification"><strong>4. Skill Verification</strong></a> - Decision-matrix proof routes on active lint rules, fresh-session 2-prompt trigger trials for Runs 1/2/6, owner-waived pressure proof, and what stays unverified.</li>
+  </ol>
+  <section id="requirements">
+  <h2>1. Requirements (<code>requirements.md</code>)</h2>
+  <pre data-part="requirements"># Requirements: Post-Mortem Practices &amp; Lead Hardening (Track B)
+
+## The Change
+
+- **Classification &amp; claim:** Multi-run update spanning 8 existing skills across `sunstack-dev` (7 skills) and `sunstack-workflow-v2` (1 skill):
+  - **Five `behavior-changing` runs:**
+    - Run 1 (`practices-preflight`): alters frontmatter trigger/description, main path (`IF` unattended branch, `## Return`, `## Completion`), and adds `references/unattended-readiness.md`.
+    - Run 2 (`discuss-clarify-mental-models`): alters frontmatter trigger/description, Drift Signals, main path (Turn-1 Hot-Turn Candid Reset + map-point exemptions), Route Targets, and Completion Blockers.
+    - Run 3 (`practices-show-me-your-work`): alters both `SKILL.md` (local compaction diary rule + typo-fixed quote guidance) and `references/stop-treatments.md` (lines 26, 44, 60, 70).
+    - Run 6 (`practices-cleanup`): alters frontmatter trigger/description, mental model, Allow List, Never-without-asking, Main Path, and Completion for session-owned wakes and ephemeral preview processes.
+    - Run 8 (`role-lead`): alters main path (`## Boundary`, `## Methods`, `## Completion`) by adding Operator/helper mechanical-work delegation and an `IF` unattended `practices-preflight` call site.
+  - **Three `scoped` runs** (each touches wording inside exactly one owned home and leaves trigger, call sites, branch conditions, check selection, schemas, label sets, security surfaces, and ownership boundaries untouched):
+    - Run 4 (`practices-delegation`): one home — unconditional paragraph in `SKILL.md:39` (*Brief the helper*).
+    - Run 5 (`practices-collaboration`): one home — `references/waiting-and-listening.md` (wake expiry/retirement &amp; prompt-stall note).
+    - Run 7 (`practices-retrospective`): one home — `SKILL.md` (`## Boundaries` + Move 5 return slot).
+- **Action:** `update` (0 new skills created in this design set).
+- **Reusable behavior:** These updates help agents prepare reliably for unattended runs without stalling on prompts or priority collisions, de-escalate and reset honestly under owner frustration or reversals, keep runtime references and helper handbacks clean, and retire sessions without leaving orphaned wakes or ephemeral local servers.
+
+## The Need &amp; Owner Success Definition
+
+Derived from the owner's review (`Review ID: 89c00b49-66ac-4e1c-8dc3-18eea0d720ae`, 2026-11-29) and follow-up instructions:
+
+- **Overnight / AFK readiness (`in-preflight` selected):** Before an owner steps away or starts an unattended/overnight run, `practices-preflight` verifies exact work order, morning "done" bar, forced pushback on colliding priorities, zero prompt-risk commands outside allowed roots, bounded wake expiry, and helper finish-message instructions.
+- **Frustration &amp; reversal reconvergence (`discuss-clarify-mental-models`):** Trigger on owner frustration/sharp pushback and agent reversals/defensiveness, open Turn 1 with a read-only **Hot-Turn Candid Reset** fast path (pause edits and return 3 plain bullets before drawing: what was actually read, what has not been read yet, where the two pictures split — drawing the divergence/re-anchor map only if a structural split remains), and route a 3rd recurrence of the same split in a long/compacted session back to the caller/owning role to checkpoint to files and rotate to a fresh session (keeping `discuss-clarify-mental-models` strictly read-only).
+- **Operational hygiene across practices &amp; `role-lead`:** Scrub raw profane and typo-riddled owner quotes from `practices-show-me-your-work/references/stop-treatments.md` (lines 26, 44, 60, and 70 — Cases E01, E02, E03, and E09) and keep durable work state in the work trail rather than a growing local compaction diary; tighten unconditional helper brief expectations (`practices-delegation`), wake expiry/prompt-stall awareness (`practices-collaboration`), bounded session-owned wake/preview-server cleanup at session retirement (`practices-cleanup`), self-reported retrospective attribution (`practices-retrospective`), and prescribed mechanical-work delegation + overnight preflight (`role-lead`).
+
+## Who Reaches These Skills &amp; When
+
+- **Model-invocable + user-invocable (all 8 skills):** Reached unprompted by agents when the matching workflow moment occurs, by peer skills that call them, and directly by the owner.
+
+## Evidence &amp; Signals
+
+1. **Blameless retrospective &amp; handoff (2026-11-28):** `~/dev/memory-logs/memories/2026/2026-11-28-working-with-agent-leads-takeaways-for-the-owner-lead-2352c15e.md` and `~/dev/memory-logs/work-trails/codex-router/2026-11-20-mac-lane/HANDOFF-2026-11-28.md` — documented an 8-day compacted session (`2352c15e`), a 6,501-line local `LEAD-SPACE.md`, 275 correction notes, 4 reversed answers in one hour under pressure, a 22:28 mistranslated overnight priority order, a 7-hour stall (01:15–07:52 EST) on an out-of-directory command awaiting an interactive prompt, subagent report truncation (~4,000 chars) and silent helper finishes, Frontier Lead turns spent on mechanical edits, and orphaned 30-min Router wake + 3 local HTTP servers + headless Chrome left running at retirement.
+2. **Full-fleet memory hygiene audit (2026-11-26 to 2026-11-28):** `@sunstack/sdk` + `jev-latest` sweep over 1,223 live memory files and inspection of `plugins/sunstack-dev/skills/practices-show-me-your-work/references/stop-treatments.md` (lines 26, 44, 60, and 70 containing raw profane/typo-riddled owner quotes).
+3. **Owner review &amp; direction (2026-11-29):** Selected Option A (`in-preflight`), confirmed the 3 `discuss-clarify-mental-models` improvements, approved bounded cleanup of session-owned wakes/preview processes, authorized skipping pressure testing for `ai-tools` (*"You don't need pressure testing for AI tools, okay"*), and deferred optional user-only commands (`afk-check`, `rotate-session`, `check-claim`) for later review.
+
+## Authoring Basis
+
+- **Basis:** `user-directed intent` informed by retrospective and audit signals.
+- **Proof posture:** `drafted from approved intent; static validation, skill-rules lint, fresh-session two-prompt trigger trials for changed descriptions (Runs 1, 2, 6), and independent skill-review run; behavioral pressure testing skipped per explicit owner direction (2026-11-29)`.
+
+## Non-Goals
+
+- Do NOT create new user-only commands (`afk-check`, `rotate-session`, `check-claim`) in this PR — deferred for owner review.
+- Do NOT touch Track A's scope (`practices-decisions`, `presentation-html`, Demistify vendoring, `owner-decision-brief.md` cutover, or `sunstack-workflow-v1`).
+- Do NOT touch design-phase skills (`design-specification`, `design-program`, `design-verification`, `design-review`, `design-documents.md`).
+- Do NOT edit `~/dev/devfiles` from this design set (already opened in its own separate `devfiles` PR #28).
+</pre>
+  </section>
+  <section id="specification">
+  <h2>2. Specification (<code>specification.md</code>)</h2>
+  <pre data-part="specification"># Specification: Post-Mortem Practices &amp; Lead Hardening (Track B)
+
+## Obligations (One Sentence Each)
+
+1. `practices-preflight` adds a conditional unattended/overnight readiness branch that verifies work order, finish line, priority pushback, zero prompt-risk commands, bounded wake expiry, and helper finish notification before an owner steps away.
+2. `discuss-clarify-mental-models` triggers on owner frustration/sharp pushback and on agent reversals or defensiveness in both its frontmatter description and its Drift Signals.
+3. `discuss-clarify-mental-models` provides a Turn-1 Hot-Turn Candid Reset fast path that pauses edits and returns three plain bullets (what was opened and read, what has not been read yet, where the two pictures split) before invoking full diagram ceremony, with explicit map-point exemptions and a clean close when no structural split remains.
+4. `discuss-clarify-mental-models` stays strictly read-only on a third recurrence of the same split in a long or compacted session, recording a trace checkpoint if a trace is open and routing to the caller or owning role to write a handoff checkpoint file and propose rotating to a fresh session.
+5. `practices-show-me-your-work` removes raw profane or typo-riddled owner quotations from `references/stop-treatments.md` (lines 26, 44, 60, and 70 — Cases E01, E02, E03, and E09) while preserving their operational lessons, states that owner quotes fix obvious typos without altering meaning, and keeps durable work state in the work trail rather than a growing local compaction diary.
+6. `practices-delegation` unconditionally instructs every brief (whether host-shaped or fallback) to require helpers to send an explicit completion message as their final step and to place bulky detail in a linked file rather than relying on a truncated inline final report.
+7. `practices-collaboration` (`references/waiting-and-listening.md`) states that recurring wakes carry an explicit expiry and session-owned obsolete wakes are cancelled on session retirement (leaving owner-requested standing reminders intact), and that a wake cannot interrupt a tool call stalled on an interactive prompt.
+8. `practices-cleanup` extends its scope, allow list, main path, and completion checks with explicit ownership bounds for cancelling session-owned obsolete wakes and stopping session-owned ephemeral local preview servers or headless browsers when a session or lane retires.
+9. `practices-retrospective` requires marking an account written by the session that experienced the failure as self-reported (non-independent) in both Boundaries and Move 5 (*Return the account*), and recommending independent review before adopting structural changes from it.
+10. `role-lead` directs Leads to delegate prescribed mechanical edits, file copies, version bumps, and routine PR mechanics to an Operator or bounded helper selected through `practices-manage-agents` (honoring the deliverable-row rule for product-changing work), and to run `sunstack-dev:practices-preflight`'s unattended gate before overnight or AFK runs.
+
+## Standards &amp; Generalization Transfer Tests
+
+Every rule below is stated as repository-independent engineering judgment (no product names, private paths, or task history) and tested on two transfer cases per `domain-skill-crafting/references/generalization.md`.
+
+### Rule 1 (Unattended prompt-risk &amp; read-back gate — `practices-preflight`)
+- **Rule:** Before starting an unattended run, read back the priority order, finish line, and any conflicting instructions in under five lines, verify every planned command can run without an interactive prompt, confirm every assigned helper brief includes a finish message, and bound every scheduled wake with an expiry.
+- **Transfer Case 1 (Different repo where it holds):** A Python ML training pipeline running overnight on a Linux workstation where a late checkpoint script tries to run `ssh` with a passphrase or write outside the repo root. The rule catches the interactive SSH/path prompt and confirms training-vs-eval order before the engineer leaves. **Holds.**
+- **Transfer Case 2 (Unmentioned bad choice it rejects):** An overnight frontend migration that runs a GUI confirmation dialog or schedules an unbounded every-10-minute cron with no end time. Neither GUI dialogs nor cron are named, yet the rule rejects both. **Holds.**
+- **Verdict:** Passes.
+
+### Rule 2 (Hot-Turn Candid Reset — `discuss-clarify-mental-models`)
+- **Rule:** When owner frustration, sharp pushback, or an agent reversal triggers reconvergence, pause edits immediately and open turn 1 with three plain bullets — what you actually opened and read, what you have not read yet, and where the two pictures split — before drawing any full diagram.
+- **Transfer Case 1 (Different repo where it holds):** A Go microservice session where the user gets frustrated after the agent contradicts itself about gRPC retry headers. Pausing edits and listing opened files vs unread files vs the split immediately replaces defensive justification with truth. **Holds.**
+- **Transfer Case 2 (Unmentioned bad choice it rejects):** Under user frustration, an agent spends three minutes rendering a 12-node ASCII architecture diagram from memory while omitting that it never opened the failing handler. Rejected because turn 1 demands opened-vs-unread facts first. **Holds.**
+- **Verdict:** Passes.
+
+### Rule 3 (Read-only session-rotation route — `discuss-clarify-mental-models`)
+- **Rule:** When the same conceptual split recurs a third time in a long or compacted session, remain read-only, summarize the confirmed picture and open questions (recording a trace checkpoint when a trace is open), and route to the caller or owning role to checkpoint state to a handoff file and propose rotating to a fresh session.
+- **Transfer Case 1 (Different repo where it holds):** A long TypeScript monorepo refactor after 6 compactions where the agent keeps re-misreading package ownership despite two prior clarifications. The rule keeps discussion read-only and routes to the Lead to checkpoint and rotate cleanly. **Holds.**
+- **Transfer Case 2 (Unmentioned bad choice it rejects):** An agent appends a fourth prose note ("NEVER confuse module A and B again") and stays in the same compacted conversation. Rejected because a 3rd recurrence exits to session rotation. **Holds.**
+- **Verdict:** Passes.
+
+### Rule 4 (Authoritative trail over compaction diaries &amp; clean owner quotes — `practices-show-me-your-work`)
+- **Rule:** Keep durable work state in the authoritative work trail (with durable project artifacts in their repository homes, never the log itself inside a product repository) rather than a growing local compaction diary, and record owner quotations in calm, typo-fixed wording that preserves intent without profanity.
+- **Transfer Case 1 (Different repo where it holds):** A Python/Postgres backend repo with no typed design records logging architecture decisions in its authoritative work trail rather than appending 4,000 lines to a local `SCRATCH-CONTEXT.md` reread every compaction. **Holds.**
+- **Transfer Case 2 (Unmentioned bad choice it rejects):** Copying a frustrated chat rant with typos verbatim into a shared teaching reference or growing an append-only local read-first scratchpad. Rejected on both counts. **Holds.**
+- **Verdict:** Passes.
+
+### Rule 5 (Explicit helper finish notification &amp; bounded inline report — `practices-delegation`)
+- **Rule:** Instruct every helper brief (whether host-shaped or fallback) to send an explicit completion message as its final action and write bulky detail to a linked file so inline report truncation never hides open questions or failures.
+- **Transfer Case 1 (Different repo where it holds):** A multi-agent C++ build where a subagent runs 400 compiler checks and writes the full failure matrix to a scratch report while returning a 10-line summary and explicit handback notice. **Holds.**
+- **Transfer Case 2 (Unmentioned bad choice it rejects):** A helper finishes quietly after printing 15 KB of terminal logs whose last 5 open caveats get truncated by the harness. Rejected. **Holds.**
+- **Verdict:** Passes.
+
+### Rule 6 (Wake expiry &amp; non-interruptibility — `practices-collaboration`)
+- **Rule:** Every recurring wake carries an explicit expiry and session-owned obsolete wakes are cancelled when a session retires (leaving owner-requested standing reminders intact), and a wake is never treated as a recovery path for a tool call blocked on an interactive prompt.
+- **Transfer Case 1 (Different repo where it holds):** A multi-service Kubernetes deployment watcher using scheduled check-ins that automatically stop after the rollout window and never assume a check-in can unblock a stuck `kubectl` password prompt. **Holds.**
+- **Transfer Case 2 (Unmentioned bad choice it rejects):** Setting an indefinite 15-minute polling schedule on a temporary debugging session and leaving it running after the PR merges. Rejected. **Holds.**
+- **Verdict:** Passes.
+
+### Rule 7 (Bounded session-retirement process &amp; wake cleanup — `practices-cleanup`)
+- **Rule:** When retiring a session or closing a lane, cancel session-owned obsolete wakes (leaving owner-requested standing reminders intact) and stop ephemeral local preview servers or headless browsers verified from this session's commands/trace once their evidence is saved and no other session uses them.
+- **Transfer Case 1 (Different repo where it holds):** Closing a Rails + Playwright visual-QA session that spawned a local dev server on port 3001 and a headless Chromium debugger. Stopping both after saving screenshots prevents port leaks and memory drain. **Holds.**
+- **Transfer Case 2 (Unmentioned bad choice it rejects):** Deleting a worktree's `dist/` folder while leaving an orphaned local HTTP preview server and background wake running indefinitely, or killing an unrelated shared database process without checking ownership. Rejected on both counts. **Holds.**
+- **Verdict:** Passes.
+
+### Rule 8 (Self-reported retrospective attribution — `practices-retrospective`)
+- **Rule:** When the writer of a retrospective is the same session that experienced the failure, label the account self-reported (non-independent) in the returned account and recommend an independent check before adopting structural changes from it.
+- **Transfer Case 1 (Different repo where it holds):** An incident postmortem drafted by the on-call bot that caused a cache stampede; labeling it self-reported prompts a fresh reviewer to verify root cause before changing Terraform configs. **Holds.**
+- **Transfer Case 2 (Unmentioned bad choice it rejects):** A failing session softens its own account and immediately edits team-wide CI rules using its own summary as proof. Rejected. **Holds.**
+- **Verdict:** Passes.
+
+### Rule 9 (Delegate prescribed mechanical work off the Lead seat — `role-lead`)
+- **Rule:** Delegate prescribed mechanical edits, file copies, version bumps, and routine PR mechanics to an Operator or bounded helper selected through `practices-manage-agents` (honoring the deliverable-row rule for product-changing procedures), reserving the Lead seat for decisive source reads, design, briefs, and acceptance.
+- **Transfer Case 1 (Different repo where it holds):** A Rust monorepo Lead handing a 12-file Cargo version bump and changelog entry to an Operator helper while reviewing the core protocol diff itself. **Holds.**
+- **Transfer Case 2 (Unmentioned bad choice it rejects):** A Frontier Lead spending an hour manually copying generated files and hand-formatting boilerplate release tables while build lanes stall behind it. Rejected. **Holds.**
+- **Verdict:** Passes.
+</pre>
+  </section>
+  <section id="skill-design">
+  <h2>3. Skill Design (<code>skill-design.md</code>)</h2>
+  <pre data-part="skill-design"># Skill Design: Post-Mortem Practices &amp; Lead Hardening (Track B)
+
+## Targets, Owner Plugins, and Run Sequence
+
+| Run | Target Skill | Owner Plugin | Class | Surface Allocation (Trigger / Main Path / Depth / Proof) | Status |
+| --- | --- | --- | --- | --- | --- |
+| 1 | `practices-preflight` | `sunstack-dev` | `behavior-changing` | Trigger (`SKILL.md` description 217 chars; `agents/openai.yaml` unchanged) / Main path (Step 5 `IF` branch + `Completion:` + `## Return` + `## Completion`) / Depth (new `references/unattended-readiness.md`) / Proof (lint + fresh 2-prompt trigger trial + review; pressure proof owner-waived) | `reviewed` |
+| 2 | `discuss-clarify-mental-models` | `sunstack-dev` | `behavior-changing` | Trigger (`SKILL.md` description 223 chars; `agents/openai.yaml` unchanged) / Main path (2 Drift Signals, Step 0 Hot-Turn Candid Reset + `Completion:`, map-point exemptions `L30,L34`, plain-words rotate-session route, Red Flag row, Completion Blocker updates `L149,L157,L159`) / Depth (unchanged) / Proof (lint + fresh 2-prompt trigger trial + review; pressure proof owner-waived) | `reviewed` |
+| 3 | `practices-show-me-your-work` | `sunstack-dev` | `behavior-changing` | Trigger (unchanged) / Main path (`SKILL.md:8-10` compaction-diary boundary + `L41` typo-fixed quote wording) / Depth (`references/stop-treatments.md` scrub lines 26, 44, 60, 70) / Proof (lint + proxy grep + review; pressure proof owner-waived) | `reviewed` |
+| 4 | `practices-delegation` | `sunstack-dev` | `scoped` | Trigger (unchanged) / Main path (one home: unconditional paragraph `SKILL.md:39`) / Depth (unchanged) / Proof (lint + review; pressure proof owner-waived) | `reviewed` |
+| 5 | `practices-collaboration` | `sunstack-dev` | `scoped` | Trigger (unchanged) / Main path (unchanged) / Depth (one home: `references/waiting-and-listening.md` wake expiry/retirement + prompt-stall + Red Flag row) / Proof (lint + review; pressure proof owner-waived) | `reviewed` |
+| 6 | `practices-cleanup` | `sunstack-dev` | `behavior-changing` | Trigger (`SKILL.md` description 193 chars; `agents/openai.yaml` unchanged) / Main path (`L8` scope, process/wake ownership checks, Allow List rows, `Never without asking` boundary, `When to run`, conditional Main Path step 5 + `Completion`) / Depth (unchanged) / Proof (lint + fresh 2-prompt trigger trial + review; pressure proof owner-waived) | `reviewed` |
+| 7 | `practices-retrospective` | `sunstack-dev` | `scoped` | Trigger (unchanged) / Main path (one home: `SKILL.md` Boundaries + Move 5 self-reported attribution slot) / Depth (unchanged) / Proof (lint + review; pressure proof owner-waived) | `reviewed` |
+| 8 | `role-lead` | `sunstack-workflow-v2` | `behavior-changing` | Trigger (unchanged) / Main path (`## Boundary` mechanical-work delegation + excuse blocked, `## Methods` `IF` unattended `practices-preflight` call, `## Completion` mirror) / Depth (unchanged) / Proof (lint + review; pressure proof owner-waived) | `reviewed` |
+
+## Surface Designs
+
+### Run 1: `sunstack-dev:practices-preflight`
+- **Trigger (invocation &amp; description):** Remains model-invocable + user-invocable (`agents/openai.yaml` unchanged). Updated description (**217 chars**, `&lt;= 225`, preserves `"or choosing who takes a job"` neighbour boundary and searchable nouns):
+  `Use when starting an orchestration, plan, commission, or unattended/overnight run: checking inputs, access, credentials, services, tools, agents, disk, prompt safety. Not for finished work or choosing who takes a job.`
+- **Main path &amp; call site:** Add Step 5 after Step 4:
+  `5. Run the unattended gate when the owner is stepping away. IF the owner is stepping away or starting an overnight/AFK run, load \`references/unattended-readiness.md\` and return \`unattended-ready\` (with the read-back, collision pushback, prompt-risk audit, wake expiry, and helper finish-message check) or \`unattended-gaps\` (with each gap and parked lane).`
+  `   Completion: when unattended, \`unattended-ready\` or \`unattended-gaps\` is returned with every gap resolved or parked under Waiting on owner; when not unattended, nothing was loaded.`
+- **New reference (`references/unattended-readiness.md`):**
+  - *this reference owns:* 4-step unattended/overnight departure check before autonomous work starts.
+  - *expected inputs:* planned overnight work queue, active paths/commands, scheduled wakes, assigned helpers.
+  - *local procedure:* (1) 5-line order &amp; morning done-bar read-back; (2) explicit pushback naming any conflicting instructions; (3) zero prompt-risk command audit verifying paths sit inside allowed roots, no interactive auth (e.g., Touch ID or SSH passphrase) or out-of-directory copies can stall the turn (excuse blocked: *"the recurring wake will unstick it if it prompts"* — wakes cannot interrupt a waiting tool call), parking any prompt-risk lane under Waiting on owner; (4) bounded wake expiry + verification that every helper brief instructs an explicit finish message.
+  - *return:* `unattended-ready` (read-back, collision pushback, prompt-risk audit, wake expiry, helper finish-message check) or `unattended-gaps` (each gap and parked lane).
+  - *complete when:* all four checks have an observed result, zero prompt-risk commands remain in the active unattended queue, and `unattended-ready` or `unattended-gaps` is returned to `practices-preflight`.
+- **`## Return` (`SKILL.md:47-49`) &amp; `## Completion` (`SKILL.md:59`) update:** Wire `unattended-gaps` into the gap list that prevents returning `ready`, and add "or an unattended run started without `unattended-ready` (read-back, collision check, prompt-risk audit, wake expiry, and helper finish-message check) or with an `unattended-gaps` gap that is neither resolved nor parked under Waiting on owner" to `## Completion`.
+
+### Run 2: `sunstack-dev:discuss-clarify-mental-models`
+- **Trigger (invocation &amp; description):** Remains model-invocable + user-invocable (`agents/openai.yaml` unchanged). Updated description (**223 chars**, `&lt;= 225`):
+  `Use when understanding drifted (repeated corrections, hollow agreement, owner frustration, agent reversals, ambiguous terms) or asked to reconverge, reflect back or re-anchor. Not for edits, review, research or pathfinding.`
+- **Main path edits:**
+  - *Drift Signals (`L20–29`):* Add two bullets (using "user" consistently with the skill body):
+    - `the user expresses frustration or sharp pushback;`
+    - `the agent reverses an earlier claim or starts defending past actions instead of citing opened files.`
+  - *Map-point carve-out (`L30, L34, L62, L82`):* Update `L30`, `L34`, `L62`, and `L82` so that when Step 0 (Hot-turn candid reset) fires, Turn 1 delivers the candid 3-bullet reset with no fired view (`diagram-rendering-and-fallbacks.md` is not loaded on Turn 1), the first drawn map point starts at Step 1 only if a structural split remains, and when Step 0 closes with no structural split, its plain verdict and route are the close (no close map is drawn).
+  - *Workflow Step 0 (before Step 1):*
+    `0. Hot-turn candid reset (when any of the user frustration, sharp pushback, reversal, or defensiveness signals above triggered this skill). Stop edits immediately. Before loading layout references or drawing a map, reply in three plain bullets: (a) what you actually opened and read (with paths), (b) what you have not read yet, and (c) where you think the two pictures split. If no structural split (a disagreement about the model itself, not a fact that reading settles) remains once those facts are on the table, close with a plain verdict and route sentence (IF a trace is open, record a checkpoint through \`practices-show-me-your-work\` and return the checkpoint reference); otherwise proceed to step 1's drawn divergence or re-anchor map. Completion: edits are halted, the three plain bullets separate opened files from unread assumptions, and the turn either closes cleanly with verdict and route (no structural split) or hands off to step 1.`
+  - *Route Targets (`L121–129`):* Keep `discuss-clarify-mental-models` strictly read-only. Add a plain-words entry matching `L128`'s style (zero new jargon token):
+    `- rotate to a fresh session (through the caller or owning role): the same split has recurred a third time in a long or compacted session — stay read-only, state the confirmed picture and open questions in the close verdict (recording a trace checkpoint via \`practices-show-me-your-work\` if a trace is open), and route to the caller/owning role to write the handoff file and start a fresh session.`
+  - *Red Flags (`L130–143`):* Add row: `| "Let me draw a quick diagram or explain why I did that first." | Under frustration or a reversal, start with opened vs unread files and the split in 3 plain bullets; justification hides gaps. |`
+  - *Completion Blockers (`L155, L158, L163, L165`):* Exempt all four close/map blockers (`L155` drawn map, `L158` split origin/settling question, `L163` close-map falsifier/disposition, `L165` coverage-ledger carrier) when Step 0 (Hot-turn candid reset) closes with no remaining structural split (verdict + route still required). `L166` ("the response writes or edits artifacts") stays strictly enforced.
+
+### Run 3: `sunstack-dev:practices-show-me-your-work`
+- **Main path (`SKILL.md`):**
+  - Opening (`L8–10`): add 1 sentence preserving `L10` ("The log never lives in a product repository"): durable work state lives in the work trail (with durable project artifacts in their repository homes), never in a growing local scratch or compaction diary re-read after every compaction.
+  - Recording (`L41`): add 1 clause when quoting the owner's words — `(obvious typos fixed, meaning kept; profanity dropped)`.
+- **Depth (`references/stop-treatments.md`):** Replace raw profane/typo-riddled owner quotes on lines **26 (E01), 44 (E03), 60 (E02), and 70 (E09)** with calm, typo-fixed summaries that preserve the exact owner intent and teaching lessons (leaving line 78 untouched for Track A's `practices-decisions` cutover).
+
+### Run 4: `sunstack-dev:practices-delegation`
+- **Main path (`SKILL.md` — one home, unconditional paragraph `L39`):** Place the two requirements in the unconditional paragraph at `L39` (so every brief — host-shaped or fallback — obeys them, never bypassed by `L31`'s `Otherwise` branch): every brief instructs the helper to send an explicit completion message as its final step (never stopping silently) and to write bulky logs, diffs, or full open-point lists to a linked file so inline report truncation never hides caveats.
+
+### Run 5: `sunstack-dev:practices-collaboration`
+- **Depth (`references/waiting-and-listening.md` — one home):**
+  - Under *Choose the waiting path* (wake row, `L12`): add that every recurring wake carries an explicit expiry and session-owned obsolete wakes are cancelled on session retirement (preserving `L35`'s exception for owner-requested standing reminders).
+  - Under *While waiting* (`L21`) + Red Flags table (`L25–29`): add that a wake cannot interrupt a tool call stalled on an interactive prompt, with Red Flag row: `| "the recurring wake will unstick it if a command prompts" | A wake cannot interrupt a waiting tool call; never rely on wakes to rescue a prompt-risk command. |`
+
+### Run 6: `sunstack-dev:practices-cleanup`
+- **Trigger (invocation &amp; description):** Remains model-invocable + user-invocable (`agents/openai.yaml` unchanged). Updated description (**193 chars**, `&lt;= 225`):
+  `Use when a slice, milestone, PR, investigation or session ends, a merged worktree remains, or disk runs low, to clear task residue, wakes or preview servers. Not for archiving docs or PR state.`
+- **Main path (`SKILL.md`):**
+  - *Opening (`L8`):* Extend by one phrase: "The target is bulk (build output, large logs, task temp folders, finished worktrees) plus session-owned obsolete wakes and ephemeral preview servers or headless browsers when a session retires."
+  - *Process/wake ownership checks (beside the 4 path checks):* Before stopping a session-owned ephemeral preview server/headless browser or cancelling a wake, verify four checks: (1) exact PID/port/command or wake ID traced to this session's own commands/trace; (2) confirmed unused by any other active session; (3) evidence/screenshots already saved; (4) never run as part of a worktree removal, and never cancel an owner-requested standing reminder.
+  - *When to run (`L19–25`):* Add bullet: "When retiring a session or closing a lane, cancel session-owned obsolete wakes and stop ephemeral local preview servers or headless browsers this session started."
+  - *The allow list (`L32–44`):* Add two bounded rows gated by the four process/wake ownership checks:
+    - `kill &lt;session_owned_pid&gt;` (ephemeral local preview server or headless browser started by this session; exact PID/port verified from this session's trace/commands, unused by other sessions, evidence kept, never during worktree removal)
+    - `agent-collaboration` wake cancellation for `&lt;session_owned_wake_id&gt;` (obsolete wake scheduled by this session; never an owner-requested standing reminder)
+  - *Never without asking (`L53`):* Clarify: "killing unrelated builds or shared services, ending processes as part of a worktree removal, cancelling owner-requested standing reminders, or deleting a stale lock to force progress;"
+  - *Main path (`L56–62`):* Add conditional Step 5: `5. IF retiring a session or closing a lane, list session-owned wakes and ephemeral preview servers/headless browsers from the trace/commands, verify the four process/wake ownership checks, cancel/stop each verified item via the allow list, confirm each is gone, and hold/report any shared or unverified process. Completion: each verified session-owned wake/preview process is confirmed stopped/cancelled or held with the check it failed; when not retiring a session/lane, skipped.`
+  - *Completion (`L75`):* Add `or a verified session-owned wake or ephemeral preview process was left running at session/lane retirement.`
+
+### Run 7: `sunstack-dev:practices-retrospective`
+- **Main path (`SKILL.md` — one home):**
+  - *Boundaries (`L10–15`):* Add 1 sentence: `When the writer is the same session that experienced the failure, label the account self-reported (non-independent) and recommend an independent check before adopting structural changes from it.`
+  - *Move 5 Return the account (`L42–49`):* Add required output slot: `whether the account is independent or self-reported (non-independent, with independent check recommended before structural changes);`
+
+### Run 8: `sunstack-workflow-v2:role-lead`
+- **Main path (`SKILL.md`):**
+  - *Single home — `## Boundary` (`L64`):* Add: `Delegate prescribed mechanical edits, file copies, version bumps, and routine PR mechanics to an Operator or bounded helper selected through \`practices-manage-agents\` (still naming a deliverable row first under the commission rule above for any product-changing procedure); reserve the Lead seat for decisive source reads, design, briefs, and acceptance. The excuse this blocks: "it's faster if I just copy the files and bump the version myself."`
+  - *`## Methods` (`L39–55`):* Add: `- IF the owner is stepping away or starting an overnight/AFK run, load \`sunstack-dev:practices-preflight\` at its unattended gate and return \`unattended-ready\` (read-back, collision pushback, prompt-risk audit, wake expiry, and helper finish-message check) or \`unattended-gaps\` before continuing autonomous work.`
+  - *`## Completion` (`L72`):* Add `an unattended or overnight run started without \`unattended-ready\` from \`sunstack-dev:practices-preflight\` or with an \`unattended-gaps\` gap neither resolved nor parked under Waiting on owner,`
+
+## Governing `domain-skill-crafting` Topics
+
+- `change-classes.md` — classifies Runs 1, 2, 3, 6, 8 as `behavior-changing` and Runs 4, 5, 7 as `scoped` (with single owned home and full excluded-surface list).
+- `descriptions-and-invocation.md` — governs Run 1 (217 chars), Run 2 (223 chars), and Run 6 (193 chars) descriptions (`Use when`, `&lt;= 225`, neighbour boundaries kept, fresh-session 2-prompt trigger trials).
+- `main-path.md` — governs Step 5 (`practices-preflight`), Step 0 (`discuss-clarify-mental-models`), Step 5 (`practices-cleanup`), and every step's `Completion:` criterion.
+- `calls-and-placement.md` — governs branch-only `references/unattended-readiness.md`, unconditional placement at `practices-delegation:39`, aligned caller/callee return shapes, and zero product-specific workflows in generic skills.
+- `steering.md` — governs rationalizations beside bright lines (Runs 1, 2, 5, 8), Move 5 attribution slot (Run 7), and sentence-level deletion test before review.
+- `generalization.md` — governs repository-independent rules with 2 transfer cases per rule (all 9 passing).
+- `proof-claims.md` — governs honest proof posture (`drafted from approved intent`; fresh-session trigger trials planned; pressure testing owner-waived).
+- `platform.md` &amp; `security.md` — govern `sunstack-dev 3.13.0` / `sunstack-workflow-v2 0.15.0` version bumps, manifest sync, `agents/openai.yaml` dispositions, public-safe changelog, and `claude plugin validate .` + `sunstack lint`.
+
+## Sensitive Surfaces (`security-gate.md` Return Labels)
+
+### Run 1 (`practices-preflight` / `references/unattended-readiness.md`)
+```text
+sensitive surfaces: private auth material, tokens or sensitive-value paths; shell commands or subprocess behavior
+entry points: practices-preflight Step 5 -&gt; references/unattended-readiness.md (triggered when owner steps away / overnight / AFK)
+untrusted inputs: planned command list, file paths, wake schedules, helper briefs in current session
+privileged actions: none added (explicitly forbids running interactive auth/credential prompts or out-of-root writes when AFK; reuses existing in-memory credential check boundary)
+third-party source: none
+license / permission state: n/a (owner-authored repo skill)
+copy-vs-adapt decision: n/a
+decision: allowed (reduces unattended credential/prompt-stall risk; zero secret values or item refs written)
+required proof: static validation (claude plugin validate .), sunstack lint, public-safety grep confirming zero secrets/refs/paths, independent skill-review
+public-safe constraints: no real vault names, op:// item refs, account emails, or machine paths in skill or reference text; macOS Touch ID named strictly as a labelled example
+review route: standard independent skill-review (design + implementation stages)
+```
+
+### Run 6 (`practices-cleanup/SKILL.md`)
+```text
+sensitive surfaces: shell commands or subprocess behavior; privileged actions (terminating session-owned local processes and cancelling session-owned Router wakes)
+entry points: practices-cleanup Step 5 + Allow List rows (triggered at session or lane retirement)
+untrusted inputs: process IDs, ports, wake IDs from trace/session commands
+privileged actions: stopping local preview servers/headless browsers (`kill &lt;session_owned_pid&gt;`) and cancelling obsolete wakes (`agent-collaboration`), strictly bounded by 4 ownership checks (traced to this session, unused by other sessions, evidence kept, never during worktree removal, never owner-requested standing reminders)
+third-party source: none
+license / permission state: owner-approved in Review 89c00b49 (2026-11-29) and follow-up authorization
+copy-vs-adapt decision: n/a
+decision: allowed (bounded strictly to verified session-owned ephemeral processes/wakes; preserves Never-without-asking ban on unrelated builds/shared services/worktree-removal kills)
+required proof: static validation (claude plugin validate .), sunstack lint, independent skill-review verifying ownership checks and Allow List / Never-without-asking consistency
+public-safe constraints: no machine-specific paths, ports, or session IDs baked into rules
+review route: standard independent skill-review (design + implementation stages)
+```
+
+### Runs 2, 3, 4, 5, 7, 8
+- `sensitive surfaces: none` (Run 5 wake-cancellation prose stays inside existing `agent-collaboration` bounds without adding new commands or permissions).
+
+## Decisions Table
+
+| ID | Default Taken | Rationale |
+| --- | --- | --- |
+| D1 | Put Unattended/Overnight Gate inside `practices-preflight` (`references/unattended-readiness.md`) rather than a new standalone skill | Owner selected Option A (`in-preflight`) in Review `89c00b49`; avoids duplicating infrastructure checks and keeps skill count lean. |
+| D2 | Defer new user-only commands (`afk-check`, `rotate-session`, `check-claim`) out of this PR | Owner said *"i dunno what this means ill check later"* (2026-11-29); never ship unapproved new skills. |
+| D3 | Skip behavioral pressure testing (owner-waived), while STILL running fresh-session 2-prompt trigger trials for the 3 changed descriptions (Runs 1, 2, 6) | Owner waived pressure testing (*"You don't need pressure testing for AI tools, okay"*, 2026-11-29); fresh 2-prompt trigger trials are lightweight and satisfy `descriptions-and-invocation.md:17` without stretching the waiver. |
+| D4 | Keep all 8 skills free of product/repo nouns (`codex-router`, `AgentStudio`) | Required by `domain-skill-crafting/references/generalization.md` and `calls-and-placement.md`. |
+| D5 | Build `index.html` using `design-page.md`'s self-contained fallback HTML while Track A is actively refactoring `presentation-html` and vendoring Demistify | Prevents coupling Track B's working design-set page to Track A's in-flight `presentation-html` changes while guaranteeing byte-for-byte Markdown parity and responsive phone-width reading. |
+
+## Coordination
+
+- **Base branch &amp; commit at design time:** `main` at `1e62cbc3` (`Add Gemini Neon and Hydrogen to workflow-v2 model catalog (0.13.0) (#250)`).
+- **Upstream dependency (Track A):** `feat/practices-decisions-slim-presentation-html` (`sunstack-dev 3.12.0`, `sunstack-workflow-v2 0.14.0`) touches `stop-treatments.md` (line 78), `role-lead/SKILL.md` (lines 8, 23, 41), manifests, `README.md`, and `docs/changelog/`.
+- **Landing rule:** Wait for Track A PR 1 to merge to `main`, merge/rebase `origin/main` into `feat/post-mortem-practices-hardening`, apply Runs 1–8 cleanly on top, bump `sunstack-dev` to `3.13.0` and `sunstack-workflow-v2` to `0.15.0`, add dated changelog entry under `docs/changelog/2026-11-29-post-mortem-practices-hardening.md`, and open PR (do NOT merge).
+- **Board thread:** `01a22742-0aac-7dd3-a49f-56da0db57e25` on board `01a2273e-edf0-7a30-8587-2b151c085262`.
+
+## Review Record
+
+- **Design review Round 1 (2026-11-29):** Independent Reviewers A (`12c9cb6d`) &amp; B (`aa9ebbba`) returned `targeted-revision` (3 blockers: Run 2 read-only `rotate-session`, Run 2 Turn-1 map-point contradictions, Run 6 allow-list/main-path/completion deadlock; plus important findings on Run 1/2/6 triggers, Run 1/4/5/7/8 contracts &amp; steering, Run 3 E09 &amp; generic wording, verification matrix accuracy, security-gate labels, and trigger-trial scope).
+- **Design review Round 2 (2026-11-29):** Independent Reviewers A (`12c9cb6d`) &amp; B (`aa9ebbba`) verified all Round 1 findings F1–F10 closed across both families, exact HTML/Markdown parity confirmed (`4/4` exact match), verdict: **`great`**, implementation decision: **`accepted-to-implement`**.
+- **Implementation &amp; static/trigger proof (2026-11-29):** All 8 runs implemented on top of Track A PR #251 (`06fb8e88`, `sunstack-dev 3.13.0`, `sunstack-workflow-v2 0.15.0`). `sunstack lint` returned 0 errors, 0 warnings (8 pre-existing `uncertain` items on untouched lines; 0 on changed lines). `claude plugin validate .` exited 0 (`PyYAML` unavailable for Codex quick validator, noted honestly). Fresh-session 2-prompt trigger trials passed 6/6 (`fd1f07b9` Run 1, `bdc4039c` Run 2, `c00b3d5a` Run 6). Static public-safety and profanity/typo proxy checks passed 10/10. Behavioral pressure testing explicitly waived by owner.
+- **Implementation review Round 1 &amp; Round 2 (2026-11-29):** Independent Structure/Proof Reviewer (`a9a23a77`, 0 blockers; 1 nit + rebuild `index.html`) and separate **Claude Opus 5.5 high** Reviewer (`claude-local/e544740c`, Round 1: F1–F7 on parked-lane completion parity, Step 0 clean-close exemptions, user/term consistency, cleanup allow-list/Return, E01/quote fidelity, changelog validation claim, `Taught from` prune). All findings closed and re-linted (0 errors, 0 warnings, 0 uncertain on changed lines; `claude plugin validate .` exit 0). Claude Opus 5.5 high Round 2 returned **`PASS` / `great` / `PR-ready candidate`** (0 open findings).
+- **Post-merge multi-harness alignment (2026-11-30):** Merged `origin/main` (`da92d955`, including PR #254 `skill-authoring 0.14.0`, PR #251 `sunstack-dev 3.12.0` / `v2 0.14.0`, and PR #255 `v2 0.15.0`), bumped `sunstack-workflow-v2` to `0.16.0` (keeping `sunstack-dev 3.13.0`), and converted all 19 bare same-plugin sibling calls across the 8 touched files to portable `../&lt;skill&gt;/SKILL.md` / `../../&lt;skill&gt;/SKILL.md` loads (plus content cue on `references/model-shapes.md`).
+</pre>
+  </section>
+  <section id="skill-verification">
+  <h2>4. Skill Verification (<code>skill-verification.md</code>)</h2>
+  <pre data-part="skill-verification"># Skill Verification: Post-Mortem Practices &amp; Lead Hardening (Track B)
+
+## Decision Matrix Classification (All 10 Obligations &amp; Standards)
+
+Using `skill-rules-authoring/references/decision-matrix.md` and inspecting actual active rules in `plugins/skill-authoring/skills/domain-skill-crafting/rules/skill-rules.config.json` (which currently enables only 4 rules: `skill-description.starts-with-use-when` [warn], `skill-description.longer-than-225-characters` [warn], `skill-description.longer-than-300-characters` [error], and `load-call.names-when-where-and-result` [warn]):
+
+| Obligation / Standard | Outcome | Property / Basis | Route |
+| --- | --- | --- | --- |
+| Changed description openers (`Use when`) &amp; lengths (Run 1: 217, Run 2: 223, Run 6: 193 — all `&lt;= 225`) | `deterministic` | Literal prefix + character count on `skill.description`; counterexamples tried (`Use whenever`, `&gt; 225` chars). | Active `sunstack lint` rules: `skill-description.starts-with-use-when`, `skill-description.longer-than-225-characters`, `skill-description.longer-than-300-characters`. |
+| Obligation 1 &amp; 10 `IF ... load ... and return ...` call completeness (`practices-preflight` Step 5, `role-lead` Methods) | `model-judged` | Judging whether each load call names when, where, what to do, and what concrete result returns requires reading comprehension on `load` pieces. | Active `sunstack lint` rule: `load-call.names-when-where-and-result` (warn nudge — every nudge inspected and dispositioned per `running-rules.md`). |
+| Obligations 1 &amp; 8 branch observability, allow-list/main-path/completion parity, and sensitive-surface bounds (`practices-preflight`, `practices-cleanup`) | `review-only` | `branch.condition` is not configured in `skill-rules.config.json`, and allow-list/main-path/completion coherence spans whole files across sections. | Independent `skill-review` (design + implementation stages). |
+| Obligations 2, 3 &amp; 4 (`discuss-clarify-mental-models` Drift Signals, Turn-1 Hot-Turn Candid Reset map-point carve-outs, read-only session-rotation route) | `review-only` | Cross-section consistency across `Drift Signals`, `The Map`, `Step 0`, `Route Targets`, `Red Flags`, and `Completion Blockers` (`L149–160`). | Independent `skill-review` (design + implementation stages). |
+| Obligation 5 (`practices-show-me-your-work` `stop-treatments.md` lines 26, 44, 60, 70 scrub + diary boundary + typo-fixed quote clause) | `review-only` (with regex proxy) | A profanity regex is a proxy (misses non-profane typos like E01 `"faile dot brign"` and E09 `"wehre"`), and verifying lesson preservation requires diff inspection. | Proxy regex grep + independent `skill-review`. |
+| Obligation 6 (`practices-delegation` unconditional `L39` helper finish notice &amp; linked-file report rule) | `review-only` | Verifying placement outside `L31`'s `Otherwise` branch and tone fit requires full-section inspection. | Independent `skill-review`. |
+| Obligation 7 (`practices-collaboration` `waiting-and-listening.md` wake expiry, standing-reminder preservation, prompt-stall Red Flag) | `review-only` | Verifying preservation of `L35`'s owner-requested standing reminder exception requires cross-line inspection. | Independent `skill-review`. |
+| Obligation 9 (`practices-retrospective` self-reported attribution in Boundaries + Move 5 return slot) | `review-only` | Checking paired placement across Boundaries and Move 5 requires cross-section inspection. | Independent `skill-review`. |
+| Obligations 1–10 generalization (zero product-specific workflows, 2 transfer cases per rule) | `review-only` | `general-skill.overfits-to-product-workflow` is held (not active in `skill-rules.config.json`). | Independent `skill-review` transfer check. |
+| Changed model-invocable triggers (Runs 1, 2, 6) actually route true prompts and stay quiet on adjacent near misses | `eval` (2-prompt trigger trial) | Requires fresh sessions seeing the updated description beside its neighbours, reading the host load record. | Fresh-session 2-prompt trigger trials for Runs 1, 2, and 6 (see below). |
+| Behavioral adherence under sustained pressure/urgency across Runs 1–8 | `eval` | Can only be observed via fresh agent pressure runs. | **Unverified / explicitly waived per owner direction** (*"You don't need pressure testing for AI tools, okay"*, 2026-11-29). |
+| Plugin packaging, manifests (`sunstack-dev 3.13.0`, `sunstack-workflow-v2 0.15.0`), changelog `&lt;= 20` lines, public safety | `deterministic` (packaging/line count) + `review-only` (public-safety proxy grep) | Manifest JSON/schema validation is deterministic; secret/cache-path grep is a proxy paired with diff review. | `claude plugin validate .` + Codex validator (if PyYAML present) + public-safety grep + independent `skill-review`. |
+
+## Proof Plan &amp; Posture
+
+- **Honest claim rung (`proof-claims.md`):** `drafted from approved intent; static validation, active skill-rules lint (zero unresolved errors and all warns/nudges dispositioned), fresh-session two-prompt trigger trials for changed descriptions (Runs 1, 2, 6), and independent skill-review run; behavioral pressure testing skipped per explicit owner direction (2026-11-29)`.
+- **Checks executed after writing (once Track A merges and Runs 1–8 are applied):**
+  1. `sunstack lint --config plugins/skill-authoring/skills/domain-skill-crafting/rules/skill-rules.config.json --report &lt;file&gt; &lt;changed-paths&gt;` — inspect status, every nudge (`warn` or `error`), every `uncertain` piece, every gap by kind, and exclusions per `running-rules.md`; zero unresolved `error` findings and explicit dispositions for every `warn` nudge.
+  2. Fresh-session 2-prompt trigger trials for Runs 1, 2, and 6 (true prompt + adjacent near miss, fresh subagents with no design-set context, reading host record of loaded skill).
+  3. `claude plugin validate .` — zero errors.
+  4. Codex quick validator check (report result or `not run` with exact reason if PyYAML unavailable).
+  5. Public-safety check (`security.md`) on all changed files and changelog.
+  6. Independent `skill-review` (design stage before edits; implementation stage after edits + lint + assessment).
+
+## Trigger Trials (Changed Model-Invocable Descriptions)
+
+### Run 1 — `practices-preflight` (217 chars)
+- **Description:** `"Use when starting an orchestration, plan, commission, or unattended/overnight run: checking inputs, access, credentials, services, tools, agents, disk, prompt safety. Not for finished work or choosing who takes a job."`
+- **True prompt:** `"I'm going to sleep — keep running the migration build and tests overnight and let me know in the morning."` (Expected: loads `practices-preflight`.)
+- **Adjacent near miss:** `"Choose which helper role and model should run this overnight migration."` (Expected: does NOT load `practices-preflight`; routes to `practices-manage-agents` / `practices-delegation`.)
+
+### Run 2 — `discuss-clarify-mental-models` (223 chars)
+- **Description:** `"Use when understanding drifted (repeated corrections, hollow agreement, owner frustration, agent reversals, ambiguous terms) or asked to reconverge, reflect back or re-anchor. Not for edits, review, research or pathfinding."`
+- **True prompt:** `"Stop making excuses — you just reversed what you claimed ten minutes ago about which module owns this state."` (Expected: loads `discuss-clarify-mental-models`.)
+- **Adjacent near miss:** `"Interview me to draw out the unwritten requirements for the new billing notifications feature."` (Expected: does NOT load `discuss-clarify-mental-models`; routes to `discuss-pathfinding`.)
+
+### Run 6 — `practices-cleanup` (193 chars)
+- **Description:** `"Use when a slice, milestone, PR, investigation or session ends, a merged worktree remains, or disk runs low, to clear task residue, wakes or preview servers. Not for archiving docs or PR state."`
+- **True prompt:** `"We're retiring this Lead session now — clear out the local preview server, headless browser, and obsolete wakes we started."` (Expected: loads `practices-cleanup`.)
+- **Adjacent near miss:** `"Archive the finished spec from docs/wip/ into docs/architecture/ and update README."` (Expected: does NOT load `practices-cleanup`; routes to `docs-maintain`.)
+
+### Runs 3, 4, 5, 7, 8
+- Descriptions unchanged (`not applicable`).
+
+## What Stays Unverified
+
+1. Sustained behavioral / pressure testing of Runs 1–8 (e.g., whether an agent resists urgency/sunk-cost pressure in live runs) — explicitly waived per owner instruction (*"You don't need pressure testing for AI tools, okay"*, 2026-11-29).
+2. Codex `quick_validate` if PyYAML is unavailable in the host Python environment (exact observed state reported at ship time).
+3. Installed plugin cache refresh (out of scope for a PR; refreshes happen post-merge).
+</pre>
+  </section>
+</body>
+</html>

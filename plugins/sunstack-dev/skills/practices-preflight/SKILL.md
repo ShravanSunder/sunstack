@@ -1,6 +1,6 @@
 ---
 name: practices-preflight
-description: "Use when about to start an orchestration, implement a plan or commission an agent: checking inputs, access, credentials, services, tools, assigned agents and disk. Not for checking finished work or choosing who takes a job."
+description: "Use when starting an orchestration, plan, commission, or unattended/overnight run: checking inputs, access, credentials, services, tools, agents, disk, prompt safety. Not for finished work or choosing who takes a job."
 ---
 
 # Practices: Preflight
@@ -30,7 +30,7 @@ A gap you know about and call "later" comes back as a block in the middle of the
    unset value
    ```
 
-   IF you check a service, MUST load `../principle-design-for-failure/SKILL.md` and return the operation the gate depends on, exercised under a deadline, with a timeout or an unclear answer counted as a gap, because a service that answers a ping can still fail the call your gate makes. IF the plan or commission assigns agents, load `practices-delegation` and return, for each, its checked route or the route gap. For a Sidekick, the route is its address, with the model and effort read back from a session found or created without starting work. A native Worker has no address until its spawn carries the job, so its route is the host's spawn encoding for its model and effort, with that model selectable by the host's spawn tool. The lookup stops before the commission and never sends the job.
+   IF you check a service, MUST load `../principle-design-for-failure/SKILL.md` and return the operation the gate depends on, exercised under a deadline, with a timeout or an unclear answer counted as a gap, because a service that answers a ping can still fail the call your gate makes. IF the plan or commission assigns agents, load `../practices-delegation/SKILL.md` and return, for each, its checked route or the route gap. For a Sidekick, the route is its address, with the model and effort read back from a session found or created without starting work. A native Worker has no address until its spawn carries the job, so its route is the host's spawn encoding for its model and effort, with that model selectable by the host's spawn tool. The lookup stops before the commission and never sends the job.
 
    Completion: each need has the check you ran and its result: met, or a gap.
 
@@ -40,13 +40,17 @@ A gap you know about and call "later" comes back as a block in the middle of the
 
    Completion: each gap is resolved, asked, or covered by a stand-in with the gates that wait on it.
 
-4. Clear your merged worktrees and make room. IF the trace names a worktree of this work whose PR GitHub shows as merged, load `practices-cleanup` with its path and PR number and return it removed or held with its reason, whatever the free disk. IF free disk is below what the work needs, load `practices-cleanup` and return the space reclaimed and what was held.
+4. Clear your merged worktrees and make room. IF the trace names a worktree of this work whose PR GitHub shows as merged, load `../practices-cleanup/SKILL.md` with its path and PR number and return it removed or held with its reason, whatever the free disk. IF free disk is below what the work needs, load `../practices-cleanup/SKILL.md` and return the space reclaimed and what was held.
 
    Completion: each merged worktree of this work that the trace names is removed or held with its reason; free disk covers the work's needs, or the shortfall left after cleanup is a gap in the list; when neither condition holds, nothing was loaded.
 
+5. Run the unattended gate when the owner is stepping away. IF the owner is stepping away or starting an overnight or AFK run, load `references/unattended-readiness.md` and return `unattended-ready` (with the read-back, collision pushback, prompt-risk audit, wake expiry, and helper finish-message check) or `unattended-gaps` (with each gap and parked lane).
+
+   Completion: when unattended, `unattended-ready` or `unattended-gaps` is returned with every gap resolved or parked under Waiting on owner; when not unattended, nothing was loaded.
+
 ## Return
 
-`ready`, or the gap list, with the checked list either way: each need, its check, its result, and each gap's disposition and waiting gates. Pass that list in the commission. A credential appears by name, with how the next agent loads it (an environment variable, `op run` or a repository wrapper); its value and item reference stay out.
+`ready`, or the gap list (including any `unattended-gaps` from step 5), with the checked list either way: each need, its check, its result, and each gap's disposition and waiting gates. Pass that list in the commission. A credential appears by name, with how the next agent loads it (an environment variable, `op run` or a repository wrapper); its value and item reference stay out.
 
 ## Worked example: the key that was "later"
 
@@ -56,4 +60,4 @@ Preflight lists what the hosted-proof gate needs, so the key goes on the list by
 
 ## Completion
 
-Not ready while a required gate has an unlisted need, a need counts as met from memory or another agent's word, a credential a required gate needs is deferred to later, a timed-out check counts as met, or a stand-in counts toward a gate.
+Not ready while a required gate has an unlisted need, a need counts as met from memory or another agent's word, a credential a required gate needs is deferred to later, a timed-out check counts as met, a stand-in counts toward a gate, or an unattended run started without `unattended-ready` (read-back, collision check, prompt-risk audit, wake expiry, and helper finish-message check) or with an `unattended-gaps` gap that is neither resolved nor parked under Waiting on owner.
