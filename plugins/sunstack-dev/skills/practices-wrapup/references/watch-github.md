@@ -17,6 +17,7 @@ Choose the watch mode that matches the requested signals:
 - **CI-only watch (PR checks or single Actions run):** use one blocking native CLI watch under bounded host command control when it matches the requested scope and stop condition:
   - PR checks: `gh pr checks <PR> --repo <owner/repo> --watch --interval 300` (add `--required --fail-fast` when stopping on the first required check failure).
   - Single Actions run: `gh run watch <run-id> --repo <owner/repo> --exit-status --interval 300`.
+  - Honor any explicit host or owner cadence override (for example `--interval 240` default or `--interval 600` for slow jobs or rate-limited systems).
   - Tie the receipt and exit status to the actual PR head SHA or run ID (and requested attempt). If the PR receives a new commit, the head change reopens observation.
 - **Mixed watch (CI + review feedback, approvals, threads, or custom stop conditions):** run one bounded serial loop inside a single shell command invocation so quiet ticks consume zero model turns:
   1. Sleep 300 seconds (or honor server backoff) between polls inside the shell loop.
