@@ -9,15 +9,15 @@ function readRepoFile(relativePath: string): string {
 }
 
 describe("Phase 1 skill-owned moves from global prompt into active skills", () => {
-  test("practices-research tool-routing owns DeepWiki read_wiki ban, ~/code/opensource/ check, and helper preference", () => {
+  test("practices-research tool-routing owns DeepWiki read_wiki ban and host-named local OSS checkout check", () => {
     const toolRouting = readRepoFile(
       "plugins/sunstack-dev/skills/practices-research/references/tool-routing.md",
     );
 
     expect(toolRouting).toContain("read_wiki_structure");
     expect(toolRouting).toContain("read_wiki_contents");
-    expect(toolRouting).toContain("~/code/opensource/");
-    expect(toolRouting).toContain("research helper");
+    expect(toolRouting).toContain("local OSS checkout named in your host instructions");
+    expect(toolRouting).not.toContain("Prefer a bounded research helper");
   });
 
   test("domain-code-standards owns operating from the monorepo root without cd subfolder &&", () => {
@@ -31,26 +31,36 @@ describe("Phase 1 skill-owned moves from global prompt into active skills", () =
     expect(codeStandards).toContain("never `cd subfolder && ...`");
   });
 
-  test("role-lead owns all eight v2 phase return-token dispatch rows", () => {
+  test("role-lead owns all phase return-token dispatch rows with exact mappings and phase-return-tokens.md points to the role table", () => {
     const roleLead = readRepoFile(
       "plugins/sunstack-workflow-v2/skills/role-lead/SKILL.md",
     );
-
-    const expectedTokens = [
-      "`requirements-gap`",
-      "`specification-gap`",
-      "`program-design-gap`",
-      "`verification-design-gap`",
-      "`ready-for-planning`",
-      "`plan-defect`",
-      "`ready-for-implementation`",
-      "`ready-for-review`",
-    ] as const;
+    const phaseReturnTokens = readRepoFile(
+      "plugins/sunstack-dev/shared-references/phase-return-tokens.md",
+    );
 
     expect(roleLead).toContain("### Phase return tokens");
-    for (const token of expectedTokens) {
-      expect(roleLead, token).toContain(token);
+    expect(roleLead).toContain(
+      "IF a direct phase or practice returns a phase token, load `sunstack-dev/shared-references/phase-return-tokens.md`",
+    );
+
+    const expectedRows = [
+      "| `requirements-gap` | `sunstack-dev:discuss-pathfinding` |",
+      "| `specification-gap` | `../design-specification/SKILL.md` |",
+      "| `program-design-gap` | `../design-program/SKILL.md` |",
+      "| `verification-design-gap` | `../design-verification/SKILL.md` |",
+      "| `plan-defect` | `../plan-implementation/SKILL.md` (the plan's `originating planner`) |",
+      "| `ready-for-planning` | `../plan-implementation/SKILL.md` (standalone practice token only) |",
+      "| `ready-for-implementation` | assign the 🐒 Implementer and 🔬 Verifier through `../practices-manage-agents/SKILL.md` (standalone practice token only) |",
+      "| `ready-for-review` | `../design-review/SKILL.md` for a design; a 🔎 Reviewer through `../practices-manage-agents/SKILL.md` for code (standalone practice token only) |",
+    ] as const;
+
+    for (const row of expectedRows) {
+      expect(roleLead, row).toContain(row);
     }
-    expect(roleLead).toContain("`sunstack-dev:discuss-pathfinding`");
+
+    expect(phaseReturnTokens).toContain(
+      "maps the token through its role's phase-token table or the host's skill index",
+    );
   });
 });

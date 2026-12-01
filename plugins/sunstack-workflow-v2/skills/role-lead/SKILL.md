@@ -60,18 +60,18 @@ Before any commission whose work changes or proves the product (an Implementer, 
 
 ### Phase return tokens
 
-IF a direct phase or practice returns a phase token (`requirements-gap` through `ready-for-review`), MUST load `sunstack-dev/shared-references/phase-return-tokens.md` (token payload definitions and single-token rules) and map it to the next owner below, returning the mapped next owner and payload without widening the requested task:
+IF a direct phase or practice returns a phase token, load `sunstack-dev/shared-references/phase-return-tokens.md` (token payload definitions and single-token rules) and return the mapped next owner and payload below without widening the requested task. Active v2 phases emit the five gap/plan tokens below; the three `ready-*` tokens apply only when emitted by a standalone base practice such as `sunstack-dev:discuss-clarify-mental-models` (v2 design and planning phases return `ready` directly under `## Methods`):
 
 | Token | Next owner |
 | --- | --- |
 | `requirements-gap` | `sunstack-dev:discuss-pathfinding` |
-| `specification-gap` | `design-specification` |
-| `program-design-gap` | `design-program` |
-| `verification-design-gap` | `design-verification` |
-| `ready-for-planning` | `plan-implementation` |
-| `plan-defect` | the plan's `originating planner` |
-| `ready-for-implementation` | assign the 🐒 Implementer and 🔬 Verifier through `practices-manage-agents` |
-| `ready-for-review` | `design-review` for a design; a 🔎 Reviewer through `practices-manage-agents` for code |
+| `specification-gap` | `../design-specification/SKILL.md` |
+| `program-design-gap` | `../design-program/SKILL.md` |
+| `verification-design-gap` | `../design-verification/SKILL.md` |
+| `plan-defect` | `../plan-implementation/SKILL.md` (the plan's `originating planner`) |
+| `ready-for-planning` | `../plan-implementation/SKILL.md` (standalone practice token only) |
+| `ready-for-implementation` | assign the 🐒 Implementer and 🔬 Verifier through `../practices-manage-agents/SKILL.md` (standalone practice token only) |
+| `ready-for-review` | `../design-review/SKILL.md` for a design; a 🔎 Reviewer through `../practices-manage-agents/SKILL.md` for code (standalone practice token only) |
 
 ## Active work
 
