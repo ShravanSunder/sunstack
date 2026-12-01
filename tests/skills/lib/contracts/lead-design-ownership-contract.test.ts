@@ -59,7 +59,7 @@ describe("sunstack-workflow-v2 Lead design ownership, ground-truth reads, and ex
     expect(manage).toContain("| `complete-design`");
     expect(manage).toContain("Lead never delegates design");
     expect(manage).toContain("Formal roles are for separate sessions");
-    expect(manage).toContain("bounded read-only native subagents for codebase, spec, or PR/branch surveys");
+    expect(manage).toContain("read-only native subagents for codebase, spec, or PR surveys");
     expect(manage).toContain("sunstack-dev:practices-research");
     expect(manage).toContain("Implementer-issued native tasks inherit");
     expect(manage).toContain("verification apparatus/harness design (distinct from Implementer-owned product tests)");

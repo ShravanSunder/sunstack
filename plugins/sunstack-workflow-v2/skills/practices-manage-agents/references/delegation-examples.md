@@ -62,4 +62,4 @@ The same shape carries continuations and corrections (`role: verifier`, `role: r
 
 ## Acceptance before outside review
 
-After required proof, Lead inspects changes and original verification evidence and authors five-condition acceptance before outside review (choosing a Reviewer from Sol, Opus, or Neon high under the catalog's different-lineage rules from Implementer and Lead/author). A prescribed push/watch/publish procedure after clean review may go to a Luna high or Hydrogen high Operator; readiness judgment stays with Lead and merge authority with the owner.
+After required proof, Lead inspects changes and original verification evidence and authors five-condition acceptance before outside review (choosing a Reviewer from Sol, Opus, or Neon high from a different lineage than Implementer under the catalog's Independent review rules). A prescribed push/watch/publish procedure after clean review may go to a Luna high or Hydrogen high Operator; readiness judgment stays with Lead and merge authority with the owner.
