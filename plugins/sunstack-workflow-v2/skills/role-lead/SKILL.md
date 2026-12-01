@@ -60,7 +60,7 @@ Before any commission whose work changes or proves the product (an Implementer, 
 
 ### Phase return tokens
 
-When a direct phase or practice returns a token from `sunstack-dev/shared-references/phase-return-tokens.md`, map it to the next owner below. Mapping names the next owner and does not widen the requested task:
+IF a direct phase or practice returns a phase token (`requirements-gap` through `ready-for-review`), MUST load `sunstack-dev/shared-references/phase-return-tokens.md` (token payload definitions and single-token rules) and map it to the next owner below, returning the mapped next owner and payload without widening the requested task:
 
 | Token | Next owner |
 | --- | --- |
