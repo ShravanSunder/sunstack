@@ -1,0 +1,4 @@
+interface:
+  display_name: "Practices: PR Wrap-up"
+  short_description: "Publish, watch, handle feedback, verify readiness, or merge a GitHub PR"
+  default_prompt: "Use practices-wrapup to open or update a GitHub PR with a Mermaid diagram, watch CI or review feedback on a 5-minute cadence, handle PR comments or threads, check merge readiness, or execute an authorized head-guarded merge."

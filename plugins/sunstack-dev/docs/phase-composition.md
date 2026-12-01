@@ -23,7 +23,7 @@ Regenerate it in the same change as any skill edit: run `pnpm --dir tests/skills
 | orchestrator-implementation-goal | 53 | `practices-manage-agents`, `sunstack-dev:practices-show-me-your-work`, `sunstack-dev:practices-preflight`, `goal-contract-and-routing`, `phase-return-tokens` | `implementation-pr-wrapup`, `plan-implementation`, `owner-decision-brief` | none | none |
 | debug-investigation | 126 | `principle-read-ground-truth-first` | `principle-refine-mental-models`, `practices-cleanup`, `background-monitoring` | none | none |
 | demistify-explainer | 121 | `content` | `runtime-trust`, `local-review`, `double-click`, `render-check` | none | none |
-| discuss-clarify-mental-models | 162 | `diagram-rendering-and-fallbacks` | `model-shapes`, `provenance-decomposition` | none | none |
+| discuss-clarify-mental-models | 168 | `diagram-rendering-and-fallbacks` | `practices-show-me-your-work`, `presentation-tui`, `model-shapes`, `provenance-decomposition` | none | none |
 | discuss-pathfinding | 188 | `question-craft`, `decisions-and-docs` | `design-documents`, `user-requirements-extraction`, `diagram-rendering-and-fallbacks` | none | `program-design-gap`, `verification-design-gap`, `specification-gap` |
 | docs-maintain | 121 | `doc-roles`, `staleness-and-purge` | `practices-decisions`, `humanizer`, `diagram-rendering-and-fallbacks`, `workflows`, `changelog-runbooks`, `source-inspiration-catalog` | none | none |
 | implement-plan | 46 | `canonical-implementation-plan`, `execution-and-proof`, `sunstack-dev:practices-preflight`, `sunstack-dev:practices-verification` | `practices-manage-agents`, `implementer-verifier-pairing`, `sunstack-dev:practices-cleanup` | none | none |
@@ -189,12 +189,13 @@ flowchart LR
 
 ### discuss-clarify-mental-models
 
-- Lines: 162
+- Lines: 168
 - Always loads:
   - shared reference: `../../shared-references/diagram-rendering-and-fallbacks.md`
 - Loads when a condition holds:
+  - practice: `../practices-show-me-your-work/SKILL.md`, `../presentation-tui/SKILL.md`
   - own reference: `references/model-shapes.md`, `references/provenance-decomposition.md`
-- Named without a load call: `practices-show-me-your-work`, `discuss-pathfinding`, `practices-research`, `presentation-tui`
+- Named without a load call: `discuss-pathfinding`, `practices-research`, `presentation-tui`
 - Cites in `SKILL.md`: none
 - Cites in its references: none
 - Returns: none

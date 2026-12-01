@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PR wrap-up in sunstack-dev</title>
+  <link rel="stylesheet" href="https://demistify.getagentstudio.dev/v1/theme.css">
+  <script type="module" src="https://demistify.getagentstudio.dev/v1/runtime.js"></script>
+</head>
+<body>
+  <ex-nav for="content"></ex-nav>
+  <ex-document id="content">
+    <h1>PR wrap-up in sunstack-dev</h1>
+    <p>One runner (Main or a delegated helper) gathers evidence and watches GitHub every five minutes. Main writes the PR description and Mermaid diagram, assesses feedback, and issues exact-head execution go-aheads for authorized merges.</p>
+    <p>This base skill has three conditional references and no v1 or v2 runtime dependencies. Stage-1 design review and Stage-2 implementation review both passed (`great` / `PR-ready candidate`), while live GitHub mutations and host-installed trigger proof remain deferred until post-merge release.</p>
+    <ol>
+      <li><a href="#requirements">Requirements</a> explain what the owner wants from the replacement.</li>
+      <li><a href="#specification">Specification</a> defines what the skill must do in ordinary and adverse cases.</li>
+      <li><a href="#skill-design">Skill design</a> shows who does what, what we keep from each reference and how the watch works.</li>
+      <li><a href="#skill-verification">Skill verification</a> names the evidence needed before shipping.</li>
+    </ol>
+    <ex-markdown id="requirements" label="Requirements" src="./requirements.md"></ex-markdown>
+    <ex-markdown id="specification" label="Specification" src="./specification.md"></ex-markdown>
+    <ex-markdown id="skill-design" label="Skill design" src="./skill-design.md"></ex-markdown>
+    <ex-markdown id="skill-verification" label="Skill verification" src="./skill-verification.md"></ex-markdown>
+  </ex-document>
+  <ex-presentation id="wrapup-walkthrough" title="From requirements to proof" description="Read the four parts in order.">
+    <ex-step to="requirements">Start with the owner’s request and the boundary of this change.</ex-step>
+    <ex-step to="specification">Follow the obligations from publication through handback.</ex-step>
+    <ex-step to="skill-design">See who gathers evidence, who writes the Mermaid diagram, and who issues exact-head merge go-aheads.</ex-step>
+    <ex-step to="skill-verification">Check how the watch, alerts and merge boundary will be proven.</ex-step>
+  </ex-presentation>
+</body>
+</html>
