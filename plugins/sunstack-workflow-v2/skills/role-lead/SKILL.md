@@ -58,21 +58,6 @@ Before any commission whose work changes or proves the product (an Implementer, 
 - IF you commission a Reviewer or read its findings, load `references/working-with-reviewer.md` and return the review lead's target, revision and procedure, then each finding disposed of at its anchor, or the owner brief a `not-converging` result requires.
 - IF you commission an Operator or read its handback, load `references/working-with-operator.md` and return its procedure and expected observations, then your reading of what it reported.
 
-### Phase return tokens
-
-IF a direct phase or practice returns a phase token, load `sunstack-dev/shared-references/phase-return-tokens.md` (token payload definitions and single-token rules) and return the mapped next owner and payload below without widening the requested task. v2 phases and base practices emit the gap and plan tokens below; the three `ready-*` tokens come only from standalone base practices such as `sunstack-dev:discuss-clarify-mental-models` (v2 design and planning phases return `ready` directly, which `## Methods` routes):
-
-| Token | Next owner |
-| --- | --- |
-| `requirements-gap` | `sunstack-dev:discuss-pathfinding` |
-| `specification-gap` | `../design-specification/SKILL.md` |
-| `program-design-gap` | `../design-program/SKILL.md` |
-| `verification-design-gap` | `../design-verification/SKILL.md` |
-| `plan-defect` | `../plan-implementation/SKILL.md` (the plan's `originating planner`) |
-| `ready-for-planning` | `../plan-implementation/SKILL.md` (standalone practice token only) |
-| `ready-for-implementation` | assign the 🐒 Implementer and 🔬 Verifier through `../practices-manage-agents/SKILL.md` (standalone practice token only) |
-| `ready-for-review` | `../design-review/SKILL.md` for a design; a 🔎 Reviewer through `../practices-manage-agents/SKILL.md` for code (standalone practice token only) |
-
 ## Active work
 
 Follow helpers through the existing board, task or checklist status, without relaying routine exchanges between the Implementer and the Verifier. Blockers and mental-model breaks reach you immediately.

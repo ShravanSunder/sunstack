@@ -8,7 +8,7 @@ function readRepoFile(relativePath: string): string {
   return readFileSync(resolve(repoRoot, relativePath), "utf8");
 }
 
-describe("Phase 1 skill-owned moves from global prompt into active skills", () => {
+describe("Phase 1 skill-owned moves from global prompt into sunstack-dev skills", () => {
   test("practices-research tool-routing owns DeepWiki read_wiki ban and host-named local OSS checkout check", () => {
     const toolRouting = readRepoFile(
       "plugins/sunstack-dev/skills/practices-research/references/tool-routing.md",
@@ -29,39 +29,6 @@ describe("Phase 1 skill-owned moves from global prompt into active skills", () =
     expect(codeStandards).toContain("uv run pytest subfolder");
     expect(codeStandards).toContain("pnpm run test packages/frontend");
     expect(codeStandards).toContain("never `cd subfolder && ...`");
-  });
-
-  test("role-lead owns all phase return-token dispatch rows with exact mappings and phase-return-tokens.md points to the role table", () => {
-    const roleLead = readRepoFile(
-      "plugins/sunstack-workflow-v2/skills/role-lead/SKILL.md",
-    );
-    const phaseReturnTokens = readRepoFile(
-      "plugins/sunstack-dev/shared-references/phase-return-tokens.md",
-    );
-
-    expect(roleLead).toContain("### Phase return tokens");
-    expect(roleLead).toContain(
-      "IF a direct phase or practice returns a phase token, load `sunstack-dev/shared-references/phase-return-tokens.md`",
-    );
-
-    const expectedRows = [
-      "| `requirements-gap` | `sunstack-dev:discuss-pathfinding` |",
-      "| `specification-gap` | `../design-specification/SKILL.md` |",
-      "| `program-design-gap` | `../design-program/SKILL.md` |",
-      "| `verification-design-gap` | `../design-verification/SKILL.md` |",
-      "| `plan-defect` | `../plan-implementation/SKILL.md` (the plan's `originating planner`) |",
-      "| `ready-for-planning` | `../plan-implementation/SKILL.md` (standalone practice token only) |",
-      "| `ready-for-implementation` | assign the 🐒 Implementer and 🔬 Verifier through `../practices-manage-agents/SKILL.md` (standalone practice token only) |",
-      "| `ready-for-review` | `../design-review/SKILL.md` for a design; a 🔎 Reviewer through `../practices-manage-agents/SKILL.md` for code (standalone practice token only) |",
-    ] as const;
-
-    for (const row of expectedRows) {
-      expect(roleLead, row).toContain(row);
-    }
-
-    expect(phaseReturnTokens).toContain(
-      "maps the token through its role's phase-token table or the host's skill index",
-    );
   });
 
   test("practices-wrapup owns gh stack publication workflow and honors owner watch cadence overrides", () => {
