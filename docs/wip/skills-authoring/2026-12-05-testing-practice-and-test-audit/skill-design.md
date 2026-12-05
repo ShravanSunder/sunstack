@@ -1,6 +1,6 @@
 # Skill design
 
-Revision 3, after two rounds of design review on 5 December 2026. The review record at the end lists what changed and why.
+Revision 4, after three rounds of design review on 5 December 2026. The review record at the end lists what changed and why.
 
 The full proposed text of the two new skills and their three references is in `drafts/`, one file per target path. Sections below quote or point at that text; where they differ, the draft file is the proposal.
 
@@ -102,7 +102,7 @@ It names two neighbours because both are confused with it on real requests: a fl
 
 **Main path.** Full text: `drafts/practices-testing/SKILL.md`.
 
-- Lens: a test is a standing cost that pays back by failing when something its users depend on breaks, so each failure worth guarding has one owning test, its primary home, and every other test of that behavior names a failure the owner can't show, or can't show on the every-change lane. The question "what defect would escape if it weren't there?" is the leading phrase.
+- Lens: a test is a standing cost that pays back by failing when something its users depend on breaks, so each failure worth guarding has one owning test, its primary home, and every other test of that behavior names what it alone supplies: a failure the owner can't show, histories the owner never reaches, or the every-change run. The question "what defect would escape if it weren't there?" is the leading phrase.
 - The second paragraph is the only place this set contrasts the suite with verification. It defines the suite as lasting regression protection on the repository's lanes and leaves to `practices-verification` when a suite test is the observation.
 - The third paragraph gives a request about one existing test its own entry: step 6, or step 4 for its place.
 - Route, ordered because each step's result feeds the next: (1) list the behaviors, each one claim in size; (2) find each one's existing owner, or decide no test is needed; (3) design every new or changed case; (4) run it in the lane its real dependencies cost; (5) subtract; (6) treat a flaky or slow test as a defect; (7) run what the merge check runs, including dependents' suites.
@@ -113,7 +113,7 @@ It names two neighbours because both are confused with it on real requests: a fl
 
 | Where | Form | Target | Return |
 | --- | --- | --- | --- |
-| step 3 | principle load, `MUST load`, for every new or changed case | `../principle-write-tests-that-can-fail/SKILL.md` | per case, the wrong behavior, the boundary, the oracle, the cases, and the red seen or not seen |
+| step 3 | principle load, `MUST load`, for every new or changed case, by whichever step it was reached | `../principle-write-tests-that-can-fail/SKILL.md` | per case, the wrong behavior, the boundary, the oracle, the cases, and how it is known to fail: its red, a later deliberate break reported as that, or a named proof gap |
 | step 3 | `MUST load` | `references/choosing-the-test.md` | per behavior, where its test runs, where its cases come from and what it is compared with, or no test |
 | step 3 | `IF any of its cases are drawn by a generator, load`, with a content cue | `references/generated-tests.md` | the rule, the outcomes the test must reach and by which source, how a missing one fails the test |
 | step 5 | a named route, not a load | `audit-tests` | the tests left alone, returned as a candidate |
@@ -153,7 +153,7 @@ The condition is the result asked for, a recommendation, so a request to carry o
 
 - Lens: the same question, asked of each test examined, with its result named as a contract map. That an audit recommends and edits nothing, and that the remaining count is a result and never a number to hit, are in the lens because an agent asked to assess a suite would otherwise get both wrong.
 - Route, ordered: (1) fix the scope to what was asked; (2) record the start and measure; (3) inventory and tie each test to what it protects; (4) trace what each can detect; (5) choose owners across the records; (6) recommend with evidence; (7) propose batches and report.
-- Branches: the scope is a few named tests, a subsystem or a repository (step 1); a candidate's assertions name no failure another test doesn't catch, or compare against a value its own fixture, mock or the code supplied (step 4); the agent is about to call a test redundant (step 6).
+- Branches: the scope is a few named tests, a subsystem or a repository (step 1); a candidate shows one of six named signs that it may prove less than it seems (step 4); the agent is about to call a test redundant (step 6).
 - Completion boundary: five named blockers.
 
 **Call sites.**
@@ -161,7 +161,7 @@ The condition is the result asked for, a recommendation, so a request to carry o
 | Where | Form | Target | Return |
 | --- | --- | --- | --- |
 | step 4 | principle load, `MUST load` | `../principle-write-tests-that-can-fail/SKILL.md` | per candidate, the wrong behavior that would turn it red, or that none can |
-| step 4 | `IF its assertions name no failure another test doesn't also catch, or compare against a value its own fixture, mock or the code under test supplied, load`, with a content cue | `references/false-confidence.md` | the way it matches with its line, or none |
+| step 4 | `IF the candidate shows any of these signs, load`, with a content cue. The signs: it catches no failure that it alone catches; its expected value was supplied by its own fixture, a mock or the code under test; a mock or other stand-in performs the very interaction or effect the test claims; it is a refusal case and you haven't confirmed which check refuses it; it asserts on a type, a declaration or displayed text; or the code it calls has no caller but tests | `references/false-confidence.md` | the way it matches with its line, or none |
 | step 6 | principle load, `IF you are about to call a test redundant, MUST load` | `../principle-verify-before-accepting/SKILL.md` | the surviving test, opened, and the wrong behavior both catch |
 
 **Reference.** `references/false-confidence.md`. Job: eight ways a green test proves less than it seems, what still earns its place, one finding written badly and well, and its stop. Caller: step 4. The ideas come from E8 and E9; the names, sentences and examples were rewritten after the review found the first draft too close to its source (F18).
@@ -178,7 +178,7 @@ The condition is the result asked for, a recommendation, so a request to carry o
 
 ## Held: `hegel`, `hegel-review`
 
-Revision 1 proposed copying Hegel's two published skills unchanged through `plugin-sources.json`. The review found three things (F04, F05, F14): the writer's description loads on any request to write tests, including in a repository that uses another property library; the check command given could not reach its comparison without a source checkout; and the blind review the upstream skill requires has no place in the receiving workflow. Whether the shared plugin exposes those skills at all is the owner's decision (D14). Until it is made, nothing of them is copied, and the generated-tests reference works without them by sending the agent to the repository's own instructions.
+Revision 1 proposed copying Hegel's two published skills unchanged through `plugin-sources.json`. The review found three things (F04, F05, F14): the writer's description, read as text, matches any request to write tests, including in a repository that uses another property library, so it may be selected for them if exposed (no host was tried); the check command given could not reach its comparison without a source checkout; and the blind review the upstream skill requires has no place in the receiving workflow. Whether the shared plugin exposes those skills at all is the owner's decision (D14). Until it is made, nothing of them is copied, and the generated-tests reference works without them by sending the agent to the repository's own instructions.
 
 ## Run 4: `domain-code-standards`
 
@@ -207,7 +207,7 @@ The items above them, including the Swift exception, are unchanged.
 
 with
 
-> MUST load `sunstack-dev:practices-testing` before you add, change or remove a test, and return, for every new or changed case, a scenario that can fail for the required wrong behavior, exercised at the real boundary, with its assertion oracle kept, and its observed red, or a later deliberate break reported as that, or a statement that neither was seen; the owning test of each behavior whose tests changed; and each test you merged or removed, with its route.
+> MUST load `sunstack-dev:practices-testing` before you add, change or remove a test, and return, for every new or changed case, including one rewritten during a repair, a scenario that can fail for the required wrong behavior, exercised at the real boundary, with its assertion oracle kept, and its observed red, or a later deliberate break reported as that, or a statement that neither was seen; the owning test of each behavior whose tests changed; and each test you merged or removed, with its route.
 
 The sentences after it ("Preserve product-test legwork ...") and the paragraph that forbids deleting working behavior's tests without parity or an owner decision are unchanged; the practice's two removal routes agree with that paragraph.
 
@@ -292,7 +292,7 @@ The sentences after it ("Preserve product-test legwork ...") and the paragraph t
 | F01 one "kind" collapses boundary, cases and comparison | Three separate choices in step 3, `choosing-the-test.md` and the specification; the generated-tests reference loads whenever any case is generated (D18) |
 | F02 extending an existing test skipped the proof | Step 3, run 5's return and S2.7 cover every new or changed case, including an added row |
 | F03 removal and flaky rules contradicted each other | Two routes out, redundant or retired; an unexplained flaky guard stays as a named gap (D17) |
-| F04 Hegel's trigger loads on ordinary test work | Hegel held; owner decision D14 |
+| F04 Hegel's description matches ordinary test work | Hegel held; owner decision D14 |
 | F05 the vendor check could not reach its comparison | Recorded in Coordination for use if D14 goes that way |
 | F06 "outermost" against "cheapest honest" | The principle decides the boundary; the practice no longer says outermost |
 | F07 merging moved cases up, and a fast guard was rejected | Step 5 and S2.1: same evidence at the same boundary and lane; fast guard kept; logic cases never moved into a journey (D19) |
@@ -323,8 +323,17 @@ Rejected by the review lead: that "owner" is ambiguous between a test and a pers
 | N01 a general "second reader" requirement was new scope | Removed |
 | N02 task C scored a printed zero, not a failing test | The outcome is marked as needing generated reach; the check requires the test to go red on zero, with a positive control |
 | N03 task B asked for a failing test to be reported without a safe way to see it | The fixture carries an earlier run's log showing the failure |
-| N04 the page said Hegel loads in every repository | Reworded to what was read: the description matches those requests; no host was tried |
+| N04 the page said Hegel's skill would be selected in every repository | Reworded to what was read: the description matches those requests; no host was tried |
 | N05 expectations were sent back to their author | Restored to whoever owns the expectation or the plan |
 | N06 the audit reference was unreachable for two of its own patterns | The load lists five observable signs, and says a fixture or literal alone is not one |
 
-Not yet done: the review lead's check of revision 3, and the owner's decisions D14, D15 and D16. Accepted revision: none.
+**Round 3, 5 December 2026, on commit `7ab72bc2`.** The same review lead reopened the eleven open items. Verdict: `targeted-revision`. Seven closed; four were partly closed; no new defect and nothing outside the accepted boundary. Open findings across the rounds: 19, then 11, then 4. Record: `lead/verification-3.md`.
+
+| Finding | What revision 4 does |
+| --- | --- |
+| F02 the outward return and the plan's tasks did not carry the changed-case proof | The practice's return and the Implementer's handback list every case added or changed, including one rewritten during a repair, with its wrong behavior and how it is known to fail. Task E gains a repair arm |
+| F07 the lens and the audit's "keep" still named only a failure | Both now name what a test alone supplies: a failure, reach, or the every-change run |
+| N04 two "held" paragraphs still said Hegel's skill loads on ordinary requests | Both say the description matches such requests and may be selected if exposed; no host was tried |
+| N06 a test whose stand-in performs the claimed effect did not reach the audit reference | That sign is added, and the design's call table matches the draft |
+
+Not yet done: the review lead's check of revision 4, and the owner's decisions D14, D15 and D16. Accepted revision: none.

@@ -1,6 +1,6 @@
 # Specification
 
-Revision 3, after two rounds of design review on 5 December. What changed is listed in the review record of the skill design part.
+Revision 4, after three rounds of design review on 5 December. What changed is listed in the review record of the skill design part.
 
 Terms used below. A **behavior** is something a user or caller of the code can observe and depends on, named at the size of one claim. Its **owning test** is the primary home of the failure evidence for that behavior: the test that fails when it breaks. A test is described by three separate choices: **where it runs** (the boundary), **where its cases come from** (pinned, walked or generated, in any combination) and **what it is compared with** (a value from the contract, a small model, a relation the contract states, or a previous implementation). A **generated** case is one a library draws. An **oracle** is the source of a test's expected answer. **Reach** is the number of times a named outcome ran all the way to its assertion, counted apart for pinned and for generated cases. A **lane** is a group of tests the repository runs together on one schedule. The **suite** is the tests kept in the repository and run on its lanes. **Verification** judges an agreed outcome on its declared target.
 
@@ -85,7 +85,7 @@ What the skill must do:
 - R3.4 It inventories the tests in scope, including shared suites and table rows, and ties each to every behavior it protects.
 - R3.5 It records what each candidate's assertions can actually detect.
 - R3.6 It names one owning suite per behavior across the records, and for every other layer what that layer alone supplies.
-- R3.7 It gives every examined test one recommendation of keep, repair, combine, move, remove as redundant or remove as retired, with evidence, or lists it as open.
+- R3.7 It gives every examined test one recommendation of keep (naming what the test alone supplies: a failure, reach or the every-change run), repair, combine, move, remove as redundant or remove as retired, with evidence, or lists it as open.
 - R3.8 It reports failing and unrunnable tests and never recommends removing a failing test to make a run green.
 - R3.9 It names mechanical findings as candidates for a lint or path check.
 - R3.10 It claims no more scope than it examined.
@@ -106,7 +106,7 @@ Standards:
 
 ## Held: `hegel`, `hegel-review`
 
-Not part of this revision's runs. The review found that Hegel's published descriptions would load on ordinary test requests, and that whether to expose them from the shared plugin is the owner's decision (D14 in the skill design part). The generated-tests reference works without them.
+Not part of this revision's runs. The review found that the pinned writer skill's description, read as text, matches ordinary requests to write tests, so it may be selected for them if exposed; no host was tried. Whether to expose Hegel's skills from the shared plugin is the owner's decision (D14 in the skill design part). The generated-tests reference works without them.
 
 ## Run 4: `domain-code-standards`
 

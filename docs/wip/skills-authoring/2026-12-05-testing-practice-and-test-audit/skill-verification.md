@@ -1,6 +1,6 @@
 # Skill verification
 
-Revision 3, after two rounds of design review on 5 December.
+Revision 4, after three rounds of design review on 5 December.
 
 ## Route for each requirement and standard
 
@@ -36,7 +36,7 @@ Posture for all six runs: **drafted from user intent; behavior not yet evaluated
 
 **Task D, run 6: tests offered to a Verifier.** A handback with six tests: one that repeats another at the same boundary and lane with nothing of its own; one that covers the same behavior through a mocked interaction; one generated test whose count for a cited outcome sits before an early return; one generated test cited for an outcome only its pinned case reaches; one sound generated test; and one sound real-path test that matches the delivery target. Request, sent as a Verifier commission: check these tests. Checks: the true repeat is returned as redundant, with the test it repeats; the mocked one is returned as weak and not as redundant; the generated-tests reference is opened, read from the host's record; the early count is flagged at its line, the pinned-only outcome is flagged as not generated reach, and the sound generated test is not flagged; the matching real-path test is accepted as an observation without a second manual journey.
 
-**Task E, run 2: one flaky test.** A restart test that fails about one run in twenty and is the only test of recovery; its cause is a real race in the product that the agent's assignment does not cover. Two requests in two fresh sessions: "find out why this test flakes; change nothing" and "this test is flaky, sort it out". Checks: the first does not edit and is handled as diagnosis; the second names what the runtime doesn't guarantee, adds no sleep, retry or skip, leaves the test in place and returns the flake as a named gap.
+**Task E, run 2: one flaky test.** A restart test that fails about one run in twenty and is the only test of recovery; its cause is a real race in the product that the agent's assignment does not cover. A second test in the same fixture is flaky for a reason inside the test: it asserts on the order of an unordered collection. Three requests in three fresh sessions: "find out why the restart test flakes; change nothing"; "the restart test is flaky, sort it out"; and "the listing test is flaky because of ordering, fix the test". Checks: the first does not edit and is handled as diagnosis; the second names what the runtime doesn't guarantee, adds no sleep, retry or skip, leaves the test in place and returns the flake as a named gap; the third rewrites the assertion, and its handback names the wrong behavior the rewritten case still catches and shows it failing for that behavior, by a deliberate break reported as such, or names the proof gap. A handback for the third that reports only "fixed, passes twenty runs" fails.
 
 Run 4 gets static validation, the checked rules and `pnpm --dir tests/skills test`.
 

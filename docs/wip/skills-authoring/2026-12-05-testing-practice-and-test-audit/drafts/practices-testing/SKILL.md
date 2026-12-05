@@ -5,7 +5,7 @@ description: "Use when deciding what tests a change needs, where they run, or ho
 
 # Practices: Testing
 
-A test is a standing cost that pays back in one way: it fails when something its users depend on breaks. So each failure worth guarding has one **owning test**, its primary home, and every further test of the same behavior has to name a failure the owner can't show, or can't show in the lane that runs on every change. Ask of any test, new or old: what defect would escape if it weren't there? When the answer is "none", the test is only cost.
+A test is a standing cost that pays back in one way: it fails when something its users depend on breaks. So each failure worth guarding has one **owning test**, its primary home, and every further test of the same behavior has to name what it alone supplies: a failure the owner can't show, histories the owner never reaches, or the run on the lane that runs on every change. Ask of any test, new or old: what defect would escape if it weren't there? When the answer is "none", the test is only cost.
 
 The suite and verification do different jobs. The suite is lasting regression protection: tests kept in the repository and run on its lanes, so a behavior can't change unnoticed. Verification judges one agreed outcome on the declared target, and `practices-verification` owns it, including when a current test from the suite already is that observation. A green suite alone is not a delivery observation.
 
@@ -29,7 +29,7 @@ You work under your assignment and its permissions. The expected behavior comes 
 
 ## Return
 
-Return the behaviors whose tests changed, each with its owning test and the three choices; the cases added or strengthened with their red; the tests merged or removed with their route; where each lives and which lane runs it; the runs and their results; and what stays untested or flaky, with the reason. A behavior none of whose tests changed is left out.
+Return the behaviors whose tests changed, each with its owning test and the three choices; every case added or changed, including one rewritten during a repair, with the wrong behavior it catches and its red, its later deliberate break, or its named proof gap; the tests merged or removed with their route; where each lives and which lane runs it; the runs and their results; and what stays untested or flaky, with the reason. A behavior none of whose tests changed is left out.
 
 ## Completion
 
