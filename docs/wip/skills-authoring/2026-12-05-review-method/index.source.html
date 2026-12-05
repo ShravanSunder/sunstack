@@ -19,8 +19,8 @@
   <ex-document id="content">
     <h1>Design set: a review-file practice and an audit of review and verification</h1>
 
-    <ex-callout title="Two questions are yours; no skill file has changed" tone="question" icon="clock">
-      <p>Neither stops the three skills in this set, which go ahead once the design review accepts them. The first could shrink one of them. The second decides a change to the Reviewer role that I took out of this set and am holding.</p>
+    <ex-callout title="Two questions are yours; three skills are written and wait for your read" tone="question" icon="clock">
+      <p>Neither stops the three skills in this set. The design review accepted them in its ninth round, and they are written on the stacked branch. The first question could still shrink one of them. The second decides a change to the Reviewer role that I took out of this set and am holding.</p>
     </ex-callout>
 
     <h2 id="question-one">1. Must the review method work outside the Reviewer role?</h2>
@@ -122,12 +122,12 @@ flowchart LR
     <h2 id="what-happens">What happens next</h2>
     <ex-mermaid id="next-steps" label="The steps from this set to a merged change" data-width="canvas"><script type="text/plain">
 flowchart TD
-  a["1. Design review by Opus and Sol,<br/>repeated until accepted"] --> b["2. Three skills are written:<br/>the practice, the audit, the added section"]
+  a["1. Design review by Opus and Sol:<br/>accepted in round 9"] --> b["2. Three skills are written:<br/>the practice, the audit, the added section"]
   b --> c["3. Rules, tests and an implementation review"]
   c --> d["4. A second pull request, stacked on the first;<br/>you read the wording and merge"]
   d --> e["5. After your two answers:<br/>the held Reviewer change, as its own design set"]
     </script></ex-mermaid>
-    <p>The design review has run eight times. Round 1 returned 18 findings. Round 2 closed 13 and raised 15 new ones, the worst being that the practice and the audit were quietly carrying the answer to question 2. Round 3 left 8 open on this set, accepted the added section for the verification practice, and ruled that the other four belong with the held proposal. Round 4 left 6, the worst being a path check that would have refused to write a file it was allowed to. Round 5 closed those, accepted the audit, and left 2 on the review-file practice. Rounds 6, 7 and 8 left 3, 2 and 2 there, all about one rule: what a routing row may ask an author to prove, and how the audit checks that. This revision answers them. The lists are in the skill design's review record. Left out on purpose: writing or changing any repository's review file, running these skills on the agent-collaboration repository, and the ideas from 4 December that rest only on estimates (acting on findings as a set, an author's pass before handing over).</p>
+    <p>The design review ran nine times before it accepted the set. Open findings by round: 18, 20, 8, 6, 2, 3, 2, 2, 0. The worst along the way: the practice and the audit were quietly carrying the answer to question 2; a path check that would have refused to write a file it was allowed to; and a rule that let a slow optional CI lane become proof every author owes. The four findings on the Reviewer change went with the held proposal and are still open there. The lists are in the skill design&#39;s review record. Left out on purpose: writing or changing any repository's review file, running these skills on the agent-collaboration repository, and the ideas from 4 December that rest only on estimates (acting on findings as a set, an author's pass before handing over).</p>
 
     <ex-markdown id="requirements" label="Requirements" src="./requirements.md"></ex-markdown>
 

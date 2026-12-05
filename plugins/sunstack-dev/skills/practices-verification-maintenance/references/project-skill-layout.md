@@ -103,6 +103,23 @@ Keep these out of the skill:
 - a log of past runs or results, since evidence and run notes stay in the task, project or log homes that already hold them;
 - copied principle text, and any inventory kept beside the journey index.
 
+## Checking a finished skill by reading
+
+This section is for a reader who checks a verification skill without writing one, such as an audit, and reads it from a Git tree at one commit. The properties of a finished skill are stated above, in "The canonical home", "Frontmatter" and "What goes where" with its list of what stays out, and in the last paragraph of "Find what exists": one recipe per app. Everything else in "Find what exists", and all of "Check the Claude path" with its write check and create steps, is a writer's procedure on a working tree. A reader runs none of it, and takes from it only the link's intended target.
+
+Read with `git ls-tree` and `git show` at the pinned commit. Read a link's target as text and compare it; don't resolve it, and don't check anything out.
+
+- **The canonical home.** The tree lists `.agents/skills/verify-<app>/SKILL.md`. A second recipe for the same app anywhere else in the tree breaks the one-recipe property.
+- **The Claude path.** The entry `.claude/skills/verify-<app>` has four possible states, and a finished skill is in the first:
+  - mode `120000`, content exactly `../../.agents/skills/verify-<app>`, and that directory present in the same tree: the intended link, kept;
+  - the same mode and content with that directory absent from the tree: a link to nothing, broken;
+  - any other content, or a regular file or directory at that path: a conflict, broken;
+  - no entry: absent, broken, unless the project's instructions say it keeps no Claude path.
+- **Frontmatter and what goes where.** Read the files against those two sections. A property that asks for judgment, such as a main file short enough to scan, is decided with a reason.
+- **Scripts.** Each script the journey index names exists in the tree at the project's scripts location, and its header says what "What goes where" asks of it.
+
+What reading can't settle: that a script runs on its own, that its `--help` matches its header, and that the skill has driven its real target. Those rest on runs.
+
 ## Example
 
 The case is fictional. A project has two apps, `api` and `console`. `.agents/skills/verify-api/` and `.agents/skills/verify-console/` each hold a skill, and `.claude/skills/verify-console` links to `../../.agents/skills/verify-console`.

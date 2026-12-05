@@ -219,9 +219,37 @@ It states each property only as it shows in a tree and points at the sections th
 
 | Run | Status |
 | --- | --- |
-| 1 `practices-review-maintenance` | proposed |
-| 2 `audit-verification-and-review` | proposed |
-| 4 `practices-verification-maintenance` | proposed |
+| 1 `practices-review-maintenance` | implemented |
+| 2 `audit-verification-and-review` | implemented |
+| 4 `practices-verification-maintenance` | implemented |
+
+## Implementation record
+
+Written on 5 December from the set accepted at `0387e45e`, in the order 1, 4, 2.
+
+**What was written, against the boundary.**
+
+- Run 1: `plugins/sunstack-dev/skills/practices-review-maintenance/` with `SKILL.md` and its three references, each byte-for-byte the draft, and `agents/openai.yaml`.
+- Run 4: the quoted section inserted into `practices-verification-maintenance/references/project-skill-layout.md` between "What goes where" and "Example". No other line of that skill changed.
+- Run 2: `plugins/sunstack-dev/skills/audit-verification-and-review/` with `SKILL.md` and `references/stale-claims.md`, each byte-for-byte the draft, and `agents/openai.yaml`; and `tests/skills/lib/contracts/audit-standard-sections-contract.test.ts`.
+- With them: `sunstack-dev` 3.15.0 to 3.16.0 in its three plugin manifests and the three marketplace manifests; the count and names in `plugins/sunstack-dev/README.md`, the root and plugins READMEs and `docs/architecture/skill-system.md`; one changelog entry and its index line.
+
+Deviations from the boundary: none. Nothing in `sunstack-workflow-v2` or the frozen v1 plugin changed.
+
+**Self-check.** `sunstack lint` with the skill rules on the three changed skill folders: 0 errors, 0 warnings, 13 judged pieces, 4 uncertain, all on the rule that a load line names when, where and what comes back. The Lead read each at its line and kept all four:
+
+| File and line | Call | Why kept |
+| --- | --- | --- |
+| `practices-review-maintenance/SKILL.md:22` | the delegation load in Boundaries, returning "the bounded commission" | the same sentence as the verification practice's, which ships; the return is named |
+| `practices-review-maintenance/SKILL.md:40` | step 3, three loads in one step | each load names its own return; the uncertainty is about which return the line means |
+| `practices-verification-maintenance/SKILL.md:18` | the delegation load | not changed by this set |
+| `practices-verification-maintenance/SKILL.md:35` | step 3's loads | not changed by this set |
+
+No nudge was raised, no rule was skipped, and the report is at `tmp/lint/review-method-1.json` in the worktree.
+
+**Tests.** `pnpm --dir tests/skills test`: 45 of 45 files, 418 passed, 2 skipped, on the second run. The first run failed 4 integration tests with "Unexpected end of JSON input", the suite's known empty-report failure under parallel load, in tests this change does not touch. `typecheck` passed. `claude plugin validate .` passed. The new contract test was shown to fail: with the shape reference's heading renamed it reports the missing section, and passes again with the heading restored.
+
+**Still owed.** An independent implementation review. Tasks F, G and H and the trigger trials, which have not been run; the posture stays "drafted from user intent; behavior not yet evaluated". No installed plugin was read: `codex plugin list` reads the installed cache and not this branch.
 
 ## Review record
 
