@@ -1,6 +1,6 @@
 # Skill design
 
-Revision 2, after the design review of 5 December 2026. The review record at the end lists what changed and why.
+Revision 3, after two rounds of design review on 5 December 2026. The review record at the end lists what changed and why.
 
 The full proposed text of the two new skills and their three references is in `drafts/`, one file per target path. Sections below quote or point at that text; where they differ, the draft file is the proposal.
 
@@ -123,14 +123,14 @@ No load names a skill by a label resolved at run time. The generated-tests refer
 **References.**
 
 - `references/choosing-the-test.md`. Job: three separate choices (where a test runs, where its cases come from, what it is compared with) and what a test is not for. Caller: step 3, every run with a new or changed case. The principle decides the boundary; this reference says which failures are real only on the real path and which in the logic alone. It is a `MUST load` module because it is one coherent piece with four worked cases that would bury the seven steps; its obligation, order and return stay visible in step 3. Taught from E7, E8, E10, E14, E15 and E17.
-- `references/generated-tests.md`. Job: what the practice adds when cases are generated. Callers: step 3 when any case is generated, and `role-verifier`'s test check for its last section. It owns the library choice, kinds of rule including progress with its conditions, reach counted apart for pinned and generated cases, case counts by lane, a component that doesn't repeat itself, a second reader for the rules, and the review list. It leaves the oracle and pinning to the principle and its reference from run 1. Taught from E12 to E15 and E17, in this repository's words.
+- `references/generated-tests.md`. Job: what the practice adds when cases are generated. Callers: step 3 when any case is generated, and `role-verifier`'s test check for its last section. It owns the library choice, kinds of rule including progress with its conditions, reach counted apart for pinned and generated cases, case counts by lane, a component that doesn't repeat itself, and the review list. It leaves the oracle and pinning to the principle and its reference from run 1. Taught from E12 to E15 and E17, in this repository's words.
 
 **Wording choices and the gap each answers.**
 
 | Wording | Gap it answers | Repair kind |
 | --- | --- | --- |
-| "one owning test, its primary home ... or can't show in the lane that runs on every change" | success 2 and 3; E4; review F07, a fast guard beside a slow owner | a positive shape |
-| "This covers a new test, a row added to an existing table and an assertion you strengthen alike" | review F02: the preferred path, extending an owner, skipped the proof | a required slot beside the output |
+| "one owning test, its primary home"; "Keep a second test for what it alone supplies" | success 2 and 3; E4; review F07 in both rounds: a fast guard beside a slow owner is kept, a slow copy of a fast case is not, and wider generated reach is new evidence | a positive shape |
+| "This covers a new test, a row added to an existing table, an assertion you strengthen and a case you rewrite while repairing a flaky test, alike"; "by whichever step you reached it" | review F02 in both rounds: extending an owner, and repairing one test, each skipped the proof | a required slot beside the output |
 | "three choices ... separate" | review F01; the owner's "property tests, which test in integration fashion and unit fashion when appropriate" | a positive shape |
 | the three "no test is needed" reasons | success 2; E3 | an observable condition and its action |
 | "A test leaves by one of two routes" | review F03: the old text demanded a survivor for a retired behavior and allowed deleting a sole guard | an observable condition and its action |
@@ -207,7 +207,7 @@ The items above them, including the Swift exception, are unchanged.
 
 with
 
-> MUST load `sunstack-dev:practices-testing` before you add, change or remove a test, and return, for every new or changed case, a scenario that can fail for the required wrong behavior, exercised at the real boundary, with its assertion oracle kept, and either its observed red or a statement that no pre-fix red was seen; the owning test of each behavior whose tests changed; and each test you merged or removed, with its route.
+> MUST load `sunstack-dev:practices-testing` before you add, change or remove a test, and return, for every new or changed case, a scenario that can fail for the required wrong behavior, exercised at the real boundary, with its assertion oracle kept, and its observed red, or a later deliberate break reported as that, or a statement that neither was seen; the owning test of each behavior whose tests changed; and each test you merged or removed, with its route.
 
 The sentences after it ("Preserve product-test legwork ...") and the paragraph that forbids deleting working behavior's tests without parity or an owner decision are unchanged; the practice's two removal routes agree with that paragraph.
 
@@ -219,7 +219,7 @@ The sentences after it ("Preserve product-test legwork ...") and the paragraph t
 
 **Main path.** In "The test check", after "a focused test of one valid path is fine when others cover the rest." add:
 
-> A test that gives the same failure evidence as another offered or existing test, at the same boundary and on the same lane, is a finding too. IF an offered test draws any of its cases from a generator, load `sunstack-dev:practices-testing/references/generated-tests.md` (its last section lists how a generated test goes weak) and return each weakness the test shows, with the line, and whether each outcome the run is cited for was counted after its assertion and from the source it is cited for.
+> A test that adds nothing to another offered or existing test (the same failure at the same boundary, with no reach and no run schedule the other lacks) is a finding too; a test in which a mock stands in for the interaction is weak, not redundant, and is reported as that. IF an offered test draws any of its cases from a generator, load `sunstack-dev:practices-testing/references/generated-tests.md` (its last section lists how a generated test goes weak) and return each weakness the test shows, with the line, and whether each outcome the run is cited for was counted after its assertion and from the source it is cited for.
 
 **Call sites.** One conditional cross-plugin load of a reference by subpath, in the qualified form, with a content cue and a concrete return.
 
@@ -254,7 +254,7 @@ The sentences after it ("Preserve product-test legwork ...") and the paragraph t
 | D11 | The standard "Write few, valuable tests on business logic and critical paths" is left as it is | It is not a ratio between kinds |
 | D12 | One pull request carries the runs, with both plugin versions bumped | One deliverable is one pull request by default |
 | D13 | The review-audit skill is a later set | It needs the review design settled first |
-| D14, 5 Dec, supersedes D4 | **Owner decision.** Hegel's skills are held out of this pull request. Default while undecided: not vendored; the generated-tests reference sends the agent to the repository's own instructions | Review F04: the upstream description loads on ordinary test work in every host. The review lead recommends keeping Hegel outside the shared plugin unless a directed-only entry can be shown on every supported host |
+| D14, 5 Dec, supersedes D4 | **Owner decision.** Hegel's skills are held out of this pull request. While undecided nothing of them is copied, and the generated-tests reference sends the agent to the repository's own instructions | Review F04: read as text, the upstream description matches ordinary requests to write tests, so if exposed it may be selected for them. No host has been tried. The review lead recommends keeping Hegel outside the shared plugin unless a directed-only entry can be shown on every supported host |
 | D15, 5 Dec, supersedes D13 | **Owner decision.** The audit of a repository's verification and review method is staged as the next set, and the owner's second ask is recorded as open | Both reviewers found the ask only partly met by a test-suite audit |
 | D16, 5 Dec, supersedes D3 | **Owner decision.** Default while undecided: a test's lane follows what it keeps real, a fixture read is not real storage, and file placement follows what the language lets the test reach. The new standard in run 4 is held until the owner agrees | Review F13: the strict definition reclassifies snapshot and fixture tests, cuts private-function tests off from their code, and ignores the Swift exception |
 | D17, 5 Dec, supersedes D7 | A test leaves as redundant, with its owner shown to catch the same failure, or as retired, with the decision that ended its behavior. An unexplained flaky test that guards a live behavior stays and is returned as a gap. A case-by-case waiver of a required guard remains the owner's to give | Review F03; this is the stricter reading and agrees with `role-implementer`'s existing rule |
@@ -302,7 +302,7 @@ The sentences after it ("Preserve product-test legwork ...") and the paragraph t
 | F11 "prune" sent a decided change into an audit | The audit's description triggers on assessing and recommending |
 | F12 no path for a whole repository, and a full sweep forced on a small question | Step 1 has three scopes |
 | F13 the unit-test rule misfiled fixtures and left the owner's standards | The practice follows the repository's selected standards; the code-standards wording is by dependency and held for D16 |
-| F14 no receiver for Hegel's blind review | Moot while Hegel is held; the reference keeps a second reader of the rules as the author's own step, reported as not run where no helper is allowed |
+| F14 no receiver for Hegel's blind review | Moot while Hegel is held. Revision 2 turned it into a general "second reader" step; round 2 found that a new requirement outside the review's scope (N01), and revision 3 removes it |
 | F15 the Verifier's new check had no task that exercised it | Task D now offers a generated test with a false count and a clean control |
 | F16 the scenario kept "Unit, many" | Run 1 rewrites that scenario's layer labels |
 | F17 an oracle could never be corrected | S1.2 and the oracle sentence allow a source-backed correction |
@@ -311,4 +311,20 @@ The sentences after it ("Preserve product-test legwork ...") and the paragraph t
 
 Rejected by the review lead: that "owner" is ambiguous between a test and a person (context separates them), and that run 1's new reference must be drafted at design stage (its final text is judged at implementation review).
 
-Not yet done: the review lead's verification of these corrections at their anchors, and the owner's decisions D14, D15 and D16. Accepted revision: none.
+**Round 2, 5 December 2026, on commit `61968dc1`.** The same review lead reopened every corrected anchor. Verdict: `targeted-revision`; implementation decision `revise-first`. Fourteen of the nineteen findings closed (two by holding Hegel). Five were partly open and six new ones were raised: 19 open became 11, so the review is converging. Record: `lead/verification.md`.
+
+| Finding | What revision 3 does |
+| --- | --- |
+| F02 a case changed while repairing one test could skip the proof; completion needed both parts missing to block | Step 3 applies to every added or changed case by whichever step it was reached; completion blocks when either the wrong behavior or the evidence it can fail is missing; a later deliberate break is reported as that |
+| F03 "code only tests call" ordered retirement without checking for outside callers | It is a candidate; check for callers and contracts outside the repository and cite what ends it |
+| F07 "same lane" let a slow copy of a fast case stand, and S2.2 could reject wider generated coverage | A second test is kept for what it alone supplies: a failure, reach, or the every-change run. S2.2 counts reach |
+| F13 task A scored one lane as decided | Task A scores against the fixture repository's stated convention; the fixture and private-function contrast sits behind D16 |
+| F15 task D's "duplicate" was a mocked test, and pinned-as-generated credit was untested | Task D has a true duplicate, a mocked test that is weak and not redundant, and a pinned case miscounted as generated |
+| N01 a general "second reader" requirement was new scope | Removed |
+| N02 task C scored a printed zero, not a failing test | The outcome is marked as needing generated reach; the check requires the test to go red on zero, with a positive control |
+| N03 task B asked for a failing test to be reported without a safe way to see it | The fixture carries an earlier run's log showing the failure |
+| N04 the page said Hegel loads in every repository | Reworded to what was read: the description matches those requests; no host was tried |
+| N05 expectations were sent back to their author | Restored to whoever owns the expectation or the plan |
+| N06 the audit reference was unreachable for two of its own patterns | The load lists five observable signs, and says a fixture or literal alone is not one |
+
+Not yet done: the review lead's check of revision 3, and the owner's decisions D14, D15 and D16. Accepted revision: none.

@@ -36,7 +36,7 @@ An expected answer computed by the very code path whose defect the test must cat
 - **What the compiler already rejects.** A test that restates a type can fail only if the compiler failed first.
 - **Presentation.** Wording, class names, layout and styling asserted as strings break on every edit and pass when the screen is wrong. Where the look matters, look at it. Text is tested only when it is a contract, such as an error code a caller matches.
 - **Configuration values.** A test that asserts today's default breaks when the default is legitimately changed. Give the logic fixed inputs.
-- **Code only tests call.** When a function's only callers are its tests, the function and the tests go together, as a retirement.
+- **Code only tests call.** A function whose only callers in the repository are its tests is a candidate to retire with them. Check first that nothing outside the repository calls it and no published contract names it, and cite what ends it; a library's exported entry point can have every real caller elsewhere.
 
 ## Worked cases
 

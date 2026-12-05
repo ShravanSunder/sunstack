@@ -33,10 +33,6 @@ Default case counts are small. Run rules over pure code in the thousands, since 
 
 Shrinking and replay need the same input to give the same result. When a model, a network or the clock is in the loop, generate what that component could have produced (tool calls, messages, events) or replay recorded outputs. Live runs find new behavior and feed the recorded set. They don't gate a change.
 
-## A second reader for the rules
-
-The cases you didn't think to generate are the ones you didn't think of when writing the code. Where your grant allows a helper, have it read the contract and the code, without your tests, and list the rules the contract implies; write the ones you lack. Where it allows none, report that this pass was not run. A later review of your tests is a different check and doesn't stand in for it.
-
 ## Reviewing a generated test
 
 Send a test back when it shows one of these:

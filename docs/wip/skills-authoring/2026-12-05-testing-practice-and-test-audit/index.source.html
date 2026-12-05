@@ -18,11 +18,11 @@
   </ex-presentation>
   <ex-document id="content">
     <h1>Design set: a testing skill, a test audit, and no more "many unit tests"</h1>
-    <p>This is revision 2. An Opus reviewer and a Sol reviewer read the first version and sent it back for a rewrite of its centre: how a test is chosen and how one is removed. This version changes six skills in one pull request. Automated testing gets a skill of its own, <code>practices-testing</code>. A second new skill, <code>audit-tests</code>, assesses an existing suite and changes nothing. The line that tells agents to keep many unit tests goes, and the Implementer and Verifier roles are pointed at the new skill. Hegel's published skills are held out until you decide.</p>
+    <p>This is revision 3. An Opus reviewer and a Sol reviewer read the first version and sent it back for a rewrite of its centre: how a test is chosen and how one is removed. A second round narrowed what was left to eleven smaller points, which this version answers. It changes six skills in one pull request. Automated testing gets a skill of its own, <code>practices-testing</code>. A second new skill, <code>audit-tests</code>, assesses an existing suite and changes nothing. The line that tells agents to keep many unit tests goes, and the Implementer and Verifier roles are pointed at the new skill. Hegel's published skills are held out until you decide.</p>
     <p>A <strong>behavior</strong> is something a user or caller can observe and depends on. Its <strong>owning test</strong> is the primary home of the evidence that it broke. A <strong>generated</strong> case is one a library draws, as Hegel does. A <strong>lane</strong> is a group of tests the repository runs together on one schedule. <strong>Verification</strong> judges an agreed outcome on its declared target; the <strong>suite</strong> is the tests kept in the repository.</p>
 
     <ex-callout title="Three decisions are yours; no skill file has changed" tone="question" icon="clock">
-      <p>The review sent three choices to you: whether the shared plugin ships Hegel's skills, whether the audit of each repository's verification and review method can be the next set, and how your standards decide which lane a test runs in. They are <a href="#decisions">below</a>, each with my recommendation, and the draft already follows those recommendations so you can read the result. The reviewer has not yet checked my corrections.</p>
+      <p>The review sent three choices to you: whether the shared plugin ships Hegel's skills, whether the audit of each repository's verification and review method can be the next set, and how your standards decide which lane a test runs in. They are <a href="#decisions">below</a>, each with my recommendation. The draft follows those recommendations so you can read the result, and each is held, not settled. The reviewer has not yet checked this third version.</p>
     </ex-callout>
 
     <h2 id="which-skills">Which skills change</h2>
@@ -79,7 +79,7 @@ flowchart LR
       <table>
         <thead><tr><th>Decision</th><th>Options, and what each costs</th><th>I recommend</th></tr></thead>
         <tbody>
-          <tr><td><strong>Does the shared plugin ship Hegel's two skills?</strong> Hegel's writer skill loads on any request to write tests, in every repository.</td><td><strong>Keep them out:</strong> install Hegel's skill only in repositories that use Hegel; costs a setup per host. <strong>Ship them, loaded only when directed:</strong> one pin for every host; not shown to be possible on Claude or Cursor without editing Hegel's text. <strong>Ship them as they are:</strong> one install; ordinary test requests everywhere get Hegel's workflow.</td><td>Keep them out. The reviewer agrees. The generated-tests reference already works without them.</td></tr>
+          <tr><td><strong>Does the shared plugin ship Hegel's two skills?</strong> Read as text, the description of Hegel's writer skill matches any request to write tests. No host has been tried.</td><td><strong>Keep them out:</strong> install Hegel's skill only in repositories that use Hegel; costs a setup per host. <strong>Ship them, loaded only when directed:</strong> one pin for every host; not shown to be possible on Claude or Cursor without editing Hegel's text. <strong>Ship them as they are:</strong> one install; ordinary test requests may be routed into Hegel's workflow wherever the plugin is installed.</td><td>Keep them out. The reviewer agrees. The generated-tests reference already works without them.</td></tr>
           <tr><td><strong>Is auditing each repository's verification and review method the next set?</strong> You asked for it; this set audits test suites only.</td><td><strong>Next set:</strong> useful test work lands sooner; your ask stays open and costs a second design and review. <strong>Now:</strong> the whole ask at once; needs the review design settled first and widens this review.</td><td>Next set, with the ask recorded as open.</td></tr>
           <tr><td><strong>How do your standards decide a test's lane?</strong> My first wording said any test that touches the filesystem is not a unit test and moves under <code>tests/</code>.</td><td><strong>By what it keeps real:</strong> a process, a socket, real time or real storage means the integration lane; reading a checked-in fixture does not; the file stays where it can reach the code. <strong>Any I/O, with listed exceptions:</strong> simpler to state; reclassifies snapshot tests and forces private-function tests in Rust to move or widen visibility.</td><td>By what it keeps real. If you defer, run 4 only removes the ratio line.</td></tr>
         </tbody>
@@ -87,15 +87,15 @@ flowchart LR
     </div>
 
     <h2 id="review">What the review found</h2>
-    <p>Verdict on revision 1: significant rewrite, revise first. Nineteen findings were accepted and two rejected. The full list, with what this revision does about each, is in the review record at the end of the skill design part. The five that changed the design most:</p>
+    <p>Round 1: significant rewrite. Nineteen findings were accepted and two rejected. Round 2, on my rewrite: targeted revision. Fourteen of the nineteen closed, five were partly open and six new ones were raised, so nineteen open points became eleven. Both lists, with what was done about each, are in the review record at the end of the skill design part. The five that changed the design most:</p>
     <div class="ex-table-scroll" data-width="canvas">
       <table>
         <thead><tr><th>Finding</th><th>What changed</th></tr></thead>
         <tbody>
           <tr><td>Picking one "kind" ruled out generated tests on a real boundary.</td><td>Three separate choices, shown above.</td></tr>
-          <tr><td>Adding a row to an existing test skipped the "watch it fail" step.</td><td>Every new or changed case shows its red, wherever it sits.</td></tr>
+          <tr><td>Adding a row to an existing test, or rewriting a case while fixing a flaky one, skipped the "watch it fail" step.</td><td>Every new or changed case names the wrong behavior it catches and shows it can fail, wherever it sits and however the agent got there.</td></tr>
           <tr><td>"Never remove without a survivor" and "delete a flaky test with a note" contradicted each other.</td><td>A test leaves as redundant, with its owner shown to catch the same failure, or as retired, with the decision behind it. An unexplained flaky guard stays and is returned as a gap.</td></tr>
-          <tr><td>Merging could move forty unit cases into a slow journey, and a fast test beside a nightly one was rejected.</td><td>Only tests giving the same evidence at the same place and lane are merged. A fast guard beside a slow owner is kept.</td></tr>
+          <tr><td>Merging could move forty unit cases into a slow journey, and a fast test beside a nightly one was rejected.</td><td>A test is merged only when it adds nothing: no failure, no reach and no run schedule its owner lacks. A fast guard beside a slow owner is kept.</td></tr>
           <tr><td>My audit drafts were too close to the wording of the skill they learned from.</td><td>Rewritten with new names, sentences and examples.</td></tr>
         </tbody>
       </table>
