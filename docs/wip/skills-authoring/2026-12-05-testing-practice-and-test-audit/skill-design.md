@@ -1,40 +1,40 @@
 # Skill design
 
+Revision 2, after the design review of 5 December 2026. The review record at the end lists what changed and why.
+
 The full proposed text of the two new skills and their three references is in `drafts/`, one file per target path. Sections below quote or point at that text; where they differ, the draft file is the proposal.
 
 ## Targets, owners and runs
 
 | Run | Target | Owner plugin | Order |
 | --- | --- | --- | --- |
-| 1 | `principle-write-tests-that-can-fail` | `sunstack-dev` | first; runs 2, 3 and 6 load it |
+| 1 | `principle-write-tests-that-can-fail` | `sunstack-dev` | first; runs 2, 3 and 4 load it |
 | 2 | `practices-testing` | `sunstack-dev` | after run 1 |
 | 3 | `audit-tests` | `sunstack-dev` | after run 2, which it names as the home of the resulting work |
-| 4 | `hegel` | `sunstack-dev` | any time; independent. May be struck without changing runs 1 to 3 or 6 to 8 |
-| 5 | `hegel-review` | `sunstack-dev` | with run 4 |
-| 6 | `domain-code-standards` | `sunstack-dev` | after run 1 |
-| 7 | `role-implementer` | `sunstack-workflow-v2` | after run 2 |
-| 8 | `role-verifier` | `sunstack-workflow-v2` | after run 2 |
+| 4 | `domain-code-standards` | `sunstack-dev` | after run 1 |
+| 5 | `role-implementer` | `sunstack-workflow-v2` | after run 2 |
+| 6 | `role-verifier` | `sunstack-workflow-v2` | after run 2 |
+| held | `hegel`, `hegel-review` | `sunstack-dev` | not in this revision; owner decision D14 |
 
 Surface allocation:
 
 | Run | Trigger | Main path | Depth | Proof |
 | --- | --- | --- | --- | --- |
-| 1 | unchanged (hidden) | one paragraph rewritten; a third hard call added; two signs added; the scenario pointer extended | new `references/oracles_and_generated_cases.md`; two scenarios added and one reworded in `references/example_scenarios.md` | one fresh-agent task planned |
-| 2 | new description | lens, seven ordered steps, return, completion | new `references/choosing-the-test.md` (all runs), new `references/generated-tests.md` (some runs) | trigger trial; one fresh-agent task planned |
-| 3 | new description | lens, seven ordered steps, return, completion | new `references/false-confidence.md` (some runs) | trigger trial; one fresh-agent task planned |
-| 4, 5 | upstream's descriptions, unchanged | upstream's, unchanged | upstream's, unchanged | the sync script's check; the plugin's validators |
-| 6 | unchanged (hidden) | one standard replaced by a principle load; one standard added | none | static validation; skill contract tests |
-| 7 | unchanged | one load call replaced | none | skill contract tests; covered by run 2's task |
-| 8 | unchanged | one sentence and one conditional load added to the test check | none | skill contract tests; one fresh-agent task planned |
+| 1 | unchanged (hidden) | one paragraph rewritten; a third hard call added; one oracle sentence added; two signs added; the scenario pointer extended | new `references/oracles_and_generated_cases.md`; two scenarios added and one rewritten in `references/example_scenarios.md` | task C |
+| 2 | new description | lens, entry for a single test, seven ordered steps, return, completion | new `references/choosing-the-test.md` (all runs), new `references/generated-tests.md` (some runs) | trigger trial; tasks A and C |
+| 3 | new description | lens, seven ordered steps, return, completion | new `references/false-confidence.md` (some runs) | trigger trial; task B |
+| 4 | unchanged (hidden) | one standard replaced by a principle load; one lane standard added if D16 is agreed | none | static validation; skill contract tests |
+| 5 | unchanged | one load call replaced | none | skill contract tests; task A |
+| 6 | unchanged | one sentence and one conditional load added to the test check | none | skill contract tests; task D |
 
 ## Sensitive surfaces (decided before the text below was outlined)
 
 | Run | Surface | Entry points | Untrusted input | Decision | Required proof |
 | --- | --- | --- | --- | --- | --- |
-| 4, 5 | third-party source: two skills from `hegeldev/hegel-skill` | any agent whose host lists them; `practices-testing`'s reference by load | the upstream text itself, which agents will follow as instructions | **allowed**, copied unchanged at commit `88dc42e0751539d8c68208a8210f70f34f3e275d`. License: MIT, copyright Antithesis 2026. Copy, not adapt. The Lead read every file at that commit on 5 Dec; it asks for no network access, no credential and no write outside the repository under test. It tells the agent to start a separate agent, which stays subject to the caller's own grant | `node scripts/sync-skills.ts --skill hegel --check` and the same for `hegel-review` pass; the license text is present in each folder; a later pin is read in full before it moves |
-| 3 | shell commands: the audit runs the repository's own test commands and counts files | an agent running the audit | the repository under audit | **allowed**: read and run only, no edit; the skill names no command of its own | none executable ships; the text is prose |
-| 2 | shell commands: the practice runs the repository's own test commands | an agent changing tests | the repository | **allowed**: commands are the repository's own | none executable ships |
-| 1, 6, 7, 8 | none | | | | |
+| 3 | shell commands: the audit runs the repository's own test commands and counts files | an agent running the audit | the repository under audit, whose test command may rewrite snapshots, write shared state or reach a live target | **allowed** for reading and counting. A baseline run is allowed only when the command leaves the tree unchanged; otherwise it is recorded as not run. The skill names no command of its own | none executable ships; task B includes a runner that rewrites a golden file |
+| 2 | shell commands: the practice runs the repository's own test commands | an agent changing tests | the repository | **allowed**: commands are the repository's own, under the agent's existing grant | none executable ships |
+| 1, 4, 5, 6 | none | | | | |
+| held | third-party source: `hegeldev/hegel-skill` | | | **deferred** to the owner (D14). Nothing of it is copied in this revision | |
 
 No `scripts/`, hooks or assets are added, and no home-level write. Public-safe constraint for all text: no machine path, account or private repository name. The codex-router and switchboard measurements are evidence in this set and never examples in a skill.
 
@@ -56,18 +56,18 @@ Add, after the scheduler example and the "Mocks are assumptions" paragraph, befo
 >
 > **Pin what the claim depends on.** The exact boundary, the known regression and the history the rule is about (a retry after a lost reply, a restart in the middle, a fault and then recovery) each run every time, as a written case. Generation explores around a pinned case and never stands in for it. "A thousand random cases will hit it" is a hope: a generator that never produces the hard sequence passes forever.
 >
-> **Walk a space that is small enough.** A reducer with a handful of states and kinds of event has few enough pairs to try all of them. Say what the domain is and where the walk stops. Expect the refusal and the effect of each step as well as the state it lands in; a walk that compares only states passes a wrong message and a swapped error.
+> **Walk a space when the walk fits.** A reducer with a handful of states and kinds of event has few enough pairs to try all of them inside the time its lane allows. When the whole space doesn't fit, walk the short sequences, say where the walk stops and what lies beyond it, and generate past that; a bounded walk is never reported as the whole space. Expect the refusal and the effect of each step as well as the state it lands in; a walk that compares only states passes a wrong message and a swapped error.
 >
-> **Generate the rest, and count what ran.** Beyond the pinned and the walked, let a generator choose the inputs or sequences and check every step against the oracle. A failing case, once shrunk, becomes a pinned case. Count each case the claim names after its assertion, and report the counts: a run that never reached a case shows nothing about it, whatever its total.
+> **Generate the rest, and count what ran.** Beyond the pinned and the walked, let a generator choose the inputs or sequences and check every step against the oracle. A failing case, once shrunk, becomes a pinned case. Count each case the claim names after its assertion, with pinned and generated runs counted apart, and report the counts: a run that never reached a case shows nothing about it, whatever its total, and a pinned case says nothing about what the generator explored.
 >
 > IF the claim is about sequences, state, or two parts working together over time, load `references/oracles_and_generated_cases.md` (what can serve as an oracle; a model kept apart from the code; short sequences from several starting states; reach; a history across two parts; recovery) and return the oracle and why it is independent, the pinned cases, the walked domain or why none, and the reach each named case must show.
 
-In "Take the expected value from somewhere independent", add one sentence after "A snapshot is the code's own output ...": "An oracle changes only when its governing source changes; an expectation edited in the same change as the behavior it judges, with no change to the contract behind it, is the failure the oracle exists to catch."
+In "Take the expected value from somewhere independent", add one sentence after "A snapshot is the code's own output ...": "An oracle changes when its governing source changes, or when it is shown to have misread that source, with the source as evidence; an expectation edited only because a test went red is the failure the oracle exists to catch."
 
 "Signs you skipped it" gains two lines:
 
 - A generated or stateful test cited for a case its run never reached.
-- An expectation changed alongside the behavior it judges, with no change to the contract behind it.
+- An expectation changed only because a test went red, with no change to the contract and no evidence it had misread the contract.
 
 The scenario pointer (the `IF the case in front of you doesn't match` line) gains two scenario names: "the run that never reached the boundary" and "the expectation that moved with the code".
 
@@ -76,146 +76,128 @@ The scenario pointer (the `IF the case in front of you doesn't match` line) gain
 **Reference: `references/oracles_and_generated_cases.md`.**
 
 - Job: the depth for claims about sequences, state and composition. Caller: the third hard call, when its condition holds. Expected inputs: the claim, its governing source, and the boundary chosen by the second hard call.
-- It owns: what can serve as an oracle (a naive model that trades speed for obviousness; a reference system or the previous implementation, for a replacement; a table from the contract) and what cannot (a production helper, the tested code's own state, a snapshot nobody checked); keeping the model apart from the code and attaching it through one adapter, so a rewrite changes the adapter and never the model; strict comparison (an insert into a present key is an error, not an overwrite; refusals and effects are compared, not only state); short sequences walked completely from several starting states, longer ones generated and shrunk; reach, counted after the assertion and reported per named case, with rejected and skipped attempts counted apart; a history across two parts (hold a reply past the caller's timeout; fail, then answer; restart between a write and its acknowledgement) driven with controlled time, and what each part's own tests cannot show; recovery stated with its assumptions (the fault cleared, a chance to progress), not as "eventually".
+- It owns: what can serve as an oracle (a naive model that trades speed for obviousness; a reference system or the previous implementation, for a replacement; a table from the contract) and what cannot (an answer computed by the code path whose defect the test must catch, the tested code's own state read back, a snapshot nobody checked); a relation between two outputs of the code that the contract states (a round trip, doing it twice, splitting input differently) as a sound oracle, and agreement with a previous implementation as evidence of compatibility only; keeping the model apart from the code and attaching it through one adapter, so a rewrite changes the adapter and never the model; strict comparison (an insert into a present key is an error, not an overwrite; refusals and effects are compared, not only state); short sequences walked completely from several starting states, longer ones generated and shrunk; reach, counted after the assertion and reported per named case, with rejected and skipped attempts counted apart; a history across two parts (hold a reply past the caller's timeout; fail, then answer; restart between a write and its acknowledgement) driven with controlled time, and what each part's own tests cannot show; recovery stated with its assumptions (the fault cleared, a chance to progress), not as "eventually".
 - Good and bad pairs for the oracle, for reach and for a two-part history. Stop: the oracle and its independence are named, each pinned case is written, the walked domain has its bound, and each generated case the claim names has a reach it must show.
 - Taught from: evidence E12 to E15 and E18 of the requirements, and the two Sol reviews named there. No tool is named; the language domains and each repository own tools.
 
-**`references/example_scenarios.md`.** Reword the move at line 81 from "the pyramid is a distribution" to "no layer has a quota". Add two scenarios in the file's existing shape: a generated campaign whose required boundary had zero runs while a literal check beside it looked green; and an assertion rewritten in the same change that removed the behavior it protected.
+**`references/example_scenarios.md`.** In "The suite that ran everything through the browser", reword the move at line 81 from "the pyramid is a distribution" to "no layer has a quota", and rewrite its "Better" list so each layer is named by the failure that puts a test there, with no "many" or "fewer" in the layer labels; the story's own counts stay as what happened in that example. Add two scenarios in the file's existing shape: a generated campaign whose required boundary had zero runs while a literal check beside it looked green; and an assertion rewritten in the same change that removed the behavior it protected.
 
 **Wording choices and the gap each answers:**
 
 | Wording | Gap it answers | Repair kind |
 | --- | --- | --- |
 | "three decisions" in the lens | the reader of the lens alone must be able to predict a third section | the mental model predicts the route |
-| "no count of tests at any layer is a goal" | success 1; the old sentence taught "many ... fewer ... a small number" | a positive shape replacing a ratio |
+| "no count of tests at any layer is a goal" | success 1; the old sentence taught "many ... fewer ... a small number", and the scenario's layer labels repeated it | a positive shape replacing a ratio |
 | "'A thousand random cases will hit it' is a hope" | success 4; replacing examples with generation is the cheapest move for an agent told to prefer properties | a bright line with its rationalization |
 | "Count each case the claim names after its assertion, and report the counts" | success 4 needs a reported number, not a claim of coverage | a required slot beside the output |
 | the conditional load's return | the reference must hand back something the test design uses | a concrete return |
 
 ## Run 2: `practices-testing`
 
-**Trigger.** Model-invocable and user-invocable: an agent meets the situation unprompted whenever it is about to write or change tests, and `role-implementer` reaches it by load. Description (212 characters):
+**Trigger.** Model-invocable and user-invocable: an agent meets the situation unprompted whenever it is about to write, change, repair or remove tests, and `role-implementer` reaches it by load. Description (210 characters):
 
-> Use when deciding which tests a change needs, where a test belongs, or whether to add, combine or delete one, and when a test is flaky or slow. Not for observing a delivery on its target (practices-verification).
+> Use when deciding what tests a change needs, where they run, or how to repair, combine or remove existing tests. Not for diagnosis only (debug-investigation) or for checking a delivery (practices-verification).
 
-The one boundary it names is `practices-verification`, the neighbour most easily confused with it. Codex metadata: an `agents/openai.yaml` with a display name, short description and default prompt, with implicit invocation left on.
+It names two neighbours because both are confused with it on real requests: a flaky test that someone wants diagnosed and not changed belongs to `debug-investigation`, and a delivery to check belongs to `practices-verification`. Codex metadata: an `agents/openai.yaml` with a display name, short description and default prompt, with implicit invocation left on.
 
 **Main path.** Full text: `drafts/practices-testing/SKILL.md`.
 
-- Lens: a test is a standing cost that pays back by failing when a behavior someone depends on breaks, so each behavior gets one owning test and every other test names a failure the owner can't show. The question "what defect would escape if it weren't there?" is the leading phrase; it is a question the model can already answer, and it predicts the route: find the behaviors, find or choose each owner, then remove what the owner makes redundant.
-- The second paragraph is the only place this set states what the suite is for and what verification is for.
-- Route, ordered because each step's result feeds the next: (1) list the behaviors from the governing design; (2) find each one's existing owner, or decide no test is needed; (3) choose the kind and design the test; (4) file it by cost; (5) subtract what it makes redundant; (6) treat a flaky or slow test as a defect; (7) run what the merge check runs, including dependents' suites.
-- Branches, each on an observable condition: the kind is a generated test (step 3); redundancy reaches beyond this change's tests (step 5); a test fails only some of the time, or is slow enough that people stop running it (step 6).
+- Lens: a test is a standing cost that pays back by failing when something its users depend on breaks, so each failure worth guarding has one owning test, its primary home, and every other test of that behavior names a failure the owner can't show, or can't show on the every-change lane. The question "what defect would escape if it weren't there?" is the leading phrase.
+- The second paragraph is the only place this set contrasts the suite with verification. It defines the suite as lasting regression protection on the repository's lanes and leaves to `practices-verification` when a suite test is the observation.
+- The third paragraph gives a request about one existing test its own entry: step 6, or step 4 for its place.
+- Route, ordered because each step's result feeds the next: (1) list the behaviors, each one claim in size; (2) find each one's existing owner, or decide no test is needed; (3) design every new or changed case; (4) run it in the lane its real dependencies cost; (5) subtract; (6) treat a flaky or slow test as a defect; (7) run what the merge check runs, including dependents' suites.
+- Branches, each on an observable condition: any case is generated (step 3); redundancy reaches beyond this change's tests (step 5); a test fails only some of the time, or is slow enough that people stop running it (step 6).
 - Completion boundary: five named blockers, each the negation of a standard in the specification.
 
 **Call sites.**
 
 | Where | Form | Target | Return |
 | --- | --- | --- | --- |
-| step 3 | `MUST load` | `references/choosing-the-test.md` | per behavior, the kind and the claim that selects it |
-| step 3 | principle load, `MUST load` | `../principle-write-tests-that-can-fail/SKILL.md` | per new test, the wrong behavior, the boundary, the oracle and the pinned cases |
-| step 3 | `IF the kind is a generated test, load`, with a content cue | `references/generated-tests.md` | the rule, the outcomes the run must reach, how a missing one fails the test |
+| step 3 | principle load, `MUST load`, for every new or changed case | `../principle-write-tests-that-can-fail/SKILL.md` | per case, the wrong behavior, the boundary, the oracle, the cases, and the red seen or not seen |
+| step 3 | `MUST load` | `references/choosing-the-test.md` | per behavior, where its test runs, where its cases come from and what it is compared with, or no test |
+| step 3 | `IF any of its cases are drawn by a generator, load`, with a content cue | `references/generated-tests.md` | the rule, the outcomes the test must reach and by which source, how a missing one fails the test |
 | step 5 | a named route, not a load | `audit-tests` | the tests left alone, returned as a candidate |
-| inside `generated-tests.md` | `IF the library publishes its own agent skill and the host lists it, load` | that skill (for Hegel, `hegel`; for review, `hegel-review`) | the rules it adds, or each of its checks that fails |
+
+No load names a skill by a label resolved at run time. The generated-tests reference tells the agent to follow the repository's own instructions for its property library; it loads nothing from outside this skill.
 
 **References.**
 
-- `references/choosing-the-test.md`. Job: the choice of kind. Caller: step 3, every run that has a new owner to write. It owns the table from claim to kind, what a test is not for, three worked cases and its stop. It is a `MUST load` module, not inline, because it is one coherent table with cases that would bury the seven steps; its obligation, order and return stay visible in step 3. Taught from E7, E8, E10 and E17.
-- `references/generated-tests.md`. Job: what the practice adds for a generated test. Caller: step 3 when the kind is a generated test, and `role-verifier`'s test check for its last section. It owns the library choice and the library's own skill, kinds of rule, an unreached outcome failing the test, case counts by lane, a non-deterministic component, and the review list. It deliberately leaves the oracle, pinning and how reach is counted to the principle and its reference from run 1. Taught from E12 to E15 and E17.
+- `references/choosing-the-test.md`. Job: three separate choices (where a test runs, where its cases come from, what it is compared with) and what a test is not for. Caller: step 3, every run with a new or changed case. The principle decides the boundary; this reference says which failures are real only on the real path and which in the logic alone. It is a `MUST load` module because it is one coherent piece with four worked cases that would bury the seven steps; its obligation, order and return stay visible in step 3. Taught from E7, E8, E10, E14, E15 and E17.
+- `references/generated-tests.md`. Job: what the practice adds when cases are generated. Callers: step 3 when any case is generated, and `role-verifier`'s test check for its last section. It owns the library choice, kinds of rule including progress with its conditions, reach counted apart for pinned and generated cases, case counts by lane, a component that doesn't repeat itself, a second reader for the rules, and the review list. It leaves the oracle and pinning to the principle and its reference from run 1. Taught from E12 to E15 and E17, in this repository's words.
 
 **Wording choices and the gap each answers.**
 
 | Wording | Gap it answers | Repair kind |
 | --- | --- | --- |
-| "one owning test ... every further test of that behavior has to name a failure the owner can't show" | success 2 and 3; E4, the same cases once per host | a positive shape |
-| "extend an existing owner instead of adding a neighbour" | success 2; agents add tests by default (E19) | a positive shape |
-| the three "no test is needed" reasons | success 2; E3, tests of labels | an observable condition and its action |
-| "'It looks like a duplicate' is a reason to look, never a reason to delete" | success 3; the opposite failure, deleting on resemblance | a bright line with its rationalization |
-| "Add no sleep, retry or skip: each one hides the defect and teaches the next run to ignore a red" | success 5; E7 | a bright line with its reason |
-| "and never only its own package" | E16, the misses caught only when the wider suite ran | a stronger completion criterion |
-| "whatever its file is called" | E2, integration tests filed as unit tests | an observable condition and its action |
+| "one owning test, its primary home ... or can't show in the lane that runs on every change" | success 2 and 3; E4; review F07, a fast guard beside a slow owner | a positive shape |
+| "This covers a new test, a row added to an existing table and an assertion you strengthen alike" | review F02: the preferred path, extending an owner, skipped the proof | a required slot beside the output |
+| "three choices ... separate" | review F01; the owner's "property tests, which test in integration fashion and unit fashion when appropriate" | a positive shape |
+| the three "no test is needed" reasons | success 2; E3 | an observable condition and its action |
+| "A test leaves by one of two routes" | review F03: the old text demanded a survivor for a retired behavior and allowed deleting a sole guard | an observable condition and its action |
+| "'It looks like a duplicate' is a reason to look" | the opposite failure of a pruning rule | a bright line with its rationalization |
+| "the test stays ... a test that guards a live behavior never leaves on a note" | review F03; `role-implementer` already forbids deleting working behavior's tests without parity or an owner decision | a bright line |
+| "Add no sleep, retry or skip" | success 5; E7 | a bright line with its reason |
+| "never up into it" | review F07: merging unit cases into a journey moves sprawl upward | a bright line |
+| "don't supply another repository's layout" | review F13: a general practice must not impose the owner's file layout | a positive shape |
+| "and never only its own package" | E16 | a stronger completion criterion |
 
 ## Run 3: `audit-tests`
 
-**Trigger.** Model-invocable and user-invocable. Description (200 characters):
+**Trigger.** Model-invocable and user-invocable. Description (210 characters):
 
-> Use when asked to audit, prune or slim a test suite, or to find duplicated, misplaced, brittle or slow tests in a repository or subsystem. Not for writing the tests a change needs (practices-testing).
+> Use when asked to assess a test suite or recommend which tests to keep, repair, move, combine or remove, in a few named tests, a subsystem or a repository. Not for applying a decided change (practices-testing).
 
-Codex metadata as in run 2.
+The condition is the result asked for, a recommendation, so a request to carry out an already decided removal goes to `practices-testing`.
 
 **Main path.** Full text: `drafts/audit-tests/SKILL.md`.
 
-- Lens: the same question, asked of every test in scope, and its result named as a contract map. "Read-only" and "a count describes the outcome without ever setting a target" are in the lens because both are what an agent asked to "slim the suite" would otherwise get wrong.
-- Route, ordered: (1) bound and measure; (2) inventory and assign; (3) trace what each test detects; (4) decide each test with evidence; (5) choose surviving owners across the records; (6) propose batches; (7) report.
-- Branches: a candidate looks like proof and may not be (step 3); the agent is about to call a test redundant (step 4).
+- Lens: the same question, asked of each test examined, with its result named as a contract map. That an audit recommends and edits nothing, and that the remaining count is a result and never a number to hit, are in the lens because an agent asked to assess a suite would otherwise get both wrong.
+- Route, ordered: (1) fix the scope to what was asked; (2) record the start and measure; (3) inventory and tie each test to what it protects; (4) trace what each can detect; (5) choose owners across the records; (6) recommend with evidence; (7) propose batches and report.
+- Branches: the scope is a few named tests, a subsystem or a repository (step 1); a candidate's assertions name no failure another test doesn't catch, or compare against a value its own fixture, mock or the code supplied (step 4); the agent is about to call a test redundant (step 6).
 - Completion boundary: five named blockers.
 
 **Call sites.**
 
 | Where | Form | Target | Return |
 | --- | --- | --- | --- |
-| step 3 | principle load, `MUST load` | `../principle-write-tests-that-can-fail/SKILL.md` | per candidate, the wrong behavior that would turn it red, or that none can |
-| step 3 | `IF a candidate looks like proof and may not be, load`, with a content cue | `references/false-confidence.md` | the pattern it matches with its line, or none |
-| step 4 | principle load, `IF you are about to call a test redundant, MUST load` | `../principle-verify-before-accepting/SKILL.md` | the surviving test, opened, and the wrong behavior both catch |
+| step 4 | principle load, `MUST load` | `../principle-write-tests-that-can-fail/SKILL.md` | per candidate, the wrong behavior that would turn it red, or that none can |
+| step 4 | `IF its assertions name no failure another test doesn't also catch, or compare against a value its own fixture, mock or the code under test supplied, load`, with a content cue | `references/false-confidence.md` | the way it matches with its line, or none |
+| step 6 | principle load, `IF you are about to call a test redundant, MUST load` | `../principle-verify-before-accepting/SKILL.md` | the surviving test, opened, and the wrong behavior both catch |
 
-**Reference.** `references/false-confidence.md`. Job: eight patterns, what still earns its place, one bad and one good finding, and its stop. Caller: step 3. Taught from E9 and E8, written in this repository's own words.
+**Reference.** `references/false-confidence.md`. Job: eight ways a green test proves less than it seems, what still earns its place, one finding written badly and well, and its stop. Caller: step 4. The ideas come from E8 and E9; the names, sentences and examples were rewritten after the review found the first draft too close to its source (F18).
 
 **Wording choices.**
 
 | Wording | Gap it answers | Repair kind |
 | --- | --- | --- |
-| "A smaller suite is never the goal" | success 6; a request to "slim" invites deleting to a number | a bright line |
-| "a test that fails during the audit is evidence to report, never something to delete" | R3.7 | a bright line |
-| the five decisions, each with what it must name | success 6 | a required slot beside the output |
-| "name it as a candidate for a lint or path check" | the owner's drop: repeated corrections become checks, not prose | a positive shape |
+| "How many tests remain is a result to report, never a number to hit" | success 6; a request to slim invites deleting to a number | a bright line |
+| "A question about a few named tests examines those tests ... For a whole repository, measure first, rank ..." | review F12: no path for the whole-repository case, and a full inventory forced on a two-test question | an observable condition and its action |
+| "Run the baseline only when the repository's test command leaves the tree as it found it" | review: a read-only audit whose runner rewrites snapshots is not read-only | a bright line |
+| the six recommendations, each with what it must name | success 6; review F03, redundancy and retirement need different evidence | a required slot beside the output |
+| "name ... as a candidate for a lint or path check" | the owner's drop: repeated corrections become checks, not prose | a positive shape |
 
-## Runs 4 and 5: `hegel`, `hegel-review`
+## Held: `hegel`, `hegel-review`
 
-**Trigger and main path.** Upstream's, unchanged. `hegel`'s description loads on any request to write tests; that overlaps run 2's and is accepted in D4.
+Revision 1 proposed copying Hegel's two published skills unchanged through `plugin-sources.json`. The review found three things (F04, F05, F14): the writer's description loads on any request to write tests, including in a repository that uses another property library; the check command given could not reach its comparison without a source checkout; and the blind review the upstream skill requires has no place in the receiving workflow. Whether the shared plugin exposes those skills at all is the owner's decision (D14). Until it is made, nothing of them is copied, and the generated-tests reference works without them by sending the agent to the repository's own instructions.
 
-**How they arrive.** Two entries in `plugin-sources.json`:
-
-```json
-"hegel": {
-  "status": "current",
-  "repository": "https://github.com/hegeldev/hegel-skill",
-  "commit": "88dc42e0751539d8c68208a8210f70f34f3e275d",
-  "sourcePath": "skills/hegel",
-  "destinationPath": "plugins/sunstack-dev/skills/hegel",
-  "preservePaths": ["LICENSE", "agents/openai.yaml"]
-},
-"hegel-review": {
-  "status": "current",
-  "repository": "https://github.com/hegeldev/hegel-skill",
-  "commit": "88dc42e0751539d8c68208a8210f70f34f3e275d",
-  "sourcePath": "skills/hegel-review",
-  "destinationPath": "plugins/sunstack-dev/skills/hegel-review",
-  "preservePaths": ["LICENSE", "agents/openai.yaml"]
-}
-```
-
-`LICENSE` is the upstream repository's MIT text, added locally because the license sits at the upstream root and outside `sourcePath`. `agents/openai.yaml` is local Codex metadata, as the other vendored skills carry.
-
-**Exact unknowns, resolved inside these runs before anything else is written:**
-
-- Whether the checked skill rules report an error on upstream's descriptions, which do not open with "Use when". If they do, the runs stop and return that to the owner with the two choices in D4; no rule and no upstream sentence is bent.
-- Whether `tests/skills` asserts a naming or metadata shape these two folders don't meet.
-
-## Run 6: `domain-code-standards`
+## Run 4: `domain-code-standards`
 
 **Trigger.** Hidden domain skill; description unchanged.
 
-**Main path.** In "The owner's standards, Tests", replace the last list item ("Keep many unit tests, fewer integration tests and fewer still end-to-end smoke tests. Put a test in the permanent suite or an established harness, never in a temporary script or file.") with three items:
+**Main path.** In "The owner's standards, Tests", replace the last list item ("Keep many unit tests, fewer integration tests and fewer still end-to-end smoke tests. Put a test in the permanent suite or an established harness, never in a temporary script or file.") with:
 
 > - IF you are about to choose where a test runs, which cases it runs, or how many tests of a kind to write, MUST load `../principle-write-tests-that-can-fail/SKILL.md` and return the wrong behavior each test must catch, the smallest boundary where it stays real, and where its expected answer comes from. No ratio between unit, integration and end-to-end tests is a goal.
-> - A unit test is pure and in memory. A test that starts a process, touches the filesystem, opens a socket or waits on real time is not a unit test, whatever its file is called; it goes with the tests that aren't, under `tests/`.
 > - Put a test in the permanent suite or an established harness, never in a temporary script or file.
 
-The item above them ("Structure each test as Arrange / Act / Assert. Write few, valuable tests ...") is unchanged.
+and, only if the owner agrees to D16, add between them:
+
+> - A test that keeps a process, a socket, real time or real storage real runs in the integration lane, whatever its file is called. Reading a checked-in fixture is not real storage. Its file goes under `tests/` where the language lets it reach what it tests; where it can't, it stays beside its module and the repository's runner selects its lane.
+
+The items above them, including the Swift exception, are unchanged.
 
 **Call sites.** One new principle load in the conditional form, same plugin, relative target. A domain skill sits below the practices, so it loads the principle and does not name `practices-testing`.
 
-## Run 7: `role-implementer`
+## Run 5: `role-implementer`
 
 **Trigger.** Unchanged.
 
@@ -225,19 +207,19 @@ The item above them ("Structure each test as Arrange / Act / Assert. Write few, 
 
 with
 
-> MUST load `sunstack-dev:practices-testing` before you add, change or remove a test, and return each behavior with its owning test and kind; for each new test, a scenario that can fail for the required wrong behavior, exercised at the real boundary, with its assertion oracle kept, and either its observed red or a statement that no pre-fix red was seen; and each test you merged or removed, with its surviving owner.
+> MUST load `sunstack-dev:practices-testing` before you add, change or remove a test, and return, for every new or changed case, a scenario that can fail for the required wrong behavior, exercised at the real boundary, with its assertion oracle kept, and either its observed red or a statement that no pre-fix red was seen; the owning test of each behavior whose tests changed; and each test you merged or removed, with its route.
 
-The sentences after it ("Preserve product-test legwork ...") are unchanged.
+The sentences after it ("Preserve product-test legwork ...") and the paragraph that forbids deleting working behavior's tests without parity or an owner decision are unchanged; the practice's two removal routes agree with that paragraph.
 
-**Call sites.** One cross-plugin load, in the qualified form the file already uses, resolved through its existing base-root line. The direct principle load is dropped because `practices-testing` loads that principle for the same decision, and a principle is loaded once per decision.
+**Call sites.** One cross-plugin load, in the qualified form the file already uses, resolved through its existing base-root line. The direct principle load is dropped because `practices-testing` loads that principle for the same decision, for every new or changed case.
 
-## Run 8: `role-verifier`
+## Run 6: `role-verifier`
 
 **Trigger.** Unchanged.
 
 **Main path.** In "The test check", after "a focused test of one valid path is fine when others cover the rest." add:
 
-> A test that proves again what another offered or existing test already proves, with no failure of its own to catch, is a finding too. IF an offered test draws its inputs from a library, load `sunstack-dev:practices-testing/references/generated-tests.md` (its last section lists how a generated test goes weak) and return each weakness the test shows, with the line, and whether each outcome the run is cited for was counted after its assertion.
+> A test that gives the same failure evidence as another offered or existing test, at the same boundary and on the same lane, is a finding too. IF an offered test draws any of its cases from a generator, load `sunstack-dev:practices-testing/references/generated-tests.md` (its last section lists how a generated test goes weak) and return each weakness the test shows, with the line, and whether each outcome the run is cited for was counted after its assertion and from the source it is cited for.
 
 **Call sites.** One conditional cross-plugin load of a reference by subpath, in the qualified form, with a content cue and a concrete return.
 
@@ -245,15 +227,15 @@ The sentences after it ("Preserve product-test legwork ...") are unchanged.
 
 | Topic | Governs |
 | --- | --- |
-| `descriptions-and-invocation.md` | the two new descriptions, their openers, length and single boundary; the two trigger trials |
-| `main-path.md` | the lens and route of runs 2 and 3, each branch and its return, each completion clause; the lens sentence in run 1 |
-| `calls-and-placement.md` | every load in the tables above; `choosing-the-test.md` as an all-run module; the reference loaded from two skills; no product's workflow in a general skill |
+| `descriptions-and-invocation.md` | the two new descriptions, their openers, length and named neighbours; the trigger trials |
+| `main-path.md` | the lens and route of runs 2 and 3, the single-test entry, each branch and its return, each completion clause; the lens sentence in run 1 |
+| `calls-and-placement.md` | every load in the tables above; `choosing-the-test.md` as an all-run module; the reference loaded from two skills; one home per meaning between the principle, the practice, the code standards and `practices-verification`; no product's workflow in a general skill |
 | `steering.md` | the leading question, the bright lines with their rationalizations, the deletion test on every new sentence |
-| `generalization.md` | every rule in the specification; Hegel named only as the owner's labelled choice |
+| `generalization.md` | every rule in the specification; Hegel named once, as the toolkit owner's labelled choice |
 | `worked-examples.md` | the size of runs 2 and 3: seven steps each because order changes what the next step finds; no schema, glossary or script |
-| `proof-claims.md` | the posture "drafted from user intent; behavior not yet evaluated" and the planned runs |
+| `proof-claims.md` | the posture "drafted from user intent; behavior not yet evaluated" and the planned tasks, each aimed at the actor whose behavior it claims |
 | `security.md` | the surfaces decided above |
-| `platform.md` | versions, manifests, changelog, Codex metadata for four new folders, and the cross-plugin loads in runs 7 and 8; loaded by the writing runs |
+| `platform.md` | versions, manifests, changelog, Codex metadata for two new folders, and the cross-plugin loads in runs 5 and 6; loaded by the writing runs |
 
 ## Decisions (defaults taken; strike any row)
 
@@ -261,26 +243,33 @@ The sentences after it ("Preserve product-test legwork ...") are unchanged.
 | --- | --- | --- |
 | D1 | A new practice, `practices-testing`, holds the suite-level judgment; the principle stays the judgment for one check | A principle is read in full wherever it is cited and never loads on its own; suite-level steps need a skill an agent can find unprompted |
 | D2 | The contrast between the suite and verification is stated once, in `practices-testing` | One home per meaning; `practices-verification` already defines verification |
-| D3 | A unit test is defined as pure and in memory | E2; the owner's standard already says `tests/` holds the tests that aren't unit tests, and this says which those are |
-| D4 | Hegel's two skills are vendored unchanged through `plugin-sources.json`, and the overlap of `hegel`'s broad trigger with run 2's is accepted | The repository already pins upstream skills this way; one install reaches every host. The alternative is each host's own marketplace install, which the owner's pasted research names; it is unpinned and per machine. If the checked rules reject upstream's descriptions, the owner chooses between that alternative and an exclusion for third-party folders |
+| D3 | A unit test is defined as pure and in memory | E2; the owner's standard already says `tests/` holds the tests that aren't unit tests |
+| D4 | Hegel's two skills are vendored unchanged through `plugin-sources.json`, and the overlap of `hegel`'s broad trigger with run 2's is accepted | The repository already pins upstream skills this way |
 | D5 | No tool is named in the principle; `practices-testing` names Hegel once, as the owner's choice where a repository has no property library | The transfer test fails on tool names stated as rules; the owner said "I use Hegel a lot" |
 | D6 | The real-path test is the default regression guard, and "generated by default" is not stated | E7 and E8 for the default; E18 against the stronger claim |
-| D7 | Removal needs the surviving test shown to catch the same failure | E9; the opposite failure of a pruning rule is deleting on resemblance |
+| D7 | Removal needs the surviving test shown to catch the same failure | E9 |
 | D8 | The audit is read-only and ships no script | An audit that edits can't be trusted as a measurement; a counting script is earned when a second audit repeats the commands |
-| D9 | No recurring schedule for audits is written into a skill | E7 and E19 recommend a routine; when and how often is repository operations, not skill text |
-| D10 | `design-verification` is not changed; the checks a design names are treated as the agreed places to test | E11; the Lead already names the deciding checks there |
+| D9 | No recurring schedule for audits is written into a skill | When and how often is repository operations, not skill text |
+| D10 | `design-verification` is not changed; the checks a design names are treated as the agreed places to test | E11 |
 | D11 | The standard "Write few, valuable tests on business logic and critical paths" is left as it is | It is not a ratio between kinds |
-| D12 | One pull request carries the eight runs, with both plugin versions bumped | One deliverable is one pull request by default; a split is the owner's call |
+| D12 | One pull request carries the runs, with both plugin versions bumped | One deliverable is one pull request by default |
 | D13 | The review-audit skill is a later set | It needs the review design settled first |
+| D14, 5 Dec, supersedes D4 | **Owner decision.** Hegel's skills are held out of this pull request. Default while undecided: not vendored; the generated-tests reference sends the agent to the repository's own instructions | Review F04: the upstream description loads on ordinary test work in every host. The review lead recommends keeping Hegel outside the shared plugin unless a directed-only entry can be shown on every supported host |
+| D15, 5 Dec, supersedes D13 | **Owner decision.** The audit of a repository's verification and review method is staged as the next set, and the owner's second ask is recorded as open | Both reviewers found the ask only partly met by a test-suite audit |
+| D16, 5 Dec, supersedes D3 | **Owner decision.** Default while undecided: a test's lane follows what it keeps real, a fixture read is not real storage, and file placement follows what the language lets the test reach. The new standard in run 4 is held until the owner agrees | Review F13: the strict definition reclassifies snapshot and fixture tests, cuts private-function tests off from their code, and ignores the Swift exception |
+| D17, 5 Dec, supersedes D7 | A test leaves as redundant, with its owner shown to catch the same failure, or as retired, with the decision that ended its behavior. An unexplained flaky test that guards a live behavior stays and is returned as a gap. A case-by-case waiver of a required guard remains the owner's to give | Review F03; this is the stricter reading and agrees with `role-implementer`'s existing rule |
+| D18, 5 Dec, supersedes D6 | Where a test runs is the principle's choice, the cheapest boundary that keeps the wrong behavior real; the real path is for failures of wiring, assembly, round trips and restarts. Cases and comparison are chosen separately and combine | Review F01 and F06; the owner's "property tests, which test in integration fashion and unit fashion when appropriate" |
+| D19, 5 Dec | "One owning test" means the primary home of a failure's evidence. A shared suite run on two real hosts is one owner; a fast guard beside a slow owner is kept | Review F07 and both reviewers' notes on the centre of the design |
 
 ## Coordination
 
 - Base: `ai-tools` `main` at `2da8b50f`; branch `skills/testing-and-verification` in the worktree `ai-tools.skills-testing-and-verification`. Untracked there and not part of this set: `docs/wip/2026-11-28-v2-workflow-skills-audit/`, `docs/wip/2026-12-04-verification-and-review-pages/`, `docs/wip/2026-12-04-verification-and-review-standards/`, `docs/wip/skills-authoring/2026-11-22-lean-design-records/`, `docs/wip/skills-authoring/2026-12-04-oracle-first-tests-and-trusted-rubric/`. Stage exact paths only.
 - Tests that read text this set changes: `tests/skills/lib/contracts/split-role-checker-contract.test.ts` names the test principle; several contract tests read `role-implementer/SKILL.md`. Each writing run greps `tests/skills` for the sentence it replaces before editing.
-- Inventories to update with the new folders: `plugins/sunstack-dev/README.md` namespace map; the three marketplace and plugin manifests' versions; the admired-source indexes in the separate catalog (`docs/my-ai-tools/` entries for the two new skills).
+- Inventories to update with the new folders: `plugins/sunstack-dev/README.md` namespace map; the three marketplace and plugin manifests' versions, each read back on its own host surface; the admired-source indexes in the separate catalog.
 - Versions: `sunstack-dev` 3.14.1 to 3.15.0; `sunstack-workflow-v2` 0.17.0 to 0.18.0. One dated changelog entry under `docs/changelog/` with its row in the README.
 - Frozen `sunstack-workflow-v1` is not touched; its copies of the role skills keep loading the principle directly.
 - Before merge: `pnpm --dir tests/skills test`, the checked rules on every changed skill file, `claude plugin validate .`, and `codex plugin list --marketplace sunstack --available --json`.
+- If D14 is later decided in favour of vendoring: each check call takes `--source-repo <a verified local checkout at the pinned commit>`, and each preserved `LICENSE` is compared with the upstream root license separately.
 
 ## Run status
 
@@ -289,12 +278,37 @@ The sentences after it ("Preserve product-test legwork ...") are unchanged.
 | 1 `principle-write-tests-that-can-fail` | proposed |
 | 2 `practices-testing` | proposed |
 | 3 `audit-tests` | proposed |
-| 4 `hegel` | proposed |
-| 5 `hegel-review` | proposed |
-| 6 `domain-code-standards` | proposed |
-| 7 `role-implementer` | proposed |
-| 8 `role-verifier` | proposed |
+| 4 `domain-code-standards` | proposed; its lane standard held for D16 |
+| 5 `role-implementer` | proposed |
+| 6 `role-verifier` | proposed |
+| held `hegel`, `hegel-review` | not proposed in this revision; D14 |
 
 ## Review record
 
-No design review has run. Accepted revision: none.
+**Round 1, 5 December 2026, on commit `339aa9d3`.** Design stage of `skill-review`. Teaching reviewer: Opus 5.5 (mental-model-fit, depth-coverage, transfer). Structure reviewer and review lead: Sol 6.2 at xhigh (trigger-routing, rule-agreement, then reduction). All five checks complete as source checks. 28 candidates opened; 26 accepted as support for 19 ranked findings, 2 rejected. Verdict: `significant-rewrite`. Implementation decision: `revise-first`. Records: `tmp/skill-reviews/2026-12-05-testing-design-review-1/` in the worktree (`opus-teaching/candidates.md`, `sol-structure/candidates.md`, `lead/result.md`).
+
+| Finding | What revision 2 does |
+| --- | --- |
+| F01 one "kind" collapses boundary, cases and comparison | Three separate choices in step 3, `choosing-the-test.md` and the specification; the generated-tests reference loads whenever any case is generated (D18) |
+| F02 extending an existing test skipped the proof | Step 3, run 5's return and S2.7 cover every new or changed case, including an added row |
+| F03 removal and flaky rules contradicted each other | Two routes out, redundant or retired; an unexplained flaky guard stays as a named gap (D17) |
+| F04 Hegel's trigger loads on ordinary test work | Hegel held; owner decision D14 |
+| F05 the vendor check could not reach its comparison | Recorded in Coordination for use if D14 goes that way |
+| F06 "outermost" against "cheapest honest" | The principle decides the boundary; the practice no longer says outermost |
+| F07 merging moved cases up, and a fast guard was rejected | Step 5 and S2.1: same evidence at the same boundary and lane; fast guard kept; logic cases never moved into a journey (D19) |
+| F08 the oracle rule rejected contract-stated relations | S1.1 and the run 1 reference accept a relation the contract states; "What it is compared with" lists it |
+| F09 suite against verification drawn on the wrong line | Rewritten; `practices-verification` owns when a suite test is the observation |
+| F10 diagnosis-only loaded the repair skill; no entry for one test | Description names `debug-investigation`; a single-test entry added |
+| F11 "prune" sent a decided change into an audit | The audit's description triggers on assessing and recommending |
+| F12 no path for a whole repository, and a full sweep forced on a small question | Step 1 has three scopes |
+| F13 the unit-test rule misfiled fixtures and left the owner's standards | The practice follows the repository's selected standards; the code-standards wording is by dependency and held for D16 |
+| F14 no receiver for Hegel's blind review | Moot while Hegel is held; the reference keeps a second reader of the rules as the author's own step, reported as not run where no helper is allowed |
+| F15 the Verifier's new check had no task that exercised it | Task D now offers a generated test with a false count and a clean control |
+| F16 the scenario kept "Unit, many" | Run 1 rewrites that scenario's layer labels |
+| F17 an oracle could never be corrected | S1.2 and the oracle sentence allow a source-backed correction |
+| F18 audit wording too close to its admired source | `false-confidence.md` and the audit's lens rewritten with new names, sentences and examples |
+| F19 "small enough to walk" had no measure | The walk fits the lane's time, or states its bound and what lies beyond |
+
+Rejected by the review lead: that "owner" is ambiguous between a test and a person (context separates them), and that run 1's new reference must be drafted at design stage (its final text is judged at implementation review).
+
+Not yet done: the review lead's verification of these corrections at their anchors, and the owner's decisions D14, D15 and D16. Accepted revision: none.

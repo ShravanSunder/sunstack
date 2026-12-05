@@ -1,28 +1,28 @@
 # False Confidence
 
-This reference owns the patterns that make a test look like proof when it is not. Each is a reason to investigate one test, never a rule that removes it. Expected input: one candidate test and what its assertions were found to detect. Return: the pattern it matches with the line that shows it, or none.
+This reference owns eight ways a green test proves less than it seems. Each is a reason to look harder at one test and never a verdict on it. Expected input: one candidate test and the failure its assertions were found to detect. Return: the way it matches with the line that shows it, or none.
 
-## The patterns
+## Eight ways
 
-- **The expected value comes from the code under test.** The assertion compares the result with the same helper's output, a fixture copied from production data, or a value with itself. Look for an expectation that comes from the contract instead.
-- **The harness does the job.** A mock supplies the behavior the test is named after, a fixture provides the ordering or acknowledgement production must generate, or the assertion reads a store the real path never writes.
-- **The wrong cause goes red.** A rejection case is refused by a different guard than the one it names, or a row in a parameter table never reaches the branch it is about. Check the condition that failed, and not only that something was refused.
-- **A declaration posing as behavior.** A search of the source, a list of exports, a capability flag or the shape of an internal call is asserted, while the path the declaration promises is never driven.
-- **One proof repeated.** The same scenario runs through a private helper and its caller, or once per provider, host or adapter with nothing specific to each. Distinct transport, storage and lifecycle risks are different proofs; the same case under another file name is the same one.
-- **A test keeping code alive.** A helper, an export or an injection point exists only because tests call it. The proof belongs at the real entry point, and the abandoned mechanism goes with the test.
-- **Presentation as strings.** Wording, class names or layout are asserted as text. The test breaks on every edit and passes when the screen is wrong.
-- **A type restated.** The assertion can fail only if the compiler failed first.
+- **It marks its own homework.** The expected value is produced by the code being tested: the same function called again, a value read back from the object under test, a snapshot nobody compared with the contract. Ask where an expectation could come from that the code didn't write.
+- **The stand-in is what passed.** A mock returns the very result the test is named for, or the test asserts on something only the double does. Take the double away in your head: is there anything left to fail?
+- **It is refused at the wrong door.** A rejection case fails an earlier check than the one it names, or one row of a table never reaches the branch it is listed under. Confirm which condition refused it.
+- **It checks the label and not the contents.** The assertion is about what the code declares (an export exists, a flag is set, a call has a certain shape), and the path that declaration promises is never run.
+- **It is the same case told again.** One scenario appears once per layer, host or provider, and the copies differ in nothing that could fail differently. Tests that differ in transport, storage or lifecycle are not copies.
+- **The test is the only caller.** A function, export or hook exists because a test uses it. The proof belongs where real callers enter, and the unused piece is a retirement.
+- **It compares text as text.** Wording, class names or layout are matched as strings, so it breaks on a rewording and passes on a broken screen.
+- **It restates a type.** It can fail only if the compiler has already failed.
 
 ## What still earns its place
 
-A test of bytes on the wire, a stored format, a migration, a default others rely on, a security rule or an architectural boundary protects a contract even when it looks static, and an exact value can be the whole point of a protocol. Ask whether the test would survive a rename inside the code and still catch a broken promise to someone outside it. Looking like the implementation is no reason for removal on its own.
+Some tests look static and guard a real promise: bytes on the wire, a stored format, a migration, a default that others rely on, a security rule, a boundary between modules. An exact value can be the whole contract. Ask whether the test would keep passing through a rename inside the code and still fail when a promise to someone outside it is broken. Resembling the implementation is no ground for removal.
 
-## Good and bad
+## A finding, badly and well
 
-Bad: "These two tests have nearly the same name, so one is a duplicate." Nothing was opened, and one of them may be the only test that reaches the retry path.
+Badly: "`rejects_expired` and `rejects_expired_token` are obviously the same test." Neither was opened. One of them might be the only test that goes through token refresh.
 
-Good: "Both tests drive `submit` with an expired token and assert the same refusal. The second runs through the HTTP layer and adds nothing the first can't show, because the layer passes the error through unchanged at line 40. Keep the first; move the second's one unique case, the missing header, into it."
+Well: "Both call `authorize` with a token past its expiry and assert `Expired`. The second goes through the request handler, which passes that error through unchanged (handler line 40), so it can't fail in any way the first doesn't. It has one case the first lacks, a token with no expiry field. Recommend: combine, carrying that case into the first."
 
 ## When to stop
 
-Stop when the candidate has a pattern with its line, or none, and say which. A pattern found is an input to the decision in the main path; it decides nothing by itself.
+Stop when the candidate has one of the eight with its line, or none, and say which. A match feeds the recommendation in the main path and settles nothing alone.

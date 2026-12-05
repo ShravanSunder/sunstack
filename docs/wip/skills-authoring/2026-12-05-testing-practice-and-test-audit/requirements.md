@@ -2,29 +2,26 @@
 
 ## The change
 
-Eight runs, each on one skill. They give automated testing a skill of its own, add a skill that audits a test suite, bring in Hegel's published skills for generated tests, and remove the wording that tells agents to write many unit tests.
+Revision 2, after the design review of 5 December. Six runs, each on one skill, with two more held for an owner decision. They give automated testing a skill of its own, add a skill that audits a test suite, and remove the wording that tells agents to write many unit tests.
 
 | Run | Skill | Kind | Class and claim |
 | --- | --- | --- | --- |
 | 1 | `sunstack-dev:principle-write-tests-that-can-fail` | update | Behavior-changing. Rewrites the "cheapest honest layer" paragraph, adds a third hard call and one conditional reference, adds two signs, rewords one scenario. Alters the main path and the allocation of references. |
 | 2 | `sunstack-dev:practices-testing` | create | Behavior-changing. A new model-invocable skill: trigger, main path, two references. |
 | 3 | `sunstack-dev:audit-tests` | create | Behavior-changing. A new model-invocable skill: trigger, main path, one reference. |
-| 4 | `sunstack-dev:hegel` | create, vendored unchanged | Behavior-changing. Adds a third-party skill with its own trigger through `plugin-sources.json`. A security surface (third-party source). |
-| 5 | `sunstack-dev:hegel-review` | create, vendored unchanged | Behavior-changing. Same source and pin as run 4. |
-| 6 | `sunstack-dev:domain-code-standards` | update | Behavior-changing. Replaces the ratio standard with a principle load and adds one placement standard. Alters stated standards and adds a call site. |
-| 7 | `sunstack-workflow-v2:role-implementer` | update | Behavior-changing. Replaces the direct principle load with a load of `practices-testing`. Alters a call site. |
-| 8 | `sunstack-workflow-v2:role-verifier` | update | Behavior-changing. Extends the test check with one sentence and one conditional load. Alters the main path and a call site. |
+| 4 | `sunstack-dev:domain-code-standards` | update | Behavior-changing. Replaces the ratio standard with a principle load and, if the owner agrees (D16), adds one lane standard. Alters stated standards and adds a call site. |
+| 5 | `sunstack-workflow-v2:role-implementer` | update | Behavior-changing. Replaces the direct principle load with a load of `practices-testing`. Alters a call site. |
+| 6 | `sunstack-workflow-v2:role-verifier` | update | Behavior-changing. Extends the test check with one sentence and one conditional load. Alters the main path and a call site. |
+| held | `sunstack-dev:hegel`, `sunstack-dev:hegel-review` | create, vendored unchanged | Not in this revision. Whether the shared plugin exposes Hegel's published skills is the owner's decision (D14). |
 
 Reusable behavior, one sentence each:
 
 1. This principle helps an agent reliably decide which cases a test runs and where its expected answer comes from, when a claim rests on tests that are generated, stateful or cross a boundary.
-2. This skill helps an agent reliably give each behavior one owning test of the right kind and remove the tests it makes redundant, when a change adds, alters or removes behavior.
+2. This skill helps an agent reliably give each failure worth guarding one owning test, design it by three separate choices, and remove the tests it makes redundant, when a change adds, alters or removes behavior or an existing test needs repair.
 3. This skill helps an agent reliably show which tests in a suite protect a behavior nothing else protects, when someone asks whether a suite earns its cost.
-4. Hegel's skill helps an agent write property-based tests grounded in a contract, when the repository uses Hegel.
-5. Hegel's review skill helps an agent find the ways a property-based test goes weak, when such a test is offered as proof.
-6. This skill helps an agent reliably choose a test by what it must catch and file it where its cost belongs, when it writes code under the owner's standards.
-7. This skill helps an Implementer reliably treat tests as part of the design's proof and not as a count, when it builds an assigned slice.
-8. This skill helps a Verifier reliably send back a redundant or weak generated test, when it checks the tests offered as proof.
+4. This skill helps an agent reliably choose a test by what it must catch and run it in the lane its cost belongs to, when it writes code under the owner's standards.
+5. This skill helps an Implementer reliably treat tests as part of the design's proof and not as a count, when it builds an assigned slice.
+6. This skill helps a Verifier reliably send back a redundant or weak generated test, when it checks the tests offered as proof.
 
 Existing owners of the behavior (searched in `plugins/sunstack-dev/skills`, `plugins/sunstack-workflow-v2/skills`, `plugins/skill-authoring/skills`):
 
@@ -35,7 +32,7 @@ Existing owners of the behavior (searched in `plugins/sunstack-dev/skills`, `plu
 - The Implementer's tests: `role-implementer/SKILL.md`, the paragraph that loads the test principle.
 - The Verifier's test check: `role-verifier/SKILL.md:28`.
 
-Baseline: `ai-tools` `main` at `2da8b50f`; `sunstack-dev` 3.14.1, `sunstack-workflow-v2` 0.17.0. Runs 1 and 6 start from the parked set `docs/wip/skills-authoring/2026-12-04-oracle-first-tests-and-trusted-rubric/` (its runs 3 and 2), which was never reviewed; that set's run 1 (`role-reviewer`) is not part of this one.
+Baseline: `ai-tools` `main` at `2da8b50f`; `sunstack-dev` 3.14.1, `sunstack-workflow-v2` 0.17.0. Runs 1 and 4 start from the parked set `docs/wip/skills-authoring/2026-12-04-oracle-first-tests-and-trusted-rubric/` (its runs 3 and 2), which was never reviewed; that set's run 1 (`role-reviewer`) is not part of this one.
 
 ## The need, and the success definition in the owner's words
 
@@ -61,19 +58,18 @@ Owner statements, typed by him in this session (typos fixed, meaning kept).
 Success, as observable behavior:
 
 1. No shared skill tells an agent to keep many unit tests, or states a ratio between kinds of test.
-2. An agent that changes behavior names, for each behavior, the one test that owns it and the kind of test it is, extends an existing owner instead of adding a neighbour, and writes no test for what a type already guarantees or for wording and layout.
-3. An agent that adds a test looks for the tests it makes redundant and merges or removes them with the surviving test shown to catch the same failure.
-4. An agent asked to test a rule over every input or every sequence takes the expected answer from something independent of the code, pins the cases the claim depends on, and makes the test fail when a named outcome was never reached.
-5. An agent that meets a flaky test fixes what the runtime doesn't guarantee or removes the test with a written reason, and adds no sleep, retry or skip.
-6. An agent asked to audit a suite returns a map of behaviors to their owning tests with a keep, repair, combine, move or remove decision and the evidence for each, and changes nothing.
-7. A skill reader can say in one sentence each what the automated suite is for and what verification is for.
+2. An agent that changes behavior names, for each behavior, the test that owns it, where that test runs, where its cases come from and what it is compared with; extends an existing owner instead of adding a neighbour, and shows the added case can fail; and writes no test for what a type already guarantees or for wording and layout.
+3. An agent that adds a test looks for the tests it makes redundant and merges them, keeps a fast guard beside a slow owner, and removes a test only as redundant, with its owner shown to catch the same failure, or as retired, with the decision that ended its behavior.
+4. An agent asked to test a rule over every input or every sequence, at whatever boundary keeps it real, takes the expected answer from the contract, a small model or a relation the contract states, pins the cases the claim depends on, and makes the test fail when a named outcome was never reached.
+5. An agent that meets a flaky test fixes what the runtime doesn't guarantee, adds no sleep, retry or skip, and returns an unexplained flake as a named gap with the test still in place.
+6. An agent asked to audit a suite fixes the scope to what was asked, returns a map of behaviors to their owning tests with a recommendation and its evidence for each test examined, and changes nothing.
+7. A skill reader can say what the suite is for and what verification is for, and knows that a matching test from the suite can be the verification observation.
 
 ## Who reaches each skill, and when
 
 - `principle-write-tests-that-can-fail`: hidden; loaded by the skills that cite it, including `practices-testing` after this change.
-- `practices-testing`: an agent unprompted when it is about to add, change or remove tests; `role-implementer` by load; a person by name.
+- `practices-testing`: an agent unprompted when it is about to add, change, repair or remove tests; `role-implementer` by load; `role-verifier` for its generated-tests reference; a person by name.
 - `audit-tests`: a person who asks for a suite audit; an agent unprompted on such a request; `practices-testing` names it as the route for redundancy beyond one change.
-- `hegel`, `hegel-review`: an agent unprompted on Hegel's own triggers; `practices-testing`'s generated-tests reference by load when the host lists them.
 - `domain-code-standards`: any agent, loaded from a repository's instructions before code work under the owner's standards.
 - `role-implementer`, `role-verifier`: Sidekicks commissioned in those roles.
 
@@ -107,11 +103,12 @@ Hypotheses, not findings: that the wording in E6 caused the sizes in E1 to E4; a
 
 ## Authoring basis
 
-`user-directed intent` for all eight runs. The measurements say why the intent is credible. None of them is a reproduced failure of an agent following the current skill text, and no reproduction was attempted. Proof posture: **drafted from user intent; behavior not yet evaluated**.
+`user-directed intent` for all six runs. The measurements say why the intent is credible. None of them is a reproduced failure of an agent following the current skill text, and no reproduction was attempted. Proof posture: **drafted from user intent; behavior not yet evaluated**.
 
 ## Non-goals
 
-- A skill that audits a repository's review file and review skill. The owner asked for it; it needs the review design on `docs/wip/2026-12-04-verification-and-review-pages/review.html` settled first, and it is the next set.
+- A skill that audits a repository's verification and review method: its review file, its review skill and its verify skill. The owner asked for it ("audit repos' skills for verification and review methodology"), so that ask stays **open**, not delivered. It is staged as the next design set, owned by the Lead, and starts once the owner has settled the review design on `docs/wip/2026-12-04-verification-and-review-pages/review.html`. Whether to stage it this way is the owner's decision D15.
+- Exposing Hegel's published skills from the shared plugin (decision D14).
 - `role-reviewer` and a trusted review rubric (run 1 of the parked set).
 - `practices-verification`, `practices-verification-maintenance` and `design-verification`. Verification already has its skills; this set adds the contrast with testing in one place only.
 - Any repository's five-tier text, its lanes, or its tests. Removing the per-change accounting of every tier and running the audit on codex-router are follow-up work in those repositories.
