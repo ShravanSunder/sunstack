@@ -42,7 +42,9 @@ These hold when the repository's line names the owner's standards.
 - In a language whose skill names a beside-the-module form, when a change edits a module, its production code or its tests, and that module's unit tests sit in an older form, move them into the standard form in the same change. The move covers only that module's own unit tests; a repository-wide move is its own PR.
 - A folder that already holds unit tests is the old form, not precedent.
 - Structure each test as Arrange / Act / Assert. Write few, valuable tests on business logic and critical paths, and skip redundant or brittle cases.
-- Keep many unit tests, fewer integration tests and fewer still end-to-end smoke tests. Put a test in the permanent suite or an established harness, never in a temporary script or file.
+- IF you are about to choose where a test runs, which cases it runs, or how many tests of a kind to write, MUST load `../principle-write-tests-that-can-fail/SKILL.md` and return the wrong behavior each test must catch, the smallest boundary where it stays real, and where its expected answer comes from. No ratio between unit, integration and end-to-end tests is a goal.
+- A test that keeps a process, a socket, real time or real storage real runs in the integration lane, whatever its file is called. Reading a checked-in fixture is not real storage. Its file sits where the standards above put a test that isn't a unit test; in Swift, which they exempt, where the repository's convention does. In a language with a beside-the-module form, a test that can only reach what it tests from there stays beside its module, and the repository's runner selects its lane. When no supported placement reaches the code, or the runner can't select the lane, return that as a gap, and don't widen what production code exposes to move the test.
+- Put a test in the permanent suite or an established harness, never in a temporary script or file.
 
 ### Files and modules
 
