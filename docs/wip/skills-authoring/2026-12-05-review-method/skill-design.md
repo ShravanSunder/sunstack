@@ -53,7 +53,7 @@ It names the thing by what a user calls it (a rubric, a `REVIEW.md`, a checklist
   - step 3: the outcome is maintain; and, inside it, the source pass shows a rule to admit or change that has no cases yet, which goes back to step 2 before the rule is written.
   - step 4: creation, or step 3 admitted a rule or changed a trigger or check; on upkeep with neither, "no replay needed".
   - step 5: creation (the whole file); upkeep that admitted a rule or changed a trigger, a check or a routing row (that rule or route); any other upkeep (none needed, with the reason).
-- Completion boundary: eight blockers, each the negation of a standard.
+- Completion boundary: nine blockers, each the negation of a standard.
 
 **Call sites.**
 
@@ -249,7 +249,21 @@ No nudge was raised, no rule was skipped, and the report is at `tmp/lint/review-
 
 **Tests.** `pnpm --dir tests/skills test`: 45 of 45 files, 418 passed, 2 skipped, on the second run. The first run failed 4 integration tests with "Unexpected end of JSON input", the suite's known empty-report failure under parallel load, in tests this change does not touch. `typecheck` passed. `claude plugin validate .` passed. The new contract test was shown to fail: with the shape reference's heading renamed it reports the missing section, and passes again with the heading restored.
 
-**Still owed.** An independent implementation review. Tasks F, G and H and the trigger trials, which have not been run; the posture stays "drafted from user intent; behavior not yet evaluated". No installed plugin was read: `codex plugin list` reads the installed cache and not this branch.
+**Implementation review, round 1, on `1426ff3f`.** The same Opus teaching reviewer and Sol lead, reading the shipped files without the design set beside them. The lead confirmed that each skill file equals its draft, that run 4's section equals the quoted text and that removing it restores the old file, and that the six manifests agree at 3.16.0. Seven teaching candidates; three accepted, four rejected. Verdict: targeted revision; ship blocked until the three are corrected.
+
+| # | Finding | Corrected by |
+| --- | --- | --- |
+| I-2 | The completion line called any write "over existing review rules" a failure, which upkeep does on purpose | the line now names the creation case: a creation request that wrote over an existing rubric instead of reporting it |
+| I-3 | Step 2's completion had no result for upkeep that needs no replay cases | it adds "none were needed" for upkeep that admits and changes no rule |
+| I-1 | The shape reference used "policy revision" without saying it is the commit section 2 has just described | section 2 names it there |
+
+All three are wording inside the accepted meaning, and each was made in the skill file and its draft together; the two still match. The completion boundary is nine blockers, one more than accepted, because I-2 split one clause in two.
+
+Checks on the corrected files: `sunstack lint` on the three skill folders, 0 errors, 0 warnings, the same 4 uncertain pieces with the same calls; `pnpm --dir tests/skills test`, 45 of 45 files, 418 passed, 2 skipped, on the first run; `typecheck` and `claude plugin validate .` passed.
+
+`codex plugin list --marketplace sunstack --available --json` was run and exited 0. It lists the installed `sunstack-dev` at 3.14.1, which is the installed cache and not this branch, so it shows nothing about this change. No installed cache was refreshed.
+
+**Still owed.** The lead's check of the three corrected anchors. Tasks F, G and H and the trigger trials, which have not been run; the posture stays "drafted from user intent; behavior not yet evaluated".
 
 ## Review record
 
