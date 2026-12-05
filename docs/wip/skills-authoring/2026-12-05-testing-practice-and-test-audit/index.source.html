@@ -18,11 +18,11 @@
   </ex-presentation>
   <ex-document id="content">
     <h1>Design set: a testing skill, a test audit, and no more "many unit tests"</h1>
-    <p>This is revision 3. An Opus reviewer and a Sol reviewer read the first version and sent it back for a rewrite of its centre: how a test is chosen and how one is removed. A second round narrowed what was left to eleven smaller points, which this version answers. It changes six skills in one pull request. Automated testing gets a skill of its own, <code>practices-testing</code>. A second new skill, <code>audit-tests</code>, assesses an existing suite and changes nothing. The line that tells agents to keep many unit tests goes, and the Implementer and Verifier roles are pointed at the new skill. Hegel's published skills are held out until you decide.</p>
+    <p>This is revision 4. An Opus reviewer and a Sol reviewer read the first version and sent it back for a rewrite of its centre: how a test is chosen and how one is removed. Two more rounds narrowed what was left from nineteen points to eleven and then to four, which this version answers. It changes six skills in one pull request. Automated testing gets a skill of its own, <code>practices-testing</code>. A second new skill, <code>audit-tests</code>, assesses an existing suite and changes nothing. The line that tells agents to keep many unit tests goes, and the Implementer and Verifier roles are pointed at the new skill. Hegel's published skills are held out until you decide.</p>
     <p>A <strong>behavior</strong> is something a user or caller can observe and depends on. Its <strong>owning test</strong> is the primary home of the evidence that it broke. A <strong>generated</strong> case is one a library draws, as Hegel does. A <strong>lane</strong> is a group of tests the repository runs together on one schedule. <strong>Verification</strong> judges an agreed outcome on its declared target; the <strong>suite</strong> is the tests kept in the repository.</p>
 
     <ex-callout title="Three decisions are yours; no skill file has changed" tone="question" icon="clock">
-      <p>The review sent three choices to you: whether the shared plugin ships Hegel's skills, whether the audit of each repository's verification and review method can be the next set, and how your standards decide which lane a test runs in. They are <a href="#decisions">below</a>, each with my recommendation. The draft follows those recommendations so you can read the result, and each is held, not settled. The reviewer has not yet checked this third version.</p>
+      <p>The review sent three choices to you: whether the shared plugin ships Hegel's skills, whether the audit of each repository's verification and review method can be the next set, and how your standards decide which lane a test runs in. They are <a href="#decisions">below</a>, each with my recommendation. The draft follows those recommendations so you can read the result, and each is held, not settled. The reviewer has not yet checked this fourth version.</p>
     </ex-callout>
 
     <h2 id="which-skills">Which skills change</h2>
@@ -87,7 +87,7 @@ flowchart LR
     </div>
 
     <h2 id="review">What the review found</h2>
-    <p>Round 1: significant rewrite. Nineteen findings were accepted and two rejected. Round 2, on my rewrite: targeted revision. Fourteen of the nineteen closed, five were partly open and six new ones were raised, so nineteen open points became eleven. Both lists, with what was done about each, are in the review record at the end of the skill design part. The five that changed the design most:</p>
+    <p>Round 1: significant rewrite. Nineteen findings were accepted and two rejected. Round 2, on my rewrite: targeted revision, with eleven points open. Round 3: four left, nothing new. All three lists, with what was done about each, are in the review record at the end of the skill design part. The five that changed the design most:</p>
     <div class="ex-table-scroll" data-width="canvas">
       <table>
         <thead><tr><th>Finding</th><th>What changed</th></tr></thead>
