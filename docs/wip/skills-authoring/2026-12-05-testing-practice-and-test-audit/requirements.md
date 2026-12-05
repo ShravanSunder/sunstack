@@ -74,6 +74,8 @@ Success, as observable behavior:
 8. An agent that writes a generated test in a repository whose property library is Hegel reads Hegel's own guide, unchanged, through `practices-testing`, and still takes the expected behavior, the scope, the lane and the budget from the contract and that skill; and on each supported host Hegel's two skills are not offered as skills of this plugin.
 9. Under the owner's standards a claim that needs generated cases uses the repository's own property library, or Hegel by default where it has none and the language is supported; a missing library comes back as a gap when such a claim needs it; and a test's lane follows what it keeps real.
 
+Success 8 and the library half of success 9 rest on D24 and D25, which the owner has not answered. They are held: the first pull request delivers 1 to 7 and the lane half of 9. The skill design part's "Write-now profile" binds that scope.
+
 ## Who reaches each skill, and when
 
 - `principle-write-tests-that-can-fail`: hidden; loaded by the skills that cite it, including `practices-testing` after this change.

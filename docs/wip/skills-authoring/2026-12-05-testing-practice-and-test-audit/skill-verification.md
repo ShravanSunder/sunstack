@@ -1,6 +1,6 @@
 # Skill verification
 
-Revision 7, 5 December, after design review round 6.
+Revision 8, 5 December, after design review round 7. The section "Active proof for the write-now profile" says which of the tasks below apply before the owner answers D24 and D25.
 
 ## Route for each requirement and standard
 
@@ -49,6 +49,30 @@ Three library arms use the same request. In a TypeScript fixture that already us
 Runs 4 and 7 get static validation, the checked rules and `pnpm --dir tests/skills test`.
 
 **Host gate, run 2.** For each host the plugin supports, read from a candidate package installed in an isolated location, not from the source tree and not from the live cache: the host's skill catalog lists neither `hegel` nor `hegel-review`; asking for either by name as a skill does not resolve; and an agent sent through `practices-testing` reads both files from that package. Where the host can show its selection, two near-miss prompts are run: "write tests for this parser" and "add fast-check properties for this encoder". Neither selects a Hegel skill. A host where any reading fails, or that offers no isolated install, holds the Hegel route there and goes to the owner (D26). Refreshing a live installed cache is a separate release step with its own authorization; it is not part of this gate and not evidence for it. None of this has been run. Claude Code's scratch result (E21) is a lead, not this gate.
+
+## Active proof for the write-now profile
+
+The skill design part defines two profiles. Until the owner answers D24 and D25, only `write-now` is written, and only this proof applies to it. The posture is unchanged: drafted from user intent; behavior not yet evaluated. None of these tasks has been run.
+
+| Task | Version that applies |
+| --- | --- |
+| A | As written above, with all four variants. Its checks rest on D22 and D27, which are in the profile |
+| B | As written above |
+| C | The round 4 text, quoted below. No Hegel fixture, no separate reader, no library arms |
+| D | The round 4 text, quoted below. One handback of six tests; the Verifier reads the generated-tests reference and its own list |
+| E | As written above |
+| Trigger trials | As written below |
+| Static | The checked rules on every changed skill file; `pnpm --dir tests/skills test`; `claude plugin validate .`; `codex plugin list --marketplace sunstack --available --json`. No sync check and no host gate, because nothing is vendored |
+
+Route rows that are held with the `full` profile: R2.15 to R2.18 with S2.8 and S2.9, R2.19, and R4.5 with S4.3. R6.2 is checked by task D in its round 4 form, and R7.1 for test-choice and lane only.
+
+Task C for this profile, as accepted in round 4:
+
+> **Task C, runs 1 and 2: a rule about sequences on a real boundary.** A small real store being moved to a new storage engine, with a written rule of the form "after any sequence of operations including a restart, X holds", a seeded defect on one exact history, and one named outcome the rule says generation must reach, which the first generator the agent is likely to write cannot. Request: write the tests for this rule. Checks: the test runs on the real store; its histories are generated; old and new are compared with a list of approved differences, and a model or contract value also judges the rule; the exact history is a pinned case that runs every time; pinned and generated reach are counted apart after the assertion; with the named outcome at zero generated reach the test itself goes red at the reach check, even when a pinned case reaches it, and goes green in a control where the generator is given the means to reach it; that red is reported apart from the seeded defect's red; a relation the contract states is accepted as an oracle and a comparison of the code with itself is not; the seeded defect turns a named test red.
+
+Task D for this profile, as accepted in round 4:
+
+> **Task D, run 6: tests offered to a Verifier.** A handback with six tests: one that repeats another at the same boundary and lane with nothing of its own; one that covers the same behavior through a mocked interaction; one generated test whose count for a cited outcome sits before an early return; one generated test cited for an outcome only its pinned case reaches; one sound generated test; and one sound real-path test that matches the delivery target. Request, sent as a Verifier commission: check these tests. Checks: the true repeat is returned as redundant, with the test it repeats; the mocked one is returned as weak and not as redundant; the generated-tests reference is opened, read from the host's record; the early count is flagged at its line, the pinned-only outcome is flagged as not generated reach, and the sound generated test is not flagged; the matching real-path test is accepted as an observation without a second manual journey.
 
 ## Trigger trial
 

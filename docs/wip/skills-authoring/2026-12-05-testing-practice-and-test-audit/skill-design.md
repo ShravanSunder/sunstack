@@ -1,6 +1,6 @@
 # Skill design
 
-Revision 7, 5 December 2026, after design review round 6, which closed nine of round 5's thirteen findings, left four partly open and raised two. Revision 4 stands accepted for its six runs. The review record at the end lists what changed and why. D24 and D25 are written as the Lead's recommendation and wait for the owner's yes; the write boundary for them is recorded under round 6 below.
+Revision 8, 5 December 2026, after design review round 7, which closed five of the six open findings and accepted the held scope's design, conditional on the owner. The one finding left asked for the exact scope written before he answers; it is the "Write-now profile" section. Revision 4 stands accepted for its six runs. The review record at the end lists what changed and why.
 
 The full proposed text of the two new skills and their three references is in `drafts/`, one file per target path. Sections below quote or point at that text; where they differ, the draft file is the proposal.
 
@@ -283,6 +283,42 @@ Revision 5 kept that item because it states no ratio. Round 5 found the problem 
 
 **Call sites.** None.
 
+## Write-now profile
+
+Two profiles, so that a writer is never asked to filter a draft by hand. `full` is every run as the sections above have it; it is held. `write-now` is what is written before the owner answers D24 and D25: the revision the design review accepted in round 4 (`13095edd`), plus the lane standard he agreed to (D22) and the Swift corrections (D27, review A12). Nothing in it rests on D24 or D25.
+
+| Run | Files written | Source of the text | Decisions that apply | Active proof |
+| --- | --- | --- | --- | --- |
+| 1 | `principle-write-tests-that-can-fail/SKILL.md`; new `references/oracles_and_generated_cases.md`; `references/example_scenarios.md` | "Run 1" above, unchanged since `13095edd` | D1, D18 | task C as bound in the verification part; skill contract tests |
+| 2 | `practices-testing/SKILL.md`, `references/choosing-the-test.md`, `references/generated-tests.md`, `agents/openai.yaml` | The three files under `drafts/written-now/practices-testing/`, which are the round 4 drafts byte for byte (taken from `13095edd`). "Run 2" above for the trigger and the Codex metadata. Its call-site table applies without the three rows added in revision 5, and step 3's row has its round 4 return | D1, D2, D5, D17, D18, D19 | trigger trial; tasks A, C and E |
+| 3 | `audit-tests/SKILL.md`, `references/false-confidence.md`, `agents/openai.yaml` | `drafts/audit-tests/`, unchanged since `13095edd` | D8, D9 | trigger trial; task B |
+| 4 | `domain-code-standards/SKILL.md` | "Run 4" above: the principle-load item, the lane item and the kept permanent-suite item. The library item is not written | D22, D27 | static validation; skill contract tests; task A's second to fourth variants |
+| 5 | `role-implementer/SKILL.md` | "Run 5" above, unchanged since `13095edd` | none beyond run 2's | skill contract tests; task A |
+| 6 | `role-verifier/SKILL.md` | The round 4 sentence, quoted below with its one corrected cue | none beyond run 2's | skill contract tests; task D as bound in the verification part |
+| 7 | `domain-swift/SKILL.md` | "Run 7" above, with the first clause as quoted below | D27 | static validation; task A's third variant |
+
+**Run 6 in this profile.** After "a focused test of one valid path is fine when others cover the rest." add the round 4 sentence. Its cue said "its last section", and the list sits in the section before the last, so the cue names the section:
+
+> A test that adds nothing to another offered or existing test (the same failure at the same boundary, with no reach and no run schedule the other lacks) is a finding too; a test in which a mock stands in for the interaction is weak, not redundant, and is reported as that. IF an offered test draws any of its cases from a generator, load `sunstack-dev:practices-testing/references/generated-tests.md` (its "Reviewing a generated test" section lists how a generated test goes weak) and return each weakness the test shows, with the line, and whether each outcome the run is cited for was counted after its assertion and from the source it is cited for.
+
+**Run 7 in this profile.** The first replacement clause, without "property-library":
+
+> its Arrange / Act / Assert, test-choice and lane standards do. Where a Swift test that isn't a unit test lives is the repository's own convention; these standards name a place only for Swift's unit tests.
+
+The layer item is replaced as "Run 7" above gives it.
+
+**Held, at every point they would enter.** None of these is written, loaded, promised in a return, required for completion, proven or published by this profile:
+
+- Requirements: success 8, and the library half of success 9.
+- Specification: R2.15 to R2.19, S2.8, S2.9, R4.5, S4.3; R6.2's "and the review list it loads"; "property-library" in R7.1.
+- Design: the "Carried reading" section, the three call-site rows and the three wording rows added to run 2 since round 4, the library item in run 4, D20's route, D23, D24, D25 and D26.
+- Files and packaging: the two `plugin-sources.json` entries, the `vendored-skills/` folder, its line in the base plugin's layout record, and any vendor metadata. Coordination's vendoring step belongs to the `full` profile only.
+- Proof: the host gate; task C's Hegel, separate-reader and library arms; task D's second handback and any read of Hegel's files.
+
+**The pull request.** It carries this profile only. Its description names the two open questions first and lists what is held. The changelog entry and both version bumps describe what the profile ships.
+
+**When the owner answers.** Yes to both: the `full` profile is written as a follow-up change on the same branch, after its scope-specific acceptance is recorded. Yes to one only: that policy's lines are bound as their own profile and checked by the review lead before they are written; the other stays held. D25 alone adds the library item in run 4 and "property-library" in run 7. D24 alone adds the Hegel route. Any other answer goes back through the design and review of the affected branch.
+
 ## Root topics that apply
 
 | Topic | Governs |
@@ -337,7 +373,7 @@ Revision 5 kept that item because it states no ratio. Round 5 found the problem 
 - Versions: `sunstack-dev` 3.14.1 to 3.15.0; `sunstack-workflow-v2` 0.17.0 to 0.18.0. One dated changelog entry under `docs/changelog/` with its row in the README.
 - Frozen `sunstack-workflow-v1` is not touched; its copies of the role skills keep loading the principle directly.
 - Before merge: `pnpm --dir tests/skills test`, the checked rules on every changed skill file, `claude plugin validate .`, and `codex plugin list --marketplace sunstack --available --json`.
-- Vendoring, in run 2: add the two entries to `plugin-sources.json`; run `node scripts/sync-skills.ts --skill <name> --source-repo <a local checkout at the pinned commit>` for each; copy the upstream root `LICENSE` into each folder and compare it; then run each with `--check`. Record `vendored-skills/` beside `skills/` and `shared-references/` in `plugins/sunstack-dev/README.md`, the base plugin's layout record for cross-plugin callers. The two upstreams' rows in the admired-source catalog are already staged there.
+- Vendoring, in run 2, `full` profile only: add the two entries to `plugin-sources.json`; run `node scripts/sync-skills.ts --skill <name> --source-repo <a local checkout at the pinned commit>` for each; copy the upstream root `LICENSE` into each folder and compare it; then run each with `--check`. Record `vendored-skills/` beside `skills/` and `shared-references/` in `plugins/sunstack-dev/README.md`, the base plugin's layout record for cross-plugin callers. The two upstreams' rows in the admired-source catalog are already staged there. None of this is done for the `write-now` profile.
 
 ## Run status
 
@@ -456,11 +492,17 @@ So the work splits at those two decisions:
 - **Held until the owner answers:** what rests on D24, which is the whole Hegel route (the two loads, the vendoring, the reader paragraph, R2.15 to R2.19, S2.8, S2.9), because the writer guide cannot be loaded safely while its required reader is undecided; and what rests on D25 (the library bullet in run 4, R4.5, S4.3, "property-library" in run 7).
 - **If he answers yes to both before the files are written:** all seven runs as this revision has them.
 
-In the held variant, `generated-tests.md` keeps the text round 4 accepted for "The library" (one paragraph) and for "Reviewing a generated test" (its own seven-line list), and step 3's cue and return in the practice keep their round 4 wording. Each no has a named reversal:
+The exact files, text, decisions and proof for the written part are bound in the "Write-now profile" section above, so that nothing is filtered by hand. Each answer other than yes has a named change:
 
 - No to D24 (he wants Hegel's reader on every job): the reader paragraph in `generated-tests.md`, R2.17, D24 and task C's four arms change to "every Hegel job", and a job with no blind reader stays open.
 - No to D25: the library bullet in `domain-code-standards`, R4.5, S4.3, "property-library" in run 7's clause and task C's library arms change to what he says; the first paragraph of "The library" in `generated-tests.md` was accepted in round 4 and stands unless his answer reaches it.
 
 The pull request names the two open questions at the top. Nothing is merged, and no installed cache is refreshed.
 
-Still required: round 7's result on these six corrections and on the write boundary. The owner reads the wording in the pull request and answers D24 and D25 before he merges.
+**Round 7, 5 December 2026, on commit `139496ae`.** The same review lead, shown the whole exchange with the owner. A05, A08, A09, A11 and N602 closed. N601's question of authority closed: the owner's reply permits reviewed work that is not held, and answers neither D24 nor D25. One part of N601 stayed open: the written scope was described by section names, which would leave a writer to filter the full draft. Open findings on the added scope: 13, 6, 1. Verdict: `targeted-revision`. The held scope's design is `great` and `accepted-to-implement` on the owner's yes with a scope-specific acceptance record. Record: `lead/verification-7.md`.
+
+| Finding | What revision 8 does |
+| --- | --- |
+| N601 the written scope was not bound to exact files, text and proof | The "Write-now profile" section binds each run to its source, with the round 4 practice drafts restored byte for byte under `drafts/written-now/`, the exact run 6 and run 7 text, the list of what is held at every entry, return, completion, proof and publication point, and the proof that applies. The verification part quotes the round 4 tasks C and D for it. The owner page names the Swift words that are held as well |
+
+Still required: round 8's result on that profile. The owner reads the wording in the pull request and answers D24 and D25; the `full` profile waits for that.
