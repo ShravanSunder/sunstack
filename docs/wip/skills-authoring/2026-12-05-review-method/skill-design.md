@@ -1,6 +1,6 @@
 # Skill design
 
-Revision 6, 5 December 2026. Corrected after design review rounds 1 to 5; see the review record. This set now holds runs 1, 2 and 4. Run 3, the Reviewer role's part, moved to a held proposal beside it (D13).
+Revision 7, 5 December 2026. Corrected after design review rounds 1 to 6; see the review record. This set now holds runs 1, 2 and 4. Run 3, the Reviewer role's part, moved to a held proposal beside it (D13).
 
 The full proposed text of the two new skills and their four references is in `drafts/`, one file per target path. Run 4's one added section is quoted below. Where a section here and a draft file differ, the draft file is the proposal.
 
@@ -303,4 +303,12 @@ Not accepted in round 3, and what was done anyway: that two misses must come fro
 | R01 | A routing row's proof column could make a lane that merely runs into proof every author owes | the shape reference's "Routing rows": a row asks for proof an adopted source requires or the smallest proof that decides its claims, and notes any other lane as available; the gate section's sentence on the proof column; R1.5; task F's routing checks |
 | R02 | Task G's destination arm expected a write without anything that needed writing | arm 6: one named defect and one request across its three variants |
 
-Round 6 is on this revision, for run 1 only.
+**Round 6, on revision 6 (`df975068`), 5 December, run 1 only.** R02 closed. R01 stayed partly open and two findings were new, all three from the one change revision 6 made: 3 open, up from 2. Runs 2 and 4 keep their acceptance.
+
+| # | Finding | Answered in revision 7 by |
+| --- | --- | --- |
+| R01 | The gate section and the routing rule each said what goes in the proof column, and only one said "smallest" | the gate section now points to the routing rule and decides nothing about the proof column; the routing rule says which of two deciding checks a row asks for; task F names the lane, pins one representative change and has the wider lane decide the same claim |
+| S01 | The reader section did not carry the new property, so the audit would not check it | the reader section's routing bullet: each owed proof cites its adopted source or names the claim it decides; task H seeds three rows for one optional lane |
+| S02 | Task G's destination arm said nothing else changes, without saying the upkeep table already had its row | arm 6's fixture seeds the row at the end of the review file |
+
+Round 7 is on this revision, for run 1 only.
