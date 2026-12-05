@@ -1,37 +1,53 @@
 # Choosing the Test
 
-This reference owns the choice of kind for a behavior's owning test. Expected inputs: the behaviors that need a new owner, each with its source. Return: for each behavior, the kind and the claim that selects it, or "no test" with the reason.
+This reference owns three choices that together make a test, and what a test is not for. Expected inputs: the behaviors that need a new or changed case, each with the wrong behavior, boundary and expected answer the test principle returned. Return: for each behavior, where its test runs, where its cases come from and what it is compared with, or "no test" with the reason.
 
-## Start from the claim
+The three choices are separate. A test through the real entry point can draw its cases from a generator and compare an old implementation with a new one, all at once. Make each choice by what the claim needs, never by a share of the suite.
 
-The kind follows from what the test has to show, never from a share of the suite. Read the behavior as the claim its user or caller would make, and take the first row that fits.
+## Where it runs
 
-| The claim | The kind | What stays real | Where it usually runs |
-| --- | --- | --- | --- |
-| "This flow works for the person or program using it": assembly, wiring, a round trip, state that survives a restart | A real-path test through the entry point, with only the outside world controlled | Every part of ours the flow crosses | The integration or journey lane |
-| "This rule holds for every input" or "after any sequence of operations" | A generated test checked against an expected answer that shares nothing with the code | The part that owns the rule | A short deterministic run in the fast lane, the long run in the slow one |
-| "The new implementation behaves as the old one did" | The same inputs through both, differences compared after normalizing what doesn't matter, with a written list of approved differences | Both implementations | With the migration, and removed when the old one goes |
-| "This logic gets each case right", where the cases are many and the logic is pure: parsing, arithmetic, a policy with several limits, a transition table | Focused unit tests | Only that logic | The fast lane |
-| "This exact value is the contract": bytes on the wire, a published example, an error callers branch on | A pinned example with the value written out | Whatever produces the value | The fast lane |
+The test principle decides this: the cheapest boundary at which the wrong behavior is still real.
 
-The first row is the default for a regression guard. A real-path test is hard to fool, because either the behavior works for its user or it doesn't, and it survives a rewrite of everything underneath. A unit test earns its place when the logic has more cases than a real-path test can carry cheaply. Thin code that only passes values along has no such cases, and a unit test of it proves the mock.
+- A failure of wiring, assembly, a round trip or state across a restart is real only on the real path, so its test goes through the entry point with only the outside world controlled.
+- A failure of logic (parsing, arithmetic, a policy with several limits, a transition table) is real in the logic alone, so its cases run there.
+- A journey fitting a behavior is no reason to put every rule's cases in it. When a journey finds a defect, the fast regression goes beneath it.
+
+Thin code that only passes values along has no logic cases, and a unit test of it proves the mock.
+
+## Where its cases come from
+
+Combine these as the claim needs:
+
+- **Pinned:** written cases that run every time. Use them for exact limits, known regressions and the histories the claim is about.
+- **Walked:** every member of a space small enough to finish inside the lane's time. Say what the space is and where the walk stops.
+- **Generated:** a library draws inputs or sequences. Use it for "every input" and "any sequence of operations". Generation explores around the pinned cases and never replaces them.
+
+## What it is compared with
+
+- **A value from the contract:** bytes on the wire, a published example, an error callers branch on, a row of a decision table.
+- **A small model:** something obvious and slow, kept apart from the code, given the same operations.
+- **A relation the contract states:** encode then decode gives the input back; doing it twice equals doing it once; splitting a stream differently decodes the same messages. The relation comes from the contract, so comparing two outputs of the code is sound here.
+- **The previous implementation:** the same inputs through old and new, differences compared after normalizing what doesn't matter, with a written list of approved differences. Agreement shows the new one is compatible. It doesn't show either is correct.
+
+An expected answer computed by the very code path whose defect the test must catch is none of these.
 
 ## What a test is not for
 
 - **What the compiler already rejects.** A test that restates a type can fail only if the compiler failed first.
-- **Presentation.** Wording, class names, layout and styling asserted as strings break on every edit and pass when the screen is wrong. Where the look matters, it is seen: a visual check, or the delivery's verification. Text is tested only when it is a contract, such as an error code a caller matches.
-- **Configuration values.** A test that asserts today's default breaks when the default is legitimately changed. Give the logic fixed inputs instead.
-- **Code only tests call.** When the only callers of a function are its tests, remove the function and the tests together.
-- **A second proof.** A behavior already owned at one layer isn't proven again at another unless that layer can fail in a way the owner can't show.
+- **Presentation.** Wording, class names, layout and styling asserted as strings break on every edit and pass when the screen is wrong. Where the look matters, look at it. Text is tested only when it is a contract, such as an error code a caller matches.
+- **Configuration values.** A test that asserts today's default breaks when the default is legitimately changed. Give the logic fixed inputs.
+- **Code only tests call.** When a function's only callers are its tests, the function and the tests go together, as a retirement.
 
 ## Worked cases
 
-**One rule, three hosts.** A message-ordering rule lives in a core module, and the service runs on two hosts with different storage. The tempting suite repeats every ordering case on each host. Give the rule one owner at the core, with generated sequences. Each host keeps only what is its own: that it stores and returns what the core decided, that it recovers its own storage after a restart. A case that reads the same on both hosts and touches nothing host-specific belongs to the core's owner.
+**A store migration.** A message store moves to a new storage engine and must behave as before across restarts. Where: the real store, because restart behavior is real nowhere else. Cases: generated sequences of send, acknowledge, crash and restart, with the one history that once lost a message pinned. Compared with: the old engine on the same sequences, with the approved differences listed, and a small model for "an acknowledged message is never lost", because old and new agreeing would not catch a defect they share.
 
-**A screen of labels.** A terminal screen shows session state. Tests that assert each rendered label break on every wording change and say nothing about whether the right session is shown. Test the model the screen draws from (which session, which state, which actions are offered), and look at the screen once in verification.
+**One rule, two hosts.** An ordering rule lives in a core module, and the service runs on two hosts with different storage. The rule's cases run once, at the core. Each host keeps what is its own: that it stores what the core decided, and that it recovers its own storage. A shared suite run against both real hosts is one owner run twice, and it earns that when host differences can break it. A case copied into each host's folder that touches nothing host-specific is a second proof.
 
-**A parser with forty cases.** A date parser has leap years, offsets and malformed input. Forty journeys that each type one date are slow and repeat one proof of the wiring. Keep one real-path test that a typed date reaches storage, and give the forty cases to unit tests on the parser, or to one generated test with a few pinned limits.
+**A parser with forty cases.** A date parser has leap years, offsets and malformed input. One real-path test shows a typed date reaches storage. The forty cases run on the parser, pinned at the limits and generated between them. Moving them into the journey would make forty slow tests of one piece of wiring.
+
+**A screen of labels.** A terminal screen shows session state. Test the model the screen draws from (which session, which state, which actions are offered) and look at the screen once in verification.
 
 ## When to stop
 
-Stop when each behavior has a kind with the claim that selects it, or "no test" with one of the reasons above. A behavior that fits no row is returned to the main path as a question about what it promises.
+Stop when each behavior has its three choices with the claim behind each, or "no test" with one of the reasons above. A behavior that fits nothing here goes back to the main path as a question about what it promises.

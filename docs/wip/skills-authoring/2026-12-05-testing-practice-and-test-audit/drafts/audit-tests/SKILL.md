@@ -1,41 +1,42 @@
 ---
 name: audit-tests
-description: "Use when asked to audit, prune or slim a test suite, or to find duplicated, misplaced, brittle or slow tests in a repository or subsystem. Not for writing the tests a change needs (practices-testing)."
+description: "Use when asked to assess a test suite or recommend which tests to keep, repair, move, combine or remove, in a few named tests, a subsystem or a repository. Not for applying a decided change (practices-testing)."
 ---
 
 # Audit: Tests
 
-An audit asks one question of every test in its scope: what defect would escape if this test were gone? Its result is a **contract map**: each behavior the code promises, the one test that owns it, and a decision with evidence for every other test. A smaller suite is never the goal. The goal is the same confidence, or more, for less upkeep, and a test count describes the outcome without ever setting a target.
+An audit asks one question of each test it examines: what defect would escape if this test were gone? Its result is a **contract map**: the behaviors the code promises, the test that owns each, and a recommendation with evidence for every other test examined. The aim is the same confidence, or more, for less upkeep. How many tests remain is a result to report, never a number to hit.
 
-The audit is read-only. It proposes batches; each batch is then made as ordinary work under `practices-testing`, by whoever is assigned it. You read and run under your grant, and a test that fails during the audit is evidence to report, never something to delete.
+An audit recommends and edits nothing. Each batch it proposes is then carried out as ordinary work under `practices-testing` by whoever is assigned it. A test that fails while you audit is evidence to report.
 
 ## Workflow
 
-1. **Bound the audit and measure it.** Pick one production responsibility: a subsystem, a package or a boundary between two. Record the revision, any local changes, and a baseline run that separates tests that fail from tests you couldn't run. Measure with the repository's own tools and plain counting: test and support size beside product size, tests per package, wall time per lane, and how many tests filed as unit tests start a process, touch the filesystem, open a socket or wait on real time. Completion: scope, revision, baseline and each measurement with the command that produced it.
+1. **Fix the scope to what was asked.** A question about a few named tests examines those tests and their owners, and skips steps 2 and 5. A subsystem audit examines every test of one production responsibility. For a whole repository, measure first, rank its responsibilities by what the measurements show (test size against product size, slow lanes, the same paths repeated across hosts or adapters), audit the top one, and return the ranked rest as the audits still to do. Completion: the scope is stated, with what lies outside it.
 
-2. **Inventory every test and give each one behavior.** Include cases in shared suites and rows in parameter tables. Assign each test to the behavior it is about, whatever its file name says. Completion: no test in scope is unassigned, or the unexamined remainder is counted and named.
+2. **Record where you started, and measure.** Note the revision and any local changes. Run the baseline only when the repository's test command leaves the tree as it found it: no snapshot or golden files rewritten, no shared state written, no live target reached. Otherwise record the baseline as not run, with the reason. Measure with the repository's own tools and plain counting: test and support size beside product size, tests per package, time per lane, and how many tests keep a process, a socket, real time or real storage real while filed with the fast ones. Completion: revision, baseline or its reason, and each measurement with the command that produced it.
 
-3. **Trace what each test can detect.** Read a candidate in full beside the production entry point it reaches, and write down what its assertions would actually catch, even when its name promises more. MUST load `../principle-write-tests-that-can-fail/SKILL.md` and return, for each candidate, the wrong behavior that would turn it red, or that no wrong behavior can. IF a candidate looks like proof and may not be, load `references/false-confidence.md` (an expected value from the code under test; a harness doing the job; the wrong cause going red; a declaration posing as behavior; one proof repeated; a test keeping code alive; presentation as strings; a type restated) and return the pattern it matches, with the line that shows it, or none. Completion: each candidate has the failure it detects written beside it.
+3. **Inventory the tests in scope and tie each to what it protects.** Include cases in shared suites and rows in parameter tables. A test may protect more than one behavior; record each. Go by what the test exercises, whatever its file name says. Completion: no test in scope is left untied, or the unexamined remainder is counted and named.
 
-4. **Decide each test, with evidence.** Give every test one decision:
-   - **Keep:** name the behavior it alone protects.
-   - **Repair:** the behavior is worth protecting and the assertion is weak, misleading or at the wrong boundary.
-   - **Combine:** name the destination test and the unique cases it must take first.
-   - **Move:** the test is right and is filed or run in the wrong place.
-   - **Remove:** name the stronger surviving proof, or show that no contract stands behind it.
+4. **Trace what each test can detect.** Read a candidate in full beside the production entry point it reaches, and write down what its assertions would actually catch, even when its name promises more. MUST load `../principle-write-tests-that-can-fail/SKILL.md` and return, for each candidate, the wrong behavior that would turn it red, or that none can. IF its assertions name no failure another test doesn't also catch, or compare against a value its own fixture, mock or the code under test supplied, load `references/false-confidence.md` (eight ways a green test proves less than it seems, and what still earns its place) and return the way it matches, with the line that shows it, or none. Completion: each candidate has the failure it detects written beside it.
 
-   IF you are about to call a test redundant, MUST load `../principle-verify-before-accepting/SKILL.md` and return the surviving test, opened, and the wrong behavior both catch. Resemblance is a reason to look. Slowness is a reason to move. Neither is a reason to remove, and where evidence is missing the decision is an open question. Completion: every test in scope has a decision and its evidence, or is listed as open with what would decide it.
+5. **Choose the owner of each behavior across the records.** Read the records together and look for whole repeated layers: the same cases once per host, provider or adapter, or a private helper tested apart from the path that uses it. Name the suite that owns each behavior, and for every other layer the failure it alone can show, including being the only guard on the every-change lane. A shared suite run against two real hosts is one owner run twice. Completion: each behavior has an owning suite, and each remaining layer names what justifies it.
 
-5. **Choose the surviving owners across the records.** Read the decisions together and look for whole repeated layers: the same cases once per host, per provider or per adapter, or a private helper tested apart from the path that uses it. Name the suite that owns each behavior, and for every other layer the failure it alone can show. A layer with no such failure is the batch to propose. Completion: each behavior has one owning suite, and each remaining layer names the failure that justifies it.
+6. **Recommend, with evidence.** Give every examined test one recommendation:
+   - **Keep:** name the failure it alone guards.
+   - **Repair:** the behavior is worth guarding and the assertion is weak, misleading or at the wrong boundary.
+   - **Combine:** name the destination and the unique cases it must take first.
+   - **Move:** the test is right and runs in the wrong lane or sits in the wrong place.
+   - **Remove as redundant:** name the surviving test and the wrong behavior both catch.
+   - **Remove as retired:** name the decision or contract change that ended the behavior.
 
-6. **Propose batches, smallest safe one first.** For each batch give the tests it touches, the unique cases to carry over, the check that will show nothing was lost (the surviving owner failing for the wrong behavior the old test caught), the suites to run, and the expected change in size and lane time. Where a finding is mechanical, such as a process-spawning test inside a unit module, name it as a candidate for a lint or path check; a paragraph asking people to remember is the weaker fix. Completion: each batch can be handed to someone who wasn't in the audit.
+   IF you are about to call a test redundant, MUST load `../principle-verify-before-accepting/SKILL.md` and return the surviving test, opened, and the wrong behavior both catch. Looking alike is a reason to open both. Being slow is a reason to move. Where the evidence is missing, the recommendation is an open question with what would settle it. Completion: every examined test has a recommendation with its evidence, or is listed as open.
 
-7. **Report.** State the scope and what was not examined, the measurements, the contract map, the decisions with their evidence, the batches in order, the valuable tests you are deliberately keeping, and every failing or unrunnable test from the baseline. Completion: a reader can find, for any test in scope, its behavior, its decision and the evidence.
+7. **Propose batches and report.** Order the batches smallest safe one first. For each, give the tests it touches, the unique cases to carry over, the check that will show nothing was lost, the suites to run, and the expected change in size and lane time. Name a mechanical finding, such as a process-spawning test filed with the fast ones, as a candidate for a lint or path check; asking people to remember is the weaker fix. Then report the scope and what was not examined, the measurements, the contract map, the recommendations, the batches, the tests you are deliberately keeping, and every failing or unrunnable test. Completion: someone who wasn't in the audit can carry out a batch, and can find any examined test's behavior, recommendation and evidence.
 
 ## Return
 
-Return the report from step 7 and where it is kept. Say plainly that nothing was changed.
+Return the report and where it is kept, and say plainly that nothing was changed.
 
 ## Completion
 
-Not done while a test in scope has no decision or open question, a removal rests on resemblance or slowness alone, a failing test is proposed for removal to make a run green, the audit is called complete with unexamined tests in scope, or anything in the repository was edited.
+Not done while an examined test has no recommendation or open question, a removal rests on likeness or slowness, a failing test is recommended for removal to make a run green, the audit claims more scope than it examined, or anything in the repository was edited or rewritten by a run.

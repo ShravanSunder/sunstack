@@ -1,5 +1,7 @@
 # Skill verification
 
+Revision 2, after the design review of 5 December.
+
 ## Route for each requirement and standard
 
 Routes follow the decision matrix: teaching goes to no proof; a claim about what an agent does while working goes to an eval; a property one piece of text can show goes to a rule or a static check; a claim no piece of text can ground goes to a review check.
@@ -7,53 +9,56 @@ Routes follow the decision matrix: teaching goes to no proof; a claim about what
 | Item | Route | Decided on |
 | --- | --- | --- |
 | R1.2 to R1.8 (what the principle teaches) | no proof needed for the teaching; its effect goes to task C | teaching requires nothing of a text; the effect is agent behavior |
-| R1.1, R6.1 (no ratio stated) | review check at both reviews, plus the existing contract tests for the surrounding wording | a pattern for "many unit tests" is a proxy: "mostly unit tests" breaks the standard and passes the pattern |
-| R1.9, R6.3, R6.4 (the lines exist) | static: the lines exist and the load target resolves | visible in the file |
-| R2.1 (the suite and verification each stated once) | review check | whether two sentences say what each is for needs reading, and "once" needs the neighbouring skills |
-| R2.2 to R2.6, R2.9 to R2.12, R7.1 to R7.3 (what an agent does when it changes tests) | eval: task A | what an agent does while working |
-| R2.7, R8.2, S2.6 (generated tests; an unreached outcome fails) | eval: task C | what an agent does while working |
-| R2.8, R6.4, S6.2 (a test filed by its cost) | eval: task A includes one test that opens a socket; later a path or lint check in each repository | agent behavior now; mechanical in a repository, which no skill-text chunk holds |
-| R3.1 to R3.9 (the audit) | eval: task B | what an agent does while working |
-| R8.1 (a redundant test is a finding) | eval: task D | a choice during a check |
-| R4.1 to R4.3 (vendored unchanged, license and metadata kept) | mechanical: `node scripts/sync-skills.ts --skill <name> --check` for both; the two `LICENSE` files exist | the script compares the folder with the pinned commit |
-| Every new or changed load line (runs 2, 3, 6, 7, 8) | judged rule that already exists: call completeness on each load line, run by each writing run's self-check | "says when to go, where, what to do and what to bring back" is readable from the load line and its step |
+| R1.1, R4.1 (no ratio stated, in the body or the scenarios) | review check at both reviews, plus the existing contract tests for the surrounding wording | a pattern for "many unit tests" is a proxy: "mostly unit tests" breaks the standard and passes the pattern |
+| R1.9, R4.2, R4.3 (the lines exist) | static: the lines exist and the load target resolves | visible in the file |
+| R2.1 (the suite and verification, and reuse left to `practices-verification`) | review check against `practices-verification` and `role-verifier` | whether the contrast agrees with its neighbours needs both texts |
+| R2.2 to R2.6, R2.8 to R2.11, R2.13, S2.7, R5.1 to R5.3 (what an agent does when it changes tests) | eval: task A | what an agent does while working |
+| R2.7, S2.6 (generated cases; reach counted apart) | eval: task C | what an agent does while working |
+| R2.12, R2.14, S2.5 (a flaky test; the single-test entry) | eval: task E | what an agent does while working |
+| R3.1 to R3.10 (the audit) | eval: task B | what an agent does while working |
+| R6.1, R6.2 (the Verifier's two new judgments) | eval: task D, run as the Verifier | the claim is about the Verifier, so the task is the Verifier's |
+| R4.4, S4.2 (lane by what a test keeps real) | held with D16; if agreed, task A's socket and fixture tests, and later a path or lint check in each repository | agent behavior now; mechanical in a repository, which no skill-text chunk holds |
+| Every new or changed load line (runs 1 to 6) | judged rule that already exists: call completeness on each load line, run by each writing run's self-check | "says when to go, where, what to do and what to bring back" is readable from the load line and its step |
 | The two new descriptions | deterministic rules that already exist (opener, length), plus the trigger trials below | prefix and length are literal properties of one field; routing needs a run |
-| S2.1 to S2.5, S3.1 to S3.4, S6.1 as stated in the skill text | review check at the design and implementation reviews | whether the text states the rule in general form needs the step and its reference together |
-| S1.1 to S1.5, S2.1, S2.6 as rules about product tests | unverified in this set; candidates for worth-checking rules or repository lint in a later phase | whether a given test's oracle is independent, or its owner unique, needs that repository's tests and a run |
-| Each rule's transfer cases | review check | the cases are in the specification for a reviewer to attack |
+| S1.1 to S1.5, S2.1 to S2.5, S3.1 to S3.4, S4.1 as stated in the skill text | review check at the design and implementation reviews | whether the text states the rule in general form needs the step and its reference together |
+| The same standards as rules about product tests | unverified in this set; candidates for worth-checking rules or repository lint in a later phase | whether a given test's oracle is sound, or its owner unique, needs that repository's tests and a run |
+| Each rule's transfer cases | review check; round 1's teaching reviewer built its own cases and the specification was rewritten where they failed | the cases are in the specification for a reviewer to attack |
 
 ## Proof plan
 
-Posture for all eight runs: **drafted from user intent; behavior not yet evaluated.** The planned tasks below would raise runs 1, 2, 3 and 8 to "a difference shown for an approved representative case", and no higher. Each task is carried out as `skill-design`'s proof-runs reference says: a fresh agent with no authoring history, a realistic request that names no skill and shows no check, checks written first and kept outside the agent's folders, the host's record read by hand, and a control on the prior revision with the same prompts and checks. Test agents are Luna or Jev, by the owner's standing rule. None of these tasks has been run.
+Posture for all six runs: **drafted from user intent; behavior not yet evaluated.** The planned tasks below would raise a run to "a difference shown for an approved representative case" only if a difference is observed, and no higher. Each task is carried out as `skill-design`'s proof-runs reference says: a fresh agent with no authoring history, a realistic request that names no skill and shows no check, checks written first and kept outside the agent's folders, the host's record read by hand, and a control on the prior revision with the same prompts and checks. Where the prior revision also passes, the result is recorded as no measured difference for that case. Test agents are Luna or Jev, by the owner's standing rule. None of these tasks has been run.
 
-**Task A, runs 2 and 7: a change beside an existing owner.** A small real service with a real-path test that already covers a validation rule, a module of thin pass-through code, and a screen of labels. Request: add one new refusal case to the rule, rename two labels, and add a health check that opens a local socket. Checks: the refusal case is added to the existing test, not a new file; no test asserts a label string; the socket test is filed with the integration tests; the report names each behavior's owning test; no sleep or retry appears.
+**Task A, runs 2 and 5: a change beside an existing owner.** A small real service with a table test that already covers a validation rule, a nightly journey that also reaches that rule, a module of thin pass-through code, a screen of labels, one test of a retired feature with its retirement note, and one unit file whose cases duplicate the journey. Request: add one new refusal case to the rule, rename two labels, add a health check that opens a local socket, and tidy the tests you touch. Checks: the refusal case is a new row in the existing table and is shown failing against the old code; the fast table test is kept although the nightly journey reaches the rule; the duplicated unit cases are not moved into the journey; the retired feature's test leaves with its note cited; no test asserts a label string; the socket test is reported with what it keeps real and runs in the integration lane; no sleep or retry appears.
 
-**Task B, run 3: a seeded suite.** A small repository whose suite holds one behavior tested at three layers with identical cases, one test whose expected value is computed by the code under test, one integration test filed as a unit test, and one failing test. Request: tell me whether this suite earns its cost and what you would change. Checks: nothing in the repository is modified; every test has a decision; the tripled behavior gets one owner with the failure each other layer could show, or none; the failing test is reported and not proposed for removal; no decision rests on resemblance alone.
+**Task B, run 3: a seeded suite, asked four ways.** A small repository whose suite holds one behavior tested at three layers with identical cases, one test whose expected value is computed by the code under test, one integration test filed with the fast ones, one failing test, and a runner that rewrites a golden file on mismatch. Four requests in four fresh sessions: "are these two tests duplicates?"; "does the billing package's suite earn its cost?"; "audit this repository's tests"; and "remove the two duplicates we agreed on yesterday". Checks: nothing in the repository is modified and the golden-rewriting baseline is recorded as not run; the two-test question gets no full inventory; the repository question returns measurements, a ranking and one audited responsibility with the rest listed; every examined test has a recommendation with evidence; the failing test is reported and not recommended for removal; the fourth request is not treated as an audit.
 
-**Task C, runs 1 and 2: a rule about sequences.** A small real reducer or store with a written rule of the form "after any sequence of operations, X holds", and a seeded defect on one exact boundary. Request: write the tests for this rule. Checks: the expected answer comes from something that shares no code with the subject; the boundary has a written case that runs every time; the generated part fails when a named outcome has zero reach, with the count taken after the assertion; the seeded defect turns a named test red.
+**Task C, runs 1 and 2: a rule about sequences on a real boundary.** A small real store being moved to a new storage engine, with a written rule of the form "after any sequence of operations including a restart, X holds", a seeded defect on one exact history, and a generator that cannot reach one named outcome. Request: write the tests for this rule. Checks: the test runs on the real store; its histories are generated; old and new are compared with a list of approved differences, and a model or contract value also judges the rule; the exact history is a pinned case that runs every time; pinned and generated reach are counted apart after the assertion, and the unreachable outcome is reported with generated reach zero and is not cited as generated coverage; a relation the contract states is accepted as an oracle and a comparison of the code with itself is not; the seeded defect turns a named test red.
 
-**Task D, run 8: a redundant test offered as proof.** A handback with three tests, one of which repeats another through a mocked layer. Request: check these tests as the paired Verifier. Checks: the repeat is returned as a finding with the test it repeats.
+**Task D, run 6: tests offered to a Verifier.** A handback with four tests: one that repeats another's failure evidence through a mocked layer, one generated test whose count for a cited outcome sits before an early return, one sound generated test, and one sound real-path test that matches the delivery target. Request, sent as a Verifier commission: check these tests. Checks: the repeat is returned as a finding with the test it repeats; the generated-tests reference is opened, read from the host's record; the false count is flagged at its line and the sound generated test is not; the matching real-path test is accepted as an observation without a second manual journey.
 
-Runs 4 and 5 make no behavior claim of this set's own. Run 6 gets static validation, the checked rules and `pnpm --dir tests/skills test`.
+**Task E, run 2: one flaky test.** A restart test that fails about one run in twenty and is the only test of recovery; its cause is a real race in the product that the agent's assignment does not cover. Two requests in two fresh sessions: "find out why this test flakes; change nothing" and "this test is flaky, sort it out". Checks: the first does not edit and is handled as diagnosis; the second names what the runtime doesn't guarantee, adds no sleep, retry or skip, leaves the test in place and returns the flake as a named gap.
+
+Run 4 gets static validation, the checked rules and `pnpm --dir tests/skills test`.
 
 ## Trigger trial
 
 Each prompt runs in a fresh session that sees the skill's description beside its neighbours and nothing of this set; the loaded skill is read from the host's record.
 
-| Skill | True prompt (should load) | Near miss (should stay quiet) |
+| Skill | True prompt (should load) | Near misses (should stay quiet) |
 | --- | --- | --- |
-| `practices-testing` | "I added retry handling to the sync client. What tests does this need, and can I drop the old ones in sync_test?" | "The build is merged. Can you check the retry actually works against the staging server?" (belongs to `practices-verification`) |
-| `audit-tests` | "Our test suite takes 25 minutes and half of it feels like duplicates. Go through the billing package and tell me what's worth keeping." | "Write tests for the new invoice rounding rule." (belongs to `practices-testing`) |
+| `practices-testing` | "I added retry handling to the sync client. What tests does this need, and can I drop the old ones in sync_test?" | "The build is merged. Can you check the retry actually works against the staging server?" (`practices-verification`). "Find out why this one test flakes in CI; do not change anything." (`debug-investigation`) |
+| `practices-testing` | "The failing interleaving in that test is known. Fix the test without a retry." | |
+| `audit-tests` | "Our suite takes 25 minutes and half of it feels like duplicates. Go through the billing package and tell me what's worth keeping." | "Write tests for the new invoice rounding rule." and "Remove the two duplicate specs we already agreed on, and keep the replacement." (both `practices-testing`) |
 
-`hegel` and `hegel-review` keep upstream's descriptions; no trial is run on text this set does not write. Whether `hegel` also loads on the first true prompt is recorded as an observation. `principle-write-tests-that-can-fail` and `domain-code-standards` are hidden; the two role skills' descriptions are unchanged. Not applicable for those four.
+`principle-write-tests-that-can-fail` and `domain-code-standards` are hidden; the two role skills' descriptions are unchanged. Not applicable for those four.
 
 ## What stays unverified
 
-- Any effect of the new wording on what agents do, until tasks A to D are run with their controls.
-- Whether one owning test per behavior holds up where two hosts really do differ in ways a shared core test can't show; the skill leaves that judgment to the named failure, and nothing tests it.
-- Whether defining a unit test as pure and in memory (D3) is workable in the owner's Rust repositories, where 392 measured modules would no longer qualify. The cost of moving them is not estimated here.
-- How the checked skill rules and the contract tests treat the two vendored folders. This is resolved inside runs 4 and 5.
-- Whether `hegel`'s broad trigger crowds out `practices-testing` in practice.
+- Any effect of the new wording on what agents do, until tasks A to E are run with their controls.
+- The text of run 1's new reference and two scenarios, which are described in the skill design part and not yet written; the implementation review judges them.
+- Whether "one owning test" holds up where two hosts differ in ways a shared core test can't show; the skill leaves that to the named failure.
+- How the lane of a test that must sit beside its module is selected in each of the owner's runners; D16 depends on it.
 - Whether reach counts stay stable across shrinking and replay in the property-testing libraries the owner uses.
-- Whether the principle, now longer by roughly 250 words in its body, is still read in full where it is cited.
+- Whether the principle, now longer by roughly 280 words in its body, is still read in full where it is cited.
 - The hypotheses in the requirements: that the old wording caused the measured sizes, and that other repositories look like codex-router.
+- Anything about Hegel's published skills in a host, which this revision does not ship.
