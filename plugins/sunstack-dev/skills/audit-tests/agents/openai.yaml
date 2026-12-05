@@ -1,0 +1,4 @@
+interface:
+  display_name: "Audit: Tests"
+  short_description: "Assess which tests in a suite earn their cost"
+  default_prompt: "Use audit-tests to assess these tests and recommend which to keep, repair, move, combine or remove, without changing them."

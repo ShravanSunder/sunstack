@@ -1,0 +1,4 @@
+interface:
+  display_name: "Practices: Testing"
+  short_description: "Decide what tests a change needs and where they run"
+  default_prompt: "Use practices-testing to decide which tests this change needs, find each behavior's owning test, and merge or remove the tests it makes redundant."

@@ -143,7 +143,7 @@ describe("split role-checker into role-verifier and role-reviewer (S1-S5)", () =
       "in the owner's conversation you are still the Lead (`role-lead` or `role-initiative-lead`) for that conversation, so keep that Lead role's boundary and run an in-scope procedure yourself, or commission an Operator through `practices-manage-agents`.",
     );
     expect(designDocs).not.toContain("a checker records under");
-    expect(codexManifest).toContain('"version": "0.17.2"');
+    expect(codexManifest).toContain('"version": "0.18.0"');
     expect(codexManifest).toContain("Editable six-role design and management workflow");
     expect(codexManifest).toContain("Use role-verifier");
     expect(codexManifest).toContain("Use role-reviewer");
