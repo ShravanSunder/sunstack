@@ -379,13 +379,13 @@ The layer item is replaced as "Run 7" above gives it.
 
 | Run | Status |
 | --- | --- |
-| 1 `principle-write-tests-that-can-fail` | proposed |
-| 2 `practices-testing` | proposed; its Hegel branch corrected after rounds 5 and 6, under review (round 7) |
-| 3 `audit-tests` | proposed |
-| 4 `domain-code-standards` | proposed; its lane and library standards corrected after rounds 5 and 6, under review (round 7) |
-| 5 `role-implementer` | proposed |
-| 6 `role-verifier` | proposed |
-| 7 `domain-swift` | proposed; accepted wording from round 6 (A12 closed) |
+| 1 `principle-write-tests-that-can-fail` | accepted to implement (`write-now`) |
+| 2 `practices-testing` | accepted to implement in `write-now`; its Hegel route is held for D24 |
+| 3 `audit-tests` | accepted to implement (`write-now`) |
+| 4 `domain-code-standards` | accepted to implement in `write-now`; its library item is held for D25 |
+| 5 `role-implementer` | accepted to implement (`write-now`) |
+| 6 `role-verifier` | accepted to implement (`write-now`) |
+| 7 `domain-swift` | accepted to implement in `write-now`; "property-library" is held for D25 |
 
 ## Review record
 
@@ -505,4 +505,6 @@ The pull request names the two open questions at the top. Nothing is merged, and
 | --- | --- |
 | N601 the written scope was not bound to exact files, text and proof | The "Write-now profile" section binds each run to its source, with the round 4 practice drafts restored byte for byte under `drafts/written-now/`, the exact run 6 and run 7 text, the list of what is held at every entry, return, completion, proof and publication point, and the proof that applies. The verification part quotes the round 4 tasks C and D for it. The owner page names the Swift words that are held as well |
 
-Still required: round 8's result on that profile. The owner reads the wording in the pull request and answers D24 and D25; the `full` profile waits for that.
+**Round 8, 5 December 2026, on commit `ac2bda13`.** The same review lead reopened N601's bindings only and closed it. Open findings on the added scope: 13, 6, 1, 0. Verdict: `great` for the `write-now` profile. Implementation decision: `accepted-to-implement` for all seven runs as that profile binds them; `skill-creation` may admit them from this record. The `full` profile is `accepted-to-implement` only on the owner's yes to both D24 and D25 with its acceptance recorded, and may not be admitted now. Record: `lead/verification-8.md`.
+
+Accepted revision for `write-now`: `ac2bda13`. Still open, and the owner's: D24 and D25. He reads the wording in the pull request before he merges.
