@@ -18,17 +18,17 @@
   </ex-presentation>
   <ex-document id="content">
     <h1>Design set: a testing skill, a test audit, and no more "many unit tests"</h1>
-    <p>This is revision 6. It changes seven skills in one pull request. Automated testing gets a skill of its own, <code>practices-testing</code>. A second new skill, <code>audit-tests</code>, assesses an existing suite and changes nothing. The line that tells agents to keep many unit tests goes, and the Implementer and Verifier roles are pointed at the new skill. Hegel's two published skills come into the plugin unchanged, and <code>practices-testing</code> calls them for how a property test is written.</p>
+    <p>This is revision 7. It changes seven skills in one pull request. Automated testing gets a skill of its own, <code>practices-testing</code>. A second new skill, <code>audit-tests</code>, assesses an existing suite and changes nothing. The line that tells agents to keep many unit tests goes, and the Implementer and Verifier roles are pointed at the new skill. Hegel's two published skills come into the plugin unchanged, and <code>practices-testing</code> calls them for how a property test is written.</p>
     <p>A <strong>behavior</strong> is something a user or caller can observe and depends on. Its <strong>owning test</strong> is the primary home of the evidence that it broke. A <strong>generated</strong> case is one a library draws, as Hegel does. A <strong>lane</strong> is a group of tests the repository runs together on one schedule. <strong>Verification</strong> judges an agreed outcome on its declared target; the <strong>suite</strong> is the tests kept in the repository.</p>
 
     <ex-callout title="Two things need your yes; no skill file has changed" tone="question" icon="clock">
-      <p>Both are written as my recommendation in the table below, so you can read the result. Neither blocks the work; either can be changed in one sentence.</p>
+      <p>I asked both before you left and you said to get it done, so both go into the branch as my recommendation, marked provisional. Nothing merges until you answer, and a no takes the affected lines back out.</p>
     </ex-callout>
     <div class="ex-table-scroll" data-width="canvas">
       <table>
         <thead><tr><th>Question</th><th>What I wrote</th><th>What it gives up</th></tr></thead>
         <tbody>
-          <tr><td><strong>Hegel's separate reviewer.</strong> Hegel's guide says a second agent must look for missing properties on every job.</td><td>It runs when a change adds a rule or changes what one means, not when a case is added to an unchanged rule. If no helper can be started without sight of the tests, it is reported as not run.</td><td>Exact parity with Hegel's guide, to avoid a helper on every small change.</td></tr>
+          <tr><td><strong>Hegel's separate reviewer.</strong> Hegel's guide says a second agent must look for missing properties on every job.</td><td>It runs when a change adds a rule or changes what one means, not when a case is added to an unchanged rule. If no helper can be started that is unable to open the tests, the step is reported as not run.</td><td>Exact parity with Hegel's guide, to avoid a helper on every small change.</td></tr>
           <tr><td><strong>"All repos use property-based testing."</strong></td><td>A repo keeps the property library it already uses. Hegel is the default only where there is none and the language is supported. A missing library is reported when a claim needs generated cases, and is never installed on the side.</td><td>It does not put a library in every repo today. That is a setup task for each repo.</td></tr>
         </tbody>
       </table>
@@ -95,7 +95,7 @@ flowchart TD
         <tbody>
           <tr><td>Checked</td><td>The sync script can place both skills outside <code>skills/</code>, unchanged.</td><td>Synced in a scratch copy; the check passed, and failed when I changed one byte.</td></tr>
           <tr><td>One host tried</td><td>A host does not list them as skills from there.</td><td>Claude Code, in a scratch plugin with that layout, registered only its one real skill. No installed package has been read.</td></tr>
-          <tr><td>Not checked</td><td>Codex and Cursor leave them out of their skill lists, and every host can still read them when sent.</td><td>A gate on the installed package before release. A host that fails holds the Hegel route there and comes back to you.</td></tr>
+          <tr><td>Not checked</td><td>Codex and Cursor leave them out of their skill lists, and every host can still read them when sent.</td><td>A gate before release, read from a test install of the package and never from your live plugin cache. A host that fails holds the Hegel route there and comes back to you.</td></tr>
           <tr><td>Gap</td><td>Hegel covers Swift.</td><td>It does not. Swift code uses the library its repository names; with none, that is reported when a claim needs generated cases.</td></tr>
         </tbody>
       </table>
@@ -129,13 +129,13 @@ flowchart TD
     </div>
 
     <h2 id="review">What the review found</h2>
-    <p>Rounds 1 to 4 took the first six runs from a significant rewrite (nineteen findings) to accepted. Round 5 read only what your decisions added and accepted thirteen findings, four of them blockers; this version answers them and is back with the reviewer. Every list, with what was done about each, is in the review record at the end of the skill design part.</p>
+    <p>Rounds 1 to 4 took the first six runs from a significant rewrite (nineteen findings) to accepted. Round 5 read only what your decisions added and accepted thirteen findings, four of them blockers; round 6 closed nine of them and left six, which this version answers. Every list, with what was done about each, is in the review record at the end of the skill design part.</p>
     <div class="ex-table-scroll" data-width="canvas">
       <table>
         <thead><tr><th>Round 5 blocker</th><th>What changed</th></tr></thead>
         <tbody>
           <tr><td>Once loaded, Hegel's guide could decide what the code should do, and lead to a product edit.</td><td>The expected behavior stays with the contract. What the code suggests is a lead; an undecided failure is returned as a question.</td></tr>
-          <tr><td>My claim that no host lists the carried skills rested on one scratch run.</td><td>It is now a gate on each host's installed package before release.</td></tr>
+          <tr><td>My claim that no host lists the carried skills rested on one scratch run.</td><td>It is now a gate before release, read from a test install of the package on each host.</td></tr>
           <tr><td>My library line put Hegel ahead of a library a repo already uses.</td><td>The repo's own library comes first.</td></tr>
           <tr><td>I had narrowed Hegel's required reviewer without showing you.</td><td>It is the first question at the top of this page.</td></tr>
         </tbody>
@@ -158,12 +158,12 @@ flowchart TD
     <h2 id="what-happens">What happens next</h2>
     <ex-mermaid id="next-steps" label="The steps from this set to a merged change" data-width="canvas"><script type="text/plain">
 flowchart TD
-  a["1. Design review of the first six runs:<br/>done, accepted"] --> b["2. Review of what your decisions added:<br/>thirteen findings, corrected, back in review"]
+  a["1. Design review of the first six runs:<br/>done, accepted"] --> b["2. Review of what your decisions added:<br/>thirteen findings, six left, corrected again"]
   b --> c["3. Skill files are written"]
   c --> d["4. Rules, tests and<br/>a second review"]
   d --> e["5. One pull request;<br/>you read the wording and merge"]
     </script></ex-mermaid>
-    <p>You said to get this done, so I write the skill files once the reviewer accepts this version. Left out on purpose: any change to a repository's own tier text or tests, setting up Hegel in a repository, and running the audit on the agent-collaboration repository. The review work follows as a second pull request, stacked on this one.</p>
+    <p>You said to get this done, so I write the skill files once the reviewer accepts this version, with the two provisional policies named at the top of the pull request. Left out on purpose: any change to a repository's own tier text or tests, setting up Hegel in a repository, and running the audit on the agent-collaboration repository. The review work follows as a second pull request, stacked on this one.</p>
 
     <h2 id="part-requirements">Requirements</h2>
     <ex-markdown id="requirements" label="Requirements" src="./requirements.md"></ex-markdown>
