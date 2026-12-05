@@ -26,7 +26,7 @@ Combine these as the claim needs:
 
 - **A value from the contract:** bytes on the wire, a published example, an error callers branch on, a row of a decision table.
 - **A small model:** something obvious and slow, kept apart from the code, given the same operations.
-- **A relation the contract states:** encode then decode gives the input back; doing it twice equals doing it once; splitting a stream differently decodes the same messages. The relation comes from the contract, so comparing two outputs of the code is sound here.
+- **A relation the contract states:** encode then decode gives the input back; doing it twice equals doing it once; splitting a stream differently decodes the same messages. The relation comes from the contract, so comparing two outputs of the code is sound here. It shows the relation and nothing more: two halves that agree on the wrong answer pass it. Where the contract also fixes a value, such as a byte layout or a published example, check that value as well.
 - **The previous implementation:** the same inputs through old and new, differences compared after normalizing what doesn't matter, with a written list of approved differences. Agreement shows the new one is compatible. It doesn't show either is correct.
 
 An expected answer computed by the very code path whose defect the test must catch is none of these.

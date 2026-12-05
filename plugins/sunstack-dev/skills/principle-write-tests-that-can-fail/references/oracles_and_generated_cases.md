@@ -6,7 +6,7 @@ Expected inputs: the claim, its governing source, and the boundary the test runs
 
 ## What can be the oracle
 
-A test over sequences needs an expected answer at every step, so a literal won't do. Three sources stay independent of the code:
+A walked or generated run needs an expected answer at every step it takes, and one literal written ahead can't supply that. A pinned history can carry its own expected steps, written from the contract. For the rest, three sources stay independent of the code:
 
 - **A naive model.** The same rule written so plainly that it is obviously right, at any cost in speed: a list scanned from the front where the code keeps an index, or a plain map of key to value where the code keeps a log and a cache. It answers each operation, and the test compares.
 - **A reference.** The implementation being replaced, or another system that already meets the contract, given the same operations.
@@ -22,25 +22,25 @@ A relation between two outputs of the code is a sound oracle when the contract s
 
 Agreement with the previous implementation shows compatibility, not correctness: it carries the old defects forward as expectations. Use it when you replace something, with a written list of the differences that are intended, and judge the rule itself against a model or the contract.
 
-- **Bad:** a ledger test replays generated transfers and asserts that `ledger.balance(a)` equals the sum of `ledger.entries(a)`. Both sides read the ledger's own entries, so a transfer that never wrote its debit passes.
-- **Good:** the test keeps a plain map of account to balance, applies each transfer to it by the rule in the specification (refuse an overdraft, move the amount), and compares the balance, the refusal and the emitted event after every step.
+- **Not enough alone:** a ledger test replays generated transfers and asserts that `ledger.balance(a)` equals the sum of `ledger.entries(a)`. Where the contract states that relation, the check is sound for it, and it catches a balance that drifts from its entries. It can't show that a transfer moved the money: both sides read the ledger's own entries, so a transfer that never wrote its debit passes.
+- **Enough for the transfer rule:** the test keeps a plain map of account to balance, applies each transfer to it by the rule in the specification (refuse an overdraft, move the amount), and compares the balance, the refusal and the emitted event after every step. The relation check can stay beside it.
 
 ## Keep the model apart from the code
 
-The model imports nothing from the code under test. Attach it through one adapter, which turns a model operation into a real call and the observed result back into the model's terms. A rewrite of the code then changes the adapter and never the model. If the model has to change with the code, it was describing the implementation.
+The model imports nothing from the code under test. Attach it through one adapter, which turns a model operation into a real call and the observed result back into the model's terms. A rewrite that keeps the behavior then changes the adapter and never the model. The model changes when the contract changes, and it is changed from the contract. A model edited to match what the new code does was describing the implementation.
 
-Compare strictly. The model refuses what the contract refuses: an insert into a key that is already present is an error, not an overwrite. Compare the refusal and the effect of each step (the error returned, the message sent) as well as the state it lands in. Two implementations can reach the same state while one of them sent the wrong message on the way.
+Compare strictly. The model refuses exactly what the contract refuses: where the contract makes an insert into a present key an error, the model refuses it and doesn't overwrite; where the contract allows the overwrite, so does the model. Compare the refusal and the effect of each step (the error returned, the message sent) as well as the state it lands in. Two implementations can reach the same state while one of them sent the wrong message on the way.
 
 ## Walk the short sequences, generate the long ones
 
-Many defects in stateful code show within two or three operations, given the right start. So pick several starting states (empty, one item, full, part-way through recovery) and walk every sequence of operations up to the length that fits the time the lane allows. State the bound in numbers: "every sequence of up to three operations from four starting states, 4 × 6³ = 864 cases". Past the bound, generate longer sequences and let the library shrink a failure. A shrunk failure becomes a pinned case with a name.
+Many defects in stateful code show within two or three operations, given the right start. So pick several starting states (empty, one item, full, part-way through recovery) and walk every sequence of operations up to the length that fits the time the lane allows. State the bound in numbers: "every sequence of exactly three operations from four starting states, 4 × 6³ = 864 runs, asserting after each step, so the one-step and two-step histories are checked on the way". Past the bound, generate longer sequences and let the library shrink a failure. A shrunk failure becomes a pinned case with a name.
 
 ## Reach
 
-A walked or generated run earns credit for a case only when it ran that case. For each case the claim names ("refused when full", "retry after a lost reply", "restart between a write and its acknowledgement"), count it right after the assertion that judges it. Count apart the attempts that were rejected before the step that matters, and the ones that were skipped: ten thousand attempts of which 9,990 failed validation exercised validation. Report the counts with the result, pinned and generated apart. The test fails when a case the claim needs has a count of zero.
+A walked or generated run earns credit for a case only when it ran that case. For each case the claim names ("refused when full", "retry after a lost reply", "restart between a write and its acknowledgement"), count it right after the assertion that judges it. A case that names a history counts only when that history happened in one run: "drained after full" counts a drain only for a queue that the same sequence filled. Count apart the attempts that were rejected before the step that matters, and the ones that were skipped: ten thousand attempts of which 9,990 failed validation exercised validation. Report the counts with the result, pinned and generated apart, and say for each case which of the two the claim needs. The test fails when a case has a count of zero from the source the claim needs; a pinned run never makes up for a generated count of zero.
 
 - **Bad:** a campaign reports five thousand passing sequences for a queue's "full, then drained" rule. The generator's sizes stop below the queue's capacity, so no sequence ever filled it.
-- **Good:** the test counts "reached full" after asserting the refusal, and "drained after full" after asserting the order of what came out. The report reads "full: 212 generated, 1 pinned; drained after full: 187 generated, 1 pinned", and a generated count of zero fails the test.
+- **Good:** the test counts "reached full" after asserting the refusal. It counts "drained after full" only in a sequence that reached full earlier, after asserting the order of what came out. The claim needs generated reach for both. The report reads "full: 212 generated, 1 pinned; drained after full: 187 generated, 1 pinned", and a generated count of zero fails the test whatever the pinned count is.
 
 ## A history across two parts
 

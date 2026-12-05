@@ -102,7 +102,7 @@ Forty browser tests became about thirty unit tests, five integration tests, and 
 
 **The move.** Pin the boundary, and count what ran after the assertion that judges it.
 
-**Better.** One pinned case writes exactly the limit and another writes one byte more, each asserting the refusal the caller sees. The generated test counts "refused at the limit" right after that assertion and fails when its generated count is zero; widening the payload range past the limit gave it hundreds. The report gives the pinned and the generated counts apart. The test of the constant goes: it could only copy the value.
+**Better.** One pinned case writes one byte under the limit and asserts it is stored whole; another writes exactly the limit and asserts the refusal the caller sees. The generated test counts "refused at the limit" right after that assertion and fails when its generated count is zero; widening the payload range past the limit gave it hundreds. The report gives the pinned and the generated counts apart. The test of the constant leaves only as redundant: with the limit moved down the first pinned case fails, and with it moved up the second does, and both were seen to. Until that is shown, it stays.
 
 ## The reset link that worked twice
 

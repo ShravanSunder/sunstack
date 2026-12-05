@@ -1,6 +1,6 @@
 # 2026-12-05 Add `practices-testing` and `audit-tests`; drop the unit-test ratio
 
-- **Plugins:** `sunstack-dev` `3.14.1` -> `3.15.0` (49 maintained skills); `sunstack-workflow-v2` `0.17.0` -> `0.18.0`.
+- **Plugins:** `sunstack-dev` `3.14.1` -> `3.15.0` (49 maintained skills); `sunstack-workflow-v2` `0.17.0` -> `0.18.0`, which now requires `sunstack-dev` 3.15.0 or later.
 - **Added:** `plugins/sunstack-dev/skills/practices-testing/` (`SKILL.md`, `references/choosing-the-test.md`, `references/generated-tests.md`, `agents/openai.yaml`); `plugins/sunstack-dev/skills/audit-tests/` (`SKILL.md`, `references/false-confidence.md`, `agents/openai.yaml`); `principle-write-tests-that-can-fail/references/oracles_and_generated_cases.md`.
 - **Updated:** `principle-write-tests-that-can-fail` (`SKILL.md`, `references/example_scenarios.md`), `domain-code-standards`, `domain-swift`, `role-implementer`, `role-verifier`, the three contract tests that pin the v2 version, plugin READMEs, `docs/architecture/skill-system.md`, and Claude/Codex/Cursor plugin and marketplace manifests.
 - **Behavior change:**
@@ -13,4 +13,4 @@
 - **Held, not in this release:** vendoring Hegel's published skills and the property-library standard, pending two owner decisions.
 - **Validation (static):** `sunstack lint` on the seven changed skills (0 errors, 0 warnings, 2 unsure pieces in unchanged lines, read and kept); `pnpm --dir tests/skills test` (44/44 files, 416 passed | 2 skipped) and `typecheck`; `claude plugin validate .` (passed).
 - **Proof posture:** drafted from user intent; behavior not yet evaluated. The planned agent tasks and trigger trials have not been run.
-- **Platform & refresh status:** `codex plugin list` reads the installed cache, not this branch; Cursor has no standalone validator CLI. Installed caches not refreshed; refresh after merge.
+- **Platform & refresh status:** `codex plugin list` reads the installed cache, not this branch; Cursor has no standalone validator CLI. Installed caches were not refreshed. A refresh is a separate release step that needs its own authorization and is not evidence for this change.
