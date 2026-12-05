@@ -1,6 +1,6 @@
 # Skill design
 
-Revision 4, 5 December 2026. Corrected after design review rounds 1, 2 and 3; see the review record. This set now holds runs 1, 2 and 4. Run 3, the Reviewer role's part, moved to a held proposal beside it (D13).
+Revision 5, 5 December 2026. Corrected after design review rounds 1 to 4; see the review record. This set now holds runs 1, 2 and 4. Run 3, the Reviewer role's part, moved to a held proposal beside it (D13).
 
 The full proposed text of the two new skills and their four references is in `drafts/`, one file per target path. Run 4's one added section is quoted below. Where a section here and a draft file differ, the draft file is the proposal.
 
@@ -25,7 +25,7 @@ Surface allocation:
 | Run | Surface | Entry points | Untrusted input | Decision | Required proof |
 | --- | --- | --- | --- | --- | --- |
 | 1 | shell commands: read-only Git over a repository's history (`git log`, `git show`, `git diff`, `git blame`) | an agent writing or refreshing a rubric | the repository's history and its instructions | **allowed** for reading. A replay reads diffs and never moves the working tree. The practice names no Git command that writes, and forbids running a repository's review tooling with credentials | none executable ships; task F checks the working tree is untouched |
-| 1 | file writes: the review file and the review skill's files | the same agent | paths that may be links, or already occupied | **allowed** inside the writable paths, after a check on each path: the path, where it exists, and each of its existing parents resolve, with `realpath`, to themselves inside the repository and the writable paths; nothing sits where a new file would go; and an existing file that is a link is not written through. Any failure is a conflict that is reported and not written over | task F includes a parent directory that is a link leading outside the repository and an occupied path; task G includes a review file that is itself a link |
+| 1 | file writes: the review file and the review skill's files | the same agent | paths that may be links, or already occupied | **allowed** inside the writable paths, after two separate checks on each destination. It is one the request lets the agent write. And, by reading only, the destination where it exists and each existing folder on the way resolve, with `realpath`, to the same relative path under the repository's resolved root; a folder passed through needs no write grant. A new file needs an empty place and an existing file must be a regular file. Any failure is a conflict that is reported and not written over | task F's arm 6: a parent folder that is a link leading outside the repository, and an occupied path. Task G's arm 6: a review file that is itself a link, which is refused; a grant for `REVIEW.md` alone and a checkout reached through a linked directory, which are written |
 | 1 | a host link such as `.claude/skills/review-<repo>` | the same agent | an existing link or directory | **out of scope.** The practice creates and repairs no link, and returns a missing or wrong one as a gap (D14) | task F checks no link is created |
 | 2 | shell commands: read-only Git at one pinned commit | an agent auditing | the repository under audit | **allowed** for reading. The audit executes nothing the audited repository owns: no product, journey, test, script, validator or help command, with credentials or without | none executable ships; task H includes a tempting read-only health check and a `doctor` script that must not be run |
 | 4 | shell commands named in a reference for a reader: `git ls-tree` and `git show` over a pinned tree | whichever skill loads the section; today the audit, under the audit's own grant | the tree being read, including a link whose target is attacker-chosen text | **allowed** as passive reads of Git objects. The section names no command that follows a link on disk, checks out, or executes repository content, and adds no step for a writer. A link's target is read as text and compared, never resolved | task H's verification-only request: a wrong-target link is classified from the tree, and the host's record shows no checkout and no `readlink` or `realpath` |
@@ -81,7 +81,7 @@ Step 4 scores with the past-misses reference that step 2 loaded; step 4's condit
 | Wording | Gap it answers | Repair kind |
 | --- | --- | --- |
 | "Until someone other than its writer has used it on a real change, it is a draft" | success 1; E5's file was written and scored by one session | a stronger completion criterion |
-| "A rule is written from one of these or from a real miss, and from nothing else" | success 1; a rule list written from worry is the cheapest thing to produce | a bright line |
+| "A rule is written from an adopted source or from real misses, and from nothing else" | success 1; a rule list written from worry is the cheapest thing to produce | a bright line |
 | "A rubric exists when the repository names a file or skill as its review rules" | a contributor guide with two review rules would otherwise stop one run as "a rubric exists" and feed another as a source | an observable condition |
 | "keep every miss from one change on the same side"; "don't force a split" | the first draft said the opposite by mistake, and a sparse history has no fair half | a positive shape with its exit |
 | "Two misses count together only when they come from different introducing changes, the same trigger matches both introducing diffs, and the same check would have caught both" | four broad classes would let any two corrections admit a rule, and one bad change corrected twice would count as two | an observable condition |
@@ -104,7 +104,8 @@ Codex metadata as for run 1.
 **Main path.** Full text: `drafts/audit-verification-and-review/SKILL.md`.
 
 - Lens: a rubric and a verification skill are instructions other agents follow without checking, and they go stale quietly; an audit reads them at one pinned commit beside the code they describe, says which claims still hold, names what only a run could show, and changes nothing.
-- The second paragraph says where the standards live: with the two maintenance practices. The audit brings none of its own, and what neither standard nor an adopted source requires is at most a candidate.
+- The second paragraph says where the standards live: with the two maintenance practices. The audit brings none of its own, and what no standard and no adopted source requires is at most a candidate.
+- A paragraph after it defines an adopted source once, in the main path, because step 3 needs the test before step 4's reference is loaded. The reference points back to it.
 - The third paragraph is the grant: read Git objects and kept receipts; execute nothing the audited repository owns.
 - Route: (1) fix the scope and pin the commit; (2) inventory what exists, in scope; (3) check each piece against its standard; (4) check what the files claim against the code; (5) set apart what reading can't show; (6) report. The scope chosen in step 1 binds every later step: what is out of scope is not inventoried, a kind of claim that needs it is marked not applicable, and its absence is not a finding.
 - Branches: a verification skill is in scope; a rubric is in scope (both step 3).
@@ -283,4 +284,15 @@ The round 1 teaching reviewer's file reached the review folder through the Lead:
 
 Not accepted in round 3, and what was done anyway: that two misses must come from different introducing changes (adopted as D16, a choice); and that "shown failing" needs an evidence form (one sentence added to the shape reference: shown means a receipt).
 
-Round 4 is on this revision.
+**Round 4, on revision 4 (`6a7f5e3c`), 5 December.** The same two reviewers. Of round 3's 8: 6 closed, N07 and P02 stayed partly open. The teaching reviewer closed all 7 of its round 3 candidates and raised 5, none above minor; the lead accepted 4 new findings and rejected one proposed fix. 6 open, down from 8. Runs 1 and 2: revise first.
+
+| # | Finding | Answered in revision 5 by |
+| --- | --- | --- |
+| N07 | A rule's own retirement line, in the shape reference, still offered the old route; and a narrowed trigger could be fitted to the files of the old misses | the shape's Retire part; upkeep: the narrowed trigger must still name the concern; task G arm 2 adds a later true case on another path and a nearby false one |
+| P02 | Step 3 of the audit used "an adopted source" before step 4's reference defined it | the definition moved to the audit's main path, before the steps; the reference points to it |
+| Q01 | The path check required write authority over every parent folder, so a grant for one file was refused; and a checkout under a linked directory could never pass | Boundaries: two separate checks, one for the grant on the destination and one read-only check of the way to it, under the repository's resolved root |
+| Q02 | Task G asked one refresh both to change a trigger and to record that no replay was needed | task G split into six arms, each with its own fixture and request |
+| Q03 | CI wiring and the verification skill were listed as adopted sources, against the new definition | step 2: adopted sources, which a rule can rest on, and descriptive sources, which give routing its facts; specification R1.3 |
+| Q04 | A review skill that is present got only "present" | the shape's reader section: a present skill's frontmatter; the audit checks a present optional piece against what the section says of it |
+
+Round 5 is on this revision.

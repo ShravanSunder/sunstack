@@ -33,7 +33,7 @@ A rule is six short parts.
 - **Check.** What the reviewer does or asks for, concretely enough that two reviewers would do the same thing.
 - **Source.** The adopted source that requires it, or the miss that showed the need, by commit.
 - **Insufficient.** The evidence that looks like it satisfies the rule and doesn't.
-- **Retire.** The event that makes the rule unnecessary: a gate that replaces it, the behavior it protects being retired, or a replay showing that every finding it raises is false.
+- **Retire.** The event that makes the rule unnecessary: a gate that replaces it, the behavior it protects being retired, or a replay showing that every finding it raises is false where no narrower trigger would tell its concern apart.
 
 A rule written from a miss, well and badly, for a service whose cache once served a stale price after a currency change:
 
@@ -73,7 +73,7 @@ A row names path patterns a reviewer can match against a diff, what to read for 
 This section is for a reader who checks a review file without writing one, such as an audit. Everything above is the standard; this says how each part shows in a file read from a Git tree, and what reading can't settle.
 
 - **Required sections.** Where the rules are read from, routing and local rules are each present. One of the other four left out is not a defect.
-- **The review skill and a host link.** Both are optional. A rubric can be the review file alone, and it is complete without either.
+- **The review skill and a host link.** Both are optional. A rubric can be the review file alone, and it is complete without either. When a review skill is present, its `SKILL.md` has frontmatter with a `name` that matches its folder and a description.
 - **Where the rules are read from.** The section names how the policy revision is chosen, with the source that adopts that rule, or names the gap. It lists what the rubric loads, and each listed path exists in the tree.
 - **Routing.** Every top-level path in the tree matches a row, and the last row is the catch-all. Each row says what to read and what proof the author supplies. A command or job a row names exists at its source.
 - **Local rules.** Each rule's trigger names something a diff can show, and its source names a document that exists and says what the rule says, or a commit. Those two hold for any rubric. The six-part layout is what this practice writes; in a file written another way, a rule that lacks a part such as its retirement line is a candidate for its owner, not a defect.
