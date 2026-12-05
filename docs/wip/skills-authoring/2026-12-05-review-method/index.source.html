@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Design set: a review-file practice, an audit of review and verification, and rules a change can't alter</title>
+  <link rel="stylesheet" href="https://demistify.getagentstudio.dev/v1/theme.css">
+  <script type="module" src="https://demistify.getagentstudio.dev/v1/runtime.js"></script>
+</head>
+<body>
+  <ex-nav for="content"></ex-nav>
+  <ex-presentation id="read-the-set" title="Read the design set in order"
+    description="Four stops: why, what must hold, the proposed wording, and how it would be checked.">
+    <ex-step to="requirements">The need in your words, the evidence with dates, and what is left out.</ex-step>
+    <ex-step to="specification">Each obligation as one sentence, and each rule tried on two unfamiliar cases.</ex-step>
+    <ex-step to="skill-design">Which skill each run changes, the proposed wording, the decisions I defaulted, and what else must change with it.</ex-step>
+    <ex-step to="skill-verification">How each claim would be checked, and what stays unverified.</ex-step>
+  </ex-presentation>
+  <ex-document id="content">
+    <h1>Design set: a review-file practice, an audit of review and verification, and rules a change can't alter</h1>
+
+    <ex-callout title="One question is yours; no skill file has changed" tone="question" icon="clock">
+      <p>On 4 December I asked whether review must work outside the Reviewer role, and you have not answered. This set assumes no for now. The table says what a yes would add.</p>
+    </ex-callout>
+    <div class="ex-table-scroll" data-width="canvas">
+      <table>
+        <thead><tr><th>Question</th><th>What this set does</th><th>If you say yes</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Does the review method need to work without the Reviewer role?</strong> For example an author checking their own change, or you using it at work.</td><td>Adds a practice that writes and keeps review files, and keeps the method itself with the Reviewer role, as one new reference inside it.</td><td>A later change adds a review practice anyone can load. Nothing here is redone.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>This is the second pull request, stacked on the testing one. It changes three skills. A new practice, <code>practices-review-maintenance</code>, writes a repository's first review file from its real history and keeps it true. A new audit, <code>audit-verification-and-review</code>, reads a repository's review file, review skill and verification skill and says what is no longer true in them, without changing or running anything. And the Reviewer role learns to read a repository's rules from a commit the change under review can't alter.</p>
+    <p>A repository's <strong>review file</strong> is its root <code>REVIEW.md</code>. Its <strong>rubric</strong> is that file with everything it loads, including its review skill. A <strong>miss</strong> is a defect that reached the main branch and was fixed later. A <strong>policy revision</strong> is the commit a review reads its rules from.</p>
+
+    <h2 id="which-skills">Which skills change</h2>
+    <ex-mermaid id="three-runs" label="The three runs, and how the new skills relate to the ones that exist" data-width="canvas"><script type="text/plain">
+flowchart TD
+  verify["practices-verification-maintenance<br/>(exists) writes and keeps a verify skill"]
+  review["Run 1: practices-review-maintenance (new)<br/>writes and keeps a review file"]
+  audit["Run 2: audit-verification-and-review (new)<br/>reads both, edits nothing"]
+  reviewer["Run 3: Reviewer role<br/>reads the rules from a trusted commit"]
+  audit -- "checks against its standard" --> verify
+  audit -- "checks against its standard" --> review
+  review -. "the file it writes is what" .-> reviewer
+    </script></ex-mermaid>
+    <div class="ex-table-scroll" data-width="canvas">
+      <table>
+        <thead><tr><th>Run</th><th>Skill</th><th>What changes</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><code>practices-review-maintenance</code>, new</td><td>Find what exists; gather adopted sources and real misses, setting some aside; write routing and local rules; replay the draft against the misses it was not written from; get one use by someone else; hand back. The file is a draft until someone other than its writer has used it.</td></tr>
+          <tr><td>2</td><td><code>audit-verification-and-review</code>, new</td><td>Pin one commit; inventory the review file, review skill and verification skills; check each against the standard its own practice keeps; compare what they claim with the code; set apart what only a run could show; report with a recommendation for each finding.</td></tr>
+          <tr><td>3</td><td><code>role-reviewer</code></td><td>Names three commits before reading any rule: the change, what it is compared against, and where the rules are read from. A change that edits its own rules is judged by the old ones.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="trial">What the draft audit found on two of your repositories</h2>
+    <p>Before any review, I gave the draft audit to two fresh Sol sessions, one per repository, with read-only access and the request "tell me what is no longer true or usable". They changed and ran nothing.</p>
+    <div class="ex-table-scroll" data-width="canvas">
+      <table>
+        <thead><tr><th>Repository</th><th>Findings</th><th>The worst one, which I checked at its source</th></tr></thead>
+        <tbody>
+          <tr><td>agent-collaboration (the codex-router checkout), at <code>293bba90</code></td><td>25</td><td>The board verification recipe filters for two test groups that no test file defines any more, and the review file sends board changes to that CI lane as proof. The end-to-end test file holds two other modules; the two names appear only in the verification skill and two working documents.</td></tr>
+          <tr><td>switchboard-public, at <code>265617cc</code></td><td>18</td><td>The security check that breaks the passkey audit code, to prove a test catches it, searches for text that is no longer there. Its edit matches zero places; the other twelve such edits each match exactly once. The review file also says "four local journeys" where the code lists five.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>I verified those two and the journey count. The other 41 findings I read only in the helpers' reports. The trial shows the draft can be followed and that its findings can be checked; it does not show the rest are right, and it was not run by the test agents. Each helper also listed where the skill left it unsure, and nine of those places are fixed in this draft.</p>
+
+    <h2 id="review-file">How a first review file gets written</h2>
+    <p>Example: a repository has nine fixes in two months that trace back to the change that caused them. Five are used to write rules; four are put aside and not read. The draft is frozen, then tried against the four. It catches two, half-catches one and misses one, and the report says the writer scored it. That is a draft with an honest score, not a finished file.</p>
+    <ex-mermaid id="first-file" label="The six steps from no review file to one that has been used" data-width="canvas"><script type="text/plain">
+flowchart TD
+  a["1. What exists, what may be written"] --> b["2. Adopted sources and real misses;<br/>some misses set aside"]
+  b --> c["3. Routing table and local rules,<br/>each with a trigger a diff can show"]
+  c --> d["4. Freeze the draft; replay the set-aside misses<br/>and some clean changes"]
+  d --> e["5. One use by someone who didn't write it"]
+  e --> f["6. Reread and hand back:<br/>a used file, or a draft with its gap"]
+    </script></ex-mermaid>
+    <p>The 4 December pilot followed an earlier sketch of this on sunstack-tools: on 13 misses it had not seen, the draft named the deciding check for 7, half-named 3 and missed 3, with no false finding on 4 clean changes. One session wrote and scored it.</p>
+
+    <h2 id="trusted">The Reviewer's three commits</h2>
+    <p>Example: a change deletes the rule that requires a migration test, and ships a migration without one. A reviewer who reads the rules from the checked-out branch finds no such rule. A reviewer who reads them from the merge base raises the missing test, and separately reports that the change proposes removing the rule.</p>
+    <ex-mermaid id="three-commits" label="Which commit each thing is read from in a review" data-width="canvas"><script type="text/plain">
+flowchart LR
+  policy["Policy revision<br/>the rules, and everything they load"] --> judge["The review"]
+  base["Comparison commit<br/>what the change is measured against"] --> judge
+  candidate["Candidate<br/>the change, and any rule edits as proposals"] --> judge
+    </script></ex-mermaid>
+    <p>Both of your existing review files already say this. The shared Reviewer role does not, and that is what run 3 adds.</p>
+
+    <h2 id="what-happens">What happens next</h2>
+    <ex-mermaid id="next-steps" label="The steps from this set to a merged change" data-width="canvas"><script type="text/plain">
+flowchart TD
+  a["1. Design review by Opus and Sol"] --> b["2. Skill files are written"]
+  b --> c["3. Rules, tests and an implementation review"]
+  c --> d["4. A second pull request, stacked on the first;<br/>you read the wording and merge"]
+    </script></ex-mermaid>
+    <p>Left out on purpose: writing or changing any repository's review file, running these skills on the agent-collaboration repository, and the ideas from 4 December that rest only on estimates (acting on findings as a set, an author's pass before handing over).</p>
+
+    <h2 id="part-requirements">Requirements</h2>
+    <ex-markdown id="requirements" label="Requirements" src="./requirements.md"></ex-markdown>
+
+    <h2 id="part-specification">Specification</h2>
+    <ex-markdown id="specification" label="Specification" src="./specification.md"></ex-markdown>
+
+    <h2 id="part-skill-design">Skill design</h2>
+    <ex-markdown id="skill-design" label="Skill design" src="./skill-design.md"></ex-markdown>
+
+    <h2 id="part-skill-verification">Skill verification</h2>
+    <ex-markdown id="skill-verification" label="Skill verification" src="./skill-verification.md"></ex-markdown>
+
+    <h2 id="drafts">The proposed text</h2>
+    <h3 id="draft-review-maintenance">practices-review-maintenance</h3>
+    <ex-markdown id="draft-review-skill" label="practices-review-maintenance: SKILL.md" src="./drafts/practices-review-maintenance/SKILL.md"></ex-markdown>
+    <ex-markdown id="draft-shape" label="practices-review-maintenance: the shape of a review file" src="./drafts/practices-review-maintenance/references/review-file-shape.md"></ex-markdown>
+    <ex-markdown id="draft-misses" label="practices-review-maintenance: past misses" src="./drafts/practices-review-maintenance/references/past-misses.md"></ex-markdown>
+    <ex-markdown id="draft-upkeep" label="practices-review-maintenance: upkeep" src="./drafts/practices-review-maintenance/references/review-file-upkeep.md"></ex-markdown>
+    <h3 id="draft-audit">audit-verification-and-review</h3>
+    <ex-markdown id="draft-audit-skill" label="audit-verification-and-review: SKILL.md" src="./drafts/audit-verification-and-review/SKILL.md"></ex-markdown>
+    <ex-markdown id="draft-stale" label="audit-verification-and-review: stale claims" src="./drafts/audit-verification-and-review/references/stale-claims.md"></ex-markdown>
+    <h3 id="draft-reviewer">role-reviewer</h3>
+    <ex-markdown id="draft-trusted" label="role-reviewer: the trusted rubric" src="./drafts/role-reviewer/references/trusted-rubric.md"></ex-markdown>
+  </ex-document>
+</body>
+</html>
