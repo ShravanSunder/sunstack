@@ -1,6 +1,6 @@
 # Skill design
 
-Revision 9, 5 December 2026. Corrected after design review rounds 1 to 8; see the review record. This set now holds runs 1, 2 and 4. Run 3, the Reviewer role's part, moved to a held proposal beside it (D13).
+Revision 9, 5 December 2026. **Accepted to implement** in design review round 9, at commit `0387e45e`; see the review record. This set now holds runs 1, 2 and 4. Run 3, the Reviewer role's part, moved to a held proposal beside it (D13).
 
 The full proposed text of the two new skills and their four references is in `drafts/`, one file per target path. Run 4's one added section is quoted below. Where a section here and a draft file differ, the draft file is the proposal.
 
@@ -325,4 +325,10 @@ Not accepted in round 3, and what was done anyway: that two misses must come fro
 | U01 | "An adopted source, wherever stated" let a row be its own authority, or let the file's being the rubric adopt every row | the reader bullet says what can adopt a row's demand: a source outside the rubric, a statement elsewhere in it that cites one, or instructions that say the rubric binds as written. Task H states each row's authority and adds the binds-as-written variant |
 | U02 | "A lane noted as available is owed by no row" read as a statement about the lane everywhere, against a fixture where one row notes it and another owes it | the sentence is about the row that notes it |
 
-Round 9 is on this revision, for run 1 only.
+**Round 9, on revision 9 (`0387e45e`), 5 December, run 1 only.** U01 and U02 closed. No finding is open against this set. Verdict: great. Decision: run 1 accepted to implement; runs 2 and 4 keep their acceptance, in the order 1, 4, 2. The four findings on the Reviewer change stay open in the held proposal.
+
+Open findings by round: 18, 20, 8, 6, 2, 3, 2, 2, 0.
+
+One teaching candidate was rejected as a design defect and kept as a note for whoever prepares task H: in the variant where the instructions say the rubric binds as written, every proof a row owes is kept as adopted, including the rows that were broken or not checkable in the baseline fixture, and the row that only notes a lane as available stays as it is. Each variant's expectations are frozen before its run.
+
+What the acceptance covers and does not: it is a design acceptance, by inspection. No skill was run, tasks F to H and the trigger trials have not been run, and the acceptance is not an implementation review, a release decision or permission to merge.
