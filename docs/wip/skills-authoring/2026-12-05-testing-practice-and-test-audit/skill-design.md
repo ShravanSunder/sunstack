@@ -379,13 +379,13 @@ The layer item is replaced as "Run 7" above gives it.
 
 | Run | Status |
 | --- | --- |
-| 1 `principle-write-tests-that-can-fail` | accepted to implement (`write-now`) |
-| 2 `practices-testing` | accepted to implement in `write-now`; its Hegel route is held for D24 |
-| 3 `audit-tests` | accepted to implement (`write-now`) |
-| 4 `domain-code-standards` | accepted to implement in `write-now`; its library item is held for D25 |
-| 5 `role-implementer` | accepted to implement (`write-now`) |
-| 6 `role-verifier` | accepted to implement (`write-now`) |
-| 7 `domain-swift` | accepted to implement in `write-now`; "property-library" is held for D25 |
+| 1 `principle-write-tests-that-can-fail` | implemented (`write-now`) |
+| 2 `practices-testing` | implemented in `write-now`; its Hegel route is held for D24 |
+| 3 `audit-tests` | implemented (`write-now`) |
+| 4 `domain-code-standards` | implemented in `write-now`; its library item is held for D25 |
+| 5 `role-implementer` | implemented (`write-now`) |
+| 6 `role-verifier` | implemented (`write-now`) |
+| 7 `domain-swift` | implemented in `write-now`; "property-library" is held for D25 |
 
 ## Review record
 
@@ -508,3 +508,29 @@ The pull request names the two open questions at the top. Nothing is merged, and
 **Round 8, 5 December 2026, on commit `ac2bda13`.** The same review lead reopened N601's bindings only and closed it. Open findings on the added scope: 13, 6, 1, 0. Verdict: `great` for the `write-now` profile. Implementation decision: `accepted-to-implement` for all seven runs as that profile binds them; `skill-creation` may admit them from this record. The `full` profile is `accepted-to-implement` only on the owner's yes to both D24 and D25 with its acceptance recorded, and may not be admitted now. Record: `lead/verification-8.md`.
 
 Accepted revision for `write-now`: `ac2bda13`. Still open, and the owner's: D24 and D25. He reads the wording in the pull request before he merges.
+
+## Implementation record
+
+Written on 5 December 2026 from the `write-now` profile at `ac2bda13`, one run per skill, by the Lead. Each run's diff was compared with its row of the profile.
+
+| Run | Written | Deviation from the profile, with its reason |
+| --- | --- | --- |
+| 1 | `SKILL.md` edited at the six places "Run 1" names; `references/oracles_and_generated_cases.md` added; `references/example_scenarios.md` edited | The reference and the two new scenarios were described in the design and written here; the implementation review judges their text. The browser-suite scenario's closing line gains "Nobody aimed at those numbers; they are what the claims needed", so the story's counts don't read as a target. The new scenarios sit where the file's simplest-to-hardest order puts them, and the scenario pointer lists them in that order |
+| 2 | The three files copied from `drafts/written-now/practices-testing/`; `agents/openai.yaml` added | None. The Codex metadata's three strings were written here, with implicit invocation left on as designed |
+| 3 | The two files copied from `drafts/audit-tests/`; `agents/openai.yaml` added | None; metadata as for run 2 |
+| 4 | The ratio item replaced by the principle-load item, the lane item and the kept item | None. The library item is not written |
+| 5 | One sentence replaced | None |
+| 6 | The profile's sentence added after the named sentence | None |
+| 7 | The profile's clause and the layer item | None |
+
+With the runs: both plugin versions in six plugin manifests and three marketplace manifests; the base README's count and namespace map; the root and plugins READMEs; `docs/architecture/skill-system.md`'s count; one changelog entry with its index line; and the v2 version pinned in three contract tests.
+
+Self-check, on the seven changed skill folders after the last edit: `sunstack lint` with the repository's skill-rules config. Status `uncertain`; 0 errors, 0 warnings; 42 model requests. Report kept in the worktree at `tmp/lint/self-check-1.json`.
+
+- **Unsure pieces, both in lines this change did not touch.** `role-verifier/SKILL.md:44` (the load of `practices-verification-maintenance`): kept; the line names its moment, target and four returns. `role-verifier/references/working-with-implementer.md:45` (the principle load for a reported driver defect): kept; it names the moment and returns the defect reproduced at its commit.
+- **Gaps.** Cut: nine rows of the three description rules read only the opening of three `SKILL.md` files, which is all a description rule needs; the two new descriptions were read by hand, 210 characters each, both opening "Use when". Skipped folders, unresolved candidates and rules not run: none reported. Unread was not derived rule by rule; the report's per-file counts show every piece of every kind picked, with no limit hit, in all the files listed.
+- **Decided exclusions, apart from gaps:** 5 pieces not applicable, 41 rule and file pairs with no matching piece.
+
+Static validation: `pnpm --dir tests/skills test`, 44 of 44 files, 416 passed and 2 skipped; `typecheck` clean; `claude plugin validate .` passed. A first full run of the suite had seven integration failures, each an empty report from the lint process under parallel load; the same files passed alone and the next full run passed. That flake is in the repository's test harness, outside this change, and is noted for its owner. `codex plugin list` reads the installed cache and says nothing about this branch.
+
+Proof posture, unchanged: drafted from user intent; behavior not yet evaluated. Still owed: the independent implementation review, tasks A to E and the trigger trials in their `write-now` form, and the owner's reading of the wording before merge.

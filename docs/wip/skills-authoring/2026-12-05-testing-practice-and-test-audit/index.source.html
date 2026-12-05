@@ -18,21 +18,20 @@
   </ex-presentation>
   <ex-document id="content">
     <h1>Design set: a testing skill, a test audit, and no more "many unit tests"</h1>
-    <p>This is revision 8. It changes seven skills in one pull request. Automated testing gets a skill of its own, <code>practices-testing</code>. A second new skill, <code>audit-tests</code>, assesses an existing suite and changes nothing. The line that tells agents to keep many unit tests goes, and the Implementer and Verifier roles are pointed at the new skill. Hegel's two published skills come into the plugin unchanged, and <code>practices-testing</code> calls them for how a property test is written.</p>
-    <p>A <strong>behavior</strong> is something a user or caller can observe and depends on. Its <strong>owning test</strong> is the primary home of the evidence that it broke. A <strong>generated</strong> case is one a library draws, as Hegel does. A <strong>lane</strong> is a group of tests the repository runs together on one schedule. <strong>Verification</strong> judges an agreed outcome on its declared target; the <strong>suite</strong> is the tests kept in the repository.</p>
-
-    <ex-callout title="Two things need your yes; no skill file has changed" tone="question" icon="clock">
-      <p>The table shows my recommendation for each. Until you answer, the lines that depend on them stay out of the skill files: the whole Hegel route for the first; one line in the code standards and two words in the Swift standards for the second. Everything else gets written, from the text the review accepted before your decisions.</p>
+    <ex-callout title="Two questions need your yes or no; the lines that depend on them are held" tone="question" icon="clock">
+      <p>Everything else is written from the text the review accepted. Until you answer, the whole Hegel route waits on the first question, and one line in the code standards and two words in the Swift standards wait on the second.</p>
     </ex-callout>
     <div class="ex-table-scroll" data-width="canvas">
       <table>
-        <thead><tr><th>Question</th><th>What I wrote</th><th>What it gives up</th></tr></thead>
+        <thead><tr><th>Question</th><th>What a yes means</th><th>What a yes gives up</th></tr></thead>
         <tbody>
-          <tr><td><strong>Hegel's separate reviewer.</strong> Hegel's guide says a second agent must look for missing properties on every job.</td><td>It runs when a change adds a rule or changes what one means, not when a case is added to an unchanged rule. If no helper can be started that is unable to open the tests, the step is reported as not run.</td><td>Exact parity with Hegel's guide, to avoid a helper on every small change.</td></tr>
-          <tr><td><strong>"All repos use property-based testing."</strong></td><td>A repo keeps the property library it already uses. Hegel is the default only where there is none and the language is supported. A missing library is reported when a claim needs generated cases, and is never installed on the side.</td><td>It does not put a library in every repo today. That is a setup task for each repo.</td></tr>
+          <tr><td><strong>Should Hegel's separate reviewer run only when a change adds a rule or changes what one means?</strong> Hegel's guide says a second agent must look for missing properties on every job.</td><td>No reviewer for a case added to an unchanged rule. If no helper can be started that is unable to open the tests, the step is reported as not run.</td><td>A property missing from an unchanged rule is not looked for. A no means every Hegel job needs the reviewer, and a job stays open on a host that can't start one blind to the tests.</td></tr>
+          <tr><td><strong>Does "all repos use property-based testing" mean: keep each repo's own property library, with Hegel as the default only where there is none?</strong></td><td>A repo keeps the library it already uses. Where it has none and the language is supported, the default is Hegel. A missing library is reported when a claim needs generated cases, and is added only when the assignment covers that setup.</td><td>It does not put a library in every repo today. That is a setup task for each repo.</td></tr>
         </tbody>
       </table>
     </div>
+    <p>This is revision 8. It changes seven skills in one pull request. Automated testing gets a skill of its own, <code>practices-testing</code>. A second new skill, <code>audit-tests</code>, assesses an existing suite and changes nothing. The line that tells agents to keep many unit tests goes, and the Implementer and Verifier roles are pointed at the new skill. The full design also brings Hegel's two published skills into the plugin unchanged, called by <code>practices-testing</code> for how a property test is written; that part is held until you answer the first question.</p>
+    <p>A <strong>behavior</strong> is something a user or caller can observe and depends on. Its <strong>owning test</strong> is the primary home of the evidence that it broke. A <strong>generated</strong> case is one a library draws, as Hegel does. A <strong>lane</strong> is a group of tests the repository runs together on one schedule. <strong>Verification</strong> judges an agreed outcome on its declared target; the <strong>suite</strong> is the tests kept in the repository.</p>
 
     <h2 id="which-skills">Which skills change</h2>
     <ex-mermaid id="seven-runs" label="The seven runs, the skill each changes, and what loads what" data-width="canvas"><script type="text/plain">
@@ -43,9 +42,9 @@ flowchart TD
   standards["Run 4: code standards<br/>ratio line out, lane rule in"]
   implementer["Run 5: Implementer role"]
   verifier["Run 6: Verifier role"]
-  swift["Run 7: Swift standards<br/>two sentences"]
+  swift["Run 7: Swift standards<br/>two changes"]
   implementer --> testing
-  verifier --> testing
+  verifier -- "its generated-tests reference" --> testing
   testing -. "wider redundancy goes to" .-> audit
   swift -- "points at" --> standards
   testing --> principle
@@ -61,7 +60,7 @@ flowchart TD
           <tr><td>3</td><td><code>audit-tests</code>, new</td><td>For a few tests, a subsystem or a repository: what each test would catch, which test owns each behavior, and a recommendation with evidence for the rest. Edits nothing.</td></tr>
           <tr><td>4</td><td><code>domain-code-standards</code></td><td>"Keep many unit tests" is replaced. Two lines are added: a test's lane follows what it keeps real, and which property library a claim uses.</td></tr>
           <tr><td>5</td><td><code>role-implementer</code></td><td>Loads <code>practices-testing</code> before adding, changing or removing a test.</td></tr>
-          <tr><td>6</td><td><code>role-verifier</code></td><td>A test that repeats another's evidence is a finding. A generated test is checked for the ways it goes weak.</td></tr>
+          <tr><td>6</td><td><code>role-verifier</code></td><td>A test that adds no failure, boundary, reach or run schedule that another test lacks is a finding. A generated test is checked for the ways it goes weak.</td></tr>
           <tr><td>7</td><td><code>domain-swift</code></td><td>It said the "test-mix" standard applies to Swift, and run 4 removes that standard. Its list that assigns a kind of test to each layer becomes advice.</td></tr>
         </tbody>
       </table>
@@ -72,7 +71,7 @@ flowchart TD
     <ex-mermaid id="three-choices" label="The three separate choices that make one test, with one worked case" data-width="canvas"><script type="text/plain">
 flowchart LR
   claim(["The wrong behavior<br/>the test must catch"]) --> where["Where it runs<br/>the cheapest place the failure is real"]
-  claim --> cases["Where its cases come from<br/>pinned, walked, generated, or a mix"]
+  claim --> cases["Where its cases come from<br/>pinned, walked (every case tried),<br/>generated, or a mix"]
   claim --> compare["What it is compared with<br/>contract value, small model,<br/>a stated relation, or the old version"]
   where --> example["Example: a store moving to a new engine<br/>runs on the real store, generates histories,<br/>pins the one that once lost a message,<br/>compares old with new and with a small model"]
   cases --> example
@@ -88,7 +87,7 @@ flowchart TD
   ref -- "the library is Hegel" --> guide["vendored-skills/hegel<br/>Hegel's writer guide, unchanged"]
   ref -- "any generated test, at review" --> review["vendored-skills/hegel-review<br/>twelve ways a property test goes weak"]
     </script></ex-mermaid>
-    <p>Example: an agent changes a retry rule in a Rust service that uses Hegel. Step 3 sends it to the generated-tests reference, which loads Hegel's guide for how to write the property. Hegel's guide is written for testing a whole library: it asks for a property on every public module and every sibling method, thousands of cases each, and it treats what the code does as evidence of what it should do. The loading line keeps all of that with our skill and the contract. The agent writes one property for the retry rule, runs the long part on the slow lane, and returns a failure the contract doesn't decide as a question.</p>
+    <p>Example: an agent changes a retry rule in a Rust service that uses Hegel. Step 3 sends it to the generated-tests reference, which loads Hegel's guide for how to write the property. Hegel's guide is written for testing a whole library: it asks for a test, or a stated reason, on every public module and on every sibling of a method it tests, with thousands of cases for each property, and it treats what the code does as evidence of what it should do. The loading line keeps all of that with our skill and the contract. The agent writes one property for the retry rule, runs the long part on the slow lane, and returns a failure the contract doesn't decide as a question.</p>
     <div class="ex-table-scroll" data-width="canvas">
       <table>
         <thead><tr><th>Status</th><th>Claim</th><th>Result</th></tr></thead>
@@ -107,7 +106,7 @@ flowchart TD
       <table>
         <thead><tr><th>Test</th><th>What it keeps real</th><th>Lane</th><th>Where the file sits</th></tr></thead>
         <tbody>
-          <tr><td>A parser test that reads a checked-in fixture</td><td>Nothing</td><td>Fast</td><td>Beside its module</td></tr>
+          <tr><td>A Rust parser test that reads a checked-in fixture and runs in milliseconds</td><td>Nothing</td><td>Fast</td><td>Beside its module, in its <code>_test.rs</code> sibling</td></tr>
           <tr><td>A service test that starts the server and opens a socket</td><td>A process and a socket</td><td>Integration</td><td>Under <code>tests/integration/</code></td></tr>
           <tr><td>A Rust test of a private function that writes a real database file</td><td>Real storage</td><td>Integration</td><td>Beside its module, because it can't reach the function from <code>tests/</code></td></tr>
           <tr><td>A Swift test that waits on the real clock</td><td>Real time</td><td>Integration</td><td>Where the repository's Swift convention puts it; your standards name a place only for Swift unit tests</td></tr>
@@ -121,7 +120,7 @@ flowchart TD
       <table>
         <thead><tr><th>Decision</th><th>Your answer</th><th>What the draft does now</th></tr></thead>
         <tbody>
-          <tr><td>Hegel's skills in the shared plugin</td><td>Vendor them, and have our skill call them.</td><td>Carried unchanged outside <code>skills/</code> and loaded by <code>practices-testing</code>.</td></tr>
+          <tr><td>Hegel's skills in the shared plugin</td><td>Vendor them, and have our skill call them.</td><td>Designed and reviewed: carried unchanged outside <code>skills/</code> and loaded by <code>practices-testing</code>. Held until you answer the first question at the top.</td></tr>
           <tr><td>The audit of verification and review method</td><td>Yes, as the next set.</td><td>Staged next, starting with the agent-collaboration repository. Your ask stays open until it delivers.</td></tr>
           <tr><td>Which lane a test runs in</td><td>Yes, by what it keeps real.</td><td>One line in the code standards, shown above.</td></tr>
         </tbody>
