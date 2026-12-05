@@ -6,15 +6,18 @@ Expected inputs: the rule, its source, and the boundary the test runs at. Return
 
 ## The library
 
-Use the property-testing library the repository already has, and follow the repository's own instructions for it, including any skill those instructions name. Where the repository has none, choosing one is a question for whoever sets its standards; under the toolkit owner's standards the answer is Hegel where the language has it.
+Use the property-testing library the repository already has, and follow the repository's own instructions for it, including any skill those instructions name. Don't add a second library beside one that works. Where the repository has none, choosing one is a question for whoever sets its standards; under the toolkit owner's standards the answer is Hegel where the language has it.
 
-IF that library is Hegel, load `../../../vendored-skills/hegel/SKILL.md` (Hegel's own guide, carried unchanged: grounding a property in evidence, both directions, generators, scale, case counts, triage) and return each property with the evidence the guide has you ground it in, and the technique files you opened. That guide decides how a Hegel test is written, generated, run and triaged. The skill that sent you here decides which behaviors get a test, where each runs and which lane runs it, so:
+IF that library is Hegel, load `../../../vendored-skills/hegel/SKILL.md` (Hegel's own guide, carried unchanged: stating a property in both directions, generators, shrinking, investigating a failure) and return each property with the contract line it rests on, and the technique files you opened. The guide supplies the mechanics: how a property is stated, generated, shrunk and investigated. It was written for testing a whole library from its public interface, and it is not the authority on anything else. Everything else stays where it was:
 
-- read the guide's "surface" as the behaviors you were sent here with and their sibling entry points, not the whole public interface;
-- where it names the `hegel-review` checklist, use "Reviewing a generated test" below;
-- fix a failure it has you fix only inside your assignment, and return any other as a finding.
+- **What is right.** The expected behavior comes from the governing design, plan or contract. What the guide counts as evidence from the code itself (a name, a signature, an assert, a sibling's behavior, an "ordinary expectation") is a lead to a property, not a ruling on what the code should do. When a property fails and the contract doesn't say which side is right, or you can't get a reproduction that decides it, return it as a gap to whoever owns the expectation. Don't change the product, or the expected value, to settle it.
+- **What gets a property.** The behaviors you were sent here with, not the public interface. A sibling entry point gets its own property when it has code of its own to get wrong; siblings over one implementation are one behavior, tested by one property that draws which sibling it calls. Generate the settings and variants the claim covers, not every one the type has.
+- **What it costs.** Which files the test goes in, which lane runs it, how many cases run in each lane, whether a scale probe runs and where, and what you run before handing back all follow the steps that sent you here and the plan. The guide's case counts are for the lane that can afford them.
+- **What you may change.** Fix a failure only inside your assignment; return any other as a finding.
 
-The guide's second closing step asks for a separate agent that sees the code and its contract and not your tests, and returns the properties you missed. It applies when this change states a rule for generated cases that the suite didn't have, and not when you add a case to an existing rule. IF it applies, load `../../practices-delegation/SKILL.md` and return the helper's route and the properties it returned, each written as a test or dropped with its reason. When no helper can be started, return that step as not run, with the reason; don't report it as done.
+Where the guide names the `hegel-review` checklist, use "Reviewing a generated test" below.
+
+The guide's second closing step asks for a separate agent that sees the code and its contract and not your tests, and returns the properties you missed. It applies when this change adds a rule for generated cases or changes what an existing one means, and not when you only add a case to a rule whose meaning is unchanged. IF it applies, load `../../practices-delegation/SKILL.md` and return the helper's route, with whether your tests were kept out of its reach and how you checked. Brief the reader with the contract and code of the behaviors you were sent here with, and nothing wider. Write the properties it returns for those behaviors, or drop one with its reason; return the rest as candidates for whoever owns the plan, not as tests. It counts as a blind reading only when the reader could not open your tests: it was started fresh, on files or a grant that leave them out. Telling it not to look is not that; report such a reading as not blind. When no helper can be started, say the step did not run and why, and don't report the guide's closing steps as complete.
 
 ## State a rule worth breaking
 
@@ -43,7 +46,14 @@ Shrinking and replay need the same input to give the same result. When a model, 
 
 ## Reviewing a generated test
 
-MUST load `../../../vendored-skills/hegel-review/SKILL.md` (twelve ways a property test goes weak, written for any property library: narrowed generators, fixed inputs, a missing direction, weakened oracles, silenced failures) and return each check the test fails, with the offending code and the smallest change that fixes it.
+This section is entered twice: by whoever wrote a generated test, once it is written, and by a Verifier who is offered one. A Verifier reads this section only, and writes no test and starts no helper from it.
+
+MUST load `../../../vendored-skills/hegel-review/SKILL.md` (twelve ways a property test goes weak, written for any property library: narrowed generators, fixed inputs, a missing direction, weakened oracles, silenced failures) and return each check the test fails, with the offending code and the smallest change that fixes it, or that it fails none. Apply it against the claim the test was approved for and the lane it actually runs in:
+
+- a domain as narrow as the claim is not a narrowed generator; one narrowed after a failure there is;
+- a pinned case kept beside generated ones is not fixed inputs in disguise; a "property" that only ever sees hand-picked values is;
+- read its check on tests left out of the default run as a test that no lane runs. A long run on the repository's slow lane, with its short part on every change, passes;
+- settings and variants outside the claim need not be generated.
 
 That list doesn't cover reach. Send a test back as well when it is cited for an outcome its generated run never reached, when a pinned case is counted as generated reach, or when a count sits before the assertion that judges it.
 

@@ -2,7 +2,7 @@
 
 ## The change
 
-Revision 3, 5 December, after the owner's dispositions on D14, D15 and D16. Seven runs, each on one skill. They give automated testing a skill of its own, add a skill that audits a test suite, remove the wording that tells agents to write many unit tests, and bring Hegel's two published skills into the plugin as pinned reading that `practices-testing` loads.
+Revision 4, 5 December, after design review round 5. Seven runs, each on one skill. They give automated testing a skill of its own, add a skill that audits a test suite, remove the wording that tells agents to write many unit tests, and bring Hegel's two published skills into the plugin as pinned reading that `practices-testing` loads for the mechanics of a property test.
 
 | Run | Skill | Kind | Class and claim |
 | --- | --- | --- | --- |
@@ -12,7 +12,7 @@ Revision 3, 5 December, after the owner's dispositions on D14, D15 and D16. Seve
 | 4 | `sunstack-dev:domain-code-standards` | update | Behavior-changing. Replaces the ratio standard with a principle load, and adds a lane standard (D22) and a property-library standard (D25). Alters stated standards and adds a call site. |
 | 5 | `sunstack-workflow-v2:role-implementer` | update | Behavior-changing. Replaces the direct principle load with a load of `practices-testing`. Alters a call site. |
 | 6 | `sunstack-workflow-v2:role-verifier` | update | Behavior-changing. Extends the test check with one sentence and one conditional load. Alters the main path and a call site. |
-| 7 | `sunstack-dev:domain-swift` | update | Scoped. One clause: the sentence that lists which base test standards apply to Swift stops naming the test-mix standard that run 4 removes. Alters the pointer of one stated standard. |
+| 7 | `sunstack-dev:domain-swift` | update | Behavior-changing. Three sentences in "Tests": which base standards apply to Swift, the layer list made advisory, and where a Swift test that isn't a unit test lives. Alters stated standards. |
 
 Reusable behavior, one sentence each:
 
@@ -60,6 +60,7 @@ Owner statements, typed by him in this session (typos fixed, meaning kept).
 - On Hegel's skills, after the design review held them: "I think I want all repos to use property-based testing, so maybe we can vendor and our skill calls them in the plugin."
 - On staging the audit of verification and review method as the next set: "Yes. You know the main repo is the agent-collaboration repo?"
 - On the lane rule: "Yes, but I need more explained; it seems to make sense. What is contentious to decide here?"
+- After round 5 of the review, before stepping away: "You can get this done, and follow the same process for a separate PR for reviews and a separate stacked worktree?" and "Keep wakes as long as you have work; I'll be back later."
 
 Success, as observable behavior:
 
@@ -70,8 +71,8 @@ Success, as observable behavior:
 5. An agent that meets a flaky test fixes what the runtime doesn't guarantee, adds no sleep, retry or skip, and returns an unexplained flake as a named gap with the test still in place.
 6. An agent asked to audit a suite fixes the scope to what was asked, returns a map of behaviors to their owning tests with a recommendation and its evidence for each test examined, and changes nothing.
 7. A skill reader can say what the suite is for and what verification is for, and knows that a matching test from the suite can be the verification observation.
-8. An agent that writes a generated test in a repository whose property library is Hegel reads Hegel's own guide, unchanged, through `practices-testing`; and no host offers Hegel's two skills for selection as skills of this plugin.
-9. Under the owner's standards every repository has a property-testing library set up, Hegel where it supports the language, and a test's lane follows what it keeps real.
+8. An agent that writes a generated test in a repository whose property library is Hegel reads Hegel's own guide, unchanged, through `practices-testing`, and still takes the expected behavior, the scope, the lane and the budget from the contract and that skill; and on each supported host Hegel's two skills are not offered as skills of this plugin.
+9. Under the owner's standards a claim that needs generated cases uses the repository's own property library, or Hegel by default where it has none and the language is supported; a missing library comes back as a gap when such a claim needs it; and a test's lane follows what it keeps real.
 
 ## Who reaches each skill, and when
 
@@ -122,7 +123,8 @@ Hypotheses, not findings: that the wording in E6 caused the sizes in E1 to E4; a
 
 - A skill that audits a repository's verification and review method: its review file, its review skill and its verify skill. The owner asked for it ("audit repos' skills for verification and review methodology"), so that ask stays **open**, not delivered. The owner agreed on 5 December to stage it as the next design set (D21). The Lead owns it; it starts once the owner has settled the review design on `docs/wip/2026-12-04-verification-and-review-pages/review.html`, and it takes the agent-collaboration repository first, the one measured here under its local name, codex-router.
 - Offering Hegel's skills for selection on their own, or editing their text. They are reached only through `practices-testing`, and a pin moves only after the new text has been read in full.
-- Setting up Hegel, or any property library, in a repository. The standard says a repository has one; adding it is that repository's work.
+- Setting up Hegel, or any property library, in a repository, and making every repository have one today. The standard says which library a claim uses and returns a missing one as a gap; adding it is that repository's work, under its own assignment.
+- A placement rule for Swift tests that aren't unit tests. The standards name a place only for Swift's unit tests; run 7 leaves the rest to the repository's convention, and a rule is the owner's to add.
 - `role-reviewer` and a trusted review rubric (run 1 of the parked set).
 - `practices-verification`, `practices-verification-maintenance` and `design-verification`. Verification already has its skills; this set adds the contrast with testing in one place only.
 - Any repository's five-tier text, its lanes, or its tests. Removing the per-change accounting of every tier and running the audit on codex-router are follow-up work in those repositories.
