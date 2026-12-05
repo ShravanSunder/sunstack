@@ -1,6 +1,6 @@
 # Skill design
 
-Revision 7, 5 December 2026. Corrected after design review rounds 1 to 6; see the review record. This set now holds runs 1, 2 and 4. Run 3, the Reviewer role's part, moved to a held proposal beside it (D13).
+Revision 8, 5 December 2026. Corrected after design review rounds 1 to 7; see the review record. This set now holds runs 1, 2 and 4. Run 3, the Reviewer role's part, moved to a held proposal beside it (D13).
 
 The full proposed text of the two new skills and their four references is in `drafts/`, one file per target path. Run 4's one added section is quoted below. Where a section here and a draft file differ, the draft file is the proposal.
 
@@ -311,4 +311,11 @@ Not accepted in round 3, and what was done anyway: that two misses must come fro
 | S01 | The reader section did not carry the new property, so the audit would not check it | the reader section's routing bullet: each owed proof cites its adopted source or names the claim it decides; task H seeds three rows for one optional lane |
 | S02 | Task G's destination arm said nothing else changes, without saying the upkeep table already had its row | arm 6's fixture seeds the row at the end of the review file |
 
-Round 7 is on this revision, for run 1 only.
+**Round 7, on revision 7 (`fc8276ba`), 5 December, run 1 only.** R01 and S02 closed. S01 stayed partly open and one finding was new, both in the reader section's bullet on owed proof: 2 open, down from 3. Runs 2 and 4 keep their acceptance.
+
+| # | Finding | Answered in revision 8 by |
+| --- | --- | --- |
+| S01 | The reader checked that an owed proof names a claim, and not that no smaller check decides the same claim | the reader section's new bullet, "Proof a row makes the author owe", which applies the routing rule whole and has three results |
+| T01 | The reader required each row to state its basis in its own cell, which the writer's rule does not, so a compact row with a plain claim, or one whose authority is stated elsewhere in the rubric, would be marked broken | the same bullet: the basis is looked for in the whole rubric and the adopted sources; an unstated but supported basis is a candidate for clearer wording; task H seeds six rows |
+
+Round 8 is on this revision, for run 1 only.
