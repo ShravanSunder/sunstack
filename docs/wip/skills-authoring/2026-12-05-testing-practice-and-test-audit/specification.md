@@ -1,6 +1,6 @@
 # Specification
 
-Revision 5, 5 December, after the owner's dispositions on D14, D15 and D16. Revision 4 was accepted by the design review. What changed since: the Hegel branch (R2.15 to R2.19, S2.8), the lane standard no longer held (R4.4), the property-library standard (R4.5, S4.3) and run 7. The review record of the skill design part lists each change.
+Revision 6, 5 December, after design review round 5 on the branches revision 5 added. Revision 4 was accepted by the design review for six runs. Round 5 changed R2.15 to R2.19, S2.8, R4.4, R4.5, S4.3 and run 7, and added S2.9. The review record of the skill design part lists each change.
 
 Terms used below. A **behavior** is something a user or caller of the code can observe and depends on, named at the size of one claim. Its **owning test** is the primary home of the failure evidence for that behavior: the test that fails when it breaks. A test is described by three separate choices: **where it runs** (the boundary), **where its cases come from** (pinned, walked or generated, in any combination) and **what it is compared with** (a value from the contract, a small model, a relation the contract states, or a previous implementation). A **generated** case is one a library draws. An **oracle** is the source of a test's expected answer. **Reach** is the number of times a named outcome ran all the way to its assertion, counted apart for pinned and for generated cases. A **lane** is a group of tests the repository runs together on one schedule. The **suite** is the tests kept in the repository and run on its lanes. **Verification** judges an agreed outcome on its declared target.
 
@@ -52,11 +52,11 @@ What the skill must do:
 - R2.12 It has the agent fix a flaky test at what the runtime doesn't guarantee, add no sleep, retry or skip, and return an unexplained flake as a named gap with the test left in place.
 - R2.13 It has the agent run the suites of what depends on a changed shared contract, schema, fixture or migration before handing back.
 - R2.14 It gives a request about one existing test its own entry into the workflow.
-- R2.15 When the generated cases are written with Hegel, it has the agent read Hegel's own writer guide, carried unchanged at a pinned commit, for how the test is written, generated, run and triaged.
-- R2.16 It says what Hegel's guide does not decide here: which behaviors get a test, where a test runs and which lane runs it stay with this skill's steps, and a failure the guide has the agent fix is fixed only inside the assignment.
-- R2.17 Where Hegel's guide asks for a separate agent that sees the code and its contract and not the tests, it routes that through `practices-delegation` when the change states a rule the suite did not have, and otherwise has the step returned as not run with its reason.
-- R2.18 It has every generated test, in any property library, checked against Hegel's pinned review list, and checks reach with its own list.
-- R2.19 The plugin carries Hegel's two skills at one pinned commit, byte for byte, with their license, in a folder no host scans for skills, so they are reached only through this skill's loads.
+- R2.15 When the generated cases are written with Hegel, it has the agent read Hegel's own writer guide, carried unchanged at a pinned commit, for the mechanics: how a property is stated, generated, shrunk and investigated.
+- R2.16 It keeps with the governing contract and this skill's steps everything else that guide touches: the expected behavior, which behaviors and which sibling entry points get a property, the test's files and lane, its case budget in each lane, whether a scale probe runs, and what is run before handing back. What the code itself suggests is a lead to a property and never authority to decide what the code should do; a failure whose right answer the contract doesn't give, or that can't be reproduced, is returned as a gap.
+- R2.17 It runs the guide's separate reader when the change adds a rule for generated cases or changes what an existing one means, through `practices-delegation`, briefed with only the behaviors the agent was sent with. It writes the properties returned for those behaviors and returns the rest as candidates. It credits the reading as blind only when the reader could not open the tests. When the step doesn't run it says so, and does not claim the guide's closing steps.
+- R2.18 It has every generated test, in any property library, reviewed against Hegel's pinned review list once it is written, by its writer and again by a Verifier who is offered it, applied against the claim the test was approved for and the lane it actually runs in; and it checks reach with its own list.
+- R2.19 The plugin carries Hegel's two skills at one pinned commit, byte for byte, with their license, in a folder outside `skills/`. On each supported host the installed package is gated on two readings: neither appears in the host's skill catalog or can be invoked as a skill, and the directed read resolves from that same package. A host that fails either holds the Hegel route there and comes back to the owner.
 
 Standards:
 
@@ -67,7 +67,8 @@ Standards:
 - S2.5 A flaky test is fixed at its cause; one that guards a live behavior is never silenced or removed on a note.
 - S2.6 A test fails when an outcome it is cited for has no reach from the source it is cited for.
 - S2.7 Every new or changed case names the wrong behavior it catches and shows it can fail, or names the proof gap, whether it sits in a new test or an existing one.
-- S2.8 A library's own guide decides how a test in that library is written; which behaviors get a test, where it runs and which lane runs it are decided by this skill's steps.
+- S2.8 A library's own guide supplies how a property is stated, generated, shrunk and investigated; the expected behavior, which behaviors get a test, its files, its lane, its case budget and the runs before handback are decided by the governing contract and this skill's steps.
+- S2.9 A reading counts as independent of the tests only when the reader could not open them.
 
 | Rule | Case one | Case two | Verdict |
 | --- | --- | --- | --- |
@@ -78,7 +79,8 @@ Standards:
 | S2.5 | A restart test in a Rust service fails one run in thirty and is the only test of recovery. The rule keeps it and returns the flake as a gap; the red may be the product. | An agent wraps a flaky browser test in three retries behind a "known flaky" label. The rule never names labels, and rejects it: the test is silenced. | passes |
 | S2.6 | A Kotlin queue property is cited as generated coverage of "full, then drained". A pinned case reaches it and no generated run does. The rule says the generated claim fails; the pinned one stands. | A count for "refused when full" sits before the early return that skips the refusal. The rule never names placement, and rejects the credit. | passes |
 | S2.7 | A new refusal row is added to an existing table test in a C# service. The rule requires the wrong behavior it catches to be named and the row seen failing against the old code, or the gap named. | An agent strengthens an assertion from "is not null" to an exact value copied from the current output. The rule never names copying, and S1.1 with it rejects the change: nothing showed the assertion can fail for a wrong value. | passes |
-| S2.8 | A Go service uses Hegel, and the change alters one retry rule. Hegel's guide says every public module gets a test or a stated reason. The rule has the agent write the retry rule's property as the guide teaches and leaves the other modules alone. | An agent reads a snapshot library's guide, which says to snapshot every component, and adds forty snapshots beside a one-line change. The rule never names snapshots, and rejects them: the guide does not choose which behaviors get a test. | passes |
+| S2.8 | A Rust store uses Hegel, and the change alters one retry rule that five sibling methods share. Hegel's guide asks for a property per sibling, thousands of cases each, and a fresh run of the full suite. The rule has the agent write one property for the retry rule that draws which sibling it calls, run a short part on every change and the long run on the slow lane, and run what the merge check runs. | An agent reads a snapshot library's guide, which says to snapshot every component, and adds forty snapshots beside a one-line change; when one fails, it updates the snapshot because the code "looks right". The rule never names snapshots, and rejects both: the guide chooses neither which behaviors get a test nor what the right answer is. | passes |
+| S2.9 | A helper is started in a second checkout that leaves the test directory out, and is given the codec's contract and source paths. The rule counts its reading as independent of the tests. | A helper in the same checkout is told to ignore the tests, and its record shows it never opened them. The rule never names records, and still refuses the credit: it could have opened them, so the reading is reported as not blind. | passes |
 
 The practice names one tool, in one branch: its generated-tests reference says to use the repository's library, and loads Hegel's own guide only when that library is Hegel. The review list it loads is Hegel's and is written for any property library.
 
@@ -113,27 +115,27 @@ Standards:
 
 ## Carried reading: `hegel`, `hegel-review`
 
-Part of run 2 since revision 5, by the owner's decision of 5 December (D20). Hegel's two published skills are synced unchanged into `plugins/sunstack-dev/vendored-skills/` and read only through `practices-testing` (R2.15 to R2.19). They are not skills of this plugin: no host lists them, no description of theirs is offered for selection, and the skill rules do not read them. Nothing in them is edited; each difference this plugin needs is stated at the line that loads them.
+Part of run 2 since revision 5, by the owner's decision of 5 December (D20). Hegel's two published skills are synced unchanged into `plugins/sunstack-dev/vendored-skills/` and read only through `practices-testing` (R2.15 to R2.19). They are not meant to be skills of this plugin: the folder is outside `skills/`, no description of theirs is written for selection here, and the skill rules do not read them. Whether each supported host in fact leaves them out of its catalog is a gate on the installed package (R2.19), not a claim made here; one scratch run on Claude Code is the only reading so far. Nothing in them is edited; each difference this plugin needs is stated at the line that loads them.
 
 ## Run 4: `domain-code-standards`
 
 - R4.1 The owner's test standards state no ratio between unit, integration and end-to-end tests.
 - R4.2 The owner's test standards send the choice of test to `principle-write-tests-that-can-fail` at the moment a test is chosen.
 - R4.3 The standard that a test lives in the permanent suite or an established harness stays, in its own sentence.
-- R4.4 The owner's test standards say which lane a test runs in by what it keeps real, say that reading a checked-in fixture is not real storage, and place its file by its language's own standard for a test that isn't a unit test, unless the test can't reach what it tests from there. Agreed by the owner on 5 December (D22).
-- R4.5 The owner's test standards require a property-testing library in every repository, and name Hegel where it has a library for the language.
+- R4.4 The owner's test standards say which lane a test runs in by what it keeps real, say that reading a checked-in fixture is not real storage, and place its file where those standards put a test that isn't a unit test (in Swift, which they exempt, where the repository's convention does), unless the test can't reach what it tests from there. Then it stays beside its module and the runner selects its lane; a runner that can't is returned as a gap, never answered by widening what production code exposes. Agreed by the owner on 5 December (D22).
+- R4.5 The owner's test standards say which property library a claim that needs generated cases uses: the one the repository already has or its instructions name, and Hegel by default where it has none and Hegel has a library for the language. They return a missing library as a gap at that moment, to be added only under an assignment that covers it.
 
 Standards:
 
 - S4.1 A test is chosen by the wrong behavior it must catch and the smallest boundary where that behavior stays real, never to fill a quota of a test kind.
 - S4.2 A test that keeps a process, a socket, real time or real storage real runs in the integration lane, wherever its file has to sit to reach what it tests.
-- S4.3 Every repository under the owner's standards has a property-testing library set up, so a rule over many inputs or histories is never tested by examples for want of one.
+- S4.3 A missing property library is returned as a gap when a claim needs generated cases; it is neither installed on the side nor a reason to report a rule over many inputs or histories as tested by examples alone.
 
 | Rule | Case one | Case two | Verdict |
 | --- | --- | --- | --- |
 | S4.1 | A command-line tool with many file-system effects. The rule says most of its tests cross the real file system. | Forty end-to-end tests each repeat one parsing edge case. The rule never names end-to-end tests, and rejects them. | passes |
 | S4.2 | A Rust test of a private function writes to a real database file. The rule runs it in the integration lane and leaves it beside its module, where it can reach the function. A snapshot test that reads a checked-in file stays in the fast lane. | A test sleeps one second on the real clock to let a token expire and is filed with the fast tests. The rule never names sleeps, and rejects that lane: it waits on real time. | passes |
-| S4.3 | A new TypeScript package under the owner's standards has a parser and no property library. The rule has Hegel set up before the round-trip rule is tested, instead of five hand-picked strings. | A Swift package, where Hegel has no library, and the repository's instructions name none. An agent concludes that Swift code gets no generated tests. The rule never names Swift, and rejects that: the missing library goes back as a gap. | passes |
+| S4.3 | A TypeScript repository already uses fast-check, and a change adds a round-trip rule. The rule has the agent write it with fast-check and add no second library. In the same repository a change that renames a label states no such rule, and the standard asks for nothing. | A Swift package has no property library, and an agent tests "decodes every valid frame" with five hand-picked frames and reports the rule tested. The rule never names Swift or frames, and rejects that: the missing library goes back as a gap, and the five frames are reported as examples. | passes |
 
 ## Run 5: `role-implementer`
 
@@ -153,8 +155,10 @@ No new standard; R6.1 applies S2.1 and R6.2 applies S2.6.
 ## Run 7: `domain-swift`
 
 - R7.1 The sentence that says which of the base's test standards apply to Swift no longer names a test-mix standard, and names the test-choice, lane and property-library standards that replace it.
+- R7.2 The Swift item that assigns a kind of test to each layer becomes advice, with the base's test-choice standard deciding, so that pure logic in the data layer still gets a focused test.
+- R7.3 It says that where a Swift test that isn't a unit test lives is the repository's convention, since these standards name a place only for Swift's unit tests.
 
-No new standard. Found on 5 December while closing D16: `domain-swift/SKILL.md:53` points at the ratio line that run 4 removes.
+No new standard; R7.2 applies S4.1. Found on 5 December while closing D16: `domain-swift/SKILL.md:53` points at the ratio line that run 4 removes, and line 57 assigns tests by layer.
 
 ## Coverage of the success definition
 
