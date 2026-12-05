@@ -2,7 +2,7 @@
 
 ## The change
 
-Revision 6, 5 December 2026. Three runs, each on one skill, numbered 1, 2 and 4. They give a repository's review file a shared practice that writes it and keeps it true, add a read-only audit of a repository's rubric and verification skill, and give the verification layout a section an audit can read as its standard. Run 3 of revisions 1 and 2, the Reviewer role reading its rules from a commit a change cannot alter, is no longer in this set: it rests on two owner decisions and moved to a held proposal beside it, `../2026-12-05-reviewer-trusted-rubric/held-proposal.md`.
+Revision 7, 5 December 2026. Three runs, each on one skill, numbered 1, 2 and 4. They give a repository's review file a shared practice that writes it and keeps it true, add a read-only audit of a repository's rubric and verification skill, and give the verification layout a section an audit can read as its standard. Run 3 of revisions 1 and 2, the Reviewer role reading its rules from a commit a change cannot alter, is no longer in this set: it rests on two owner decisions and moved to a held proposal beside it, `../2026-12-05-reviewer-trusted-rubric/held-proposal.md`.
 
 Two terms. A repository's **review file** is its root `REVIEW.md`. Its **rubric** is the review file together with everything it loads, including its review skill.
 
