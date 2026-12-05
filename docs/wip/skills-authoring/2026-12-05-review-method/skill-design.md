@@ -263,7 +263,9 @@ Checks on the corrected files: `sunstack lint` on the three skill folders, 0 err
 
 `codex plugin list --marketplace sunstack --available --json` was run and exited 0. It lists the installed `sunstack-dev` at 3.14.1, which is the installed cache and not this branch, so it shows nothing about this change. No installed cache was refreshed.
 
-**Still owed.** The lead's check of the three corrected anchors. Tasks F, G and H and the trigger trials, which have not been run; the posture stays "drafted from user intent; behavior not yet evaluated".
+**Implementation review, round 2, on `288df8d0`.** The lead reopened the three corrected anchors: all closed, nothing else changed in the skill files, no finding open. Verdict: great. Ship decision: a candidate ready for a pull request; not released, installed or accepted by the owner.
+
+**Still owed.** Tasks F, G and H and the trigger trials, which have not been run; the posture stays "drafted from user intent; behavior not yet evaluated". The Codex quick validator from its bundled skill-creator was not run on the two new skill folders. The owner's read of the wording, and the merge.
 
 ## Review record
 
