@@ -1,6 +1,6 @@
 # Skill design
 
-Revision 5, 5 December 2026. Corrected after design review rounds 1 to 4; see the review record. This set now holds runs 1, 2 and 4. Run 3, the Reviewer role's part, moved to a held proposal beside it (D13).
+Revision 6, 5 December 2026. Corrected after design review rounds 1 to 5; see the review record. This set now holds runs 1, 2 and 4. Run 3, the Reviewer role's part, moved to a held proposal beside it (D13).
 
 The full proposed text of the two new skills and their four references is in `drafts/`, one file per target path. Run 4's one added section is quoted below. Where a section here and a draft file differ, the draft file is the proposal.
 
@@ -92,6 +92,7 @@ Step 4 scores with the past-misses reference that step 2 loaded; step 4's condit
 | "One miss doesn't make a permanent blocking rule" | success 2; E6; a rule per correction is how a file grows past what a reviewer reads | a bright line with its bar |
 | "A finding nobody corrected afterwards is not thereby false" | retiring on "nothing came of it" removes rules whose findings were true and latent | a bright line |
 | "A repository that already keeps its rules somewhere else keeps them there" | a general practice must not impose one layout | a positive shape |
+| "A lane that merely runs on those paths is owed by nobody" | CI wiring is a descriptive source; without this a slow optional lane becomes proof owed on every change | a bright line with the two things a row may ask for |
 
 ## Run 2: `audit-verification-and-review`
 
@@ -295,4 +296,11 @@ Not accepted in round 3, and what was done anyway: that two misses must come fro
 | Q03 | CI wiring and the verification skill were listed as adopted sources, against the new definition | step 2: adopted sources, which a rule can rest on, and descriptive sources, which give routing its facts; specification R1.3 |
 | Q04 | A review skill that is present got only "present" | the shape's reader section: a present skill's frontmatter; the audit checks a present optional piece against what the section says of it |
 
-Round 5 is on this revision.
+**Round 5, on revision 5 (`79e01dc1`), 5 December.** All 6 of round 4's findings closed. Run 2 was accepted to implement, after run 1's shape reference and run 4's section. Two new findings, both on run 1; one teaching candidate rejected (that the audit should say which recommendation fits a missing link). Runs 2 and 4 are unchanged in revision 6.
+
+| # | Finding | Answered in revision 6 by |
+| --- | --- | --- |
+| R01 | A routing row's proof column could make a lane that merely runs into proof every author owes | the shape reference's "Routing rows": a row asks for proof an adopted source requires or the smallest proof that decides its claims, and notes any other lane as available; the gate section's sentence on the proof column; R1.5; task F's routing checks |
+| R02 | Task G's destination arm expected a write without anything that needed writing | arm 6: one named defect and one request across its three variants |
+
+Round 6 is on this revision, for run 1 only.
