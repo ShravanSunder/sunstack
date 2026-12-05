@@ -22,7 +22,7 @@
     <p>A <strong>behavior</strong> is something a user or caller can observe and depends on. Its <strong>owning test</strong> is the primary home of the evidence that it broke. A <strong>generated</strong> case is one a library draws, as Hegel does. A <strong>lane</strong> is a group of tests the repository runs together on one schedule. <strong>Verification</strong> judges an agreed outcome on its declared target; the <strong>suite</strong> is the tests kept in the repository.</p>
 
     <ex-callout title="Two things need your yes; no skill file has changed" tone="question" icon="clock">
-      <p>I asked both before you left and you said to get it done, so both go into the branch as my recommendation, marked provisional. Nothing merges until you answer, and a no takes the affected lines back out.</p>
+      <p>The table shows my recommendation for each. Until you answer, the lines that depend on them stay out of the skill files: that is the whole Hegel route for the first, and one line in the code standards for the second. Everything else gets written.</p>
     </ex-callout>
     <div class="ex-table-scroll" data-width="canvas">
       <table>
@@ -163,7 +163,7 @@ flowchart TD
   c --> d["4. Rules, tests and<br/>a second review"]
   d --> e["5. One pull request;<br/>you read the wording and merge"]
     </script></ex-mermaid>
-    <p>You said to get this done, so I write the skill files once the reviewer accepts this version, with the two provisional policies named at the top of the pull request. Left out on purpose: any change to a repository's own tier text or tests, setting up Hegel in a repository, and running the audit on the agent-collaboration repository. The review work follows as a second pull request, stacked on this one.</p>
+    <p>You said to get this done, so I write the skill files once the reviewer accepts this version, with these two questions named at the top of the pull request and the lines that depend on them held. Left out on purpose: any change to a repository's own tier text or tests, setting up Hegel in a repository, and running the audit on the agent-collaboration repository. The review work follows as a second pull request, stacked on this one.</p>
 
     <h2 id="part-requirements">Requirements</h2>
     <ex-markdown id="requirements" label="Requirements" src="./requirements.md"></ex-markdown>
