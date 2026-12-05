@@ -1,6 +1,6 @@
 # Specification
 
-Revision 7, 5 December, after design review round 6. Revision 4 was accepted by the design review for six runs. Rounds 5 and 6 changed R2.15 to R2.19, S2.8, R4.4, R4.5, S4.3 and run 7, and added S2.9. The review record of the skill design part lists each change.
+Revision 8, 5 December, after design review round 7. Revision 4 was accepted by the design review for six runs. Rounds 5 to 7 changed R2.15 to R2.19, S2.8, R4.4, R4.5, S4.3 and run 7, and added S2.9. "Profiles" at the end says which requirements are active before the owner answers D24 and D25. The review record of the skill design part lists each change.
 
 Terms used below. A **behavior** is something a user or caller of the code can observe and depends on, named at the size of one claim. Its **owning test** is the primary home of the failure evidence for that behavior: the test that fails when it breaks. A test is described by three separate choices: **where it runs** (the boundary), **where its cases come from** (pinned, walked or generated, in any combination) and **what it is compared with** (a value from the contract, a small model, a relation the contract states, or a previous implementation). A **generated** case is one a library draws. An **oracle** is the source of a test's expected answer. **Reach** is the number of times a named outcome ran all the way to its assertion, counted apart for pinned and for generated cases. A **lane** is a group of tests the repository runs together on one schedule. The **suite** is the tests kept in the repository and run on its lanes. **Verification** judges an agreed outcome on its declared target.
 
@@ -163,3 +163,20 @@ No new standard; R7.2 applies S4.1. Found on 5 December while closing D16: `doma
 ## Coverage of the success definition
 
 Success 1 is carried by R1.1, R4.1 and R7.1. Success 2 by R2.2 to R2.6 and R5.1. Success 3 by R2.9 to R2.11 and R6.1. Success 4 by R1.2 to R1.6, R2.7 and R6.2. Success 5 by R2.12. Success 6 by R3.1 to R3.10. Success 7 by R2.1. Success 8 by R2.15 to R2.19. Success 9 by R4.4 and R4.5.
+
+## Profiles
+
+The skill design part defines two profiles. `full` is everything above. `write-now` is what is written before the owner answers D24 and D25.
+
+| | Active in `write-now` | Held with `full` |
+| --- | --- | --- |
+| Run 1 | R1.1 to R1.9, S1.1 to S1.5 | none |
+| Run 2 | R2.1 to R2.14, S2.1 to S2.7 | R2.15 to R2.19, S2.8, S2.9 |
+| Run 3 | R3.1 to R3.10, S3.1 to S3.4 | none |
+| Run 4 | R4.1 to R4.4, S4.1, S4.2 | R4.5, S4.3 |
+| Run 5 | R5.1 to R5.3 | none |
+| Run 6 | R6.1; R6.2 as far as the generated-tests reference and its own list | R6.2's "and the review list it loads" |
+| Run 7 | R7.1 for the test-choice and lane standards; R7.2; R7.3 | "property-library" in R7.1 |
+| Success | 1 to 7, and the lane half of 9 | 8, and the library half of 9 |
+
+In `write-now`, the paragraph under run 2's transfer table reads as it did in round 4: the practice names no tool, and its generated-tests reference names Hegel once, as the toolkit owner's choice where a repository under his standards has none.
