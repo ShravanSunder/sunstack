@@ -61,12 +61,12 @@ Three different things are easy to run together. Each has its own evidence, and 
 - **A required gate** is a gate the host will not merge without. The host's branch settings decide that, and the repository's files don't show them. Take it from those settings where you can read them, or from an adopted source that states them.
 - **A gate replaces a rule** when it is a required gate and has been shown failing on the very case the rule guards. Shown means a receipt: a recorded run of that job on the case, with its commit. A required gate that checks something nearby replaces nothing.
 
-Name a gate in the routing table's proof column. Leave a rule out, or retire one, only for a gate that replaces it. When required status or the rejection of the case is unknown, the rule stays and the unknown is named as a gap.
+A gate belongs in a routing row's proof column when an adopted source requires it for those paths or it decides the row's claim; any other gate is noted in the row as available. Leave a rule out, or retire one, only for a gate that replaces it. When required status or the rejection of the case is unknown, the rule stays and the unknown is named as a gap.
 
 
 ## Routing rows
 
-A row names path patterns a reviewer can match against a diff, what to read for them, and proof the author supplies as commands that exist. Two commits are in play, and a row says which it means. The rubric's own parts, such as a reference in the review skill, are read at the policy revision. The product's documents and code are read at the commit the change is compared against. Those are often the same commit and need not be. Read each command at its source, and read the CI wiring before calling a job a gate. The last row covers every other path, and asks for the smallest check that can establish the change's claim.
+A row names path patterns a reviewer can match against a diff, what to read for them, and proof the author supplies as commands that exist. What a row may ask an author for is decided the same way in every row, and it is one of two things: proof an adopted source requires for those paths, named with that source; or the smallest proof that decides the claims a change on those paths makes. A lane that merely runs on those paths is owed by nobody. Note it in the row as available, so a reviewer knows it exists, and keep it out of what the author must supply. Two commits are in play, and a row says which it means. The rubric's own parts, such as a reference in the review skill, are read at the policy revision. The product's documents and code are read at the commit the change is compared against. Those are often the same commit and need not be. Read each command at its source, and read the CI wiring before calling a job a gate. The last row covers every other path, and asks for the smallest check that can establish the change's claim.
 
 ## Checking a finished file by reading
 
