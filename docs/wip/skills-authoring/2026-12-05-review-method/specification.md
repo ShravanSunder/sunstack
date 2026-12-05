@@ -1,6 +1,6 @@
 # Specification
 
-Revision 8, 5 December 2026.
+Revision 9, 5 December 2026.
 
 Terms. A repository's **review file** is its root `REVIEW.md`. Its **rubric** is the review file with everything it loads. A **local rule** is a rule in the rubric that binds reviews of that repository. A **miss** is a defect that reached the default branch and was corrected later, with a change that introduced it and a hunk that decided it. A **replay** reads the introducing diff of a miss beside a frozen draft of the rubric and records what the rubric would have asked for. A set-aside case is **held out** when its answer never reached the rule writer, by its correction or through a source, and no rule was admitted on it; otherwise it is **rehearsed**. The **policy revision** is the commit a review's rules are read from. An **adopted source** is the repository's instructions, a document they name as binding, or an accepted decision or contract that nothing later supersedes; a draft, a proposal, a working document or a superseded record is not one. A **descriptive source**, such as CI wiring, a verification skill or a manifest, says what exists and requires nothing by itself. A **gate** is a CI job that runs on a change before merge and whose failure fails the run. A **required gate** is a gate the host will not merge without, which the host's branch settings decide. A gate **replaces a rule** when it is required and a receipt shows it failing on the rule's case. A **receipt** is a kept record of a run: its command, its target and commit, and its result.
 

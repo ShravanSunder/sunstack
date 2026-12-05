@@ -1,6 +1,6 @@
 # Skill design
 
-Revision 8, 5 December 2026. Corrected after design review rounds 1 to 7; see the review record. This set now holds runs 1, 2 and 4. Run 3, the Reviewer role's part, moved to a held proposal beside it (D13).
+Revision 9, 5 December 2026. Corrected after design review rounds 1 to 8; see the review record. This set now holds runs 1, 2 and 4. Run 3, the Reviewer role's part, moved to a held proposal beside it (D13).
 
 The full proposed text of the two new skills and their four references is in `drafts/`, one file per target path. Run 4's one added section is quoted below. Where a section here and a draft file differ, the draft file is the proposal.
 
@@ -318,4 +318,11 @@ Not accepted in round 3, and what was done anyway: that two misses must come fro
 | S01 | The reader checked that an owed proof names a claim, and not that no smaller check decides the same claim | the reader section's new bullet, "Proof a row makes the author owe", which applies the routing rule whole and has three results |
 | T01 | The reader required each row to state its basis in its own cell, which the writer's rule does not, so a compact row with a plain claim, or one whose authority is stated elsewhere in the rubric, would be marked broken | the same bullet: the basis is looked for in the whole rubric and the adopted sources; an unstated but supported basis is a candidate for clearer wording; task H seeds six rows |
 
-Round 8 is on this revision, for run 1 only.
+**Round 8, on revision 8 (`d35c6bce`), 5 December, run 1 only.** S01 and T01 closed. Two findings were new, both in the same reader bullets: 2 open, the same as the round before. Runs 2 and 4 keep their acceptance.
+
+| # | Finding | Answered in revision 9 by |
+| --- | --- | --- |
+| U01 | "An adopted source, wherever stated" let a row be its own authority, or let the file's being the rubric adopt every row | the reader bullet says what can adopt a row's demand: a source outside the rubric, a statement elsewhere in it that cites one, or instructions that say the rubric binds as written. Task H states each row's authority and adds the binds-as-written variant |
+| U02 | "A lane noted as available is owed by no row" read as a statement about the lane everywhere, against a fixture where one row notes it and another owes it | the sentence is about the row that notes it |
+
+Round 9 is on this revision, for run 1 only.
