@@ -1,12 +1,20 @@
 # Generated Tests
 
-This reference owns what the practice adds when a library draws a test's cases: which library, the kinds of rule worth stating, counting what the run reached, case counts by lane, a component that doesn't repeat itself, and how such a test is reviewed. Where the expected answer comes from and which cases are pinned belong to the test principle, which the main path has already loaded.
+This reference owns what the practice adds when a library draws a test's cases: which library and whose guide, the kinds of rule worth stating, counting what the run reached, case counts by lane, a component that doesn't repeat itself, and how such a test is reviewed. Where the expected answer comes from and which cases are pinned belong to the test principle, which the main path has already loaded.
 
-Expected inputs: the rule, its source, and the boundary the test runs at. Return: the rule as stated, the outcomes the test must reach and by which source, how a missing one fails the test, and the lane each part runs in.
+Expected inputs: the rule, its source, and the boundary the test runs at. Return: the rule as stated, the outcomes the test must reach and by which source, how a missing one fails the test, the lane each part runs in, and what a separate reader returned when one was asked for.
 
 ## The library
 
 Use the property-testing library the repository already has, and follow the repository's own instructions for it, including any skill those instructions name. Where the repository has none, choosing one is a question for whoever sets its standards; under the toolkit owner's standards the answer is Hegel where the language has it.
+
+IF that library is Hegel, load `../../../vendored-skills/hegel/SKILL.md` (Hegel's own guide, carried unchanged: grounding a property in evidence, both directions, generators, scale, case counts, triage) and return each property with the evidence the guide has you ground it in, and the technique files you opened. That guide decides how a Hegel test is written, generated, run and triaged. The skill that sent you here decides which behaviors get a test, where each runs and which lane runs it, so:
+
+- read the guide's "surface" as the behaviors you were sent here with and their sibling entry points, not the whole public interface;
+- where it names the `hegel-review` checklist, use "Reviewing a generated test" below;
+- fix a failure it has you fix only inside your assignment, and return any other as a finding.
+
+The guide's second closing step asks for a separate agent that sees the code and its contract and not your tests, and returns the properties you missed. It applies when this change states a rule for generated cases that the suite didn't have, and not when you add a case to an existing rule. IF it applies, load `../../practices-delegation/SKILL.md` and return the helper's route and the properties it returned, each written as a test or dropped with its reason. When no helper can be started, return that step as not run, with the reason; don't report it as done.
 
 ## State a rule worth breaking
 
@@ -35,16 +43,10 @@ Shrinking and replay need the same input to give the same result. When a model, 
 
 ## Reviewing a generated test
 
-Send a test back when it shows one of these:
+MUST load `../../../vendored-skills/hegel-review/SKILL.md` (twelve ways a property test goes weak, written for any property library: narrowed generators, fixed inputs, a missing direction, weakened oracles, silenced failures) and return each check the test fails, with the offending code and the smallest change that fixes it.
 
-- its input range was narrowed, or a class of value excluded, after a failure there;
-- it is a fixed list of inputs dressed as a rule;
-- it checks only the accepting side, or only that nothing crashed;
-- it asserts shape or range where the value could be checked;
-- a tolerance was added to an exact contract;
-- it is cited for an outcome its generated run never reached, a pinned case is counted as generated reach, or a count sits before the assertion;
-- a failing case was deleted, skipped or commented out with no finding behind it.
+That list doesn't cover reach. Send a test back as well when it is cited for an outcome its generated run never reached, when a pinned case is counted as generated reach, or when a count sits before the assertion that judges it.
 
 ## When to stop
 
-Stop when the rule is stated with both sides, each required outcome has its two counts and the one it needs fails the test at zero, and each part of the run has its lane.
+Stop when the rule is stated with both sides, each required outcome has its two counts and the one it needs fails the test at zero, and each part of the run has its lane. A review stops when each check the test fails is returned with its code.

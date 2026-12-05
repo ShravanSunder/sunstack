@@ -1,6 +1,6 @@
 # Skill design
 
-Revision 4, after three rounds of design review on 5 December 2026. The review record at the end lists what changed and why.
+Revision 5, 5 December 2026. Revision 4 was accepted by the design review for six runs with three owner decisions held; the owner has now given all three (D20 to D22). The review record at the end lists what changed and why.
 
 The full proposed text of the two new skills and their three references is in `drafts/`, one file per target path. Sections below quote or point at that text; where they differ, the draft file is the proposal.
 
@@ -9,23 +9,24 @@ The full proposed text of the two new skills and their three references is in `d
 | Run | Target | Owner plugin | Order |
 | --- | --- | --- | --- |
 | 1 | `principle-write-tests-that-can-fail` | `sunstack-dev` | first; runs 2, 3 and 4 load it |
-| 2 | `practices-testing` | `sunstack-dev` | after run 1 |
+| 2 | `practices-testing`, with the two carried Hegel folders it loads | `sunstack-dev` | after run 1 |
 | 3 | `audit-tests` | `sunstack-dev` | after run 2, which it names as the home of the resulting work |
 | 4 | `domain-code-standards` | `sunstack-dev` | after run 1 |
 | 5 | `role-implementer` | `sunstack-workflow-v2` | after run 2 |
 | 6 | `role-verifier` | `sunstack-workflow-v2` | after run 2 |
-| held | `hegel`, `hegel-review` | `sunstack-dev` | not in this revision; owner decision D14 |
+| 7 | `domain-swift` | `sunstack-dev` | with run 4, whose removed standard it names |
 
 Surface allocation:
 
 | Run | Trigger | Main path | Depth | Proof |
 | --- | --- | --- | --- | --- |
 | 1 | unchanged (hidden) | one paragraph rewritten; a third hard call added; one oracle sentence added; two signs added; the scenario pointer extended | new `references/oracles_and_generated_cases.md`; two scenarios added and one rewritten in `references/example_scenarios.md` | task C |
-| 2 | new description | lens, entry for a single test, seven ordered steps, return, completion | new `references/choosing-the-test.md` (all runs), new `references/generated-tests.md` (some runs) | trigger trial; tasks A and C |
+| 2 | new description | lens, entry for a single test, seven ordered steps, return, completion | new `references/choosing-the-test.md` (all runs); new `references/generated-tests.md` (some runs), which loads the carried `vendored-skills/hegel/` and `vendored-skills/hegel-review/` | trigger trial; tasks A and C; the sync check and each host's skill list |
 | 3 | new description | lens, seven ordered steps, return, completion | new `references/false-confidence.md` (some runs) | trigger trial; task B |
-| 4 | unchanged (hidden) | one standard replaced by a principle load; one lane standard added if D16 is agreed | none | static validation; skill contract tests |
+| 4 | unchanged (hidden) | one standard replaced by a principle load; a lane standard and a property-library standard added | none | static validation; skill contract tests |
 | 5 | unchanged | one load call replaced | none | skill contract tests; task A |
 | 6 | unchanged | one sentence and one conditional load added to the test check | none | skill contract tests; task D |
+| 7 | unchanged (hidden) | one clause of one sentence | none | static validation; skill contract tests |
 
 ## Sensitive surfaces (decided before the text below was outlined)
 
@@ -33,8 +34,8 @@ Surface allocation:
 | --- | --- | --- | --- | --- | --- |
 | 3 | shell commands: the audit runs the repository's own test commands and counts files | an agent running the audit | the repository under audit, whose test command may rewrite snapshots, write shared state or reach a live target | **allowed** for reading and counting. A baseline run is allowed only when the command leaves the tree unchanged; otherwise it is recorded as not run. The skill names no command of its own | none executable ships; task B includes a runner that rewrites a golden file |
 | 2 | shell commands: the practice runs the repository's own test commands | an agent changing tests | the repository | **allowed**: commands are the repository's own, under the agent's existing grant | none executable ships |
-| 1, 4, 5, 6 | none | | | | |
-| held | third-party source: `hegeldev/hegel-skill` | | | **deferred** to the owner (D14). Nothing of it is copied in this revision | |
+| 1, 4, 5, 6, 7 | none | | | | |
+| 2 | third-party source: `hegeldev/hegel-skill` at `88dc42e0751539d8c68208a8210f70f34f3e275d`, its skills `hegel` and `hegel-review`; MIT license, read at that commit | two load lines in `references/generated-tests.md` | the upstream text, which an agent follows as instructions once it is loaded; it tells the agent to start a separate agent and to fix what its tests catch | **allowed**, by the owner's direction of 5 December (D20). Copy, not adapt: synced byte for byte by `scripts/sync-skills.ts`, with the upstream `LICENSE` preserved in each folder, and none of its prose quoted in a skill of this plugin. Both skills were read in full at this commit before this decision. A pin moves only after the new text is read in full. The two instructions that reach outside testing are bounded at the loading line (D24) | `--check` passes for both folders against a checkout at the pinned commit; each `LICENSE` equals the upstream root file; each supported host's skill list, read back after install, lists neither |
 
 No `scripts/`, hooks or assets are added, and no home-level write. Public-safe constraint for all text: no machine path, account or private repository name. The codex-router and switchboard measurements are evidence in this set and never examples in a skill.
 
@@ -115,15 +116,18 @@ It names two neighbours because both are confused with it on real requests: a fl
 | --- | --- | --- | --- |
 | step 3 | principle load, `MUST load`, for every new or changed case, by whichever step it was reached | `../principle-write-tests-that-can-fail/SKILL.md` | per case, the wrong behavior, the boundary, the oracle, the cases, and how it is known to fail: its red, a later deliberate break reported as that, or a named proof gap |
 | step 3 | `MUST load` | `references/choosing-the-test.md` | per behavior, where its test runs, where its cases come from and what it is compared with, or no test |
-| step 3 | `IF any of its cases are drawn by a generator, load`, with a content cue | `references/generated-tests.md` | the rule, the outcomes the test must reach and by which source, how a missing one fails the test |
+| step 3 | `IF any of its cases are drawn by a generator, load`, with a content cue | `references/generated-tests.md` | the rule, the outcomes the test must reach and by which source, how a missing one fails the test, and, when Hegel's guide asked for a separate reader, what that reader returned or why the step did not run |
+| `generated-tests.md`, "The library" | `IF that library is Hegel, load`, with a content cue | `../../../vendored-skills/hegel/SKILL.md` | each property with the evidence the guide has it grounded in, and the technique files opened |
+| `generated-tests.md`, "The library" | `IF it applies, load`: the library is Hegel and this change states a rule for generated cases that the suite didn't have | `../../practices-delegation/SKILL.md` | the helper's route and the properties it returned, each written as a test or dropped with its reason; or the step returned as not run, with the reason |
+| `generated-tests.md`, "Reviewing a generated test" | `MUST load`, with a content cue | `../../../vendored-skills/hegel-review/SKILL.md` | each of its checks the test fails, with the offending code and the smallest change that fixes it |
 | step 5 | a named route, not a load | `audit-tests` | the tests left alone, returned as a candidate |
 
-No load names a skill by a label resolved at run time. The generated-tests reference tells the agent to follow the repository's own instructions for its property library; it loads nothing from outside this skill.
+No load names a skill by a label resolved at run time. The generated-tests reference tells the agent to follow the repository's own instructions for its property library. Its three deeper loads are local to that branch, as an opened reference may make them; step 3's content cue and return name what they bring back, so the entry route and the result stay visible in `SKILL.md`.
 
 **References.**
 
 - `references/choosing-the-test.md`. Job: three separate choices (where a test runs, where its cases come from, what it is compared with) and what a test is not for. Caller: step 3, every run with a new or changed case. The principle decides the boundary; this reference says which failures are real only on the real path and which in the logic alone. It is a `MUST load` module because it is one coherent piece with four worked cases that would bury the seven steps; its obligation, order and return stay visible in step 3. Taught from E7, E8, E10, E14, E15 and E17.
-- `references/generated-tests.md`. Job: what the practice adds when cases are generated. Callers: step 3 when any case is generated, and `role-verifier`'s test check for its last section. It owns the library choice, kinds of rule including progress with its conditions, reach counted apart for pinned and generated cases, case counts by lane, a component that doesn't repeat itself, and the review list. It leaves the oracle and pinning to the principle and its reference from run 1. Taught from E12 to E15 and E17, in this repository's words.
+- `references/generated-tests.md`. Job: what the practice adds when cases are generated. Callers: step 3 when any case is generated, and `role-verifier`'s test check for its review section. It owns the library choice and the load of Hegel's guide with the sentences that bound it; kinds of rule, including progress with its conditions; reach counted apart for pinned and generated cases; case counts by lane; a component that doesn't repeat itself; and the review, which is Hegel's list for what makes any property test weak plus its own checks for reach. It leaves the oracle and pinning to the principle and its reference from run 1. Taught from E12 to E15 and E17, in this repository's words. Revision 4's own review list repeated six of Hegel's twelve checks in other words; those lines are dropped so that each meaning has one home.
 
 **Wording choices and the gap each answers.**
 
@@ -140,6 +144,9 @@ No load names a skill by a label resolved at run time. The generated-tests refer
 | "never up into it" | review F07: merging unit cases into a journey moves sprawl upward | a bright line |
 | "don't supply another repository's layout" | review F13: a general practice must not impose the owner's file layout | a positive shape |
 | "and never only its own package" | E16 | a stronger completion criterion |
+| "That guide decides how a Hegel test is written ... The skill that sent you here decides which behaviors get a test" | D20: the guide is written for testing a whole library and says every public module gets a test or a stated reason; unbounded, it would bring back the sprawl this set removes | a bright line with its reason |
+| "It applies when this change states a rule for generated cases that the suite didn't have" | D24: the guide's separate reader looks for missing properties; a case added to an existing rule states none | an observable condition and its action |
+| "don't report it as done" | a required step that can't run is the easiest one to claim | a bright line |
 
 ## Run 3: `audit-tests`
 
@@ -176,9 +183,32 @@ The condition is the result asked for, a recommendation, so a request to carry o
 | the six recommendations, each with what it must name | success 6; review F03, redundancy and retirement need different evidence | a required slot beside the output |
 | "name ... as a candidate for a lint or path check" | the owner's drop: repeated corrections become checks, not prose | a positive shape |
 
-## Held: `hegel`, `hegel-review`
+## Carried reading: `hegel`, `hegel-review` (part of run 2)
 
-Revision 1 proposed copying Hegel's two published skills unchanged through `plugin-sources.json`. The review found three things (F04, F05, F14): the writer's description, read as text, matches any request to write tests, including in a repository that uses another property library, so it may be selected for them if exposed (no host was tried); the check command given could not reach its comparison without a source checkout; and the blind review the upstream skill requires has no place in the receiving workflow. Whether the shared plugin exposes those skills at all is the owner's decision (D14). Until it is made, nothing of them is copied, and the generated-tests reference works without them by sending the agent to the repository's own instructions.
+The owner decided on 5 December that Hegel's two published skills come into the plugin and that `practices-testing` calls them (D20). This section says where they sit, how they are reached and what bounds them.
+
+**Where.** `plugins/sunstack-dev/vendored-skills/hegel/` and `plugins/sunstack-dev/vendored-skills/hegel-review/`, in a new folder beside `skills/` and `shared-references/`. Two entries in `plugin-sources.json`, both at commit `88dc42e0751539d8c68208a8210f70f34f3e275d` of `https://github.com/hegeldev/hegel-skill`, with source paths `skills/hegel` and `skills/hegel-review`, and `LICENSE` as each one's preserved path. The folder is outside `skills/` for three reasons, each checked:
+
+- A host that scans `skills/` does not list what sits there (E21; seen on Claude Code only).
+- This repository's contract test counts any `SKILL.md` under `skills/`, at any depth, as a runtime entry point (E22).
+- The skill rules read `skills/*/SKILL.md` and `skills/*/references/**/*.md`, so inside `skills/` they would judge third-party text against this repository's standards. The writer's description is 623 characters and opens "Write property-based tests", which those standards reject (E22).
+
+**Not chosen.** Sibling skill folders with a hide setting: Codex hides a skill with a local `agents/openai.yaml`, which can be a preserved path, but Claude Code hides one only through `SKILL.md` frontmatter, and the sync script cannot change a synced file, so the bytes could not stay upstream's. Leaving them visible: the writer's description matches any request to write tests, so it would compete with `practices-testing` and skip the choice of which behaviors get a test (review F04).
+
+**How they are reached.** Only by the two loads in `references/generated-tests.md` (run 2's call-site table). `role-verifier` reaches the review list through that reference's review section, so no load in another plugin names the new folder.
+
+**What bounds them at the loading line.** The files are never edited, so each difference is one sentence where they are loaded, the way `presentation-html` bounds the Demistify guide it loads:
+
+- Which behaviors get a test, where each runs and which lane runs it stay with `practices-testing`'s steps. The guide's "surface" is read as the behaviors the agent was sent with and their sibling entry points, not the whole public interface.
+- Where the guide names the `hegel-review` checklist, the agent uses the review section of the same reference, which loads it.
+- The guide's separate reader, who sees the code and its contract and not the tests, runs when the change states a rule for generated cases that the suite didn't have. It is started through `practices-delegation`, which hands the choice of helper to the host's own agent practice. When no helper can be started, the step is returned as not run with its reason, and never reported as done (D24).
+- A failure the guide has the agent fix is fixed only inside the assignment; any other is returned as a finding.
+
+**The repository's rule on upstream prose.** `AGENTS.md` says not to copy upstream skill prose into plugin skills. That rule stays: no skill of this plugin quotes Hegel's text, and `generated-tests.md` keeps its own words for what it owns. A pinned, unedited upstream skill with its license is the vendoring route `plugin-sources.json` already provides; this is its first third-party use, by the owner's direction.
+
+**Swift.** Hegel has no Swift library (E23). The reference already sends the agent to the repository's own instructions for its library, and the code standards return a missing library as a gap (run 4).
+
+**If Codex or Cursor lists them.** Not expected, since they sit outside `skills/`, and not tried. If a read-back after install shows either one on Codex, add `agents/openai.yaml` with `policy.allow_implicit_invocation: false` as a second preserved path in that entry. No hide file is added before that is seen. Cursor has no hide setting recorded for a single skill; a listing there comes back to the owner.
 
 ## Run 4: `domain-code-standards`
 
@@ -189,11 +219,12 @@ Revision 1 proposed copying Hegel's two published skills unchanged through `plug
 > - IF you are about to choose where a test runs, which cases it runs, or how many tests of a kind to write, MUST load `../principle-write-tests-that-can-fail/SKILL.md` and return the wrong behavior each test must catch, the smallest boundary where it stays real, and where its expected answer comes from. No ratio between unit, integration and end-to-end tests is a goal.
 > - Put a test in the permanent suite or an established harness, never in a temporary script or file.
 
-and, only if the owner agrees to D16, add between them:
+and add between them (D22 and D25):
 
-> - A test that keeps a process, a socket, real time or real storage real runs in the integration lane, whatever its file is called. Reading a checked-in fixture is not real storage. Its file goes under `tests/` where the language lets it reach what it tests; where it can't, it stays beside its module and the repository's runner selects its lane.
+> - A test that keeps a process, a socket, real time or real storage real runs in the integration lane, whatever its file is called. Reading a checked-in fixture is not real storage. Its file sits where its language's standard puts a test that isn't a unit test, when it can reach what it tests from there; when it can't, it stays beside its module and the repository's runner selects its lane.
+> - Every repository has a property-testing library set up: Hegel where it has a library for the language, otherwise the one the repository's instructions name. A repository with neither returns that as a gap; it is never a reason to test a rule over many inputs or histories with examples.
 
-The items above them, including the Swift exception, are unchanged.
+The items above them are unchanged. The lane sentence applies to Swift as well. The placement sentence defers to the language's standard, so Swift's tests stay in their SPM `Tests/` targets as `domain-swift` says, and a Rust test of a private function stays in its `_test.rs` sibling. Revision 4 said "under `tests/`", which the Swift exception contradicts; the review lead asked for that to be closed before this standard was enabled. Which claims get generated cases is not restated here: the principle load in the item above already returns it.
 
 **Call sites.** One new principle load in the conditional form, same plugin, relative target. A domain skill sits below the practices, so it loads the principle and does not name `practices-testing`.
 
@@ -219,9 +250,25 @@ The sentences after it ("Preserve product-test legwork ...") and the paragraph t
 
 **Main path.** In "The test check", after "a focused test of one valid path is fine when others cover the rest." add:
 
-> A test that adds nothing to another offered or existing test (the same failure at the same boundary, with no reach and no run schedule the other lacks) is a finding too; a test in which a mock stands in for the interaction is weak, not redundant, and is reported as that. IF an offered test draws any of its cases from a generator, load `sunstack-dev:practices-testing/references/generated-tests.md` (its last section lists how a generated test goes weak) and return each weakness the test shows, with the line, and whether each outcome the run is cited for was counted after its assertion and from the source it is cited for.
+> A test that adds nothing to another offered or existing test (the same failure at the same boundary, with no reach and no run schedule the other lacks) is a finding too; a test in which a mock stands in for the interaction is weak, not redundant, and is reported as that. IF an offered test draws any of its cases from a generator, load `sunstack-dev:practices-testing/references/generated-tests.md` (its "Reviewing a generated test" section: the list of ways a property test goes weak, and the reach checks) and return each weakness the test shows, with the line, and whether each outcome the run is cited for was counted after its assertion and from the source it is cited for.
 
 **Call sites.** One conditional cross-plugin load of a reference by subpath, in the qualified form, with a content cue and a concrete return.
+
+## Run 7: `domain-swift`
+
+**Trigger.** Hidden domain skill; description unchanged.
+
+**Main path.** In "Tests", in the sentence that begins "Under the owner's set, Swift's unit tests live in", replace the clause
+
+> its Arrange / Act / Assert and test-mix standards do.
+
+with
+
+> its Arrange / Act / Assert, test-choice, lane and property-library standards do.
+
+Nothing else in the file changes. Its list item "Unit tests cover view models and business logic; integration tests cover the data layer; UI tests cover only critical user flows" says what each kind covers and states no ratio, so it stays, as D11 leaves the base's "few, valuable tests".
+
+**Call sites.** None.
 
 ## Root topics that apply
 
@@ -231,11 +278,11 @@ The sentences after it ("Preserve product-test legwork ...") and the paragraph t
 | `main-path.md` | the lens and route of runs 2 and 3, the single-test entry, each branch and its return, each completion clause; the lens sentence in run 1 |
 | `calls-and-placement.md` | every load in the tables above; `choosing-the-test.md` as an all-run module; the reference loaded from two skills; one home per meaning between the principle, the practice, the code standards and `practices-verification`; no product's workflow in a general skill |
 | `steering.md` | the leading question, the bright lines with their rationalizations, the deletion test on every new sentence |
-| `generalization.md` | every rule in the specification; Hegel named once, as the toolkit owner's labelled choice |
+| `generalization.md` | every rule in the specification; Hegel named in one branch that holds only where it is the repository's library, and in the owner's standards as his labelled choice |
 | `worked-examples.md` | the size of runs 2 and 3: seven steps each because order changes what the next step finds; no schema, glossary or script |
 | `proof-claims.md` | the posture "drafted from user intent; behavior not yet evaluated" and the planned tasks, each aimed at the actor whose behavior it claims |
 | `security.md` | the surfaces decided above |
-| `platform.md` | versions, manifests, changelog, Codex metadata for two new folders, and the cross-plugin loads in runs 5 and 6; loaded by the writing runs |
+| `platform.md` | versions, manifests, changelog, Codex metadata for two new skill folders, the cross-plugin loads in runs 5 and 6, and the new `vendored-skills/` folder in the base plugin's recorded layout; loaded by the writing runs |
 
 ## Decisions (defaults taken; strike any row)
 
@@ -260,28 +307,34 @@ The sentences after it ("Preserve product-test legwork ...") and the paragraph t
 | D17, 5 Dec, supersedes D7 | A test leaves as redundant, with its owner shown to catch the same failure, or as retired, with the decision that ended its behavior. An unexplained flaky test that guards a live behavior stays and is returned as a gap. A case-by-case waiver of a required guard remains the owner's to give | Review F03; this is the stricter reading and agrees with `role-implementer`'s existing rule |
 | D18, 5 Dec, supersedes D6 | Where a test runs is the principle's choice, the cheapest boundary that keeps the wrong behavior real; the real path is for failures of wiring, assembly, round trips and restarts. Cases and comparison are chosen separately and combine | Review F01 and F06; the owner's "property tests, which test in integration fashion and unit fashion when appropriate" |
 | D19, 5 Dec | "One owning test" means the primary home of a failure's evidence. A shared suite run on two real hosts is one owner; a fast guard beside a slow owner is kept | Review F07 and both reviewers' notes on the centre of the design |
+| D20, 5 Dec, supersedes D14 | **Owner decision, given.** Hegel's two skills come into the plugin, pinned and unchanged, and `practices-testing` calls them. The owner: "maybe we can vendor and our skill calls them in the plugin" | He wants property-based testing in every repository, and uses Hegel |
+| D21, 5 Dec, closes D15 | **Owner decision, given.** The audit of a repository's verification and review method is the next design set and takes the agent-collaboration repository first. The ask stays open until that set delivers | The owner: "Yes" |
+| D22, 5 Dec, closes D16 | **Owner decision, given.** A test's lane follows what it keeps real; a fixture read is not real storage; its file sits where its language's standard puts it, unless it can't reach what it tests from there. The owner: "Yes ... it seems to make sense", after asking what was in dispute | The one dispute was whether "integration test" names a lane or a folder. Tying the two moves or exposes private-function tests: a text scan matched 392 such modules in the measured repository |
+| D23, 5 Dec | Hegel's skills sit in `vendored-skills/`, outside `skills/`, and are reached only by load. They are neither hidden skills nor left visible | E20 to E22. Cost: a new folder in the base plugin's layout, and Codex and Cursor not yet tried |
+| D24, 5 Dec | The guide's separate reader runs when a change states a rule the suite didn't have, goes through `practices-delegation`, and may be returned as not run with its reason | Upstream asks for it on every job. Gain: no helper for a case added to an existing rule. Cost: a property missing from an existing rule is not looked for. Reversible in one sentence |
+| D25, 5 Dec | "All repos use property-based testing" is written as: every repository has a property library set up, Hegel where it supports the language. Which claims get generated cases stays the test principle's call | This is the Lead's reading of the owner's sentence, for him to confirm when he reads the wording. E18 still stands against "generated by default" |
 
 ## Coordination
 
 - Base: `ai-tools` `main` at `2da8b50f`; branch `skills/testing-and-verification` in the worktree `ai-tools.skills-testing-and-verification`. Untracked there and not part of this set: `docs/wip/2026-11-28-v2-workflow-skills-audit/`, `docs/wip/2026-12-04-verification-and-review-pages/`, `docs/wip/2026-12-04-verification-and-review-standards/`, `docs/wip/skills-authoring/2026-11-22-lean-design-records/`, `docs/wip/skills-authoring/2026-12-04-oracle-first-tests-and-trusted-rubric/`. Stage exact paths only.
-- Tests that read text this set changes: `tests/skills/lib/contracts/split-role-checker-contract.test.ts` names the test principle; several contract tests read `role-implementer/SKILL.md`. Each writing run greps `tests/skills` for the sentence it replaces before editing.
+- Tests that read text this set changes: `tests/skills/lib/contracts/split-role-checker-contract.test.ts` names the test principle; several contract tests read `role-implementer/SKILL.md`. Each writing run greps `tests/skills` for the sentence it replaces before editing, run 7 included.
 - Inventories to update with the new folders: `plugins/sunstack-dev/README.md` namespace map; the three marketplace and plugin manifests' versions, each read back on its own host surface; the admired-source indexes in the separate catalog.
 - Versions: `sunstack-dev` 3.14.1 to 3.15.0; `sunstack-workflow-v2` 0.17.0 to 0.18.0. One dated changelog entry under `docs/changelog/` with its row in the README.
 - Frozen `sunstack-workflow-v1` is not touched; its copies of the role skills keep loading the principle directly.
 - Before merge: `pnpm --dir tests/skills test`, the checked rules on every changed skill file, `claude plugin validate .`, and `codex plugin list --marketplace sunstack --available --json`.
-- If D14 is later decided in favour of vendoring: each check call takes `--source-repo <a verified local checkout at the pinned commit>`, and each preserved `LICENSE` is compared with the upstream root license separately.
+- Vendoring, in run 2: add the two entries to `plugin-sources.json`; run `node scripts/sync-skills.ts --skill <name> --source-repo <a local checkout at the pinned commit>` for each; copy the upstream root `LICENSE` into each folder and compare it; then run each with `--check`. Record `vendored-skills/` beside `skills/` and `shared-references/` in `plugins/sunstack-dev/README.md`, the base plugin's layout record for cross-plugin callers. The two upstreams' rows in the admired-source catalog are already staged there.
 
 ## Run status
 
 | Run | Status |
 | --- | --- |
 | 1 `principle-write-tests-that-can-fail` | proposed |
-| 2 `practices-testing` | proposed |
+| 2 `practices-testing` | proposed; its Hegel branch under review (round 5) |
 | 3 `audit-tests` | proposed |
-| 4 `domain-code-standards` | proposed; its lane standard held for D16 |
+| 4 `domain-code-standards` | proposed; its lane and property-library standards under review (round 5) |
 | 5 `role-implementer` | proposed |
 | 6 `role-verifier` | proposed |
-| held `hegel`, `hegel-review` | not proposed in this revision; D14 |
+| 7 `domain-swift` | proposed; under review (round 5) |
 
 ## Review record
 
@@ -338,4 +391,15 @@ Rejected by the review lead: that "owner" is ambiguous between a test and a pers
 
 **Round 4, 5 December 2026, on commit `13095edd`.** The same review lead reopened the four remaining items and closed all of them, with no new defect and nothing outside the accepted boundary. Open findings across the rounds: 19, 11, 4, 0. Verdict: `great`. Implementation decision: `accepted-to-implement` at the design-review stage, for the six-run scope with D14, D15 and D16 held. Record: `lead/verification-4.md`.
 
-Accepted revision: `13095edd`, by the design review only. Not yet done, and required before any skill file is written: the owner reads and approves the wording and the scope, and records a disposition for D14, D15 and D16. Approving the narrower scope keeps each held branch out; adding Hegel, the method audit or the lane rule to this scope needs that branch reviewed first.
+Accepted revision: `13095edd`, by the design review only, for six runs with D14, D15 and D16 held.
+
+**Revision 5, 5 December 2026.** The owner gave all three held decisions (D20, D21 and D22). Round 4's result requires each added branch to be reviewed before it is written, so revision 5 goes back to the same review lead for these branches only:
+
+| Branch | What revision 5 adds |
+| --- | --- |
+| Hegel carried and called (D20, D23, D24) | R2.15 to R2.19 and S2.8; the "Carried reading" section; the third-party surface decided; three deeper loads in `generated-tests.md`, whose own review list shrinks to reach; step 3's cue and return |
+| Lane standard enabled (D22) | R4.4 no longer held; its placement sentence defers to the language's standard, which closes the Swift exception |
+| A property library in every repository (D25) | R4.5, S4.3 and one sentence in run 4 |
+| Run 7, `domain-swift` | One clause that named the standard run 4 removes; none of the four rounds had caught it |
+
+Still required before any skill file is written: this round's result, and the owner's reading of the wording.

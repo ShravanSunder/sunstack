@@ -2,17 +2,17 @@
 
 ## The change
 
-Revision 2, after the design review of 5 December. Six runs, each on one skill, with two more held for an owner decision. They give automated testing a skill of its own, add a skill that audits a test suite, and remove the wording that tells agents to write many unit tests.
+Revision 3, 5 December, after the owner's dispositions on D14, D15 and D16. Seven runs, each on one skill. They give automated testing a skill of its own, add a skill that audits a test suite, remove the wording that tells agents to write many unit tests, and bring Hegel's two published skills into the plugin as pinned reading that `practices-testing` loads.
 
 | Run | Skill | Kind | Class and claim |
 | --- | --- | --- | --- |
 | 1 | `sunstack-dev:principle-write-tests-that-can-fail` | update | Behavior-changing. Rewrites the "cheapest honest layer" paragraph, adds a third hard call and one conditional reference, adds two signs, rewords one scenario. Alters the main path and the allocation of references. |
-| 2 | `sunstack-dev:practices-testing` | create | Behavior-changing. A new model-invocable skill: trigger, main path, two references. |
+| 2 | `sunstack-dev:practices-testing` | create | Behavior-changing. A new model-invocable skill: trigger, main path, two references. It also syncs Hegel's two skills, unchanged, into `plugins/sunstack-dev/vendored-skills/`, and its generated-tests reference loads them. |
 | 3 | `sunstack-dev:audit-tests` | create | Behavior-changing. A new model-invocable skill: trigger, main path, one reference. |
-| 4 | `sunstack-dev:domain-code-standards` | update | Behavior-changing. Replaces the ratio standard with a principle load and, if the owner agrees (D16), adds one lane standard. Alters stated standards and adds a call site. |
+| 4 | `sunstack-dev:domain-code-standards` | update | Behavior-changing. Replaces the ratio standard with a principle load, and adds a lane standard (D22) and a property-library standard (D25). Alters stated standards and adds a call site. |
 | 5 | `sunstack-workflow-v2:role-implementer` | update | Behavior-changing. Replaces the direct principle load with a load of `practices-testing`. Alters a call site. |
 | 6 | `sunstack-workflow-v2:role-verifier` | update | Behavior-changing. Extends the test check with one sentence and one conditional load. Alters the main path and a call site. |
-| held | `sunstack-dev:hegel`, `sunstack-dev:hegel-review` | create, vendored unchanged | Not in this revision. Whether the shared plugin exposes Hegel's published skills is the owner's decision (D14). |
+| 7 | `sunstack-dev:domain-swift` | update | Scoped. One clause: the sentence that lists which base test standards apply to Swift stops naming the test-mix standard that run 4 removes. Alters the pointer of one stated standard. |
 
 Reusable behavior, one sentence each:
 
@@ -22,6 +22,7 @@ Reusable behavior, one sentence each:
 4. This skill helps an agent reliably choose a test by what it must catch and run it in the lane its cost belongs to, when it writes code under the owner's standards.
 5. This skill helps an Implementer reliably treat tests as part of the design's proof and not as a count, when it builds an assigned slice.
 6. This skill helps a Verifier reliably send back a redundant or weak generated test, when it checks the tests offered as proof.
+7. This skill helps an agent reliably apply the owner's current test standards to Swift code, when it writes or reviews Swift tests under the owner's standards.
 
 Existing owners of the behavior (searched in `plugins/sunstack-dev/skills`, `plugins/sunstack-workflow-v2/skills`, `plugins/skill-authoring/skills`):
 
@@ -31,6 +32,8 @@ Existing owners of the behavior (searched in `plugins/sunstack-dev/skills`, `plu
 - Auditing an existing suite: no skill.
 - The Implementer's tests: `role-implementer/SKILL.md`, the paragraph that loads the test principle.
 - The Verifier's test check: `role-verifier/SKILL.md:28`.
+- Which base test standards apply to Swift: `domain-swift/SKILL.md:53`, which names a "test-mix" standard.
+- Third-party skills carried in the plugin: none. `plugin-sources.json` pins three skills, all from the owner's own repositories, each under a `skills/` folder.
 
 Baseline: `ai-tools` `main` at `2da8b50f`; `sunstack-dev` 3.14.1, `sunstack-workflow-v2` 0.17.0. Runs 1 and 4 start from the parked set `docs/wip/skills-authoring/2026-12-04-oracle-first-tests-and-trusted-rubric/` (its runs 3 and 2), which was never reviewed; that set's run 1 (`role-reviewer`) is not part of this one.
 
@@ -54,6 +57,9 @@ Owner statements, typed by him in this session (typos fixed, meaning kept).
 - On another agent's analysis of codex-router's suite: "Don't take this agent's word but look at this."
 - "Yes, we need to change and adapt to the new world of agents ... I think the ideas from the verification Claude document I sent and other things I posted are very important."
 - "I think this makes sense, let's make a worktree and start writing this. You write, then another Opus and Sol review with the review skills ... They need to have full context."
+- On Hegel's skills, after the design review held them: "I think I want all repos to use property-based testing, so maybe we can vendor and our skill calls them in the plugin."
+- On staging the audit of verification and review method as the next set: "Yes. You know the main repo is the agent-collaboration repo?"
+- On the lane rule: "Yes, but I need more explained; it seems to make sense. What is contentious to decide here?"
 
 Success, as observable behavior:
 
@@ -64,6 +70,8 @@ Success, as observable behavior:
 5. An agent that meets a flaky test fixes what the runtime doesn't guarantee, adds no sleep, retry or skip, and returns an unexplained flake as a named gap with the test still in place.
 6. An agent asked to audit a suite fixes the scope to what was asked, returns a map of behaviors to their owning tests with a recommendation and its evidence for each test examined, and changes nothing.
 7. A skill reader can say what the suite is for and what verification is for, and knows that a matching test from the suite can be the verification observation.
+8. An agent that writes a generated test in a repository whose property library is Hegel reads Hegel's own guide, unchanged, through `practices-testing`; and no host offers Hegel's two skills for selection as skills of this plugin.
+9. Under the owner's standards every repository has a property-testing library set up, Hegel where it supports the language, and a test's lane follows what it keeps real.
 
 ## Who reaches each skill, and when
 
@@ -98,17 +106,23 @@ Paths are under `/Users/shravansunder/dev/ai-tools/tmp/practices-research/2026-1
 | E17 | The owner's pasted research: end to end, property and differential tests as three mechanisms; a small reference model; synthetic, recorded and live modes; local, pull request and nightly stages. It is an assistant's synthesis, so its product claims are leads | pasted 5 Dec | `owner-pasted-research.md` |
 | E18 | Two independent reviews of the first position on 4 Dec: "generated by default" is unsupported; pin and generate | 4 Dec | `challenge/sol-review-v1.md`, `challenge/sol-xhigh-review-v1.md` |
 | E19 | Kent C. Dodds, as summarized in the owner's drop: agents prefer adding tests; prune with a recurring job instead of forbidding additions | pasted 4 Dec, not opened at source | `owner-research-drop.md` |
+| E20 | The sync script accepts a destination outside `skills/`: both Hegel skills synced at the pinned commit into `plugins/sunstack-dev/vendored-skills/` of a scratch root, `--check` passed with a preserved `LICENSE`, and `--check` failed after one byte was added | run 5 Dec | `scripts/sync-skills.ts`; `tmp/skill-reviews/2026-12-05-testing-design-review-1/context/round-5/vendoring-and-host-probe.md` in the worktree |
+| E21 | Claude Code's skill list for a scratch plugin holding one real skill, a `SKILL.md` nested under that skill's `references/`, and the two Hegel folders under `vendored-skills/`: only the real skill was registered. Codex and Cursor were not tried | run 5 Dec, host init record | the same file |
+| E22 | This repository's contract test treats any `SKILL.md` under a plugin's `skills/` folder, at any depth, as a runtime entry point; its skill rules read `skills/*/SKILL.md` and `skills/*/references/**/*.md`; retired skills are kept outside `skills/` | read 5 Dec | `tests/skills/lib/contracts/retired-skill-discovery-contract.test.ts`; `skill-rules.config.json` |
+| E23 | Hegel's writer skill names libraries for Rust, Go, C++, TypeScript, Java and OCaml, and none for Swift; the repository's license is MIT | read 5 Dec at `88dc42e` | `hegel-skill/skills/hegel/SKILL.md`, `LICENSE` |
+| E24 | `domain-swift/SKILL.md:53` says the base's "test-mix standards" apply to Swift | read 5 Dec | that file |
 
 Hypotheses, not findings: that the wording in E6 caused the sizes in E1 to E4; and that the same shape holds in the owner's other repositories. Only codex-router was measured.
 
 ## Authoring basis
 
-`user-directed intent` for all six runs. The measurements say why the intent is credible. None of them is a reproduced failure of an agent following the current skill text, and no reproduction was attempted. Proof posture: **drafted from user intent; behavior not yet evaluated**.
+`user-directed intent` for all seven runs. The measurements say why the intent is credible. None of them is a reproduced failure of an agent following the current skill text, and no reproduction was attempted. Proof posture: **drafted from user intent; behavior not yet evaluated**.
 
 ## Non-goals
 
-- A skill that audits a repository's verification and review method: its review file, its review skill and its verify skill. The owner asked for it ("audit repos' skills for verification and review methodology"), so that ask stays **open**, not delivered. It is staged as the next design set, owned by the Lead, and starts once the owner has settled the review design on `docs/wip/2026-12-04-verification-and-review-pages/review.html`. Whether to stage it this way is the owner's decision D15.
-- Exposing Hegel's published skills from the shared plugin (decision D14).
+- A skill that audits a repository's verification and review method: its review file, its review skill and its verify skill. The owner asked for it ("audit repos' skills for verification and review methodology"), so that ask stays **open**, not delivered. The owner agreed on 5 December to stage it as the next design set (D21). The Lead owns it; it starts once the owner has settled the review design on `docs/wip/2026-12-04-verification-and-review-pages/review.html`, and it takes the agent-collaboration repository first, the one measured here under its local name, codex-router.
+- Offering Hegel's skills for selection on their own, or editing their text. They are reached only through `practices-testing`, and a pin moves only after the new text has been read in full.
+- Setting up Hegel, or any property library, in a repository. The standard says a repository has one; adding it is that repository's work.
 - `role-reviewer` and a trusted review rubric (run 1 of the parked set).
 - `practices-verification`, `practices-verification-maintenance` and `design-verification`. Verification already has its skills; this set adds the contrast with testing in one place only.
 - Any repository's five-tier text, its lanes, or its tests. Removing the per-change accounting of every tier and running the audit on codex-router are follow-up work in those repositories.

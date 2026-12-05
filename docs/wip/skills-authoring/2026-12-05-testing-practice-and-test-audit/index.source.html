@@ -18,28 +18,31 @@
   </ex-presentation>
   <ex-document id="content">
     <h1>Design set: a testing skill, a test audit, and no more "many unit tests"</h1>
-    <p>This is revision 4. An Opus reviewer and a Sol reviewer read the first version and sent it back for a rewrite of its centre: how a test is chosen and how one is removed. Two more rounds narrowed what was left from nineteen points to eleven and then to four, which this version answers. It changes six skills in one pull request. Automated testing gets a skill of its own, <code>practices-testing</code>. A second new skill, <code>audit-tests</code>, assesses an existing suite and changes nothing. The line that tells agents to keep many unit tests goes, and the Implementer and Verifier roles are pointed at the new skill. Hegel's published skills are held out until you decide.</p>
+    <p>This is revision 5. Revision 4 was accepted by the design review with three decisions left to you, and you have now given all three. It changes seven skills in one pull request. Automated testing gets a skill of its own, <code>practices-testing</code>. A second new skill, <code>audit-tests</code>, assesses an existing suite and changes nothing. The line that tells agents to keep many unit tests goes, and the Implementer and Verifier roles are pointed at the new skill. Hegel's two published skills come into the plugin unchanged, and <code>practices-testing</code> calls them.</p>
     <p>A <strong>behavior</strong> is something a user or caller can observe and depends on. Its <strong>owning test</strong> is the primary home of the evidence that it broke. A <strong>generated</strong> case is one a library draws, as Hegel does. A <strong>lane</strong> is a group of tests the repository runs together on one schedule. <strong>Verification</strong> judges an agreed outcome on its declared target; the <strong>suite</strong> is the tests kept in the repository.</p>
 
-    <ex-callout title="Three decisions are yours; no skill file has changed" tone="question" icon="clock">
-      <p>The review sent three choices to you: whether the shared plugin ships Hegel's skills, whether the audit of each repository's verification and review method can be the next set, and how your standards decide which lane a test runs in. They are <a href="#decisions">below</a>, each with my recommendation. The draft follows those recommendations so you can read the result, and each is held, not settled. The reviewer has accepted this version for the six runs shown, with those three left out until you decide.</p>
+    <ex-callout title="One reading to confirm; no skill file has changed" tone="question" icon="clock">
+      <p>You said you want all repos to use property-based testing. I wrote that as: every repository has a property library set up, Hegel where it supports the language, and the test principle still decides which claims get generated cases. If you meant more than that, such as generated tests as the default for every claim, say so and I will change the one line in the code standards. The parts added since revision 4 are with the same reviewer now. You still need to read the wording before anything merges.</p>
     </ex-callout>
 
     <h2 id="which-skills">Which skills change</h2>
-    <ex-mermaid id="six-runs" label="The six runs, the skill each changes, and what loads what" data-width="canvas"><script type="text/plain">
+    <ex-mermaid id="seven-runs" label="The seven runs, the skill each changes, and what loads what" data-width="canvas"><script type="text/plain">
 flowchart TD
   principle["Run 1: test principle<br/>adds: which cases a test runs"]
   testing["Run 2: practices-testing (new)<br/>one owning test per failure"]
   audit["Run 3: audit-tests (new)<br/>assesses a suite, edits nothing"]
-  standards["Run 4: code standards<br/>ratio line removed"]
+  standards["Run 4: code standards<br/>ratio line removed, lane rule added"]
   implementer["Run 5: Implementer role"]
   verifier["Run 6: Verifier role"]
-  hegel(["Held: Hegel's two skills<br/>your decision"])
+  swift["Run 7: Swift standards<br/>one clause"]
+  hegel(["Hegel's two skills<br/>carried unchanged, not listed as skills"])
   testing --> principle
   audit --> principle
   standards --> principle
   implementer --> testing
   verifier --> testing
+  testing -- "when a test's cases are generated" --> hegel
+  swift -. "names the standards in" .-> standards
   testing -. "wider redundancy goes to" .-> audit
     </script></ex-mermaid>
     <div class="ex-table-scroll" data-width="canvas">
@@ -47,11 +50,12 @@ flowchart TD
         <thead><tr><th>Run</th><th>Skill</th><th>What changes</th></tr></thead>
         <tbody>
           <tr><td>1</td><td><code>principle-write-tests-that-can-fail</code></td><td>Drops "many focused tests, fewer integration tests", in the body and in its example. Adds a third decision: pin the cases the claim depends on, walk a space that fits, generate the rest, and count what ran.</td></tr>
-          <tr><td>2</td><td><code>practices-testing</code>, new</td><td>List the behaviors; find each one's owning test and extend it; design every new or changed case and watch it fail; run it in the lane its cost belongs to; merge what it makes redundant; fix a flaky test or return it as a gap; run what the merge check runs.</td></tr>
+          <tr><td>2</td><td><code>practices-testing</code>, new</td><td>List the behaviors; find each one's owning test and extend it; design every new or changed case and watch it fail; run it in the lane its cost belongs to; merge what it makes redundant; fix a flaky test or return it as a gap; run what the merge check runs. When a test's cases are generated, it loads Hegel's own guide and review list.</td></tr>
           <tr><td>3</td><td><code>audit-tests</code>, new</td><td>For a few tests, a subsystem or a repository: what each test would catch, which test owns each behavior, and a recommendation with evidence for the rest. Edits nothing.</td></tr>
-          <tr><td>4</td><td><code>domain-code-standards</code></td><td>"Keep many unit tests" is replaced. A lane rule is added only if you agree to it below.</td></tr>
+          <tr><td>4</td><td><code>domain-code-standards</code></td><td>"Keep many unit tests" is replaced. Two lines are added: a test's lane follows what it keeps real, and every repository has a property library set up.</td></tr>
           <tr><td>5</td><td><code>role-implementer</code></td><td>Loads <code>practices-testing</code> before adding, changing or removing a test.</td></tr>
           <tr><td>6</td><td><code>role-verifier</code></td><td>A test that repeats another's evidence is a finding. A generated test is checked for the ways it goes weak.</td></tr>
+          <tr><td>7</td><td><code>domain-swift</code></td><td>One clause. It said the "test-mix" standard applies to Swift, and run 4 removes that standard.</td></tr>
         </tbody>
       </table>
     </div>
@@ -68,26 +72,57 @@ flowchart LR
   compare --> example
     </script></ex-mermaid>
 
-    <h2 id="decisions">For you to decide (3 open)</h2>
-    <ex-mermaid id="decision-map" label="The three open decisions and what each one holds back" data-width="canvas"><script type="text/plain">
+    <h2 id="hegel">How Hegel's skills are carried</h2>
+    <p>You asked for Hegel's skills to be vendored and called by our skill. Both are copied byte for byte at the commit I read, with their license, into a folder beside <code>skills/</code>. Nothing lists them as skills, so they are read only when <code>practices-testing</code> sends an agent to them.</p>
+    <ex-mermaid id="hegel-route" label="How an agent reaches Hegel's two skills, and what does not reach them" data-width="canvas"><script type="text/plain">
 flowchart LR
-  d14["Hegel's skills in the shared plugin?"] --> h14["Holds: the two Hegel runs.<br/>Nothing else waits."]
-  d15["Audit of verification and review method:<br/>next set, or now?"] --> h15["Holds: whether your second ask<br/>counts as answered."]
-  d16["Which lane a test runs in:<br/>by what it keeps real, or any I/O?"] --> h16["Holds: one new line in<br/>the code standards."]
+  step["practices-testing, step 3:<br/>a test's cases are generated"] --> ref["generated-tests reference"]
+  verifier["Verifier's test check"] --> ref
+  ref -- "the repository's library is Hegel" --> guide["vendored-skills/hegel<br/>Hegel's writer guide, unchanged"]
+  ref -- "any generated test, at review" --> review["vendored-skills/hegel-review<br/>twelve ways a property test goes weak"]
+  host(["A host's skill list"]) -. "does not list either" .-> guide
     </script></ex-mermaid>
+    <p>Example: an agent adds a retry rule to a Rust service that uses Hegel. Step 3 sends it to the generated-tests reference, which loads Hegel's guide for how to write the property. Hegel's guide is written for testing a whole library and says every public module gets a test. The loading line bounds that: the agent tests the retry rule it was sent with, and leaves the other modules alone.</p>
     <div class="ex-table-scroll" data-width="canvas">
       <table>
-        <thead><tr><th>Decision</th><th>Options, and what each costs</th><th>I recommend</th></tr></thead>
+        <thead><tr><th>Status</th><th>Claim</th><th>Result</th></tr></thead>
         <tbody>
-          <tr><td><strong>Does the shared plugin ship Hegel's two skills?</strong> Read as text, the description of Hegel's writer skill matches any request to write tests. No host has been tried.</td><td><strong>Keep them out:</strong> install Hegel's skill only in repositories that use Hegel; costs a setup per host. <strong>Ship them, loaded only when directed:</strong> one pin for every host; not shown to be possible on Claude or Cursor without editing Hegel's text. <strong>Ship them as they are:</strong> one install; ordinary test requests may be routed into Hegel's workflow wherever the plugin is installed.</td><td>Keep them out. The reviewer agrees. The generated-tests reference already works without them.</td></tr>
-          <tr><td><strong>Is auditing each repository's verification and review method the next set?</strong> You asked for it; this set audits test suites only.</td><td><strong>Next set:</strong> useful test work lands sooner; your ask stays open and costs a second design and review. <strong>Now:</strong> the whole ask at once; needs the review design settled first and widens this review.</td><td>Next set, with the ask recorded as open.</td></tr>
-          <tr><td><strong>How do your standards decide a test's lane?</strong> My first wording said any test that touches the filesystem is not a unit test and moves under <code>tests/</code>.</td><td><strong>By what it keeps real:</strong> a process, a socket, real time or real storage means the integration lane; reading a checked-in fixture does not; the file stays where it can reach the code. <strong>Any I/O, with listed exceptions:</strong> simpler to state; reclassifies snapshot tests and forces private-function tests in Rust to move or widen visibility.</td><td>By what it keeps real. If you defer, run 4 only removes the ratio line.</td></tr>
+          <tr><td>Checked</td><td>The sync script can place both skills outside <code>skills/</code>, unchanged.</td><td>Synced in a scratch copy; the check passed, and failed when I changed one byte.</td></tr>
+          <tr><td>Checked</td><td>Claude Code does not list them as skills from there.</td><td>A scratch plugin with that layout registered only its one real skill.</td></tr>
+          <tr><td>Not checked</td><td>Codex and Cursor do not list them either.</td><td>Read back after install. If Codex lists one, a local hide file is added.</td></tr>
+          <tr><td>Gap</td><td>Hegel covers Swift.</td><td>It does not. Swift code uses the library its repository names; a repository with none returns that as a gap.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="lane">The lane rule, with examples</h2>
+    <p>The one point in dispute was whether "integration test" names a lane or a folder. Your standard today ties them together. The new line separates them: the lane follows what the test keeps real, and the file stays where it can reach the code.</p>
+    <div class="ex-table-scroll" data-width="canvas">
+      <table>
+        <thead><tr><th>Test</th><th>What it keeps real</th><th>Lane</th><th>Where the file sits</th></tr></thead>
+        <tbody>
+          <tr><td>A parser test that reads a checked-in fixture</td><td>Nothing</td><td>Fast</td><td>Beside its module</td></tr>
+          <tr><td>A service test that starts the server and opens a socket</td><td>A process and a socket</td><td>Integration</td><td>Under <code>tests/integration/</code></td></tr>
+          <tr><td>A Rust test of a private function that writes a real database file</td><td>Real storage</td><td>Integration</td><td>Beside its module, because it can't reach the function from <code>tests/</code></td></tr>
+          <tr><td>A Swift test that waits on the real clock</td><td>Real time</td><td>Integration</td><td>In its SPM <code>Tests/</code> target, as Swift's standard says</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="decisions">What you decided on 5 December</h2>
+    <div class="ex-table-scroll" data-width="canvas">
+      <table>
+        <thead><tr><th>Decision</th><th>Your answer</th><th>What the draft does now</th></tr></thead>
+        <tbody>
+          <tr><td>Hegel's skills in the shared plugin</td><td>Vendor them, and have our skill call them.</td><td>Carried unchanged outside <code>skills/</code> and loaded by <code>practices-testing</code>.</td></tr>
+          <tr><td>The audit of verification and review method</td><td>Yes, as the next set.</td><td>Staged next, starting with the agent-collaboration repository. Your ask stays open until it delivers.</td></tr>
+          <tr><td>Which lane a test runs in</td><td>Yes, by what it keeps real.</td><td>One line in the code standards, shown above.</td></tr>
         </tbody>
       </table>
     </div>
 
     <h2 id="review">What the review found</h2>
-    <p>Round 1: significant rewrite. Nineteen findings were accepted and two rejected. Round 2, on my rewrite: targeted revision, with eleven points open. Round 3: four left, nothing new. Round 4: none left, and the design review closed as accepted. All the lists, with what was done about each, are in the review record at the end of the skill design part. The five that changed the design most:</p>
+    <p>Round 1: significant rewrite. Nineteen findings were accepted and two rejected. Round 2, on my rewrite: targeted revision, with eleven points open. Round 3: four left, nothing new. Round 4: none left, and the design review closed as accepted for the six runs it covered. Round 5 is under way on what your decisions added: the Hegel route, the lane line, the property-library line and the Swift clause. All the lists, with what was done about each, are in the review record at the end of the skill design part. The five that changed the design most:</p>
     <div class="ex-table-scroll" data-width="canvas">
       <table>
         <thead><tr><th>Finding</th><th>What changed</th></tr></thead>
@@ -104,12 +139,13 @@ flowchart LR
     <h2 id="what-happens">What happens next</h2>
     <ex-mermaid id="next-steps" label="The steps from this set to a merged change" data-width="canvas"><script type="text/plain">
 flowchart TD
-  a["1. Design review:<br/>done, accepted"] --> b["2. You decide the three<br/>and read the wording"]
-  b --> c["3. Skill files are written"]
-  c --> d["4. Rules, tests and<br/>a second review"]
-  d --> e["5. One pull request;<br/>you merge"]
+  a["1. Design review of the first six runs:<br/>done, accepted"] --> b["2. Review of what your decisions added:<br/>under way"]
+  b --> c["3. You read the wording"]
+  c --> d["4. Skill files are written"]
+  d --> e["5. Rules, tests and<br/>a second review"]
+  e --> f["6. One pull request;<br/>you merge"]
     </script></ex-mermaid>
-    <p>Left out on purpose: any change to a repository's own tier text or tests, and running the audit on codex-router. Those follow once these skills exist.</p>
+    <p>Left out on purpose: any change to a repository's own tier text or tests, setting up Hegel in a repository, and running the audit on the agent-collaboration repository. Those follow once these skills exist.</p>
 
     <h2 id="part-requirements">Requirements</h2>
     <ex-markdown id="requirements" label="Requirements" src="./requirements.md"></ex-markdown>
