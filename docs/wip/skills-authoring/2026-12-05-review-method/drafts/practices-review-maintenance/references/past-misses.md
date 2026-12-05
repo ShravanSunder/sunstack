@@ -1,6 +1,6 @@
 # Past Misses
 
-This reference owns how real misses are found in a repository's history, how replay cases are chosen and set aside before a rule is written or changed, and how a replay against them is scored. Expected inputs: the repository, the commit it is read at, the window of history to search, and for upkeep the rule that will change. Return: the misses, each with its introducing change, its correction and the hunk that decided it; the replay cases, who found them and who holds them; and, after a replay, its score and what kind of replay it was.
+This reference owns how real misses are found in a repository's history, how replay cases are chosen and set aside before a rule is written or changed, and how a replay against them is scored. Expected inputs: the repository, the commit it is read at, the window of history to search, and for upkeep the rule that will change. Return: the misses, each with its introducing change, its correction and the hunk that decided it; the replay cases, who found them and who holds them; and, after a replay, its score, with each set-aside case marked held out or rehearsed.
 
 A review file written from imagination lists what its writer worries about. One written from misses lists what actually got through. The misses also give the only honest test of the file: cases it was not written from.
 
@@ -29,7 +29,7 @@ How each kind of failure is spread is a choice, and the report states it, becaus
 - A kind kept whole on the drafting side can show the two misses a rule from history needs. The replay then says nothing about that kind.
 - A kind with one miss on each side shows the writer a single miss, which is a watch item unless an adopted source stands behind it. The replay then tests whether that watch item points a reviewer the right way.
 
-A rule is admitted on what the writer can see: an adopted source, or two misses on the drafting side that one rule would have caught. Two misses count together only when the same trigger matches both introducing diffs and the same check would have caught both. Sharing a class is not enough: a null crash in a link handler and a parser regression are both product rules and no one check catches both. If a holder tells the writer that a set-aside case is the second such miss and a rule is admitted on that, the case has been used, and it no longer counts as held-out proof for that rule. Say so.
+A rule is admitted on what the writer can see: an adopted source, or two misses on the drafting side that one rule would have caught. Two misses count together only when they come from different introducing changes, the same trigger matches both introducing diffs, and the same check would have caught both. One bad change that needed two corrections is one miss for this. Sharing a class is not enough: a null crash in a link handler and a parser regression are both product rules and no one check catches both. If a holder tells the writer that a set-aside case is the second such miss and a rule is admitted on that, the case has been used, and it no longer counts as held-out proof for that rule. Say so.
 
 No share is required. When there are too few independent groups to set any aside, don't force a split: draft from all of them, and return the file with no replay and that gap.
 
@@ -70,4 +70,4 @@ A missed case is not automatically a new rule. Ask what would have caught it: a 
 
 ## When to stop
 
-Stop when each miss has its introducing change, correction and deciding hunk; the replay cases were fixed before any rule was drafted or changed, or the reason none could be set aside is stated; and a replay, when one ran, reports its digest, its three counts with the cases, its false findings, what was excluded and why, and whether it was held out or a rehearsal.
+Stop when each miss has its introducing change, correction and deciding hunk; the replay cases were fixed before any rule was drafted or changed, or the reason none could be set aside is stated; and a replay, when one ran, reports its digest, its three counts with the cases, each set-aside case as held out or rehearsed, its false and unsettled findings, and what was excluded and why.

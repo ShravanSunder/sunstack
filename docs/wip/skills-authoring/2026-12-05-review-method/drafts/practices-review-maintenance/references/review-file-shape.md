@@ -20,7 +20,7 @@ Depth that only some routes need goes in the review skill's references, loaded b
 
 ## The review skill and the upkeep table
 
-Under the convention this practice writes, the review skill is `.agents/skills/review-<repo>/`. Write it when a route needs more depth than the review file should carry, or when the rubric restates anything the upkeep table must watch; a small repository's first rubric can be the review file alone, and then the upkeep table sits at the end of that file. The skill's `SKILL.md` has frontmatter with `name: review-<repo>`, matching the folder, and a description that says which repository's reviews it serves and when to load it. It holds one reference per area that needs depth, which the review file's routing loads by path, and the upkeep table. A host link to it, such as `.claude/skills/review-<repo>`, is outside this practice.
+Under the convention this practice writes, the review skill is `.agents/skills/review-<repo>/`. Write it when a route needs more depth than the review file should carry. A small repository's first rubric can be the review file alone. The upkeep table goes in the review skill when there is one, and at the end of the review file otherwise. The skill's `SKILL.md` has frontmatter with `name: review-<repo>`, matching the folder, and a description that says which repository's reviews it serves and when to load it. It holds one reference per area that needs depth, which the review file's routing loads by path, and the upkeep table. A host link to it, such as `.claude/skills/review-<repo>`, is outside this practice.
 
 The upkeep table is a short table: "if a change touches this, recheck that part of the rubric". It is how a rubric stays true between upkeep runs, because the reviewer of the change that causes the drift sees the row. Write its first rows at creation: one for each part of the rubric that restates or depends on something a change could alter, such as the list of CI jobs, a routing function, or a verification skill's journey table. When the rubric restates nothing of that sort, say so where the table would be. A stale rubric found in review is reported as a finding against the change that caused it; it blocks only when the staleness hides a blocking rule.
 
@@ -59,7 +59,7 @@ Three different things are easy to run together. Each has its own evidence, and 
 
 - **A gate** is a CI job that runs on a change before it merges, by its workflow's triggers and path filters, and whose failure fails the run. A job that runs only after merge, on a schedule or on tags is not a gate. Neither is one marked to continue or only warn on failure. All of this can be read from the repository.
 - **A required gate** is a gate the host will not merge without. The host's branch settings decide that, and the repository's files don't show them. Take it from those settings where you can read them, or from an adopted source that states them.
-- **A gate replaces a rule** when it is a required gate and has been shown failing on the very case the rule guards. A required gate that checks something nearby replaces nothing.
+- **A gate replaces a rule** when it is a required gate and has been shown failing on the very case the rule guards. Shown means a receipt: a recorded run of that job on the case, with its commit. A required gate that checks something nearby replaces nothing.
 
 Name a gate in the routing table's proof column. Leave a rule out, or retire one, only for a gate that replaces it. When required status or the rejection of the case is unknown, the rule stays and the unknown is named as a gap.
 
@@ -73,6 +73,7 @@ A row names path patterns a reviewer can match against a diff, what to read for 
 This section is for a reader who checks a review file without writing one, such as an audit. Everything above is the standard; this says how each part shows in a file read from a Git tree, and what reading can't settle.
 
 - **Required sections.** Where the rules are read from, routing and local rules are each present. One of the other four left out is not a defect.
+- **The review skill and a host link.** Both are optional. A rubric can be the review file alone, and it is complete without either.
 - **Where the rules are read from.** The section names how the policy revision is chosen, with the source that adopts that rule, or names the gap. It lists what the rubric loads, and each listed path exists in the tree.
 - **Routing.** Every top-level path in the tree matches a row, and the last row is the catch-all. Each row says what to read and what proof the author supplies. A command or job a row names exists at its source.
 - **Local rules.** Each rule's trigger names something a diff can show, and its source names a document that exists and says what the rule says, or a commit. Those two hold for any rubric. The six-part layout is what this practice writes; in a file written another way, a rule that lacks a part such as its retirement line is a candidate for its owner, not a defect.
