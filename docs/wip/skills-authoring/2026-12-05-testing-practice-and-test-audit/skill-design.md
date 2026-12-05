@@ -336,4 +336,6 @@ Rejected by the review lead: that "owner" is ambiguous between a test and a pers
 | N04 two "held" paragraphs still said Hegel's skill loads on ordinary requests | Both say the description matches such requests and may be selected if exposed; no host was tried |
 | N06 a test whose stand-in performs the claimed effect did not reach the audit reference | That sign is added, and the design's call table matches the draft |
 
-Not yet done: the review lead's check of revision 4, and the owner's decisions D14, D15 and D16. Accepted revision: none.
+**Round 4, 5 December 2026, on commit `13095edd`.** The same review lead reopened the four remaining items and closed all of them, with no new defect and nothing outside the accepted boundary. Open findings across the rounds: 19, 11, 4, 0. Verdict: `great`. Implementation decision: `accepted-to-implement` at the design-review stage, for the six-run scope with D14, D15 and D16 held. Record: `lead/verification-4.md`.
+
+Accepted revision: `13095edd`, by the design review only. Not yet done, and required before any skill file is written: the owner reads and approves the wording and the scope, and records a disposition for D14, D15 and D16. Approving the narrower scope keeps each held branch out; adding Hegel, the method audit or the lane rule to this scope needs that branch reviewed first.

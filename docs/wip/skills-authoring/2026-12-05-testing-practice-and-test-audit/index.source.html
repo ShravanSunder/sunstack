@@ -22,7 +22,7 @@
     <p>A <strong>behavior</strong> is something a user or caller can observe and depends on. Its <strong>owning test</strong> is the primary home of the evidence that it broke. A <strong>generated</strong> case is one a library draws, as Hegel does. A <strong>lane</strong> is a group of tests the repository runs together on one schedule. <strong>Verification</strong> judges an agreed outcome on its declared target; the <strong>suite</strong> is the tests kept in the repository.</p>
 
     <ex-callout title="Three decisions are yours; no skill file has changed" tone="question" icon="clock">
-      <p>The review sent three choices to you: whether the shared plugin ships Hegel's skills, whether the audit of each repository's verification and review method can be the next set, and how your standards decide which lane a test runs in. They are <a href="#decisions">below</a>, each with my recommendation. The draft follows those recommendations so you can read the result, and each is held, not settled. The reviewer has not yet checked this fourth version.</p>
+      <p>The review sent three choices to you: whether the shared plugin ships Hegel's skills, whether the audit of each repository's verification and review method can be the next set, and how your standards decide which lane a test runs in. They are <a href="#decisions">below</a>, each with my recommendation. The draft follows those recommendations so you can read the result, and each is held, not settled. The reviewer has accepted this version for the six runs shown, with those three left out until you decide.</p>
     </ex-callout>
 
     <h2 id="which-skills">Which skills change</h2>
@@ -87,7 +87,7 @@ flowchart LR
     </div>
 
     <h2 id="review">What the review found</h2>
-    <p>Round 1: significant rewrite. Nineteen findings were accepted and two rejected. Round 2, on my rewrite: targeted revision, with eleven points open. Round 3: four left, nothing new. All three lists, with what was done about each, are in the review record at the end of the skill design part. The five that changed the design most:</p>
+    <p>Round 1: significant rewrite. Nineteen findings were accepted and two rejected. Round 2, on my rewrite: targeted revision, with eleven points open. Round 3: four left, nothing new. Round 4: none left, and the design review closed as accepted. All the lists, with what was done about each, are in the review record at the end of the skill design part. The five that changed the design most:</p>
     <div class="ex-table-scroll" data-width="canvas">
       <table>
         <thead><tr><th>Finding</th><th>What changed</th></tr></thead>
@@ -104,7 +104,7 @@ flowchart LR
     <h2 id="what-happens">What happens next</h2>
     <ex-mermaid id="next-steps" label="The steps from this set to a merged change" data-width="canvas"><script type="text/plain">
 flowchart TD
-  a["1. The reviewer checks<br/>my corrections"] --> b["2. You decide the three<br/>and read the wording"]
+  a["1. Design review:<br/>done, accepted"] --> b["2. You decide the three<br/>and read the wording"]
   b --> c["3. Skill files are written"]
   c --> d["4. Rules, tests and<br/>a second review"]
   d --> e["5. One pull request;<br/>you merge"]
