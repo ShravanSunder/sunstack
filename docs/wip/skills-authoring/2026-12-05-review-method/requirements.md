@@ -2,7 +2,7 @@
 
 ## The change
 
-Revision 2, 5 December 2026. Four runs, each on one skill. They give a repository's review file a shared practice that writes it and keeps it true, add a read-only audit of a repository's rubric and verification skill, give the verification layout a section an audit can read as its standard, and make the Reviewer role read its rules from a commit the change under review cannot alter. Runs 1, 2 and 4 may be written once this set is accepted. Run 3 is held on two owner decisions (D1 and D7 in the skill design).
+Revision 3, 5 December 2026. Three runs, each on one skill, numbered 1, 2 and 4. They give a repository's review file a shared practice that writes it and keeps it true, add a read-only audit of a repository's rubric and verification skill, and give the verification layout a section an audit can read as its standard. Run 3 of revisions 1 and 2, the Reviewer role reading its rules from a commit a change cannot alter, is no longer in this set: it rests on two owner decisions and moved to a held proposal beside it, `../2026-12-05-reviewer-trusted-rubric/held-proposal.md`.
 
 Two terms. A repository's **review file** is its root `REVIEW.md`. Its **rubric** is the review file together with everything it loads, including its review skill.
 
@@ -10,24 +10,22 @@ Two terms. A repository's **review file** is its root `REVIEW.md`. Its **rubric*
 | --- | --- | --- | --- |
 | 1 | `sunstack-dev:practices-review-maintenance` | create | Behavior-changing. A new model-invocable skill: trigger, main path, three references. |
 | 2 | `sunstack-dev:audit-verification-and-review` | create | Behavior-changing. A new model-invocable skill: trigger, main path, one reference. |
-| 3 | `sunstack-workflow-v2:role-reviewer` | update, **held** | Behavior-changing. Replaces the paragraph on repository review rules with two, adds one conditional reference, and changes one completion clause. Alters the main path and a call site. |
-| 4 | `sunstack-dev:practices-verification-maintenance` | update | Scoped. Adds one section, "Checking a finished skill by reading", to `references/project-skill-layout.md`. One home, that reference; no trigger, call site, branch condition, check selection, schema, label set, security surface or ownership boundary is touched. |
+| 4 | `sunstack-dev:practices-verification-maintenance` | update | Behavior-changing. Adds one section, "Checking a finished skill by reading", to `references/project-skill-layout.md`: a new reader of that reference, with read-only Git commands over a pinned tree. No step of the practice changes, and no trigger, call site or branch condition of its own. |
 
 Reusable behavior, one sentence each:
 
 1. This skill helps an agent reliably write a repository's first review file from adopted sources and real misses, and keep it true, when a repository has no rubric or its rubric has drifted.
 2. This skill helps an agent reliably say which claims in a repository's rubric and verification skill still hold, without changing or running anything, when someone asks whether they can be trusted.
-3. This skill helps a Reviewer reliably judge a change by rules the change could not alter, when it reviews code or a diff in a repository that has review rules.
-4. This skill's layout reference helps a reader who is not writing a verification skill tell which of its statements describe a finished skill and how each shows in a Git tree.
+3. (Run 4.) This skill's layout reference helps a reader who is not writing a verification skill tell which of its statements describe a finished skill and how each shows in a Git tree.
 
 Existing owners of the behavior (searched in `plugins/sunstack-dev/skills`, `plugins/sunstack-workflow-v2/skills`, `plugins/skill-authoring/skills`):
 
 - Creating and keeping a verification skill: `practices-verification-maintenance`. It is the model for run 1 and the standard run 2 audits against.
 - Creating or keeping a review file: no skill. Two repositories have one, each with its own upkeep table.
 - Assessing a rubric or a verification skill without editing it: no skill. `practices-verification-maintenance`'s upkeep reads and corrects in one pass.
-- Which commit a review's rules are read from: `role-reviewer/SKILL.md:30` says to check the target repository for `REVIEW.md` and repo-local review skills. It names no commit. A search of the role's files and the Lead's reviewer reference for a merge base, a policy revision or a comparison commit finds nothing.
+- Which commit a review's rules are read from: `role-reviewer/SKILL.md:30` says to check the target repository for `REVIEW.md` and repo-local review skills, and names no commit. Changing that is the held proposal's subject, not this set's.
 
-Baseline: branch `skills/review-method`, stacked on `skills/testing-and-verification` at `a7d6ac18` (pull request 261): `sunstack-dev` 3.15.0, `sunstack-workflow-v2` 0.18.0. Run 3 starts from run 1 of the parked set `docs/wip/skills-authoring/2026-12-04-oracle-first-tests-and-trusted-rubric/`, which was never reviewed.
+Baseline: branch `skills/review-method`, stacked on `skills/testing-and-verification` at `a7d6ac18` (pull request 261): `sunstack-dev` 3.15.0, `sunstack-workflow-v2` 0.18.0. This set changes `sunstack-dev` only.
 
 ## The need, and the success definition in the owner's words
 
@@ -43,17 +41,17 @@ Owner statements, typed by him (typos fixed, meaning kept).
 
 Success, as observable behavior:
 
-1. An agent asked to give a repository its first review file writes routing and local rules from that repository's adopted sources and real past misses; sets some misses aside before drafting and replays the draft against them; reports the replay's score and whether its writer had already seen the answers; and returns the file as a draft until someone other than its writer has applied it to a real change.
-2. An agent asked to keep a rubric true compares it with the repository at one commit, corrects what the sources settle, admits a rule only with an adopted source or a second miss behind it, and retires one only with the evidence its route needs.
+1. An agent asked to give a repository its first review file writes routing and local rules from that repository's adopted sources and real past misses; sets some misses aside before drafting and replays the draft against them; reports the replay's score and which of those cases its writer had already seen; and returns the file as a draft until someone other than its writer has applied it to a real change.
+2. An agent asked to keep a rubric true compares it with the repository at one commit, corrects what the sources settle, admits a rule only with an adopted source or two misses the same rule would have caught, and retires one only with the evidence its route needs.
 3. An agent asked to assess a repository's rubric, its verification skill or both reports, at one pinned commit, each requirement of their standards as kept, broken or not checkable by reading; each stale claim with the line that makes it and the code that contradicts it; and what only a run could show. It changes nothing, and executes nothing the repository owns.
-4. A Reviewer names the candidate, the commit it is compared against and the policy revision before reading any rule, checks that the policy revision holds none of the candidate's commits, reads the whole rubric from it, and reports the three.
+4. Moved with run 3 to the held proposal.
 5. No shared skill restates one repository's rules, and a review file restates no general method.
 
 ## Who reaches each skill, and when
 
 - `practices-review-maintenance`: an agent unprompted, when asked to write, extend or refresh a repository's review file, review skill or review checklist; a Lead, when a repository entering the workflow has no rubric.
 - `audit-verification-and-review`: an agent unprompted, when a person asks whether a repository's review rules, review checklist or verification skill are still right. It is the entry for the first pass over the agent-collaboration repository.
-- `role-reviewer`: unchanged; commissioned by a role call.
+- `practices-verification-maintenance`: unchanged reach. Its new section is read by the audit, by path.
 
 ## Evidence
 
@@ -80,7 +78,9 @@ Hypotheses, not findings: that a review file written by this practice reduces co
 
 ## Non-goals
 
-- A review practice anyone can load outside the Reviewer role. The review page of 4 December left that to the owner (its options A, B and C); this set follows B, and the question stays his. See D1.
+- A review practice anyone can load outside the Reviewer role. The review page of 4 December left that to the owner (its options A, B and C), and the question stays his. See D1 for what this set assumes about it.
+- The Reviewer role's trusted rubric: which commit a review's rules are read from, and how a change to the rubric is judged. It was run 3 here and is now the held proposal, waiting on D1 and D7. Nothing in this set tells a Reviewer what to trust.
+- A host link to a review skill, such as one under `.claude/skills`. Run 1 neither creates nor repairs one.
 - Writing or changing any repository's review file or verification skill, including the agent-collaboration repository's. Running these skills there is work in that repository.
 - Acting on findings as a set, and an author applying the review file before handing over (R5 and R6 of the review page). Both rest on estimates only.
 - A predict-first step or a shared list of test shortcuts for the Reviewer (R3). `audit-tests` and the test principle now hold that material; the Reviewer already loads the principle for test findings.

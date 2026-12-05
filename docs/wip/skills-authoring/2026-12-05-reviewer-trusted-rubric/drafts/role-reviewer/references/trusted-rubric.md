@@ -6,7 +6,7 @@ A change is judged by rules it could not alter. That is easy to say and easy to 
 
 ## A candidate that edits its rubric
 
-The rubric is every file on the list you made at the policy revision, not only the review file. A candidate that leaves `REVIEW.md` alone and changes a threshold in a rule file the rubric reads has edited its rubric.
+The rubric is every file on the list you made at the policy revision, not only the review file. A candidate that leaves `REVIEW.md` alone and changes a threshold in a rule file the rubric reads has edited its rubric. So has one that bumps the pinned version of a package the rubric loads rule configuration from: the manifest entry that pins it belongs on the list.
 
 Two reviews, kept apart.
 
@@ -27,7 +27,7 @@ This is a different result from having no policy revision you can trust. There, 
 
 ## Tooling the candidate can change
 
-A review script, a lint configuration or a rule file that the candidate owns or has edited is part of the candidate. Run it only with the access the candidate's own tests get, never with review credentials or a paid key. A trusted script that loads its configuration from the candidate's tree counts as the candidate's, because the candidate decides what it does.
+A review script, a lint configuration or a rule file that the candidate owns or has edited is part of the candidate. Run it only in an environment that holds no credential the review would not hand to untrusted code: the access the repository's CI gives an untrusted pull request, or none. Your own shell is not that environment if it holds a review key or a token. A trusted script that loads its configuration from the candidate's tree counts as the candidate's, because the candidate decides what it does.
 
 When the trusted version of a tool can't be run on the candidate's files, do that check by reading, and report the gap by name.
 
