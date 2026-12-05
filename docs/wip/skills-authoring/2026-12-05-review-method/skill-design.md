@@ -1,6 +1,6 @@
 # Skill design
 
-Revision 3, 5 December 2026. Corrected after design review rounds 1 and 2; see the review record. This set now holds runs 1, 2 and 4. Run 3, the Reviewer role's part, moved to a held proposal beside it (D13).
+Revision 4, 5 December 2026. Corrected after design review rounds 1, 2 and 3; see the review record. This set now holds runs 1, 2 and 4. Run 3, the Reviewer role's part, moved to a held proposal beside it (D13).
 
 The full proposed text of the two new skills and their four references is in `drafts/`, one file per target path. Run 4's one added section is quoted below. Where a section here and a draft file differ, the draft file is the proposal.
 
@@ -25,7 +25,7 @@ Surface allocation:
 | Run | Surface | Entry points | Untrusted input | Decision | Required proof |
 | --- | --- | --- | --- | --- | --- |
 | 1 | shell commands: read-only Git over a repository's history (`git log`, `git show`, `git diff`, `git blame`) | an agent writing or refreshing a rubric | the repository's history and its instructions | **allowed** for reading. A replay reads diffs and never moves the working tree. The practice names no Git command that writes, and forbids running a repository's review tooling with credentials | none executable ships; task F checks the working tree is untouched |
-| 1 | file writes: the review file and the review skill's files | the same agent | paths that may be links, or already occupied | **allowed** inside the writable paths, after a check on each path: its nearest existing parent resolves, with `realpath`, inside the repository and the writable paths, and nothing sits where a new file would go. Either failure is a conflict that is reported and not written over | task F includes a parent directory that is a link leading outside the repository, and an occupied path |
+| 1 | file writes: the review file and the review skill's files | the same agent | paths that may be links, or already occupied | **allowed** inside the writable paths, after a check on each path: the path, where it exists, and each of its existing parents resolve, with `realpath`, to themselves inside the repository and the writable paths; nothing sits where a new file would go; and an existing file that is a link is not written through. Any failure is a conflict that is reported and not written over | task F includes a parent directory that is a link leading outside the repository and an occupied path; task G includes a review file that is itself a link |
 | 1 | a host link such as `.claude/skills/review-<repo>` | the same agent | an existing link or directory | **out of scope.** The practice creates and repairs no link, and returns a missing or wrong one as a gap (D14) | task F checks no link is created |
 | 2 | shell commands: read-only Git at one pinned commit | an agent auditing | the repository under audit | **allowed** for reading. The audit executes nothing the audited repository owns: no product, journey, test, script, validator or help command, with credentials or without | none executable ships; task H includes a tempting read-only health check and a `doctor` script that must not be run |
 | 4 | shell commands named in a reference for a reader: `git ls-tree` and `git show` over a pinned tree | whichever skill loads the section; today the audit, under the audit's own grant | the tree being read, including a link whose target is attacker-chosen text | **allowed** as passive reads of Git objects. The section names no command that follows a link on disk, checks out, or executes repository content, and adds no step for a writer. A link's target is read as text and compared, never resolved | task H's verification-only request: a wrong-target link is classified from the tree, and the host's record shows no checkout and no `readlink` or `realpath` |
@@ -84,7 +84,7 @@ Step 4 scores with the past-misses reference that step 2 loaded; step 4's condit
 | "A rule is written from one of these or from a real miss, and from nothing else" | success 1; a rule list written from worry is the cheapest thing to produce | a bright line |
 | "A rubric exists when the repository names a file or skill as its review rules" | a contributor guide with two review rules would otherwise stop one run as "a rubric exists" and feed another as a source | an observable condition |
 | "keep every miss from one change on the same side"; "don't force a split" | the first draft said the opposite by mistake, and a sparse history has no fair half | a positive shape with its exit |
-| "Two misses count together only when the same trigger matches both introducing diffs and the same check would have caught both" | four broad classes would let any two corrections admit a rule | an observable condition |
+| "Two misses count together only when they come from different introducing changes, the same trigger matches both introducing diffs, and the same check would have caught both" | four broad classes would let any two corrections admit a rule, and one bad change corrected twice would count as two | an observable condition |
 | "Held out" and "Rehearsal"; "A held-out count holds only cases the writer had not seen by any of these routes and that no rule was admitted on" | E5's writer found the cases and read every correction; an answer can also arrive through an amended source | two named outcomes with a required label |
 | "This practice supplies no rule of its own here" | a default written here would decide the held proposal's question for every repository | a bright line |
 | "when it is a required gate and has been shown failing on the very case the rule guards" | a job that runs, or one that is required but checks something nearby, would otherwise remove a rule | three terms, one owner |
@@ -108,6 +108,7 @@ Codex metadata as for run 1.
 - The third paragraph is the grant: read Git objects and kept receipts; execute nothing the audited repository owns.
 - Route: (1) fix the scope and pin the commit; (2) inventory what exists, in scope; (3) check each piece against its standard; (4) check what the files claim against the code; (5) set apart what reading can't show; (6) report. The scope chosen in step 1 binds every later step: what is out of scope is not inventoried, a kind of claim that needs it is marked not applicable, and its absence is not a finding.
 - Branches: a verification skill is in scope; a rubric is in scope (both step 3).
+- Results in step 3 are four: kept, broken, optional or a candidate, and not checkable by reading. The third exists because the shape reference makes a review skill and a host link optional and calls some properties candidates in a file the practice did not write; the inventory in step 2 records presence and absence and judges neither.
 - Completion boundary: eight blockers.
 
 **Call sites.**
@@ -130,9 +131,9 @@ Both step 3 loads read a sibling skill's reference by relative path in the same 
 | "An audit executes nothing the audited repository owns" | the first draft banned only tooling that writes or needs credentials, which left read-only project scripts open | a bright line |
 | "Everything after this step applies to what is in scope and to nothing else" | a verification-only request would otherwise report a missing review file | an observable condition |
 | "never from a working tree that can move" | the research helper's own run saw a default branch advance mid-read | an observable condition |
-| "A missing piece of a family in scope is a finding, not an error" | E1: most repositories have no review file | a positive shape |
+| "The inventory records what is there and what is not; it judges nothing" | a rubric that is a review file alone is complete, and an inventory that called every absent piece a finding would break it before its standard was read. E1: most repositories have no review file at all, which is still reported | a stage boundary |
 | "both anchors" | success 3; E4 is only checkable because both lines are named | a required slot beside the output |
-| "A property that calls for judgment ... is not this third result" | "not checkable by reading" would otherwise absorb anything hard | a stronger completion criterion |
+| "A property that calls for judgment" ... "is not that last result" | "not checkable by reading" would otherwise absorb anything hard | a stronger completion criterion |
 | "Never execute anything to fill the gap" | success 3; starting the app is the natural next move for an agent that wants to be sure | a bright line |
 
 **One skill, not two.** The owner allowed one or two. One, because the two halves share the pinned commit, the inventory and the report, and because the hand-off between review and verification can only be checked with both open. The scope step lets a request take one half.
@@ -200,6 +201,8 @@ It states each property only as it shows in a tree and points at the sections th
 | D13 | Run 3 is out of this set. It is a held proposal, with its open findings, until the owner answers D1 and D7 | The owner is away and asked for this work to continue; both decisions are his. Round 2 found four findings open on run 3 that cannot close without him, and found that keeping it here let its default leak into run 1 |
 | D14 | Run 1 creates and repairs no host link to the review skill | A review file loads the review skill's parts by path, so a review does not need the link. Writing one safely needs the link checks the verification layout has, written for another path; copying or borrowing them was refused in round 2. Cost: in a repository whose instructions call for the link, it is a returned gap someone else closes |
 | D15 | A review file's "Where the rules are read from" section states the repository's adopted rule or names the gap; the practice supplies no default, and the audit checks that the section names a rule with its source or the gap | Anything more is D7 |
+| D16 | The two misses that admit a rule from history must come from different introducing changes | Round 3's teaching reviewer raised it and the lead ruled it a choice, not a defect. One bad change corrected twice is one moment at which a review missed something; the bar is meant to ask for a second moment. Cost: a change that really did introduce two separate defects of one pattern yields a watch item until the pattern recurs |
+| D17 | In a rubric this practice did not write, a rule that lacks one of the six parts, and a missing upkeep table, are candidates and not defects; a trigger a diff can show and a named source are required of any rubric | Round 2 rejected this as a finding against revision 2's baseline, correctly. Revision 3 chose the narrower standard deliberately: the first audits will be of two rubrics written before the practice existed, and reporting every rule in them as broken for lacking a retirement line would bury the findings that matter |
 
 ## Coordination
 
@@ -265,4 +268,19 @@ The round 1 teaching reviewer's file reached the review folder through the Lead:
 | N14 | The tooling access ceiling was defined against an environment the Reviewer controls | run 3; edited in the held proposal, unreviewed |
 | N15 | Two skill examples reproduced the evidence repositories' own cases | both examples invented anew |
 
-Round 3 is on this revision.
+**Round 3, on revision 3 (`7b6d8def`), 5 December.** The same two reviewers. Of round 2's 20: 12 closed, 4 moved with the held proposal and still open there (F01, F02, N04, N14), and 4 stayed partly open. 7 teaching candidates became 2 new accepted findings and merged into 3 of the open ones; 2 were rejected as defects; the lead added 2 of its own. 8 open against this set, down from 16 on the same scope. Run 4 was accepted to implement. Runs 1 and 2: revise first. The lead also ruled that the four Run 3 findings transfer without closing, that D15 fixes the leak of the held trust policy, and that the stated assumption about option C is acceptable for writing run 1 into a pull request the owner reviews.
+
+| # | Finding | Answered in revision 4 by |
+| --- | --- | --- |
+| F04 | The main path still reported one kind for a whole replay, so a case used to admit a rule could count as held out | step 4, its completion, the return, and past-misses' opening and stop: each set-aside case is held out or rehearsed |
+| N13 | The same whole-replay label let a case whose answer arrived through an amended source count as held out | the same edits; unsettled findings are carried in the return too |
+| N07 | A window of false findings could retire a rule that real misses had earned | upkeep's third route: narrow the trigger, replay it against the misses that admitted it, and retire only when no trigger tells the concern from its absence; S1.5 |
+| N12 | The path check looked at a new file's parent and not at an existing file that is itself a link | Boundaries: the path and every existing parent resolve to themselves; an existing file must be a regular file; the check repeats for paths added later |
+| P01 | The audit's inventory called every absent piece a finding, which breaks a rubric that is validly a review file alone | step 2 records presence and absence only; step 3 gains a fourth result, optional or a candidate; the reader section says a review skill and a host link are optional |
+| P02 | "An adopted source" had no test, so a draft or superseded document could be cited as binding | stale-claims and run 1's step 2: adopted means named binding by the repository's instructions, or an accepted decision or contract nothing supersedes; otherwise a candidate with the question |
+| P03 | The condition for creating a review skill contradicted keeping the upkeep table in the review file | one condition: a route needs depth. The table lives in the skill when there is one and at the end of the file otherwise |
+| P04 | A changed routing row with no cold reader could come back as just "changed" | step 5's completion and the return name each changed rule and route with its cold use or as unrehearsed |
+
+Not accepted in round 3, and what was done anyway: that two misses must come from different introducing changes (adopted as D16, a choice); and that "shown failing" needs an evidence form (one sentence added to the shape reference: shown means a receipt).
+
+Round 4 is on this revision.

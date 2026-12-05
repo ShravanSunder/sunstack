@@ -18,7 +18,7 @@ Correct what the sources settle. Where the code and an adopted source disagree, 
 
 ## The upkeep table
 
-The shape reference says what the upkeep table is and where it lives. On upkeep, add a row for each restated count, list or dependency the source pass found without one, and remove a row whose subject is gone.
+The shape reference says what the upkeep table is and where it lives. On upkeep, add a row for each restated count, list or dependency the source pass found without one, and remove a row whose subject is gone. The table stays where it is: at the end of the review file when there is no review skill, and it moves into a review skill only if one is created because a route needs depth.
 
 
 ## Admitting a rule
@@ -31,7 +31,7 @@ A rule leaves when its retirement line comes true, and each of the three routes 
 
 - **A gate now replaces it.** Show what the shape reference asks for: the job is a gate on the paths the rule covers; it is required, from the host's branch settings or an adopted source that states them; and it fails on the rule's case. A job that runs and fails but isn't shown to be required retires nothing. Keep the rule and name what is unknown.
 - **The behavior it protects was retired.** Cite the decision.
-- **Every finding it raises is false.** A replay over a stated window shows its trigger matching and its check failing, and for each of those the diff shows the rule's concern did not hold. That rule costs reviews and catches nothing. Three things that look like this are not. A finding nobody corrected afterwards is not thereby false: a latent defect looks the same. A rule whose trigger matches and whose check passes every time is working: changes are complying with it. A rule whose trigger matched nothing in the window has shown nothing: rare rules are often the ones worth keeping. All three stay. And a rule an adopted source still requires is never retired this way: while the source binds, narrow its trigger.
+- **Every finding it raises is false, and no narrower trigger would help.** A replay over a stated window shows its trigger matching and its check failing, and for each of those the diff shows the rule's concern did not hold. That is evidence the trigger is too wide. It is not evidence the concern is gone: a rule admitted on real misses was right about them, and a quiet window doesn't undo that. So narrow the trigger, with its cases chosen first as for any changed trigger, and replay the narrowed rule against the misses that admitted it; it must still catch them. Retire the rule on this route only when no trigger a diff can show tells the concern from its absence, and record that reason. Three things that look like a useless rule are not. A finding nobody corrected afterwards is not thereby false: a latent defect looks the same. A rule whose trigger matches and whose check passes every time is working: changes are complying with it. A rule whose trigger matched nothing in the window has shown nothing: rare rules are often the ones worth keeping. All three stay. And a rule an adopted source still requires is never retired this way.
 
 A rule that is merely old stays. A rule nobody remembers the reason for gets its source line read before anyone decides.
 

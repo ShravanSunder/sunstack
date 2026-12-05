@@ -4,7 +4,7 @@ This reference owns the kinds of claim a rubric or a verification skill makes ab
 
 Each kind below says what to compare. None is a finding until both sides are open: the line in the file, and the code, configuration or workflow it describes. For something missing, the second side is the place it would be: the index, the allowlist or the search that shows it absent.
 
-A finding is one of three things: a claim the files make that the code contradicts; a requirement of a standard that the files break; or something an adopted source of the repository requires of these files that they lack, reported with that source. Anything else is not a finding. Where it looks worth having, such as an entry point nobody wrote a journey for and nothing says must have one, list it as a candidate for the owner and say that nothing requires it.
+A finding is one of three things: a claim the files make that the code contradicts; a requirement of a standard that the files break; or something an adopted source of the repository requires of these files that they lack, reported with that source. A source is adopted when the repository's instructions name it as binding, or it is an accepted decision or contract that nothing later supersedes; cite the line that shows that status. A draft, a proposal, a working document or a superseded record is not adopted. When you can't tell which a document is, or can't open what would say, its requirement is a candidate with that question for its owner, never a breach. Anything else is not a finding. Where it looks worth having, such as an entry point nobody wrote a journey for and nothing says must have one, list it as a candidate for the owner and say that nothing requires it.
 
 ## The kinds
 
