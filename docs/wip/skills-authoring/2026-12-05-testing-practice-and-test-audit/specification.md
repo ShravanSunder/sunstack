@@ -1,6 +1,6 @@
 # Specification
 
-Revision 2, after the design review of 5 December. What changed is listed in the review record of the skill design part.
+Revision 3, after two rounds of design review on 5 December. What changed is listed in the review record of the skill design part.
 
 Terms used below. A **behavior** is something a user or caller of the code can observe and depends on, named at the size of one claim. Its **owning test** is the primary home of the failure evidence for that behavior: the test that fails when it breaks. A test is described by three separate choices: **where it runs** (the boundary), **where its cases come from** (pinned, walked or generated, in any combination) and **what it is compared with** (a value from the contract, a small model, a relation the contract states, or a previous implementation). A **generated** case is one a library draws. An **oracle** is the source of a test's expected answer. **Reach** is the number of times a named outcome ran all the way to its assertion, counted apart for pinned and for generated cases. A **lane** is a group of tests the repository runs together on one schedule. The **suite** is the tests kept in the repository and run on its lanes. **Verification** judges an agreed outcome on its declared target.
 
@@ -42,11 +42,11 @@ What the skill must do:
 - R2.2 It has the agent list the behaviors a change makes or alters from the governing design or plan, each at the size of one claim, and treat the checks that design names as the agreed places to test.
 - R2.3 It has the agent search for a behavior's existing owning test and extend it before writing a new test.
 - R2.4 It names three cases that need no test: what a type or the compiler already rejects, presentation that no contract fixes, and a configuration value the test would only copy.
-- R2.5 For every new or changed case, including a row added to an existing test, it loads the test principle and returns the wrong behavior, the boundary, the oracle, the cases and the red seen or not seen.
+- R2.5 For every new or changed case, by whichever step it was reached, including a row added to an existing test and a case rewritten while repairing a flaky one, it loads the test principle and returns the wrong behavior, the boundary, the oracle, the cases, and how the case is known to fail: a red against the old code, a later deliberate break reported as that, or a named proof gap.
 - R2.6 It has the agent make three separate choices for a test: where it runs, where its cases come from and what it is compared with.
 - R2.7 When any case is generated, it has the agent use the repository's property-testing library, state a rule that fixes what the result means, count pinned and generated reach apart, and fail the test when a needed count is zero.
 - R2.8 It has the agent say what a test keeps real and run it in the lane that cost belongs to, following the repository's selected standards for file placement.
-- R2.9 It has the agent merge tests that give the same failure evidence at the same boundary and lane, keep a fast guard beside a slow owner, and keep many cases of pure logic out of a journey.
+- R2.9 It has the agent merge a test that adds nothing to its owner (the same failure at the same boundary, with no reach and no run schedule the owner lacks), keep a test for what it alone supplies, and keep many cases of pure logic out of a journey.
 - R2.10 It lets a test leave only as redundant, with its owner shown to catch the same failure, or as retired, with the decision or contract change that ended its behavior.
 - R2.11 It sends redundancy beyond the change's own tests to `audit-tests`.
 - R2.12 It has the agent fix a flaky test at what the runtime doesn't guarantee, add no sleep, retry or skip, and return an unexplained flake as a named gap with the test left in place.
@@ -55,23 +55,23 @@ What the skill must do:
 
 Standards:
 
-- S2.1 Each failure worth guarding has one owning test; another test of the same behavior names a failure the owner cannot show, or cannot show on the lane that runs on every change.
-- S2.2 A case is added only for a wrong behavior that no test on the every-change lane already catches.
+- S2.1 Each failure worth guarding has one owning test; another test of the same behavior names what it alone supplies: a failure the owner cannot show, histories the owner never reaches, or the run on the every-change lane.
+- S2.2 A case is added only for a wrong behavior, or for reach, that the tests already running on the lane it needs do not give.
 - S2.3 Where a test runs, where its cases come from and what it is compared with are chosen separately, each from the claim, never from a share of the suite.
 - S2.4 A test leaves the suite as redundant, with its owner shown to catch the same failure, or as retired, with the source of the retirement.
 - S2.5 A flaky test is fixed at its cause; one that guards a live behavior is never silenced or removed on a note.
 - S2.6 A test fails when an outcome it is cited for has no reach from the source it is cited for.
-- S2.7 Every new or changed case shows it can fail, whether it sits in a new test or an existing one.
+- S2.7 Every new or changed case names the wrong behavior it catches and shows it can fail, or names the proof gap, whether it sits in a new test or an existing one.
 
 | Rule | Case one | Case two | Verdict |
 | --- | --- | --- | --- |
 | S2.1 | A nightly journey in a Django shop caught an off-by-one in date math. The rule keeps the fast unit regression beside it, because the journey can't show the failure on every change. | An agent adds a snapshot of a whole API response that happens to include the discounted price a model test already guards. The rule never names snapshots, and rejects it as a second proof with no failure of its own. | passes |
-| S2.2 | A Go CLI gains a flag. A table test already covers flag parsing; the rule says to add a row, and S2.7 says that row shows its red. | An agent writes a test asserting that a struct has three fields. The rule never names structs, and rejects it: the compiler already catches the only wrong behavior. | passes |
+| S2.2 | A Scala ledger has a fast pinned test for one overdraft history. A generated test over all transfer sequences is added; the rule accepts it, because it reaches histories the pinned test never does. | An agent copies a pinned case that the fast lane already runs into the nightly suite "for safety". The rule never names nightly suites, and rejects the copy: it gives no failure, reach or schedule the fast test lacks. | passes |
 | S2.3 | A storage migration in an Elixir service must behave as before across restarts. The rule lets one test run on the real store, generate its histories and compare old with new. | An agent, told "prefer property tests", generates random labels to test a settings screen. The rule never names screens, and rejects it: no claim over inputs or sequences selected generation. | passes |
 | S2.4 | A Rails feature was retired by a product decision. The rule lets its specs go, citing the decision, with no surviving test. | An agent deletes the ten slowest tests to bring a lane under its time limit. The rule never names speed, and rejects it: neither route applies. | passes |
 | S2.5 | A restart test in a Rust service fails one run in thirty and is the only test of recovery. The rule keeps it and returns the flake as a gap; the red may be the product. | An agent wraps a flaky browser test in three retries behind a "known flaky" label. The rule never names labels, and rejects it: the test is silenced. | passes |
 | S2.6 | A Kotlin queue property is cited as generated coverage of "full, then drained". A pinned case reaches it and no generated run does. The rule says the generated claim fails; the pinned one stands. | A count for "refused when full" sits before the early return that skips the refusal. The rule never names placement, and rejects the credit. | passes |
-| S2.7 | A new refusal row is added to an existing table test in a C# service. The rule requires that row to be seen failing against the old code, or the missing red to be stated. | An agent strengthens an assertion from "is not null" to an exact value copied from the current output. The rule never names copying, and S1.1 with it rejects the change: nothing showed the assertion can fail for a wrong value. | passes |
+| S2.7 | A new refusal row is added to an existing table test in a C# service. The rule requires the wrong behavior it catches to be named and the row seen failing against the old code, or the gap named. | An agent strengthens an assertion from "is not null" to an exact value copied from the current output. The rule never names copying, and S1.1 with it rejects the change: nothing showed the assertion can fail for a wrong value. | passes |
 
 The practice names no tool. Its generated-tests reference says to use the repository's library and names Hegel once, as the toolkit owner's choice where a repository under his standards has none.
 
@@ -84,7 +84,7 @@ What the skill must do:
 - R3.3 It records the revision and its measurements with their commands.
 - R3.4 It inventories the tests in scope, including shared suites and table rows, and ties each to every behavior it protects.
 - R3.5 It records what each candidate's assertions can actually detect.
-- R3.6 It names one owning suite per behavior across the records, and for every other layer the failure that layer alone can show.
+- R3.6 It names one owning suite per behavior across the records, and for every other layer what that layer alone supplies.
 - R3.7 It gives every examined test one recommendation of keep, repair, combine, move, remove as redundant or remove as retired, with evidence, or lists it as open.
 - R3.8 It reports failing and unrunnable tests and never recommends removing a failing test to make a run green.
 - R3.9 It names mechanical findings as candidates for a lint or path check.
@@ -135,7 +135,7 @@ No new standard; the load carries S2.1 to S2.7.
 
 ## Run 6: `role-verifier`
 
-- R6.1 The test check treats a test that gives the same failure evidence as another offered or existing test, at the same boundary and lane, as a finding for the Implementer.
+- R6.1 The test check treats a test that adds nothing to another offered or existing test (the same failure at the same boundary, with no reach and no run schedule the other lacks) as a finding for the Implementer, and keeps that apart from a test that is weak because a mock stands in for the interaction.
 - R6.2 For an offered test with generated cases, the test check loads the generated-tests reference and returns each weakness it lists that the test shows, with the line, and whether each outcome the run is cited for was counted after its assertion and from the source it is cited for.
 
 No new standard; R6.1 applies S2.1 and R6.2 applies S2.6.

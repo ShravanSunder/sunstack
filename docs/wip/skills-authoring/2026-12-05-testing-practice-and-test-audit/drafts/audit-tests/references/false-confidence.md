@@ -9,7 +9,7 @@ This reference owns eight ways a green test proves less than it seems. Each is a
 - **It is refused at the wrong door.** A rejection case fails an earlier check than the one it names, or one row of a table never reaches the branch it is listed under. Confirm which condition refused it.
 - **It checks the label and not the contents.** The assertion is about what the code declares (an export exists, a flag is set, a call has a certain shape), and the path that declaration promises is never run.
 - **It is the same case told again.** One scenario appears once per layer, host or provider, and the copies differ in nothing that could fail differently. Tests that differ in transport, storage or lifecycle are not copies.
-- **The test is the only caller.** A function, export or hook exists because a test uses it. The proof belongs where real callers enter, and the unused piece is a retirement.
+- **The test is the only caller.** A function, export or hook exists because a test uses it. The proof belongs where real callers enter. The unused piece is a candidate to retire, once nothing outside the repository is found to call it and no published contract names it.
 - **It compares text as text.** Wording, class names or layout are matched as strings, so it breaks on a rewording and passes on a broken screen.
 - **It restates a type.** It can fail only if the compiler has already failed.
 
