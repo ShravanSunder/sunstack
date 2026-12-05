@@ -16,7 +16,7 @@ A miss is a defect that reached the default branch and was corrected later, wher
 
 Search the window's history for corrections: commits and merged changes whose titles or bodies say fix, revert, regression, repair, restore, broken or fails, and failed runs on the default branch where the repository keeps them. A title search misses corrections worded plainly, so say what the search was. For each candidate, find the introducing change with the history of the corrected lines, and record the symptom, the introducing change, the correction, and the hunk in the introducing change that a reviewer could have seen.
 
-Classify each by the kind of failure, in the repository's own terms: a product rule, a fixture or harness, a workflow or release step, a proof that claimed more than it showed. The classes are for splitting and for spotting a second miss of one kind. They are not rule names.
+Classify each by the kind of failure, in the repository's own terms: a product rule, a fixture or harness, a workflow or release step, a proof that claimed more than it showed. These classes are for spreading cases across the split. They are too broad to admit a rule on, and they are not rule names.
 
 ## Setting cases aside
 
@@ -29,7 +29,7 @@ How each kind of failure is spread is a choice, and the report states it, becaus
 - A kind kept whole on the drafting side can show the two misses a rule from history needs. The replay then says nothing about that kind.
 - A kind with one miss on each side shows the writer a single miss, which is a watch item unless an adopted source stands behind it. The replay then tests whether that watch item points a reviewer the right way.
 
-A rule is admitted on what the writer can see: two misses of a kind on the drafting side, or an adopted source. If a holder tells the writer that a set-aside case is the second of its kind and a rule is admitted on that, the case has been used, and it no longer counts as held-out proof for that rule. Say so.
+A rule is admitted on what the writer can see: an adopted source, or two misses on the drafting side that one rule would have caught. Two misses count together only when the same trigger matches both introducing diffs and the same check would have caught both. Sharing a class is not enough: a null crash in a link handler and a parser regression are both product rules and no one check catches both. If a holder tells the writer that a set-aside case is the second such miss and a rule is admitted on that, the case has been used, and it no longer counts as held-out proof for that rule. Say so.
 
 No share is required. When there are too few independent groups to set any aside, don't force a split: draft from all of them, and return the file with no replay and that gap.
 
@@ -40,11 +40,15 @@ Finding a miss means opening its correction, so whoever finds the cases has seen
 - **Held out.** Someone other than the rule writer finds the misses and keeps the corrections. The writer gets the drafting cases whole and, at the replay, only the introducing diffs of the rest. The score says what the file does on cases its writer never saw.
 - **Rehearsal.** The writer found the cases. It still sets cases aside and doesn't reopen them while drafting, but it has seen their corrections. The replay shows how the frozen wording routes those diffs, and the report calls it a rehearsal on known cases and names the held-out replay as a gap.
 
+A correction can also reach the writer through a source. If a set-aside correction changed a contract, a guide or a test the writer drafts from, the writer has seen its answer there. Count that case as seen, and say so. Don't draft from an older copy of the source to keep the case blind: the file is written from what is adopted now.
+
+A held-out count holds only cases the writer had not seen by any of these routes and that no rule was admitted on. Report every other set-aside case apart, as rehearsed.
+
 A rehearsal reported as a held-out score is the failure this section exists for.
 
 ## Cases for one rule
 
-Upkeep that admits one rule, or changes one rule's trigger or check, chooses that rule's replay cases before the edit: the misses its source line names, any later miss of the same kind, and a few clean changes its trigger matches. A rule that rests on an adopted source and has no miss behind it has only the clean changes. Its replay can show false findings and shows nothing about catching, and the report says so.
+Upkeep that admits one rule, or changes one rule's trigger or check, chooses that rule's replay cases before the edit: the misses its source line names, any later miss the same rule would have caught, and a few clean changes its trigger matches. A rule that rests on an adopted source and has no miss behind it has only the clean changes. Its replay can show false findings and shows nothing about catching, and the report says so.
 
 ## Scoring a replay
 
@@ -56,11 +60,11 @@ For each set-aside miss, read only its introducing diff beside the frozen draft.
 
 A watch item that bears on a set-aside miss scores partial at most: it names the area and no check.
 
-Then replay changes with no later correction found in the window. A finding the file would raise on one of these that the history doesn't bear out is a false finding. An ordinary request for proof is not. "No later correction found" is what the window shows; it is not proof the change was clean.
+Then replay changes with no later correction found in the window. A false finding is one the file would raise where the diff itself shows the rule's concern doesn't hold. An ordinary request for proof is not one. Neither is a finding you can't settle from the diff: "no later correction found" is what the window shows, not proof the change was clean, so record that finding as unsettled.
 
-- **Bad report:** "The draft catches 13 of 13 known incidents." These were the cases it was written from.
-- **Bad report:** "Held-out score: 7 of 13." The writer found all 26 cases and read every correction.
-- **Good report:** "Rehearsal: the writer found the cases and had read their corrections. Frozen at digest `21bc…`. Drafting cases: 13 of 13 named. Set aside: 7 named, 3 partial, 3 missed (two hosted-runner timeouts, one checker with no rejecting case). Four changes with no later correction: no false finding. Excluded: one case sharing an introducing change with a drafting case. Gap: no held-out replay."
+- **Bad report:** "The draft catches 9 of 9 known incidents." These were the cases it was written from.
+- **Bad report:** "Held-out score: 4 of 8." The writer found all 17 cases and read every correction.
+- **Good report:** "Rehearsal: the writer found the cases and had read their corrections. Frozen at digest `9f3e…`. Drafting cases: 9 of 9 named. Set aside: 4 named, 2 partial, 2 missed (one runner timeout, one checker with no rejecting case). Three changes with no later correction: no false finding, one unsettled. Excluded: one case sharing an introducing change with a drafting case. Gap: no held-out replay."
 
 A missed case is not automatically a new rule. Ask what would have caught it: a rule here, a gate, a test, or nothing a review could see in the diff.
 
