@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Design set: a testing skill, a test audit, and no more "many unit tests"</title>
+  <link rel="stylesheet" href="https://demistify.getagentstudio.dev/v1/theme.css">
+  <script type="module" src="https://demistify.getagentstudio.dev/v1/runtime.js"></script>
+</head>
+<body>
+  <ex-nav for="content"></ex-nav>
+  <ex-presentation id="read-the-set" title="Read the design set in order"
+    description="Four stops: why, what must hold, the proposed wording, and how it would be checked.">
+    <ex-step to="requirements">The need in your words, the evidence with dates, and what is left out.</ex-step>
+    <ex-step to="specification">Each obligation as one sentence, and each rule tried on two unfamiliar cases.</ex-step>
+    <ex-step to="skill-design">Which skill each run changes, the proposed wording, the decisions I defaulted, and what else must change with it.</ex-step>
+    <ex-step to="skill-verification">How each claim would be checked, and what stays unverified.</ex-step>
+  </ex-presentation>
+  <ex-document id="content">
+    <h1>Design set: a testing skill, a test audit, and no more "many unit tests"</h1>
+    <p>This set changes eight skills in one pull request. Automated testing gets a skill of its own, <code>practices-testing</code>, built on one idea: each behavior has one owning test, and any other test of it must name a failure the owner can't show. A second new skill, <code>audit-tests</code>, audits an existing suite without changing it. Hegel's two published skills are brought in unchanged. The line that tells agents to keep many unit tests goes, and the Implementer and Verifier roles are pointed at the new skill.</p>
+    <p>A <strong>behavior</strong> is something a user or caller can observe and depends on. Its <strong>owning test</strong> is the one test that fails when it breaks. A <strong>generated test</strong> is one whose inputs a library draws, as Hegel does. <strong>Verification</strong> is an independent look at a delivered build on its real target; the <strong>automated suite</strong> is the tests kept in the repository and run on every change.</p>
+
+    <ex-callout title="Proposed; no skill file has changed and no review has run" tone="question" icon="clock">
+      <p>The wording is drafted from your direction on 4 and 5 December. Nothing shows yet that it changes what an agent does; four fresh-agent tasks are planned for that. Thirteen defaults I took are listed in the skill design part for you to strike. Next: an Opus reviewer and a Sol reviewer check this set, I correct it, you read the wording, and only then are skill files written.</p>
+    </ex-callout>
+
+    <h2 id="which-skills">Which skills change</h2>
+    <ex-mermaid id="eight-runs" label="The eight runs, the skill each changes, and what loads what" data-width="canvas"><script type="text/plain">
+flowchart TD
+  principle["Run 1: test principle<br/>adds: which cases a test runs"]
+  testing["Run 2: practices-testing (new)<br/>one owning test per behavior"]
+  audit["Run 3: audit-tests (new)<br/>read-only audit of a suite"]
+  hegel["Runs 4 and 5: hegel, hegel-review (new)<br/>Hegel's own skills, unchanged"]
+  standards["Run 6: code standards<br/>ratio line removed"]
+  implementer["Run 7: Implementer role"]
+  verifier["Run 8: Verifier role"]
+  testing --> principle
+  audit --> principle
+  standards --> principle
+  testing -. "when the host lists them" .-> hegel
+  implementer --> testing
+  verifier --> testing
+  testing -. "wider redundancy goes to" .-> audit
+    </script></ex-mermaid>
+    <div class="ex-table-scroll" data-width="canvas">
+      <table>
+        <thead><tr><th>Run</th><th>Skill</th><th>What changes</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><code>principle-write-tests-that-can-fail</code></td><td>Drops "many focused tests, fewer integration tests". Adds a third decision: pin the cases the claim depends on, walk a small space fully, generate the rest, and count what ran.</td></tr>
+          <tr><td>2</td><td><code>practices-testing</code>, new</td><td>Seven steps: list the behaviors, find each one's owning test, choose the kind, file it by cost, remove what it makes redundant, fix or remove flaky tests, run what the merge check runs.</td></tr>
+          <tr><td>3</td><td><code>audit-tests</code>, new</td><td>Maps each behavior to its owning test and gives every other test a keep, repair, combine, move or remove decision with evidence. Changes nothing.</td></tr>
+          <tr><td>4, 5</td><td><code>hegel</code>, <code>hegel-review</code>, new</td><td>Copied unchanged from Hegel's repository at a pinned commit.</td></tr>
+          <tr><td>6</td><td><code>domain-code-standards</code></td><td>"Keep many unit tests" is replaced. A test with a process, a file, a socket or real time in it is not a unit test.</td></tr>
+          <tr><td>7</td><td><code>role-implementer</code></td><td>Loads <code>practices-testing</code> before adding, changing or removing a test.</td></tr>
+          <tr><td>8</td><td><code>role-verifier</code></td><td>A test that repeats another's proof is a finding. A generated test is checked for the ways it goes weak.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="what-happens">What happens next</h2>
+    <ex-mermaid id="next-steps" label="The steps from this set to a merged change" data-width="canvas"><script type="text/plain">
+flowchart LR
+  a["1. Opus and Sol<br/>review this set"] --> b["2. I correct it"]
+  b --> c["3. You read<br/>the wording"]
+  c --> d["4. Skill files<br/>are written"]
+  d --> e["5. Rules, tests and<br/>a second review"]
+  e --> f["6. One pull request;<br/>you merge"]
+    </script></ex-mermaid>
+    <p>Left out on purpose: a skill that audits a repository's review file (the next set), any change to a repository's own tier text or tests, and running the audit on codex-router. Those follow once these skills exist.</p>
+
+    <h2 id="part-requirements">Requirements</h2>
+    <ex-markdown id="requirements" label="Requirements" src="./requirements.md"></ex-markdown>
+
+    <h2 id="part-specification">Specification</h2>
+    <ex-markdown id="specification" label="Specification" src="./specification.md"></ex-markdown>
+
+    <h2 id="part-skill-design">Skill design</h2>
+    <ex-markdown id="skill-design" label="Skill design" src="./skill-design.md"></ex-markdown>
+
+    <h2 id="part-skill-verification">Skill verification</h2>
+    <ex-markdown id="skill-verification" label="Skill verification" src="./skill-verification.md"></ex-markdown>
+
+    <h2 id="drafts">The proposed text of the new skills</h2>
+    <p>These five files are the wording the skill design part points at. They become skill files only after review and your read.</p>
+    <h3 id="draft-practices-testing">practices-testing</h3>
+    <ex-markdown id="draft-testing-skill" label="practices-testing: SKILL.md" src="./drafts/practices-testing/SKILL.md"></ex-markdown>
+    <ex-markdown id="draft-choosing" label="practices-testing: choosing the test" src="./drafts/practices-testing/references/choosing-the-test.md"></ex-markdown>
+    <ex-markdown id="draft-generated" label="practices-testing: generated tests" src="./drafts/practices-testing/references/generated-tests.md"></ex-markdown>
+    <h3 id="draft-audit-tests">audit-tests</h3>
+    <ex-markdown id="draft-audit-skill" label="audit-tests: SKILL.md" src="./drafts/audit-tests/SKILL.md"></ex-markdown>
+    <ex-markdown id="draft-false-confidence" label="audit-tests: false confidence" src="./drafts/audit-tests/references/false-confidence.md"></ex-markdown>
+  </ex-document>
+</body>
+</html>
