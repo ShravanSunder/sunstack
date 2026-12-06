@@ -1,5 +1,6 @@
 # Changelog
 
+- [2026-12-01 Frontier Model Gating, Anti-Label-Laundering, and Cross-Repo Lead Guardrails in sunstack-workflow-v2](2026-12-01-v2-frontier-gating-and-lead-guardrails.md)
 - [2026-11-30 Sidekick-Only Formal Delivery Roles and Provenance Guardrails in sunstack-workflow-v2](2026-11-30-v2-sidekick-provenance-guardrails.md)
 - [2026-11-30 Add practices-wrapup to sunstack-dev](2026-11-30-practices-wrapup.md)
 - [2026-11-30 Sync vendored agent-collaboration skill to codex-router v0.1.176](2026-11-30-sync-agent-collaboration-v01176.md)
