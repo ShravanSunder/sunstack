@@ -4,6 +4,8 @@ Revision 2 (2026-12-06): answers the Sol design review's F1–F12 (`tmp/reviews/
 
 Revision 3 (2026-12-06): answers round 2's open F2, F3, F4, F7, F8, F10, F12 (`tmp/reviews/2026-12-06-design-review-round2-report.md`).
 
+Revision 4 (2026-12-06): answers round 3's open F8, F10, F12 and new F13 (`tmp/reviews/2026-12-06-design-review-round3-report.md`).
+
 ## Targets and runs
 
 | Run | Target | Owner | Base | Branch / worktree |
@@ -18,7 +20,7 @@ Run 2 depends on run 1: its re-pin takes run 1's upstream commit.
 | Run | Trigger | Main path | Depth | Proof |
 | --- | --- | --- | --- | --- |
 | 1 | new description | `SKILL.md`: "Choose the call" bullets 24–28 replaced by three sections; one table row added; Identity line 57 de-duplicated | none (`references/mcp-usage.md` untouched) | static + pre-ship trigger trial + exercises E1, E2 |
-| 2 | unchanged | `SKILL.md` lines 10, 40, 46, 54 | `references/waiting-and-listening.md`: one row, one red-flag clause, two completion clauses | static + exercise E3 (named gap for the owner-opened resume) |
+| 2 | unchanged | `SKILL.md` lines 10 (with anchor declaration), 40, 46, 54 | `references/waiting-and-listening.md`: one row and lines 11, 15, 17, 27, 29, 36, 40; maintainer record in `plugins/sunstack-workflow-v2/AGENTS.md` | static + exercise E3 (named gap for an admitted chat's populated inbox) |
 
 ## Run 1: `agent-collaboration`
 
@@ -59,15 +61,15 @@ The lens is unchanged (line 8: a manual for how to call and read results; the ca
 | `unknownSession` for your own call | this Mac knows no session with your id | Check `whoami --json`; when it shows your real id, hand over admission as above. |
 | unknown recipient in `message status` | the recipient's session is not known where it was sent | Re-resolve the recipient's pair. |
 | `invalidAddress` from `message send` | the target is not a well-formed pair | Rebuild the pair. A well-formed pair can still name the wrong session. |
-| `invalidArguments` from `wake send` | one of `--target`, `--timing` or `--expiry` is malformed; the refusal does not say which | Check each against `wake send --help` and the wake timing rules in `agent-collaboration --help` (UTC 5-minute grid, due and end limits). |
+| `invalidArguments` from `wake send` | an argument is malformed; the refusal does not say which | Check every argument you passed against `wake send --help` and the wake rules in `agent-collaboration --help` (UTC 5-minute grid, due and end limits); when none is visibly wrong, report the refusal with the full command. |
 | `centralUnavailable`, `noCentralLink` | the call could not go through Central or its proof step this time | Report it with any detail it gives and retry later; it does not call for admission. |
-| `transportUnavailable` (exit 3) from `message`, `wake` or `schedule` | on `v0.1.181`, any connect, client or runtime error, a rejected caller included | Report the stderr reason when there is one; otherwise report it with the results, passed or failed, of `whoami --json` and `endpoints list --json`. Do not loop on it. After a `message send`, check `message status --request-id <id> --json` with the id you passed before sending again; a send made without `--request-id` whose response was lost is unresolved: report it and do not repeat it. |
+| `transportUnavailable` (exit 3) from `message`, `wake` or `schedule` | on `v0.1.181`, any connect, client or runtime error, a rejected caller included | Report the stderr reason when there is one; otherwise report it with the results, passed or failed, of `whoami --json` and `endpoints list --json`. Do not loop on it. After a `message send`, check `message status --request-id <id> --json` with the id you passed before sending again; a send whose response was lost with no id in hand is unresolved: report it and do not repeat it. An `invalidRequestId` refusal means the id was not a canonical lowercase UUIDv7. |
 
 > Never retry a refusal blind, admit your own chat, invent or borrow a session id, or switch identity or transport to get past one. ("It's probably transient" is the rationalization this blocks.)
 
 **`## Direct messages`** (F1, F5, F8):
 
-> `message send --to` and `wake send --target` take the recipient's Central pair as exact JSON: `{"machineId":"<recipient's enrolled machine id>","sessionId":"<recipient's session id>"}`; an `<endpoint>/<session>` string or a local SessionRef is refused. Both ids are the recipient's: take the pair your requester gave, or find the recipient's machine by its label in `codex-router central machines --json`. Your inbox's `target` and `whoami --json` describe you, never a recipient; on `v0.1.181`, `whoami`'s `machineId` is also this Mac's local service id, not its enrolled id. Pass a fresh UUID as `--request-id` on every send and keep it; check the send with `message status --request-id <id> --json` and report the strongest state it shows, with that id. Router keeps the message body in the recipient's inbox and, for a live session Router runs, offers a notice that points there: a new turn when the session is idle, or a steer when its running turn accepts one. A chat the owner opened gets no notice; it reads replies with `message inbox --json` (one message: `--link <router-link>`).
+> `message send --to` and `wake send --target` take the recipient's Central pair as exact JSON: `{"machineId":"<recipient's enrolled machine id>","sessionId":"<recipient's session id>"}`; an `<endpoint>/<session>` string or a local SessionRef is refused. Both ids are the recipient's: take the pair your requester gave, or find the recipient's machine by its label in `codex-router central machines --json`. Your inbox's `target` and `whoami --json` describe you, never a recipient; on `v0.1.181`, `whoami`'s `machineId` is also this Mac's local service id, not its enrolled id. Pass a fresh canonical lowercase UUIDv7 as `--request-id` on every send (for example `python3 -c 'import uuid; print(uuid.uuid7())'` on Python 3.14 or later) and keep it; when you cannot make one, omit the flag and keep the id the result returns. Check the send with `message status --request-id <id> --json` and report the strongest state it shows, with that id. Router keeps the message body in the recipient's inbox and, for a live session Router runs, offers a notice that points there: a new turn when the session is idle, or a steer when its running turn accepts one. A chat the owner opened gets no notice; it reads replies with `message inbox --json` (one message: `--link <router-link>`).
 
 The clause "on `v0.1.181`, `whoami`'s `machineId` is also this Mac's local service id, not its enrolled id" is the Track A deletion point.
 
@@ -85,7 +87,8 @@ No call site changes. Line 15's `IF using agent-router MCP … load references/m
 
 ### Main path (F3, F10)
 
-- **Line 10:** "MUST load `sunstack-workflow-v2:agent-collaboration` for the call you are about to make and return its observed result." Followed by the base-root anchor declaration (F10): "When the host does not list it, resolve it from `sunstack-workflow-v2`'s host-advertised `role-lead` skill: walk `../..` from that skill's folder to the plugin root and read `skills/agent-collaboration/SKILL.md`; if neither resolves, report `skill unavailable: agent-collaboration`."
+- **Line 10:** "MUST load `sunstack-workflow-v2:agent-collaboration` for the call you are about to make and return its observed result." Followed by the base-root anchor declaration (F10): "When the host does not list it, resolve it from `sunstack-workflow-v2`'s host-advertised `role-lead` skill: walk `../..` from that skill's folder to the plugin root and read `skills/agent-collaboration/SKILL.md`. If that anchor isn't listed either, find the active install through the host's own install metadata or plugin CLI; if none resolves, report `skill unavailable: agent-collaboration`."
+- **Target plugin's maintainer record (F10):** `plugins/sunstack-workflow-v2/AGENTS.md` gains one paragraph: "`role-lead` is this plugin's designated host-advertised anchor for cross-plugin callers, which resolve `skills/<name>/SKILL.md` and `shared-references/<file>.md` beneath the plugin root two levels above it. Renaming or hiding `role-lead`, or moving `skills/` or `shared-references/`, is a compatibility change for those callers." This is a maintainer document in run 2's plugin, not a skill file.
 - **Line 40** becomes:
 
 > A message to a separate session (another conversation or terminal on Antigravity, Codex, Claude Code, or Cursor) is a Router direct message, sent with the recipient's verified address and checked for delivery through the manual's call above. Do not use host-native cross-session channels for that. Message your own in-session subagents and teammates natively. An empty active-session list does not prove a session is gone.
@@ -136,13 +139,13 @@ Set `plugin-sources.json` `commit` to run 1's commit first, then `node scripts/s
 
 ```text
 sensitive surfaces: shell commands taught (CLI calls, including writes: message send, wake send, conversation create); private auth material paths (token file); third-party source (vendored skill); installed plugin cache refresh
-entry points: run 1 SKILL.md text; run 2 sync-skills.ts copy; exercise sessions; post-merge install
+entry points: run 1 SKILL.md text; run 2 sync-skills.ts copy; exercise sessions; a pre-merge local install for the trigger-trial fallback; post-merge install
 untrusted inputs: refusal JSON and stderr the agent reads; inbox message bodies (already "context, not authorization")
 privileged actions: `codex-router session admit` (the owner's only; the manual forbids self-admission)
 third-party source: owner's own upstream repository, pinned commit
 license / permission state: owner's own code
 copy-vs-adapt decision: copy verbatim through sync-skills, preserving agents/openai.yaml
-decision: taught commands allowed (reads for diagnosis; sends and creates only when the caller's work asks for them; admit stays owner-run); token path allowed (report the path and reason only, never contents); vendoring allowed; exercises allowed only against a Lead-created recipient session, never another agent's session; cache refresh deferred until review is clean and both PRs merge
+decision: taught commands allowed (reads for diagnosis; sends and creates only when the caller's work asks for them; admit stays owner-run); token path allowed (report the path and reason only, never contents); vendoring allowed; exercises allowed only against a Lead-created recipient session, never another agent's session; cache refresh allowed before merge only for the trigger-trial fallback, and only after tests pass and the implementation review returns `great` (the commission's install condition), otherwise deferred until both PRs merge
 required proof: sync-skills --check passes; no token value, home path, machine id or session id in shipped text
 public-safe constraints: no machine ids, session ids, home paths or cache paths in shipped skill text or changelog
 review route: Sol skill-review at design and implementation stages
@@ -164,6 +167,8 @@ review route: Sol skill-review at design and implementation stages
 | D8 | ~~Carry #527's push claim unverified.~~ Superseded 2026-12-06 by D8a. | — |
 | D8a | Teach the notice as the review verified it at `959fac3cd`: body in the inbox, a notice turn or steer only for a live Router-run session, nothing for an owner-opened chat (F5). | Source-verified by the reviewer (`provider_notice_delivery.rs:48-194`, `handover_notice.rs:196`). |
 | D9 | The ai-tools PR pins run 1's branch head for review, then re-pins to the upstream merge commit before merge, setting the pin before each sync. | Squash merge changes the commit; sync reads the pin. |
+| D10 | Record `role-lead` as `sunstack-workflow-v2`'s cross-plugin anchor in that plugin's `AGENTS.md` (F10). | `platform.md` asks the target plugin to record its anchor and layout; the repository already records `sunstack-dev`'s anchor the same way in its root `AGENTS.md`. |
+| D11 | Teach UUIDv7 request ids with a labelled `python3` example and an omit-and-keep fallback (F13). | The CLI rejects other shapes as `invalidRequestId`; no single tool is on every host. |
 
 ## Coordination
 
@@ -184,3 +189,4 @@ review route: Sol skill-review at design and implementation stages
 | --- | --- | --- | --- | --- |
 | 1 | `cb494d36` | Sol `codex-local/01a24c2d-d161-7393-baeb-61b233028b05` (+ `01a24c2f-4b2a…`, `01a24c2f-7a85…`) | targeted-revision, 12 accepted (F1–F12) | revise-first |
 | 2 | `c995524e` | same review lead | targeted-revision; F1, F5, F6, F9, F11 closed; F2, F3, F4, F7, F8, F10, F12 open; converging (12 → 7) | revise-first |
+| 3 | `d5a110a4` | same review lead | targeted-revision; F2, F3, F4, F7 closed; F8, F10, F12 open; new F13; converging (7 → 4) | revise-first |
