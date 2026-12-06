@@ -2,7 +2,7 @@
 
 - **Plugins:**
   - `sunstack-workflow-v2` `0.17.0` -> `0.17.1` (all 6 plugin/marketplace manifests + `plugins/README.md` + `plugins/sunstack-workflow-v2/README.md` + `plugin-sources.json` + contract tests).
-  - `sunstack-dev` `3.14.1` -> `3.14.2` (all 6 plugin/marketplace manifests + `plugins/README.md` + `plugins/sunstack-dev/README.md`).
+  - `sunstack-dev` `3.14.2` -> `3.14.3` (all 6 plugin/marketplace manifests + `plugins/sunstack-dev/README.md`).
 - **Affected skills:**
   - `plugins/sunstack-workflow-v2/skills/agent-collaboration/SKILL.md` (vendored via `scripts/sync-skills.ts`, preserving local `agents/openai.yaml`).
   - `plugins/sunstack-dev/skills/practices-collaboration/SKILL.md` (line 40).
