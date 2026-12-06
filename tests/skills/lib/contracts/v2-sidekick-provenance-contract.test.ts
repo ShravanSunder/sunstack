@@ -34,6 +34,7 @@ describe("v2 Sidekick provenance and Initiative Lead guardrails contract", () =>
   test("resolves Sidekick provenance and lineage calls to unique management headings", () => {
     // Arrange
     const callSources = [
+      "design-review/SKILL.md",
       "role-lead/references/accepting-work.md",
       "role-reviewer/SKILL.md",
       "role-reviewer/references/working-with-lead.md",
@@ -87,6 +88,11 @@ describe("v2 Sidekick provenance and Initiative Lead guardrails contract", () =>
     // Arrange
     const operatorPath = path.join(skillsRoot, "role-operator/SKILL.md");
     const operatorSkill = readRepoFile(operatorPath);
+    const additionalPublicPaths = [
+      path.join(skillsRoot, "role-lead/references/ui-acceptance.md"),
+      path.join(skillsRoot, "design-review/SKILL.md"),
+      "docs/changelog/2026-12-01-v2-frontier-gating-and-lead-guardrails.md",
+    ];
 
     // Act & Assert
     const versionedModelIdPattern = /\b(?:gpt|gemini)-\d|\bclaude-(?:[a-z]+-)?\d/i;
@@ -100,6 +106,7 @@ describe("v2 Sidekick provenance and Initiative Lead guardrails contract", () =>
       ["role-reviewer/SKILL.md", roleReviewer],
       ["working-with-lead.md", reviewerWorkingWithLead],
       ["role-initiative-lead/SKILL.md", roleInitiativeLead],
+      ...additionalPublicPaths.map((file) => [file, readRepoFile(file)] as const),
     ] as const) {
       expect(content, `${label} versioned model id`).not.toMatch(versionedModelIdPattern);
       expect(content, `${label} private path`).not.toMatch(privatePathPattern);

@@ -7,7 +7,64 @@ const repoRoot = path.resolve(import.meta.dirname, "../../../..");
 const readRepoFile = (relativePath: string): string =>
   readFileSync(path.join(repoRoot, relativePath), "utf8");
 
+function readMarkdownLoadTargetLists(markdown: string): readonly (readonly string[])[] {
+  return [
+    ...markdown.matchAll(
+      /\bload\s+(`[^`\r\n]+`(?:(?:\s*,\s*(?:and\s+)?|\s+and\s+)`[^`\r\n]+`)*)/gi,
+    ),
+  ].map(([, targets = ""]) =>
+    [...targets.matchAll(/`([^`\r\n]+)`/g)].flatMap(([, target]) =>
+      target !== undefined && !path.isAbsolute(target) ? [target] : [],
+    ),
+  );
+}
+
 describe("sunstack-workflow-v2 design, planning, role and management audit invariants", () => {
+  test("Lead loads the ordered design chain and the UI acceptance procedure", () => {
+    // Arrange
+    const skillsRoot = "plugins/sunstack-workflow-v2/skills";
+    const leadDir = path.join(skillsRoot, "role-lead");
+    const acceptanceDir = path.join(leadDir, "references");
+    const phaseNames = [
+      "design-specification",
+      "design-program",
+      "design-verification",
+      "design-review",
+    ];
+    const expectedChain = phaseNames.map((phase) =>
+      path.join(repoRoot, skillsRoot, phase, "SKILL.md"),
+    );
+    const uiProcedure = path.join(repoRoot, acceptanceDir, "ui-acceptance.md");
+
+    // Act
+    const phaseLoads = readMarkdownLoadTargetLists(
+      readRepoFile(path.join(leadDir, "SKILL.md")),
+    ).map((targets) =>
+      targets
+        .map((target) => path.resolve(repoRoot, leadDir, target))
+        .filter(
+          (target) =>
+            path.basename(target) === "SKILL.md" &&
+            phaseNames.includes(path.basename(path.dirname(target))),
+        ),
+    );
+    const uiLoads = readMarkdownLoadTargetLists(
+      readRepoFile(path.join(acceptanceDir, "accepting-work.md")),
+    )
+      .flat()
+      .filter((target) => path.basename(target) === "ui-acceptance.md");
+
+    // Assert
+    expect(phaseLoads, "Lead design-chain load order").toContainEqual(expectedChain);
+    expect(uiLoads, "accepting-work.md loads the UI acceptance procedure").not.toHaveLength(0);
+    for (const target of uiLoads) {
+      expect(path.resolve(repoRoot, acceptanceDir, target)).toBe(uiProcedure);
+    }
+    for (const target of [...expectedChain, uiProcedure]) {
+      expect(statSync(target, { throwIfNoEntry: false })?.isFile(), target).toBe(true);
+    }
+  });
+
   test("all four v2 design skills load the canonical design-rule runner", () => {
     // Arrange
     const skillsRoot = "plugins/sunstack-workflow-v2/skills";
