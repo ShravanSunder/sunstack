@@ -1,6 +1,6 @@
 # How the skill system fits together
 
-The source is split into the maintained `sunstack-dev` base (47 skills) and frozen `sunstack-workflow-v1` (23 skills). Roles, orchestration, design, planning, delivery and handoffs described below are the preserved v1 workflow. This packaging split does not establish a new topology or prove behavioral improvement. Some base delegation branches still call v1; see the two plugin inventories.
+The source is split into the maintained `sunstack-dev` base (51 skills) and frozen `sunstack-workflow-v1` (23 skills). Roles, orchestration, design, planning, delivery and handoffs described below are the preserved v1 workflow. This packaging split does not establish a new topology or prove behavioral improvement. Some base delegation branches still call v1; see the two plugin inventories.
 
 The repository distributes instructions through plugins. An agent reads a skill when the task matches its trigger, follows its main path, opens the references that path requires, and returns the result that path defines. The skills guide an agent's decisions; the Markdown files are not an executable scheduler. Tools, scripts, schemas and tests enforce the mechanical properties they actually check.
 
@@ -109,6 +109,7 @@ After design review accepts the set, the executor uses `skill-creation` to chang
 | --- | --- |
 | Runtime skill instructions | Owning plugin's `skills/<name>/SKILL.md` and its references |
 | Runtime procedure with real shared consumers | Owning plugin's `shared-references/` |
+| Third-party skills carried unchanged | Owning plugin's `skills/<name>/`, pinned in `plugin-sources.json` |
 | Maintainer explanation of this repository | `docs/architecture/` |
 | Plugin-local maintainer index | Owning plugin's `docs/` and README |
 | Current skill-change design set | `docs/wip/skills-authoring/<date-name>/` |
@@ -118,3 +119,5 @@ After design review accepts the set, the executor uses `skill-creation` to chang
 | User-visible shipped changes | `docs/changelog/` |
 
 Shared references are runtime dependencies and should remain small. Similar headings alone do not justify sharing a packet whose fields mean different things in different skills. Keep phase-specific schemas, reducers, proof contracts and examples with their owner. Architecture links those owners without becoming another runtime contract.
+
+A third-party skill carried unchanged lives in its plugin's `skills/<name>/` like any other skill. Its licence notice is kept in the plugin's `docs/third-party-notices.md`, not in the skill folder. It is pinned in [`plugin-sources.json`](../../plugin-sources.json) and synced or verified with `node scripts/sync-skills.ts --skill <name> --source-repo <checkout> [--check]`. `sunstack-dev` carries `demistify-explainer`, and `hegel` and `hegel-review` from `https://github.com/hegeldev/hegel-skill` (MIT); `practices-testing/references/generated-tests.md` loads the two Hegel skills and narrows them to the claim being tested. Hosts list a carried skill under its own description.

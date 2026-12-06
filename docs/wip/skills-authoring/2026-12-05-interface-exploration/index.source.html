@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Design set: exploring a page or a terminal program with generated actions</title>
+  <link rel="stylesheet" href="https://demistify.getagentstudio.dev/v1/theme.css">
+  <script type="module" src="https://demistify.getagentstudio.dev/v1/runtime.js"></script>
+</head>
+<body>
+  <ex-nav for="content"></ex-nav>
+  <ex-presentation id="read-the-set" title="Read the design set in order"
+    description="Four stops: why, what must hold, the proposed wording, and how it would be checked.">
+    <ex-step to="requirements">Your request, the evaluation's results with their receipts, and what is left out.</ex-step>
+    <ex-step to="specification">Twenty-one obligations, one sentence each, and seven rules tried on two unfamiliar cases.</ex-step>
+    <ex-step to="skill-design">The one skill that changes, the security decisions, the defaults I took, and what the review found.</ex-step>
+    <ex-step to="skill-verification">How each obligation would be checked, the six agent tasks, and what stays unverified.</ex-step>
+  </ex-presentation>
+  <ex-document id="content">
+    <h1>Design set: exploring a page or a terminal program with generated actions</h1>
+    <p>You said not to drop Bombadil and to have it properly evaluated. It was, on the evening of 5 December, and it earned a place. This set adds it to <code>practices-verification</code> as one more way to observe a claim: a tool drives a running page or terminal program with actions it chooses itself and checks a statement after every one. The design review read five drafts, and its open findings went twelve, ten, three, one, none; two of the first twelve were blockers about safety, and both are settled. It accepted the fifth draft, and the skill's three files are written from that text. The review of the written files found five more things, the largest that a replay must not carry over the option that stops a run at its first violation. They are corrected, and that review closed with none open. What no review has shown is in the last section before the four parts.</p>
+
+    <ex-callout title="You answered the one question: Bombadil is the default now" tone="decision" icon="flag">
+      <p>On 6 December you chose to name Bombadil as the default exploration tool now. The reference's "The tool" item now carries the order, and two other sentences in the reference follow it. The design review accepted that in its second round and it is written into the skill. The tool is chosen in this order: the one the assignment names, else the one the repository's instructions name, else the one the repository already has, else, in a repository on your standards, Bombadil. The cost you accepted stands as written when I asked: it has run on two small targets only, and I compared it with no other tool.</p>
+    </ex-callout>
+
+    <h2 id="current">Current: an observed failure is handed back from the practice (revision 15)</h2>
+    <p>Added on 6 December after the review of the whole program. The instruction to send an observed failure and its reproduction to the Implementer used to sit in the Verifier role's reference, so an agent running <code>practices-verification</code> without that role never got the step. It now sits in the practice.</p>
+    <ex-mermaid id="handback" label="Where an observed failure goes, by its kind" data-width="canvas"><script type="text/plain">
+flowchart LR
+  seen["A failure observed<br/>on the target"] --> product["Product defect or<br/>disputed expectation"]
+  seen --> apparatus["Setup, driver or<br/>fixture failure"]
+  seen --> unknown["Cause or owner unknown"]
+  product --> owner["Its owner, with the reproduction<br/>and the cheapest boundary for a test"]
+  apparatus --> known["Its own known owner"]
+  unknown --> caller["The caller"]
+    </script></ex-mermaid>
+    <ul>
+      <li>The practice's Return now carries, for each failure it observed: its kind, the source that says it is wrong (or, where no product expectation decides it, exactly that), the action or history that reached it, the reproduction or the reason there is none, and who receives it.</li>
+      <li>The caller is the fallback whenever the recipient can't be resolved. Nothing is invented to fill the source.</li>
+      <li>The run call in step 4 names its condition literally: a run is needed and the declared target shows its readiness signal.</li>
+      <li>The exploration reference keeps its trace mechanics and refers to this hand-back.</li>
+    </ul>
+    <p>This revision was reviewed with the testing set: design review 14, 7, 0 open findings and implementation review 5, 2, 0. No agent has been run with the wording.</p>
+
+    <h2 id="what-ran">What the evaluation ran</h2>
+    <p>A Sol helper evaluated release 0.8.1, and I ran the browser part because its sandbox could not start Chrome. Five words first. A <strong>property</strong> is one statement that must be true after every action, such as "the balance shown is the committed balance". A <strong>witness</strong> is a second statement that fails unless the action the property is about was actually taken. A <strong>trace</strong> is the tool's recording of a run. To <strong>replay</strong> is to feed a trace's actions back to a target; to <strong>shrink</strong> is to search for a shorter trace that still fails.</p>
+    <ex-mermaid id="loop" label="The loop an exploration tool runs" data-width="canvas"><script type="text/plain">
+flowchart TD
+  sample["1. Sample what a user sees:<br/>text, a control's state, the address"] --> check{"2. Does every<br/>property still hold?"}
+  check -- "yes" --> act["3. Choose an action from the ones<br/>possible now and take it on the<br/>real page or program"]
+  act --> sample
+  check -- "no" --> stop["A violation is recorded with its trace.<br/>These runs were set to stop here"]
+    </script></ex-mermaid>
+    <p>The table is one scratch terminal program, run five ways. The program keeps a balance; its contract says that typing <code>commit 7</code> shows <code>BALANCE:7</code>. The tool was given two actions, <code>ping</code> and <code>commit 7</code>, and the property "after a commit, the balance line reads 7". Every number is from the <a href="./evidence/terminal-evidence-summary.jsonl">computed summary</a>; the full account is the <a href="./evidence/bombadil-evaluation-report.md">evaluation report</a>.</p>
+    <div class="ex-table-scroll" data-width="canvas">
+      <table>
+        <thead><tr><th>Run</th><th>What happened</th><th>What it shows</th></tr></thead>
+        <tbody>
+          <tr><td>Correct program, three times</td><td>All passed. The commit first showed at state 21 in one run, state 16 in another and state 41 in the third; the tool numbers its samples as states, from 0.</td><td>These three runs took different walks. Three greens are three samples, not a rate.</td></tr>
+          <tr><td>A copy built to print the wrong balance</td><td>Failed in 1.37 seconds: seven pings, the commit, then <code>BALANCE:8</code>.</td><td>The property can see this failure. Before this run, a green one had shown nothing.</td></tr>
+          <tr><td>That trace, replayed</td><td>Against the wrong copy it failed the same way. Against the correct program the same eight actions passed.</td><td>The failure comes back from its trace, and for this walk the result followed the program.</td></tr>
+          <tr><td>That trace, shrunk</td><td>Eight actions became one, the commit, after the original reproduced three times out of three. The short trace failed again when replayed.</td><td>An agent gets a short failure to hand back.</td></tr>
+          <tr><td>Replay after <code>ping</code> was removed from the tool's actions</td><td>The replay stopped before its first action, exit 1.</td><td>The recording no longer fits. It says nothing about the program, and must not be read as a pass or a failure.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>In the browser, on a frozen copy of one of your generated pages, three 12-second runs of "a click on the theme control flips the theme" saw 151 flips and no violation, and a deliberately false statement failed in under a second, replayed and shrank (<a href="./evidence/browser-evidence-summary.jsonl">summary</a>). Two things to know about cost and limits: each 12-second browser trace was about 8 MB, and the tool's built-in checks are narrower than their names. Its "clean exit" check passed a program that killed itself with a signal.</p>
+
+    <h2 id="where-it-fits">Where it fits, and where it doesn't</h2>
+    <ex-mermaid id="owners" label="Which observation decides which claim" data-width="canvas"><script type="text/plain">
+flowchart LR
+  q{"What could<br/>be wrong?"}
+  q -- "one action, or a path<br/>already scripted" --> script["That scripted check decides it.<br/>Exploration, if asked for, is extra"]
+  q -- "a rule over<br/>many inputs" --> gen["A generated test of the rule<br/>itself, below the interface"]
+  q -- "a fault at<br/>one moment" --> fault["A test that places the fault"]
+  q -- "a path a user<br/>must complete" --> journey["Its scripted journey"]
+  q -- "how several actions<br/>combine" --> explore["Exploration, once what the<br/>target can reach is known"]
+  explore --> red["A violation: replay it, hand back<br/>where its trace is kept"]
+  explore --> green["A green run: say what<br/>was and wasn't shown"]
+    </script></ex-mermaid>
+    <p>A generated test draws many inputs for one rule, as Hegel does. Placing a fault means the test itself holds a step, or a simulator such as Turmoil does, so a reply is lost exactly where the claim needs it. Exploration replaces neither. An agent reaches it only when its assignment asks for it, when the wrong behavior depends on how several actions combine, or when it is handed a trace and asked "is it fixed?". It is never a check every change must pass unless a repository's own instructions say so.</p>
+
+    <h2 id="defaults">Four of the eleven defaults I took</h2>
+    <p>These four change most what an agent does. All eleven are rows you can strike in the skill design part.</p>
+    <div class="ex-table-scroll" data-width="canvas">
+      <table>
+        <thead><tr><th>Default</th><th>Why</th><th>What it costs</th></tr></thead>
+        <tbody>
+          <tr><td>It lives in <code>practices-verification</code>, not <code>practices-testing</code>.</td><td>The evaluation recommends starting with a verifier's own runs, and verification already owns "what does this result establish". The review agreed.</td><td>An Implementer writing tests is not led to it. If a repository adopts a lane for it, meaning a group of checks it runs together, the testing skill needs a sentence then.</td></tr>
+          <tr><td>Nothing runs until every backend, file path and network destination the target can reach is known and allowed.</td><td>The tool clicks whatever it finds. A fresh local copy can still write to a shared database. The review blocked my first draft for leaving this vague.</td><td>Some harmless explorations are not run, and come back as a setup gap.</td></tr>
+          <tr><td>A target behind a sign-in is not explored, unless the project's own verification skill already supplies a test identity.</td><td>Nothing was run against a signed-in target, and a credential on a kept command line is a leak. Also a review blocker.</td><td>Most real products sit behind a sign-in. Until a project supplies a test identity, exploration reaches only what is public or local.</td></tr>
+          <tr><td>The skill names Bombadil in one labelled table, with the version its calls were run at.</td><td>You asked for this tool, and its calls were run. The same form as the Hegel table.</td><td>The table ages with the tool. The text says to check each name against the version in use.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="not-shown">What has not been shown</h2>
+    <ul>
+      <li>No agent has been run with this text. Six tasks are planned in the verification part and scheduled apart from this pull request, as you asked for behavior comparisons.</li>
+      <li>The tool has not been run on a real product of yours, only on a scratch terminal program and a frozen page.</li>
+      <li>No flake rate or replay reliability was measured. Three replays out of three on two small targets is not a rate.</li>
+      <li>No other exploration tool was evaluated beside it.</li>
+    </ul>
+
+    <h2 id="part-requirements">Requirements</h2>
+    <ex-markdown id="requirements" label="Requirements" src="./requirements.md"></ex-markdown>
+
+    <h2 id="part-specification">Specification</h2>
+    <ex-markdown id="specification" label="Specification" src="./specification.md"></ex-markdown>
+
+    <h2 id="part-skill-design">Skill design</h2>
+    <ex-markdown id="skill-design" label="Skill design" src="./skill-design.md"></ex-markdown>
+
+    <h2 id="part-skill-verification">Skill verification</h2>
+    <ex-markdown id="skill-verification" label="Skill verification" src="./skill-verification.md"></ex-markdown>
+
+    <h2 id="drafts">The text, as it ships</h2>
+    <p>These are the skill files on the branch, read straight from <code>plugins/</code>. The working drafts were removed from the pull request on 6 December; each accepted draft was compared byte for byte with the file written from it.</p>
+    <ex-markdown id="ship-verification" label="practices-verification: SKILL.md" src="../../../../plugins/sunstack-dev/skills/practices-verification/SKILL.md"></ex-markdown>
+    <ex-markdown id="ship-exploration" label="practices-verification: exploring an interface with generated actions" src="../../../../plugins/sunstack-dev/skills/practices-verification/references/interface-exploration.md"></ex-markdown>
+    <ex-markdown id="ship-browser" label="practices-verification: browser observation" src="../../../../plugins/sunstack-dev/skills/practices-verification/references/browser-observation.md"></ex-markdown>
+
+  </ex-document>
+</body>
+</html>
