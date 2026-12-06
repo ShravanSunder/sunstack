@@ -4,7 +4,7 @@ This reference owns upkeep of an existing project verification skill once the au
 
 Expected inputs: the canonical skill path, the journeys in the assigned coverage, the audit's findings for this skill at the commit you read, the source map from `practices-how`, the adopted sources and the paths you may write.
 
-Return: drift for each journey with the side that moved and its anchors, the corrections made, the journeys the live pass must drive and how, and at step 5 each failure's cause.
+Return: drift for each journey with the side that moved and its anchors, each open source check with the prerequisite that stopped it, the corrections made, the journeys the live pass must drive and how, and at step 5 each failure's cause.
 
 ## Edit scope
 
@@ -18,7 +18,7 @@ Read `SKILL.md`, the journey index, and every journey file in scope with the scr
 
 The audit compared the skill with the code at the target commit, for the journeys in scope, and its findings are the list of what is stale. Don't compare the skill with the code again; open the two anchors behind each finding before you act on it.
 
-Two outcomes look alike and aren't. A journey the audit checked and found clean needs no second source check. A journey it did not examine, or whose deciding evidence it returned as not read or not checkable by reading, is not clean: its source check stays open. Return it as that gap, or load the audit again for it once what stopped it has changed; don't fill it with a comparison of your own. A working-tree-only edit step 1 named is outside what the audit read, and so is every journey it bears on.
+Two outcomes look alike and aren't. A journey the audit checked and found clean needs no second source check. A journey it did not examine, or whose deciding evidence it returned as not read or not checkable by reading, is not clean: its source check stays open. Return it to the main path as an open check, with the prerequisite that stopped it and whether that prerequisite has since changed; the main path decides any second call to the audit. Don't fill it with a comparison of your own. A working-tree-only edit step 1 named is outside what the audit read, and so is every journey it bears on.
 
 For each finding on a journey in coverage, measure it against the adopted source and ask which side matches the adopted outcome. Source that carries out an adopted change means the skill went stale. Source that contradicts the adopted outcome is a candidate regression for the live pass to confirm. A finding the audit sent to an owner to decide stays with that owner. An entry point the audit lists as uncovered gets a journey when the request covers it, and is otherwise reported as a candidate journey.
 
