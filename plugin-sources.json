@@ -32,20 +32,14 @@
       "repository": "https://github.com/hegeldev/hegel-skill",
       "commit": "88dc42e0751539d8c68208a8210f70f34f3e275d",
       "sourcePath": "skills/hegel",
-      "destinationPath": "plugins/sunstack-dev/skills/hegel",
-      "preservePaths": [
-        "LICENSE"
-      ]
+      "destinationPath": "plugins/sunstack-dev/skills/hegel"
     },
     "hegel-review": {
       "status": "current",
       "repository": "https://github.com/hegeldev/hegel-skill",
       "commit": "88dc42e0751539d8c68208a8210f70f34f3e275d",
       "sourcePath": "skills/hegel-review",
-      "destinationPath": "plugins/sunstack-dev/skills/hegel-review",
-      "preservePaths": [
-        "LICENSE"
-      ]
+      "destinationPath": "plugins/sunstack-dev/skills/hegel-review"
     }
   }
 }

@@ -1,3 +1,12 @@
+# Third-party notices
+
+This plugin carries skills written by others, unchanged. Each one's licence asks that its notice travel with every copy; the notices are kept here, outside `skills/`.
+
+## Hegel skills
+
+`skills/hegel/` and `skills/hegel-review/` are copied from <https://github.com/hegeldev/hegel-skill> at the commit pinned in the repository's `plugin-sources.json`.
+
+```text
 MIT License
 
 Copyright (c) 2026 Antithesis
@@ -19,3 +28,4 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+```
