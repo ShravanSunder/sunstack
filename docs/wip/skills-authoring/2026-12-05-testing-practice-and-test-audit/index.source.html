@@ -259,65 +259,28 @@ flowchart TD
     <h2 id="part-skill-verification">Skill verification</h2>
     <ex-markdown id="skill-verification" label="Skill verification" src="./skill-verification.md"></ex-markdown>
 
-    <h2 id="drafts">The proposed text of the new skills</h2>
-    <p>The first three groups are the text the review accepted on the afternoon of 5 December, unchanged since. The fourth and fifth are the evening's additions the review accepted, both written: draws and faults, and state-machine tests. The 6 December pieces follow, proposed and not yet reviewed. The last group, mutation runs, is held at your word and is not written.</p>
-    <h3 id="draft-practices-testing">practices-testing</h3>
-    <ex-markdown id="draft-testing-skill" label="practices-testing: SKILL.md" src="./drafts/practices-testing/SKILL.md"></ex-markdown>
-    <ex-markdown id="draft-choosing" label="practices-testing: choosing the test" src="./drafts/practices-testing/references/choosing-the-test.md"></ex-markdown>
-    <ex-markdown id="draft-generated" label="practices-testing: generated tests" src="./drafts/practices-testing/references/generated-tests.md"></ex-markdown>
+    <h2 id="drafts">The text, as it ships</h2>
+    <p>These are the skill files on the branch, read straight from <code>plugins/</code>. The working drafts the reviewers read were removed from the pull request on 6 December: each accepted draft was compared byte for byte with the file written from it, so a second copy added nothing, and the earlier drafts were superseded.</p>
+    <ex-markdown id="ship-principle" label="the test principle" src="../../../../plugins/sunstack-dev/skills/principle-write-tests-that-can-fail/SKILL.md"></ex-markdown>
+    <ex-markdown id="ship-testing" label="practices-testing: SKILL.md" src="../../../../plugins/sunstack-dev/skills/practices-testing/SKILL.md"></ex-markdown>
+    <ex-markdown id="ship-choosing" label="practices-testing: choosing the test" src="../../../../plugins/sunstack-dev/skills/practices-testing/references/choosing-the-test.md"></ex-markdown>
+    <ex-markdown id="ship-generated" label="practices-testing: generated tests" src="../../../../plugins/sunstack-dev/skills/practices-testing/references/generated-tests.md"></ex-markdown>
+    <ex-markdown id="ship-machines" label="practices-testing: state-machine tests" src="../../../../plugins/sunstack-dev/skills/practices-testing/references/state-machine-tests.md"></ex-markdown>
+    <ex-markdown id="ship-offered" label="practices-testing: offered tests" src="../../../../plugins/sunstack-dev/skills/practices-testing/references/offered-tests.md"></ex-markdown>
+    <ex-markdown id="ship-audit" label="audit-tests: SKILL.md" src="../../../../plugins/sunstack-dev/skills/audit-tests/SKILL.md"></ex-markdown>
+    <ex-markdown id="ship-standards" label="domain-code-standards" src="../../../../plugins/sunstack-dev/skills/domain-code-standards/SKILL.md"></ex-markdown>
+    <ex-markdown id="ship-preflight" label="practices-preflight" src="../../../../plugins/sunstack-dev/skills/practices-preflight/SKILL.md"></ex-markdown>
+    <ex-markdown id="ship-design" label="design-verification: SKILL.md" src="../../../../plugins/sunstack-workflow-v2/skills/design-verification/SKILL.md"></ex-markdown>
+    <ex-markdown id="ship-observation" label="design-verification: choosing the observation" src="../../../../plugins/sunstack-workflow-v2/skills/design-verification/references/choosing-the-observation.md"></ex-markdown>
+    <ex-markdown id="ship-implementer" label="role-implementer" src="../../../../plugins/sunstack-workflow-v2/skills/role-implementer/SKILL.md"></ex-markdown>
+    <ex-markdown id="ship-verifier" label="role-verifier" src="../../../../plugins/sunstack-workflow-v2/skills/role-verifier/SKILL.md"></ex-markdown>
 
-    <h3 id="draft-written-now">practices-testing, as written on 5 December</h3>
-    <p>The same skill without the Hegel lines: the two files that differ, as the review accepted them in round 4. These are the skill files on the branch.</p>
-    <ex-markdown id="draft-testing-skill-now" label="practices-testing, write-now: SKILL.md" src="./drafts/written-now/practices-testing/SKILL.md"></ex-markdown>
-    <ex-markdown id="draft-generated-now" label="practices-testing, write-now: generated tests" src="./drafts/written-now/practices-testing/references/generated-tests.md"></ex-markdown>
-    <h3 id="draft-audit-tests">audit-tests</h3>
-    <ex-markdown id="draft-audit-skill" label="audit-tests: SKILL.md" src="./drafts/audit-tests/SKILL.md"></ex-markdown>
-    <ex-markdown id="draft-false-confidence" label="audit-tests: false confidence" src="./drafts/audit-tests/references/false-confidence.md"></ex-markdown>
-    <h3 id="draft-additions-draws">Accepted and written on the evening of 5 December: draws and faults</h3>
-    <p>The review accepted these in round 11 and they are the skill files on the branch. They needed no answer from you. The skill file itself changed by one line in step 3, so only the two references are shown.</p>
-    <ex-markdown id="draft-add-generated" label="written: generated tests, with the new section on draws" src="./drafts/additions-draws/practices-testing/references/generated-tests.md"></ex-markdown>
-    <ex-markdown id="draft-add-choosing" label="written: choosing the test, with the fault item" src="./drafts/additions-draws/practices-testing/references/choosing-the-test.md"></ex-markdown>
-    <h3 id="draft-additions-state-machines">Accepted and written on the evening of 5 December: state-machine tests</h3>
-    <p>The skill file itself gains one sentence in step 3, so only the new reference is shown.</p>
-    <ex-markdown id="draft-add-state-machines" label="written: practices-testing, state-machine tests" src="./drafts/additions-state-machines/practices-testing/references/state-machine-tests.md"></ex-markdown>
-    <h3 id="draft-rule-first">Proposed on 6 December: rule-first tests</h3>
-    <p>Not yet reviewed. Built on the Hegel piece where that piece changes the same file.</p>
-    <ex-markdown id="draft-rf-principle" label="proposed: the test principle, third call reordered" src="./drafts/rule-first/principle-write-tests-that-can-fail/SKILL.md"></ex-markdown>
-    <ex-markdown id="draft-rf-testing" label="proposed: practices-testing SKILL.md" src="./drafts/rule-first/practices-testing/SKILL.md"></ex-markdown>
-    <ex-markdown id="draft-rf-choosing" label="proposed: choosing the test, two questions first" src="./drafts/rule-first/practices-testing/references/choosing-the-test.md"></ex-markdown>
-    <ex-markdown id="draft-rf-machines" label="proposed: state-machine tests, first reach for stateful code" src="./drafts/rule-first/practices-testing/references/state-machine-tests.md"></ex-markdown>
-    <ex-markdown id="draft-rf-design" label="proposed: design-verification SKILL.md" src="./drafts/rule-first/design-verification/SKILL.md"></ex-markdown>
-    <ex-markdown id="draft-rf-observation" label="proposed: design-verification, choosing the observation" src="./drafts/rule-first/design-verification/references/choosing-the-observation.md"></ex-markdown>
-    <h3 id="draft-hegel">Proposed on 6 December: Hegel's guide and the library rule</h3>
-    <ex-markdown id="draft-hg-generated" label="proposed: generated tests, with Hegel's guide and its second reader" src="./drafts/additions-hegel/practices-testing/references/generated-tests.md"></ex-markdown>
-    <ex-markdown id="draft-hg-standards" label="proposed: domain-code-standards, the library item" src="./drafts/additions-hegel/domain-code-standards/SKILL.md"></ex-markdown>
-    <h3 id="draft-preflight">Proposed on 6 December: preflight</h3>
-    <ex-markdown id="draft-pf" label="proposed: practices-preflight SKILL.md" src="./drafts/preflight-standards-needs/practices-preflight/SKILL.md"></ex-markdown>
-    <h3 id="draft-small">Proposed on 6 December: Turmoil and the Implementer's call</h3>
-    <ex-markdown id="draft-turmoil" label="proposed: domain-rust, with the Turmoil paragraph" src="./drafts/rust-turmoil/domain-rust/SKILL.md"></ex-markdown>
-    <ex-markdown id="draft-implementer" label="proposed: role-implementer, one sentence's opening" src="./drafts/implementer-call/role-implementer/SKILL.md"></ex-markdown>
-    <h3 id="draft-additions-mutation">Proposed on the evening of 5 December: mutation runs</h3>
-    <p>Not yet accepted by the review, and held for your answer on when a mutation run is owed. Written whole or not at all.</p>
-    <p><strong>Current text, as written from revision 32.</strong> These are the files the current section describes.</p>
-    <ex-markdown id="draft-pr-principle" label="current: the test principle" src="./drafts/program-review/principle-write-tests-that-can-fail/SKILL.md"></ex-markdown>
-    <ex-markdown id="draft-pr-testing" label="current: practices-testing SKILL.md" src="./drafts/program-review/practices-testing/SKILL.md"></ex-markdown>
-    <ex-markdown id="draft-pr-choosing" label="current: choosing the test" src="./drafts/program-review/practices-testing/references/choosing-the-test.md"></ex-markdown>
-    <ex-markdown id="draft-pr-generated" label="current: generated tests" src="./drafts/program-review/practices-testing/references/generated-tests.md"></ex-markdown>
-    <ex-markdown id="draft-pr-machines" label="current: state-machine tests" src="./drafts/program-review/practices-testing/references/state-machine-tests.md"></ex-markdown>
-    <ex-markdown id="draft-pr-offered" label="current: offered tests (new)" src="./drafts/program-review/practices-testing/references/offered-tests.md"></ex-markdown>
-    <ex-markdown id="draft-pr-audit" label="current: audit-tests SKILL.md" src="./drafts/program-review/audit-tests/SKILL.md"></ex-markdown>
-    <ex-markdown id="draft-pr-preflight" label="current: practices-preflight SKILL.md" src="./drafts/program-review/practices-preflight/SKILL.md"></ex-markdown>
-    <ex-markdown id="draft-pr-design" label="current: design-verification SKILL.md" src="./drafts/program-review/design-verification/SKILL.md"></ex-markdown>
-    <ex-markdown id="draft-pr-observation" label="current: design-verification, choosing the observation" src="./drafts/program-review/design-verification/references/choosing-the-observation.md"></ex-markdown>
-    <ex-markdown id="draft-pr-implementer" label="current: role-implementer" src="./drafts/program-review/role-implementer/SKILL.md"></ex-markdown>
-    <ex-markdown id="draft-pr-verifier" label="current: role-verifier" src="./drafts/program-review/role-verifier/SKILL.md"></ex-markdown>
-    <ex-markdown id="draft-pr-pairing" label="current: role-verifier, working with the Implementer" src="./drafts/program-review/role-verifier/references/working-with-implementer.md"></ex-markdown>
-    <ex-markdown id="draft-pr-reviewer" label="current: role-reviewer" src="./drafts/program-review/role-reviewer/SKILL.md"></ex-markdown>
+    <h3 id="draft-additions-mutation">Held, not shipped: mutation runs</h3>
+    <p>Held at your word. This is proposed text only; nothing of it is in a skill.</p>
+    <ex-markdown id="draft-add-testing-skill" label="held: practices-testing SKILL.md, with step 7's mutation branch" src="./drafts/additions-mutation/practices-testing/SKILL.md"></ex-markdown>
+    <ex-markdown id="draft-add-mutation-runs" label="held: practices-testing, mutation runs" src="./drafts/additions-mutation/practices-testing/references/mutation-runs.md"></ex-markdown>
+    <ex-markdown id="draft-add-mutation-reading" label="held: shared reference, mutation result reading" src="./drafts/additions-mutation/shared-references/mutation-result-reading.md"></ex-markdown>
 
-    <ex-markdown id="draft-add-testing-skill" label="proposed: practices-testing SKILL.md, with step 7's mutation branch" src="./drafts/additions-mutation/practices-testing/SKILL.md"></ex-markdown>
-    <ex-markdown id="draft-add-mutation-runs" label="proposed: practices-testing, mutation runs" src="./drafts/additions-mutation/practices-testing/references/mutation-runs.md"></ex-markdown>
-    <ex-markdown id="draft-add-mutation-reading" label="proposed: shared reference, mutation result reading" src="./drafts/additions-mutation/shared-references/mutation-result-reading.md"></ex-markdown>
-    <ex-markdown id="draft-add-audit-skill" label="proposed: audit-tests SKILL.md, with steps 2 and 4" src="./drafts/additions-mutation/audit-tests/SKILL.md"></ex-markdown>
   </ex-document>
 </body>
 </html>
