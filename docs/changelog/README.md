@@ -1,5 +1,6 @@
 # Changelog
 
+- [2026-12-06 Add practices-review-maintenance and audit-verification-and-review](2026-12-05-review-file-practice-and-method-audit.md)
 - [2026-12-06 Add practices-testing and audit-tests; tests start from a rule; drop the unit-test ratio](2026-12-05-testing-practice-and-test-audit.md)
 - [2026-12-06 Collaboration admission and messaging, authored through skill-authoring](2026-12-06-collaboration-admission-and-messaging.md)
 - [2026-12-06 Sync vendored agent-collaboration skill to codex-router v0.1.181+#527 and fix practices-collaboration DM addressing](2026-12-05-sync-agent-collaboration-v01181.md)
