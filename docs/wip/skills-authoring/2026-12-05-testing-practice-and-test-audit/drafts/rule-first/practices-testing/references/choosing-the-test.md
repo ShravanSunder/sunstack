@@ -19,12 +19,12 @@ Thin code that only passes values along has no logic cases, and a unit test of i
 
 Ask two questions, in this order:
 
-1. **Does the behavior keep state between operations?** An explicit state machine, or methods over stored state: a session, a queue, a store, a cache. Then its owning test is a state-machine test: a model written from the contract, driven through sequences of operations a library draws.
+1. **Can earlier operations change what a caller observes from this behavior?** An explicit state machine, or methods over stored state: a session, a queue, a store, a cache whose freshness or eviction the contract promises. Then its owning test is a state-machine test: a model written from the contract, driven through sequences of operations a library draws. A memoized pure function, or a call that only passes values through, is not stateful in this sense, whatever it stores inside: test its rule.
 2. **Otherwise, is it a rule over inputs?** Then its owning test is a property: the rule, stated on its accepting and refusing sides, checked over drawn inputs.
 
-Otherwise it is an example test, with the reason: the behavior is one fixed fact the contract gives, such as a published example or an exact wire value, or no rule can be stated, which is a question about the contract first.
+Otherwise it is an example test, with the reason: the behavior is one fixed fact the contract gives, such as a published example or an exact wire value. Where no rule can be stated because the contract doesn't give one, name the missing expectation and who owns it, keep any examples the contract does specify as evidence for those cases only, and leave the rule open as a gap.
 
-These questions choose the test you reach for when a behavior needs a new owner, or has a rule and no test that states it. They are no duty to convert an existing example test whenever you touch it: a named case added to an existing example table is a pin, and extending that owner is still step 2's rule. Existing examples leave only by step 5's redundant route, once a property or a model has been added and shown to catch what they caught.
+These questions choose the test for a behavior that needs a new owner, or has a rule and no test that states it; a new operation, or a behavior the existing examples don't state, is one of those. They are no duty to convert an existing example test whenever you touch it: a named case added to an existing example owner of that behavior is a pin, and extending that owner is still step 2's rule. Existing examples leave only by step 5's redundant route, once a property or a model has been added and shown to catch what they caught.
 
 Then combine these as the claim needs:
 

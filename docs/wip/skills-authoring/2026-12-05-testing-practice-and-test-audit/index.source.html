@@ -19,7 +19,7 @@
   <ex-document id="content">
     <h1>Design set: a testing skill, a test audit, and no more "many unit tests"</h1>
     <ex-callout title="One reading of mine to confirm; nothing else here waits on you" tone="question" icon="clock">
-      <p>On 6 December you answered the open questions, and those answers are drafted below as named pieces. The last piece, rule-first tests, rests on my reading of your words: a rule with generated cases is the first test to reach for, a state-machine test comes first for anything that keeps state, and fixed examples are the exception, with pinned cases still required where a claim names them. If that reading is wrong, say so and the piece changes before it is reviewed further.</p>
+      <p>On 6 December you answered the open questions, and those answers are drafted below as named pieces. The last piece, rule-first tests, rests on my reading of your words: a rule with generated cases is the first test to reach for, a state-machine test comes first wherever earlier operations change what a caller sees, and fixed examples are the exception, with pinned cases still required where a claim names them. If that reading is wrong, say so and the piece changes before it is reviewed further.</p>
     </ex-callout>
 
     <h2 id="december-6">What your answers of 6 December add</h2>
@@ -30,7 +30,7 @@
         <tbody>
           <tr><td>Hegel's own guide and its second reader</td><td>"yes to b"; "we use Hegel in TS and Rust"</td><td>Hegel's two published skills join the plugin unchanged. <code>practices-testing</code> loads the guide when the library is Hegel, and every Hegel job gets a second reader who can't open the tests, or reports that the step did not run. A repository on your standards in TypeScript or Rust writes every new generated test in Hegel; tests it already has in another library stay.</td></tr>
           <tr><td>Rule-first tests</td><td>"We need to write tests with a new paradigm"; "design-* should start proposing property based tests"; "for testing state machines we can use Hegel too"</td><td>The test principle's third call, <code>practices-testing</code> and its two references, and <code>design-verification</code> lead with a rule and generated cases. See the picture below.</td></tr>
-          <tr><td>Preflight lists what the standards and the plan's skills need</td><td>"Preflight skill can answer questions on the tools and things missing, say a repo missing Hegel or design skills"</td><td><code>practices-preflight</code> gains two needs: the libraries and tools the repository's standards require for the planned work, and the skills the plan's steps load. A missing one is closed before anyone is commissioned.</td></tr>
+          <tr><td>Preflight lists what the standards and the plan's skills need</td><td>"Preflight skill can answer questions on the tools and things missing, say a repo missing Hegel or design skills"</td><td><code>practices-preflight</code> gains two needs: the libraries and tools the repository's standards require for the planned work, and the skills the plan's steps load. A missing one is closed, or its setup is assigned to someone, before the work that needs it starts.</td></tr>
           <tr><td>Turmoil in the Rust standards</td><td>Decision 2, answer A</td><td>One paragraph in <code>domain-rust</code>. I read each call it names in the crate's source at the version your Router pins.</td></tr>
           <tr><td>The Implementer's call</td><td>Your question on whether skill calls follow the house form</td><td>One sentence's opening in <code>role-implementer</code>, to the form the call rules give.</td></tr>
           <tr><td>Mutation runs</td><td>"I'm not ready"</td><td>Held, unchanged. Nothing about mutation runs is written.</td></tr>
@@ -40,7 +40,7 @@
     <p>An invented example of rule-first: a basket discount has six example tests, for 0, 1, 99 and 100 items, an empty basket and a refused negative quantity. Stated as a rule, the discount applies from 100 items on and a negative quantity is refused. That becomes one property that draws baskets across the limit, with exactly 99 and exactly 100 kept as fixed cases beside it. The other four examples leave once the property is shown to catch what each caught.</p>
     <ex-mermaid id="rule-first" label="The two questions an agent asks before writing a test, in order" data-width="canvas"><script type="text/plain">
 flowchart TD
-  start["A behavior needs a test"] --> state["1. Does it keep state between operations?<br/>a session, a queue, a store,<br/>with or without a state machine in the code"]
+  start["A behavior needs a test"] --> state["1. Can earlier operations change<br/>what a caller observes from it?<br/>a session, a queue, a store with a promise about history"]
   state -- "yes" --> machine["State-machine test<br/>a small model of the contract,<br/>driven through drawn sequences"]
   state -- "no" --> rule["2. Is it a rule over inputs?"]
   rule -- "yes" --> property["Property<br/>the rule, accepting and<br/>refusing sides, over drawn inputs"]
@@ -49,7 +49,7 @@ flowchart TD
   property --> pins
     </script></ex-mermaid>
     <p>This governs the test reached for when a behavior needs a new owner. It is not a duty to convert an existing example test each time one is touched. The cost, recorded from the 4 December review: a weak property is worse than a good example, and generated runs take lane time. The guards for that are already in the written skill and stay: draws that can meet the rule, outcomes counted by where they came from, case counts per lane, and the review list. Not in this piece: whether a Specification must carry a transition table for every stateful rule. That changes what a Specification holds and comes to you separately.</p>
-    <p>This is revision 24. The afternoon and evening of 5 December are described below as they were written.</p>
+    <p>This is revision 25, after the first design review of these pieces: the Turmoil paragraph was accepted, and the other five each took one targeted revision for eleven findings. The afternoon and evening of 5 December are described below as they were written.</p>
     <p>A <strong>behavior</strong> is something a user or caller can observe and depends on. Its <strong>owning test</strong> is the primary home of the evidence that it broke. A <strong>generated</strong> case is one a library draws, as Hegel does. A <strong>lane</strong> is a group of tests the repository runs together on one schedule. <strong>Verification</strong> judges an agreed outcome on its declared target; the <strong>suite</strong> is the tests kept in the repository.</p>
 
     <h2 id="additions">Added on the evening of 5 December: three things from the article</h2>
@@ -208,7 +208,7 @@ flowchart TD
     <h2 id="what-happens">What happens next</h2>
     <ex-mermaid id="next-steps" label="The steps from this set to a merged change" data-width="canvas"><script type="text/plain">
 flowchart TD
-  a["1. Everything from 5 December:<br/>reviewed, written, in pull request 261"] --> b["2. The 6 December pieces:<br/>one design review, not yet run"]
+  a["1. Everything from 5 December:<br/>reviewed, written, in pull request 261"] --> b["2. The 6 December pieces:<br/>design review round 1 done,<br/>round 2 on the corrections"]
   b --> c["3. The accepted pieces are written,<br/>Hegel's guide first, then rule-first"]
   c --> d["4. Rules, tests and<br/>an implementation review"]
   d --> e["5. Pull request 261 is updated.<br/>You read the wording and merge"]
