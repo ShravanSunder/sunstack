@@ -1,0 +1,8 @@
+# 2026-12-06: Collaboration admission and messaging, authored through skill-authoring
+
+- **Plugins:** `sunstack-workflow-v2` `0.17.1` -> `0.17.2`; `sunstack-dev` `3.14.3` -> `3.14.4` (every manifest, marketplace entry, README and version contract test).
+- **`agent-collaboration`** (vendored; upstream pin moved): the description now loads for messages, boards, wakes, schedules and refused or uncertain calls. New sections cover admitted chats, a refusal table and direct messages. The table covers `sessionNotAdmitted`, create-time `authenticationRequired`, `401`, token files, caller vs recipient `unknownSession`, `invalidAddress` vs a wake's `invalidArguments`, Central/proof refusals and the `v0.1.181` `transportUnavailable` collapse. Direct messages are addressed to the recipient's own Central pair and carry UUIDv7 request ids; `notSent` is final. The hotfix's inbox-`target` lookup is removed because it gave the reader's own machine.
+- **`practices-collaboration`:** loads the manual as `sunstack-workflow-v2:agent-collaboration` with a base-root anchor; drops address detail the manual owns; waiting accepts a boundary inbox read for owner-opened chats, which Router sends no notice.
+- **`sunstack-workflow-v2/AGENTS.md`:** records `role-lead` as the cross-plugin anchor.
+- **Validation:** design set `docs/wip/skills-authoring/2026-12-06-collaboration-admission-and-messaging/` (Sol `skill-review`, six design rounds, `accepted-to-implement`); `sunstack lint` clean on changed skills; `sync-skills --check`; `pnpm --dir tests/skills test`; `claude plugin validate .`.
+- **Refresh:** not refreshed (release not in scope until review and merge).

@@ -184,8 +184,8 @@ review route: Sol skill-review at design and implementation stages
 
 | Run | Status | Evidence |
 | --- | --- | --- |
-| 1 | proposed | — |
-| 2 | proposed | — |
+| 1 | implemented | upstream `docs/skill-agent-collaboration-authoring-pass` @ `d9fdcb39`; deviations: kept the existing `--endpoint` clause for cross-Mac create (not named in the design); line 57 "resolve or admit" → "resolve" (admission now owned by the refusal table) |
+| 2 | implemented | ai-tools `skills/collaboration-authoring-pass` (pin `d9fdcb39`, versions 3.14.4 / 0.17.2, changelog); no deviation |
 
 ## Review record
 
@@ -196,3 +196,4 @@ review route: Sol skill-review at design and implementation stages
 | 3 | `d5a110a4` | same review lead | targeted-revision; F2, F3, F4, F7 closed; F8, F10, F12 open; new F13; converging (7 → 4) | revise-first |
 | 4 | `1becb029` | same review lead | targeted-revision; F8, F10, F12 closed; F13 open (important); converging (4 → 1) | revise-first |
 | 5 | `33aaa955` | same review lead | targeted-revision; F13 closed; new F14 (same-id resend after terminal `notSent`); flat (1 → 1) | revise-first |
+| 6 | `e188b8ed` | same review lead | great; F14 closed; 0 open (12 → 7 → 4 → 1 → 1 → 0) | **accepted-to-implement** |
