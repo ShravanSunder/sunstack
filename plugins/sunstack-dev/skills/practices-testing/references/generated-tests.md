@@ -1,12 +1,28 @@
 # Generated Tests
 
-This reference owns what the practice adds when a library draws a test's cases: which library, the kinds of rule worth stating, draws that meet the rule, counting what the run reached, case counts by lane, a component that doesn't repeat itself, and how such a test is reviewed. Where the expected answer comes from and which cases are pinned belong to the test principle, which the main path has already loaded.
+This reference owns what the practice adds when a library draws a test's cases: which library and whose guide, the kinds of rule worth stating, draws that meet the rule, counting what the run reached, case counts by lane, a component that doesn't repeat itself, and how such a test is reviewed. Where the expected answer comes from and which cases are pinned belong to the test principle, which the main path has already loaded.
 
-Expected inputs: the rule, its source, and the boundary the test runs at. Return: the rule as stated, how its draws are shaped to meet it, the outcomes the test must reach and by which source, how a missing one fails the test, and the lane each part runs in.
+Expected inputs: the rule, its source, and the boundary the test runs at. Return: the rule as stated, how its draws are shaped to meet it, the outcomes the test must reach and by which source, how a missing one fails the test, the lane each part runs in, and, for a test written with Hegel, what the separate reader returned or why its reading did not run.
 
 ## The library
 
-Use the property-testing library the repository already has, and follow the repository's own instructions for it, including any skill those instructions name. Where the repository has none, choosing one is a question for whoever sets its standards; under the toolkit owner's standards the answer is Hegel where the language has it.
+The library follows whose standards the repository is on, which its instructions say, and you follow those instructions for it, including any skill they name.
+
+- **A repository on its own standards** uses the property-testing library its instructions name, or the one it already has where they name none. A new generated test goes in that library, and no second library is added beside it.
+- **A repository on the toolkit owner's standards** follows the library item in those standards: which library a new generated test uses, what happens to tests already in another library, and what a hand-written pin may be while the library is missing. IF you have not read that item in this session, load `../../domain-code-standards/SKILL.md` (its Tests item on a claim that needs generated cases) and return the library a new generated test uses here and the setup or pin constraint that applies.
+
+What this practice adds, on either, when the library a claim needs is not set up: add it only when your assignment covers that setup; otherwise return the gap to whoever sets the repository's standards, and don't report the rule as tested by examples alone.
+
+IF that library is Hegel, load `../../../vendored-skills/hegel/SKILL.md` (Hegel's own guide, carried unchanged: stating a property in both directions, generators, shrinking, investigating a failure) and return each property with the contract line it rests on, and the technique files you opened. The guide supplies the mechanics: how a property is stated, generated, shrunk and investigated. It was written for testing a whole library from its public interface, and it is not the authority on anything else. Everything else stays where it was:
+
+- **What is right.** The expected behavior comes from the governing design, plan or contract. What the guide counts as evidence from the code itself (a name, a signature, an assert, a sibling's behavior, an "ordinary expectation") is a lead to a property, not a ruling on what the code should do. When a property fails and the contract doesn't say which side is right, or you can't get a reproduction that decides it, return it as a gap to whoever owns the expectation. Don't change the product, or the expected value, to settle it.
+- **What gets a property.** The behaviors you were sent here with, not the public interface. A sibling entry point gets its own property when it has code of its own to get wrong; siblings over one implementation are one behavior, tested by one property that draws which sibling it calls. Generate the settings and variants the claim covers, not every one the type has.
+- **What it costs.** Which files the test goes in, which lane runs it, how many cases run in each lane, whether a scale probe runs and where, and what you run before handing back all follow the steps that sent you here and the plan. The guide's case counts are for the lane that can afford them.
+- **What you may change.** Fix a failure only inside your assignment; return any other as a finding.
+
+Where the guide names the `hegel-review` checklist, use "Reviewing a generated test" below.
+
+The guide's second closing step asks for a separate agent that sees the code and its contract and not your tests, and returns the properties you missed. It applies to every job in which you write or change a Hegel test, as the guide asks: a case added to a rule whose meaning is unchanged gets it as much as a new rule does. IF it applies, load `../../practices-delegation/SKILL.md` and return the helper's route, with the file grant it worked under and how you checked that your tests were out of its reach. Brief the reader with the contract and code of the behaviors you were sent here with, and nothing wider. Write the properties it returns for those behaviors, or drop one with its reason; return the rest as candidates for whoever owns the plan, not as tests. It counts as a blind reading only when the reader could not open your tests: it was started fresh under a file grant that leaves them out, and a read of a test path from inside it was refused. A second checkout it could leave, or an instruction not to look, is not that. When you have no blind reading, because no helper could be started or because the one you used could have opened your tests, say the step did not run and why, and don't report the guide's closing steps as complete. A reading that wasn't blind can still be used; report it as an ordinary review.
 
 ## State a rule worth breaking
 
@@ -50,17 +66,17 @@ Shrinking and replay need the same input to give the same result. When a model, 
 
 ## Reviewing a generated test
 
-Send a test back when it shows one of these:
+This section is entered twice: by whoever wrote a generated test, once it is written, and by a Verifier who is offered one. A Verifier reads this section only, and writes no test and starts no helper from it.
 
-- its input range was narrowed, or a class of value excluded, after a failure there;
-- it is a fixed list of inputs dressed as a rule;
-- its draws can't meet its rule: identifiers that never repeat under a rule about duplicates, or sizes that stop below a limit the rule names. A filter that discards most draws is a reason to look at what survives, at the counts and at the cost; it is not a defect by itself;
-- it checks only the accepting side, or only that nothing crashed;
-- it asserts shape or range where the value could be checked;
-- a tolerance was added to an exact contract;
-- it is cited for an outcome its generated run never reached, a pinned case is counted as generated reach, or a count sits before the assertion;
-- a failing case was deleted, skipped or commented out with no finding behind it.
+MUST load `../../../vendored-skills/hegel-review/SKILL.md` (twelve ways a property test goes weak, written for any property library: narrowed generators, fixed inputs, a missing direction, weakened oracles, silenced failures) and return each check the test fails, with the offending code and the smallest change that fixes it, or that it fails none. Apply it against the claim the test was approved for and the lane it actually runs in:
+
+- a domain as narrow as the claim is not a narrowed generator; one narrowed after a failure there is;
+- a pinned case kept beside generated ones is not fixed inputs in disguise; a "property" that only ever sees hand-picked values is;
+- read its check on tests left out of the default run as a test that no lane runs. A long run on the repository's slow lane, with its short part on every change, passes;
+- settings and variants outside the claim need not be generated.
+
+That list doesn't cover draws or reach. Send a test back as well when its draws can't meet its rule: identifiers that never repeat under a rule about duplicates, or sizes that stop below a limit the rule names. A filter that discards most draws is a reason to look at what survives, at the counts and at the cost; it is not a defect by itself. Send it back too when it is cited for an outcome its generated run never reached, when a pinned case is counted as generated reach, or when a count sits before the assertion that judges it.
 
 ## When to stop
 
-Stop when the rule is stated with both sides, its draws are shaped for each outcome it needs, each required outcome is counted by source and a zero from the source the claim needs fails the test, and each part of the run has its lane.
+Stop when the rule is stated with both sides, its draws are shaped for each outcome it needs, each required outcome is counted by source and a zero from the source the claim needs fails the test, each part of the run has its lane, and, for a test written with Hegel, the separate reading is returned or reported as not run with its reason. A review stops when each check the test fails is returned with its code, or the test fails none.

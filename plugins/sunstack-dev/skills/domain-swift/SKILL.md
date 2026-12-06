@@ -50,7 +50,7 @@ SwiftFormat formats the code, configured in `.swiftformat`. The scaffold's defau
 
 ## Tests
 
-Under the owner's set, Swift's unit tests live in the package's SPM `Tests/<Target>Tests/` targets, not beside the module. The base's beside-the-module standard, and its `tests/`, move-on-touch and old-form standards, don't apply to Swift's tests; its Arrange / Act / Assert, test-choice and lane standards do. Where a Swift test that isn't a unit test lives is the repository's own convention; these standards name a place only for Swift's unit tests.
+Under the owner's set, Swift's unit tests live in the package's SPM `Tests/<Target>Tests/` targets, not beside the module. The base's beside-the-module standard, and its `tests/`, move-on-touch and old-form standards, don't apply to Swift's tests; its Arrange / Act / Assert, test-choice, lane and property-library standards do, and for Swift the property library is the repository's own. Where a Swift test that isn't a unit test lives is the repository's own convention; these standards name a place only for Swift's unit tests.
 
 - Use Swift Testing: `import Testing`, `@Test` for test functions and `@Suite` to group them.
 - Use XCTest only for UI tests (`XCUITest`) and performance tests.

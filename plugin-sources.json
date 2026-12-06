@@ -26,6 +26,26 @@
       "commit": "3c897dcc63b0277830bd5af6ea72c3e00f07a555",
       "sourcePath": "Sources/AgentStudio/Resources/AgentPackage/skills/agentstudio",
       "destinationPath": "plugins/agentstudio/skills/agentstudio"
+    },
+    "hegel": {
+      "status": "current",
+      "repository": "https://github.com/hegeldev/hegel-skill",
+      "commit": "88dc42e0751539d8c68208a8210f70f34f3e275d",
+      "sourcePath": "skills/hegel",
+      "destinationPath": "plugins/sunstack-dev/vendored-skills/hegel",
+      "preservePaths": [
+        "LICENSE"
+      ]
+    },
+    "hegel-review": {
+      "status": "current",
+      "repository": "https://github.com/hegeldev/hegel-skill",
+      "commit": "88dc42e0751539d8c68208a8210f70f34f3e275d",
+      "sourcePath": "skills/hegel-review",
+      "destinationPath": "plugins/sunstack-dev/vendored-skills/hegel-review",
+      "preservePaths": [
+        "LICENSE"
+      ]
     }
   }
 }
