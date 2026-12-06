@@ -319,7 +319,7 @@ describe("milestone and initiative lead contracts (S1-S8)", () => {
     expect(manage).toContain("only the Initiative Lead issuing `role: lead`");
     expect(startup).toContain("Only the Initiative Lead may issue `role: lead`");
     expect(startup).toContain("`milestoneId`");
-    expect(readme).toContain("Version **0.18.0**");
+    expect(readme).toContain("Version **0.19.0**");
     expect(readme).toContain("Requires `sunstack-dev` 3.15.0 or later");
     expect(readme).toContain("role-initiative-lead");
     expect(v2Agents).toContain("Management has six role skills");

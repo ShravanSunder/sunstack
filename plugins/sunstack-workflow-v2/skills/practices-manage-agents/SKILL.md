@@ -59,9 +59,9 @@ Title formal sessions `<emoji> <Role> Sidekick · <purpose>` and Operator native
 
 ## Model catalog
 
-Use these owner-selected model/effort rows for both Sidekicks and native tasks. Select by responsibility and actual span, within the parent grant and host capability. An already assigned Sidekick keeps its model/effort. **Lineage** means provider family (`OpenAI`, `Claude`, or `Gemini`), so OpenAI Terra and OpenAI Sol share one lineage. If no row, transport, or different-lineage route fits, stop dependent work and report the capability gap instead of substituting a subagent or same-lineage seat. An explicit `ownerWaiver` relaxes only the lineage check, never the Sidekick rule. The owner may name an override; Lead's model remains owner-chosen.
+Use these owner-selected model/effort rows for both Sidekicks and native tasks. Select by responsibility and actual span, within the parent grant and host capability. Only models in the default role tables below are eligible without asking. An already assigned Sidekick keeps its model/effort. **Lineage** means provider family (`OpenAI`, `Claude`, or `Gemini`), so OpenAI Terra and OpenAI Sol share one lineage. If no row, transport, or different-lineage route fits, stop dependent work and report the capability gap instead of substituting a subagent, same-lineage seat, or unlisted provider model. An explicit `owner waiver` relaxes only the lineage check (never the Sidekick rule) or authorizes an ask-first or unlisted model by name for that task. The owner may name an override; Lead's model remains owner-chosen.
 
-Workhorse means prescribed or bounded execution; Daily driver means execution requiring judgment; Frontier is demanding judgment and grants no additional model eligibility. The owner's selections below supply the reason for using these rows.
+Workhorse means prescribed or bounded execution; Daily driver means execution requiring judgment; Frontier is demanding judgment and grants no automatic eligibility to ask-first models. The owner's selections below supply the reason for using these rows.
 
 Resolve the exact id with the exact-id rule in `sunstack-dev:practices-delegation`.
 
@@ -107,19 +107,29 @@ Route by system span, without task-guidance classification.
 | Gemini Neon  | medium          | Local, Cross-domain        |
 | Gemini Neon  | high            | Cross-system               |
 
-Require a different lineage from Implementer (`Verifier lineage != Implementer lineage`). If no eligible Verifier Sidekick is available, stop dependent work and report the capability gap (an explicit `ownerWaiver` relaxes only lineage, never the Sidekick rule). The owner currently selects no Opus verification row.
+Require a different lineage from Implementer (`Verifier lineage != Implementer lineage`). If no eligible Verifier Sidekick is available, stop dependent work and report the capability gap (an explicit `owner waiver` relaxes only lineage, never the Sidekick rule). The owner currently selects no Opus verification row.
 
 **Browser and computer control:** Terra and Sol are preferred for this work when the listed scope, effort and actual tools fit; Terra high is particularly useful for UI/browser verification. This routing preference grants no browser, desktop or write access.
 
 ### 🔎 Independent review
 
-Review standalone project deliveries, vertical Milestone deliveries, Initiative Lead map/milestone batches, and affected corrections, not every private implementation task. Design/proposal review follows its owning procedure. Every delivery review needs a reviewer from a family other than the Implementer's lineage (`Reviewer lineage != Implementer lineage`), and every design, proposal, or map-batch review needs at least one different-lineage reviewer from Lead/author. If no eligible Reviewer Sidekick is available, stop dependent review and report the capability gap (an explicit `ownerWaiver` relaxes only lineage, never the Sidekick rule).
+Review standalone project deliveries, vertical Milestone deliveries, Initiative Lead map/milestone batches, and affected corrections, not every private implementation task. Design/proposal review follows its owning procedure. Every delivery review needs a reviewer from a family other than the Implementer's lineage (`Reviewer lineage != Implementer lineage`), and every design, proposal, or map-batch review needs at least one different-lineage reviewer from Lead/author. If no eligible Reviewer Sidekick is available, stop dependent review and report the capability gap (an explicit `owner waiver` relaxes only lineage, never the Sidekick rule).
 
 | Model       | Thinking effort |
 | ----------- | --------------- |
 | OpenAI Sol  | high            |
 | Claude Opus | high            |
 | Gemini Neon | high            |
+
+### Ask-first models (owner must name)
+
+These models, plus any other model a provider advertises outside the default role tables above, are off-limits unless the owner explicitly names that exact model for that task. This rule applies to both Sidekicks (cited in `Sidekick provenance`) and native tasks (recorded in the parent's trace). A broad instruction like "use an AGY reviewer" or "don't use Neon" never authorizes an ask-first or unlisted model. When an owner restriction removes your default model on a provider, either use a separate fresh Sidekick from another allowed catalog provider that meets the lineage rule, or stop and ask the owner. The excuse this blocks: `"The owner paused Neon and said use an AGY reviewer, so I picked another advertised model on that endpoint."`
+
+| Model         | Thinking effort | Authorization                 |
+| ------------- | --------------- | ----------------------------- |
+| OpenAI Astra  | high, xhigh     | Owner must authorize by name  |
+| Claude Fable  | high            | Owner must authorize by name  |
+| Gemini Carbon | high            | Owner must authorize by name  |
 
 ## Launch and hand off
 
@@ -171,12 +181,12 @@ Every acceptance artifact, review report, and milestone receipt records each cov
 - `endpointId`: collaboration endpoint (such as `claude-local`, `codex-local`, `antigravity-local`), or `main` for an owner-opened Lead
 - `sessionId`: real session id from `agent-collaboration` or host metadata, never a placeholder or native subagent id (if a Sidekick cannot see its own id, mark it missing so its commissioner fills it in)
 - `model` and `lineage`: catalog model name and provider family (`OpenAI`, `Claude`, or `Gemini`)
-- `ownerWaiver`: pointer to the owner's decision, only when the owner explicitly waived a lineage check
+- `owner waiver`: pointer to the owner's decision when the owner explicitly waived a lineage check or named an ask-first or unlisted model for this task (each waiver covers only the check the owner named; naming a model never waives lineage, and waiving lineage never authorizes an ask-first or unlisted model)
 
-Verify Sidekick seats through `agent-collaboration` session inspection to confirm each is a real separate Sidekick session matching the recorded model and lineage (not a subagent or author fork) and that it produced the handback under review. Missing, unresolvable, or uninspectable provenance keeps acceptance and receipts open and causes delivery review admission to return `review-not-started`.
+Verify Sidekick seats through `agent-collaboration` session inspection to confirm each is a real separate Sidekick session matching an allowed catalog model (or a cited `owner waiver` naming that model) and the required lineage (or a cited `owner waiver` for lineage; never a subagent or author fork), and that it produced the handback under review. Missing, unresolvable, or uninspectable provenance, an ask-first or unlisted model without a cited `owner waiver` naming it, or a lineage mismatch without a cited `owner waiver` for lineage keeps acceptance and receipts open and causes delivery review admission to return `review-not-started`.
 
 IF uncertainty remains about a task cut, model fit or responsibility boundary, load `references/delegation-examples.md` and return the matching case and what it changes for this assignment.
 
 ## Completion
 
-A formal commission has an eligible role/form/model (with only the Initiative Lead issuing `role: lead`, and never a subagent or author fork for delivery roles), current governing/preflight sources at the actual address, recipient-resolved context or exact gaps, and an evidence-checked handback. Delivery commissions also carry verified `Sidekick provenance` satisfying the lineage rules (or a cited `ownerWaiver`); `Operator` keeps its route and handback checks without a provenance seat. A native task has a bounded assignment, eligible model/effort, supported history/access route and a parent-inspected integrated result or owned gap. Carry unresolved proof, prerequisites and HOLDs to their responsible owners.
+A formal commission has an eligible role/form/model (with only the Initiative Lead issuing `role: lead`, and never a subagent, author fork, or unapproved ask-first or unlisted model for delivery roles), current governing/preflight sources at the actual address, recipient-resolved context or exact gaps, and an evidence-checked handback. Delivery commissions also carry verified `Sidekick provenance` confirming an allowed catalog model (or a cited `owner waiver` naming that model) and the required lineage (or a cited `owner waiver` for lineage); `Operator` keeps its route and handback checks without a provenance seat. A native task has a bounded assignment, eligible model/effort (recording any owner-named ask-first or unlisted model permission in the parent's trace), supported history/access route and a parent-inspected integrated result or owned gap. Carry unresolved proof, prerequisites and HOLDs to their responsible owners.

@@ -43,7 +43,7 @@ describe("v2 Sidekick provenance and Initiative Lead guardrails contract (R1-R7)
       "**Lineage** means provider family (`OpenAI`, `Claude`, or `Gemini`)",
     );
     expect(manageAgents).toContain(
-      "An explicit `ownerWaiver` relaxes only the lineage check, never the Sidekick rule.",
+      "An explicit `owner waiver` relaxes only the lineage check (never the Sidekick rule) or authorizes an ask-first or unlisted model by name for that task.",
     );
     expect(manageAgents).toContain(
       "Require a different lineage from Implementer (`Verifier lineage != Implementer lineage`).",
@@ -57,13 +57,13 @@ describe("v2 Sidekick provenance and Initiative Lead guardrails contract (R1-R7)
       "name that coverage limit rather than omitting verification",
     );
     expect(delegationExamples).toContain(
-      "when no eligible different-lineage Verifier Sidekick is available, stop dependent work and return the exact capability gap unless the owner cites an explicit `ownerWaiver`",
+      "when no eligible different-lineage Verifier Sidekick is available, stop dependent work and return the exact capability gap unless the owner cites an explicit `owner waiver`",
     );
     expect(manageAgents).toContain("### Sidekick provenance");
     expect(manageAgents).toContain("`endpointId`");
     expect(manageAgents).toContain("`sessionId`");
     expect(manageAgents).toContain("`model` and `lineage`");
-    expect(manageAgents).toContain("`ownerWaiver`");
+    expect(manageAgents).toContain("`owner waiver`");
     expect(manageAgents).toContain("Verify Sidekick seats through `agent-collaboration` session inspection");
     expect(manageAgents).toContain(
       "causes delivery review admission to return `review-not-started`",
@@ -86,7 +86,7 @@ describe("v2 Sidekick provenance and Initiative Lead guardrails contract (R1-R7)
       "plus verified `Sidekick provenance` per `../practices-manage-agents/SKILL.md`",
     );
     expect(roleLead).toContain(
-      "a practice loaded in full since the last context compaction counts",
+      "a practice or reference loaded in full since the last context compaction counts",
     );
     expect(roleLead).toContain(
       "IF you are commissioning a helper (or your context was compacted since your last full read), MUST load `../practices-manage-agents/SKILL.md`",
@@ -99,7 +99,7 @@ describe("v2 Sidekick provenance and Initiative Lead guardrails contract (R1-R7)
 
   test("R5: role-reviewer checks own Sidekick lineage on every commission, enforces delivery provenance admission in working-with-lead.md, uses portable paths, and includes own provenance in reports", () => {
     expect(roleReviewer).toContain(
-      "MUST load `../practices-manage-agents/SKILL.md` (`Independent review` and `### Sidekick provenance`",
+      "MUST load `../practices-manage-agents/SKILL.md` (`Independent review`, `Ask-first models`, and `### Sidekick provenance`",
     );
     expect(roleReviewer).toContain(
       "different from Implementer on delivery reviews, or different from Lead/author on design, proposal, or map-batch reviews",

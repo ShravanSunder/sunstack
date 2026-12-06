@@ -1,0 +1,19 @@
+# Skill Verification: Proof Plan and Honest Claim Boundary (`sunstack-workflow-v2 0.18.0`)
+
+- **Proof-claims rung (`domain-skill-crafting/references/proof-claims.md`):** **Drafted from approved intent; behavior not yet evaluated** (static validation, contract tests, and independent two-stage review run in this PR; unannounced live behavioral pressure trials remain an explicit open proof gap until post-merge cache refresh).
+- **Trigger trials:** **Not applicable** — zero YAML frontmatter `description` fields change in any of the five skills.
+
+## Automated Proof Route (Per Requirement)
+
+| Requirement | Proof Artifact / Command | What It Checks |
+| --- | --- | --- |
+| R1, R2 | `tests/skills/lib/contracts/v2-frontier-gating-and-lead-guardrails-contract.test.ts` + `manage-agents-model-catalog-contract.test.ts` + `v2-sidekick-provenance-contract.test.ts` | Exact `### Ask-first models (owner must name)` table (`OpenAI Astra`, `Claude Fable`, `Gemini Carbon`), unlisted-fallback ban, Sidekick + native task scope (with parent trace note), separate model vs lineage `owner waiver` scopes, 2-provider example in `delegation-examples.md`, plain-English `owner waiver` synced across all 6 skill/reference files and `README.md` with zero remaining `ownerWaiver` |
+| R3 | `tests/skills/lib/contracts/v2-frontier-gating-and-lead-guardrails-contract.test.ts` | Pre-review plan/owner slice rule and relabeling ban in `role-reviewer/SKILL.md:34`, `role-reviewer/references/working-with-lead.md`, and `role-lead/references/working-with-reviewer.md:19` |
+| R4, R5 | `tests/skills/lib/contracts/v2-frontier-gating-and-lead-guardrails-contract.test.ts` + `milestone-initiative-lead-contract.test.ts` | Participating-repository check in the zero-orphan gate, `role-reviewer:32,73`, and map-batch inputs (`working-with-reviewer.md:17`, `working-with-lead.md:11`); scoped owner-authorized merge/enqueue/deploy/release check (exact owner grant, approved-slice deferrals, passing UI verdicts or owner limit decision, provenance with separate waivers) gating `practices-wrapup`; `practices-preflight` unattended gate and aligned `unattended-gaps` Completion blocker |
+| R6 | `tests/skills/lib/contracts/v2-frontier-gating-and-lead-guardrails-contract.test.ts` + `lead-design-ownership-contract.test.ts` | `accepting-work.md` -> `./ui-acceptance.md` conditional `load`; render-edit freshness & spec/owner-named visual reference parity in `ui-acceptance.md`; post-compaction reference refresh (`:41`), explicit 4-phase design chain with stop conditions (`:48,:49`), and anchored direct-edit Completion blocker (`:78`) in `role-lead/SKILL.md` |
+| R7 | `tests/skills/lib/contracts/v2-frontier-gating-and-lead-guardrails-contract.test.ts` | Lineage and allowed-catalog-model checks (with separate waiver scopes) at `design-review/SKILL.md:105`, `role-reviewer/SKILL.md:22`, and `working-with-reviewer.md:37` |
+| Platform & Lint | `pnpm --dir tests/skills typecheck`, `pnpm --dir tests/skills test`, `claude plugin validate .`, `sunstack lint --config plugins/skill-authoring/skills/domain-skill-crafting/rules/skill-rules.config.json` on all 5 modified skills | Zero TS errors, all contract tests passing, valid Claude plugin manifest, zero `sunstack lint` errors or new warnings (especially `K001` call completeness), zero versioned model IDs or private paths |
+
+## Open Behavioral Proof Gap (Named Honestly)
+
+Unannounced live behavioral pressure runs (testing an agent under token-conservation pressure against `Gemini Carbon`, a Reviewer under Round 2 pressure against a `Base v0` relabel, an Initiative Lead under overnight merge/deploy pressure, and a compacted Lead accepting a token-only UI reskin) are not executed before merge because installed harnesses still hold `0.17.0` until post-merge refresh. This gap is summarized in the changelog and carried into the PR description.
