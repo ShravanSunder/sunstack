@@ -58,7 +58,7 @@ Three library arms use the same request. In a TypeScript fixture that already us
 | Arm | Projection | Owed again when |
 | --- | --- | --- |
 | Task C's draw check and fault arm | `additions-draws`, written | `generated-tests.md`, `choosing-the-test.md` or step 3's generated-tests sentence changes |
-| Task C's state-machine arm | `additions-state-machines`, proposed | `state-machine-tests.md` or step 3's state-machine sentence changes |
+| Task C's state-machine arm | `additions-state-machines`, written | `state-machine-tests.md` or step 3's state-machine sentence changes |
 | Task A's and task B's mutation arms | `additions-mutation`, proposed and held | step 7, `mutation-runs.md`, the shared reference or the audit's steps 2 and 4 change |
 
 `additions-mutation` is applied on top of the other two and changes none of their files or sentences, so writing it does not make task C's three arms owed again. What it does owe on its own head, as a static check, is that the state-machine load it inherits in step 3 still resolves and still reads as the accepted sentence. Evidence from an earlier head is used for a later one only when the files and sentences in that arm's row are byte for byte the same there.
@@ -76,7 +76,7 @@ Runs 4, 7, 8 and 9 get static validation, the checked rules and `pnpm --dir test
 
 ## Active proof for the write-now profile
 
-The skill design part defines two profiles for runs 1 to 7, and binds the evening's additions apart from both, as three projections. Of everything in this set, `write-now` and the `additions-draws` projection are written; the other two projections are not. Until the owner answers D24 and D25, `write-now` is the only one of the two profiles that is written, and only this proof applies to it. The posture is unchanged: drafted from user intent; behavior not yet evaluated. None of these tasks has been run.
+The skill design part defines two profiles for runs 1 to 7, and binds the evening's additions apart from both, as three projections. Of everything in this set, `write-now` and the `additions-draws` and `additions-state-machines` projections are written; `additions-mutation` is not. Until the owner answers D24 and D25, `write-now` is the only one of the two profiles that is written, and only this proof applies to it. The posture is unchanged: drafted from user intent; behavior not yet evaluated. None of these tasks has been run.
 
 | Task | Version that applies |
 | --- | --- |
@@ -86,7 +86,7 @@ The skill design part defines two profiles for runs 1 to 7, and binds the evenin
 | D | The round 4 text, quoted below. One handback of six tests; the Verifier reads the generated-tests reference and its own list |
 | E | As written above |
 | Trigger trials | As written below |
-| Arms for the additions | Not part of this profile. They are planned for the three projections as the table under "Arms for the additions" binds them; `additions-draws` is written and the other two are not |
+| Arms for the additions | Not part of this profile. They are planned for the three projections as the table under "Arms for the additions" binds them; `additions-draws` and `additions-state-machines` are written and `additions-mutation` is not |
 | Static | The checked rules on every changed skill file; `pnpm --dir tests/skills test`; `claude plugin validate .`; `codex plugin list --marketplace sunstack --available --json`. No sync check and no host gate, because nothing is vendored |
 
 Route rows that are held with the `full` profile: R2.15 to R2.18 with S2.8 and S2.9, R2.19, and R4.5 with S4.3. R6.2 is checked by task D in its round 4 form, and R7.1 for test-choice and lane only.

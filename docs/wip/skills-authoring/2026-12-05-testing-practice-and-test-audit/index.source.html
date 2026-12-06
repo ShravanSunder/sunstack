@@ -33,7 +33,7 @@
         </tbody>
       </table>
     </div>
-    <p>This is revision 15. It changes seven skills in one pull request and proposes changes to two more, the Rust and TypeScript standards, which joined on the evening of 5 December with the additions below and are held. Automated testing gets a skill of its own, <code>practices-testing</code>. A second new skill, <code>audit-tests</code>, assesses an existing suite and changes nothing. The line that tells agents to keep many unit tests goes, and the Implementer and Verifier roles are pointed at the new skill. The full design also brings Hegel's two published skills into the plugin unchanged, called by <code>practices-testing</code> for how a property test is written; that part is held until you answer the first question.</p>
+    <p>This is revision 16. It changes seven skills in one pull request and proposes changes to two more, the Rust and TypeScript standards, which joined on the evening of 5 December with the additions below and are held. Automated testing gets a skill of its own, <code>practices-testing</code>. A second new skill, <code>audit-tests</code>, assesses an existing suite and changes nothing. The line that tells agents to keep many unit tests goes, and the Implementer and Verifier roles are pointed at the new skill. The full design also brings Hegel's two published skills into the plugin unchanged, called by <code>practices-testing</code> for how a property test is written; that part is held until you answer the first question.</p>
     <p>A <strong>behavior</strong> is something a user or caller can observe and depends on. Its <strong>owning test</strong> is the primary home of the evidence that it broke. A <strong>generated</strong> case is one a library draws, as Hegel does. A <strong>lane</strong> is a group of tests the repository runs together on one schedule. <strong>Verification</strong> judges an agreed outcome on its declared target; the <strong>suite</strong> is the tests kept in the repository.</p>
 
     <h2 id="additions">Added on the evening of 5 December: three things from the article</h2>
@@ -51,7 +51,7 @@
     <p><strong>Bombadil stays in, as a follow-up.</strong> You said not to drop it and to have it properly evaluated. My first reading of it was second-hand and stale. A Sol helper is evaluating release 0.8.1, which has a manual and a terminal driver beside the browser one. In the runs so far it caught a deliberate violation on one of your generated pages, replayed it from its trace and shrank it. What the skills should say about it is designed after that evaluation is read, and no skill text about it is in this revision.</p>
 
     <h2 id="state-machines">Added at your request: state-machine tests with Hegel</h2>
-    <p>You asked for a skill or reference file on using Hegel for implicit or explicit state machines. It is a new reference in <code>practices-testing</code>, loaded when a rule is about any sequence of operations on something that keeps state. The review read the first draft and returned nine findings; this is the corrected one.</p>
+    <p>You asked for a skill or reference file on using Hegel for implicit or explicit state machines. It is a new reference in <code>practices-testing</code>, loaded when a rule is about any sequence of operations on something that keeps state. The review took it from nine findings to none over four rounds and accepted it, and it is written into the skill from that text. Its own review as written text is under way.</p>
     <div class="ex-table-scroll" data-width="canvas">
       <table>
         <thead><tr><th>What it teaches</th><th>Why</th></tr></thead>
@@ -212,7 +212,7 @@ flowchart TD
     <ex-markdown id="skill-verification" label="Skill verification" src="./skill-verification.md"></ex-markdown>
 
     <h2 id="drafts">The proposed text of the new skills</h2>
-    <p>The first three groups are the text the review accepted on the afternoon of 5 December, unchanged since. The fourth is the evening's first addition, accepted and written. The fifth and sixth are proposals the review has not yet accepted: state-machine tests, and mutation runs.</p>
+    <p>The first three groups are the text the review accepted on the afternoon of 5 December, unchanged since. The fourth and fifth are the evening's additions the review accepted, both written: draws and faults, and state-machine tests. The sixth, mutation runs, the review accepted on the condition that you say yes to the third question above; it is not written.</p>
     <h3 id="draft-practices-testing">practices-testing</h3>
     <ex-markdown id="draft-testing-skill" label="practices-testing: SKILL.md" src="./drafts/practices-testing/SKILL.md"></ex-markdown>
     <ex-markdown id="draft-choosing" label="practices-testing: choosing the test" src="./drafts/practices-testing/references/choosing-the-test.md"></ex-markdown>
@@ -229,9 +229,9 @@ flowchart TD
     <p>The review accepted these in round 11 and they are the skill files on the branch. They needed no answer from you. The skill file itself changed by one line in step 3, so only the two references are shown.</p>
     <ex-markdown id="draft-add-generated" label="written: generated tests, with the new section on draws" src="./drafts/additions-draws/practices-testing/references/generated-tests.md"></ex-markdown>
     <ex-markdown id="draft-add-choosing" label="written: choosing the test, with the fault item" src="./drafts/additions-draws/practices-testing/references/choosing-the-test.md"></ex-markdown>
-    <h3 id="draft-additions-state-machines">Proposed on the evening of 5 December: state-machine tests</h3>
-    <p>Not yet accepted by the review. The skill file itself gains one sentence in step 3, so only the new reference is shown.</p>
-    <ex-markdown id="draft-add-state-machines" label="proposed: practices-testing, state-machine tests" src="./drafts/additions-state-machines/practices-testing/references/state-machine-tests.md"></ex-markdown>
+    <h3 id="draft-additions-state-machines">Accepted and written on the evening of 5 December: state-machine tests</h3>
+    <p>The skill file itself gains one sentence in step 3, so only the new reference is shown.</p>
+    <ex-markdown id="draft-add-state-machines" label="written: practices-testing, state-machine tests" src="./drafts/additions-state-machines/practices-testing/references/state-machine-tests.md"></ex-markdown>
     <h3 id="draft-additions-mutation">Proposed on the evening of 5 December: mutation runs</h3>
     <p>Not yet accepted by the review, and held for your answer on when a mutation run is owed. Written whole or not at all.</p>
     <ex-markdown id="draft-add-testing-skill" label="proposed: practices-testing SKILL.md, with step 7's mutation branch" src="./drafts/additions-mutation/practices-testing/SKILL.md"></ex-markdown>
