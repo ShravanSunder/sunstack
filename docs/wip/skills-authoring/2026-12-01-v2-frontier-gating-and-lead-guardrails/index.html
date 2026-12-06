@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Skill Design Set: sunstack-workflow-v2 0.18.0 Guardrails</title>
+  <link rel="stylesheet" href="https://demistify.getagentstudio.dev/v1/theme.css">
+  <script type="module" src="https://demistify.getagentstudio.dev/v1/runtime.js"></script>
+</head>
+<body>
+  <ex-nav for="content"></ex-nav>
+  <ex-document id="content">
+    <h1>Skill Design Set: <code>sunstack-workflow-v2 0.18.0</code></h1>
+    <p>Four-part skill design set for owner-authorized Frontier model gating, anti-label-laundering, cross-repo Initiative Lead mapping and merge/deploy verification, post-compaction UI prototype acceptance, and design-review lineage routing.</p>
+
+    <ex-callout title="Classification: behavior-changing (base main 8578e867)" tone="changed" icon="shield-check">
+      <p><strong>Reviewed (Stage-2 unanimous great):</strong> Five narrow updates inside <code>plugins/sunstack-workflow-v2/</code> with zero new skills, keeping delivery review at <code>Reviewer lineage != Implementer lineage</code> only. Proof rung: drafted from approved intent; static validation, contract tests, and two-stage independent cross-model review run in this PR, with unannounced live pressure trials recorded as an open post-merge gap.</p>
+    </ex-callout>
+
+    <h2 id="allocation">Run Allocation Across Five Skills</h2>
+    <ex-mermaid id="run-flow" label="Five-run skill design map" data-width="canvas"><script type="text/plain">
+flowchart LR
+  r1["Run 1<br/>practices-manage-agents<br/>Owner-authorized models &amp; owner waiver"] --> r2["Run 2<br/>role-initiative-lead<br/>Participating repos &amp; merge/deploy check"]
+  r2 --> r3["Run 3<br/>role-lead<br/>UI parity, 4-phase chain, direct-edit blocker"]
+  r3 --> r4["Run 4<br/>role-reviewer<br/>Ban label laundering &amp; map-batch repos"]
+  r4 --> r5["Run 5<br/>design-review<br/>Different-lineage pointer"]
+
+  class r1 slot1
+  class r2 slot2
+  class r3 slot3
+  class r4 slot4
+  class r5 slot5
+</script></ex-mermaid>
+
+    <h2 id="parts">Design Set Parts</h2>
+    <ex-tabs label="Four-part design set" data-width="canvas">
+      <section id="part-req" label="Requirements" icon="book-open">
+        <ex-markdown src="./requirements.md"></ex-markdown>
+      </section>
+      <section id="part-spec" label="Specification" icon="code">
+        <ex-markdown src="./specification.md"></ex-markdown>
+      </section>
+      <section id="part-design" label="Skill Design" icon="git-branch">
+        <ex-markdown src="./skill-design.md"></ex-markdown>
+      </section>
+      <section id="part-verify" label="Skill Verification" icon="test-tube">
+        <ex-markdown src="./skill-verification.md"></ex-markdown>
+      </section>
+    </ex-tabs>
+  </ex-document>
+</body>
+</html>

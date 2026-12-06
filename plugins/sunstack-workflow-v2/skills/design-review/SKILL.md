@@ -102,7 +102,7 @@ Completion: exactly one mode and its complete required artifact set are selected
 
 ## 4. Resolve Reviewer Runtime and Authority
 
-The caller completes classification and admission. For an admitted substantive review, MUST use `practices-manage-agents` to commission or resume one persistent 🔎 Reviewer Sidekick, and tell it not to write code or design files. Resume that exact Reviewer Sidekick through corrections. Candidate findings never become final disposition without its verification.
+The caller completes classification and admission. For an admitted substantive review, MUST load `../practices-manage-agents/SKILL.md` (`Independent review` and `Ask-first models`) and return the commissioned or resumed persistent 🔎 Reviewer Sidekick session, its lineage check against the design author (or a cited `owner waiver` for lineage), and confirmation that it runs an allowed catalog model (or a cited `owner waiver` naming that model). Tell it not to write code or design files. Resume that exact Reviewer Sidekick through corrections. Candidate findings never become final disposition without its verification.
 
 A later semantic change outside an accepted correction invalidates affected check coverage.
 
