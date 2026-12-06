@@ -1,6 +1,6 @@
 # Write Tests That Can Fail: example scenarios
 
-Each scenario is a real or realistic case: what happened, the move it teaches, and the better design. They run from the simplest to the hardest. Find the one closest to your case and apply its move.
+Each scenario is a real or realistic case: what happened, the move it teaches, and the better design. They run from the simplest to the hardest. Read them for one whose failure class is your case's, and return one of two outcomes: that scenario, with the assertion or probe its move gives you that decides your test; or that no scenario applies, with the assertion or probe still to be found named as the open question. A scenario that only resembles your case on the surface is not a match, and is not to be forced onto it.
 
 ## The test that slept
 
