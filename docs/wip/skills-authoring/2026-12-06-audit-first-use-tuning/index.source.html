@@ -13,14 +13,14 @@
     <h1>Design set: tuning the audit skill after its first real use</h1>
 
     <ex-callout title="Nothing here needs a decision from you" tone="note">
-      <p>You asked whether you can depend on the new audit skill. It was used for real once on 6 December and it worked, with rough edges. This change smooths those edges so that an audit which did not finish says so, and never counts a test run nobody recorded.</p>
+      <p>You asked whether you can depend on the new audit skill. It was used for real once on 6 December and it worked, with rough edges. This change proposes wording so that an audit which did not finish says so, and never counts a test run nobody recorded. No agent has used the new wording yet.</p>
     </ex-callout>
 
     <h2 id="what-happened">What happened on the first real use</h2>
-    <p>One agent loaded the installed <code>audit-verification-and-review</code> skill and audited a real repository's review file, review skill and verification skill, by reading only. It found sixteen stale or broken items; the most serious was checked again at source and holds. It also wrote down fifteen places where the skill made it guess what to do.</p>
-    <ex-mermaid id="first-use" label="The first real use: what worked and what made the agent guess" data-width="canvas"><script type="text/plain">
+    <p>One agent loaded the installed <code>audit-verification-and-review</code> skill and audited a real repository's review file, review skill and verification skill, by reading only. It found sixteen stale or broken items; I checked the most serious one again at source and it holds. It also wrote down fifteen places where the skill made it guess what to do.</p>
+    <ex-mermaid id="first-use" label="The first real use: what it found and what made the agent guess" data-width="canvas"><script type="text/plain">
 flowchart TD
-  run["First real audit<br/>of one large repository"] --> worked["Worked: 16 findings,<br/>nothing reported as proven<br/>that was not"]
+  run["First real audit<br/>of one large repository"] --> worked["16 findings"]
   run --> guessed["15 places the skill<br/>made the agent guess"]
   guessed --> here["10 answered in this change,<br/>1 needed no change"]
   guessed --> other["4 belong to a file another<br/>change is already rewriting"]
@@ -29,24 +29,28 @@ flowchart TD
     <h2 id="what-changes">What changes, in plain words</h2>
     <div class="ex-table-scroll" data-width="canvas">
       <table>
-        <thead><tr><th>The agent had to guess</th><th>What the skill now says</th></tr></thead>
+        <thead><tr><th>The agent had to guess</th><th>What the skill would now say</th></tr></thead>
         <tbody>
-          <tr><td>How much is enough on a repository too large to read in one go</td><td>List the files in scope and the entries in the verification skill's index. Each one ends as read, not reached, or could not be opened. Nothing counts sentences.</td></tr>
-          <tr><td>What to read first</td><td>One order: anything offered as current proof; then anything that sends a reader somewhere or has them run something; then copied numbers and lists.</td></tr>
-          <tr><td>What to say when it runs out of room</td><td>"Partial", with the files and entries it did not reach. A partial audit is never reported as clean, and "none found" becomes "none found in what was read".</td></tr>
-          <tr><td>Whether a test run mentioned in prose counts as proof</td><td>No. A run counts only when the repository holds a record of it at the exact commit being audited. Everything else is "not observed", with the reason.</td></tr>
-          <tr><td>What one entry in the verification index is</td><td>One of four kinds: a working scripted check, a manual route, a draft with nothing to run yet, or a retired route. Only the first is expected to have a script.</td></tr>
-          <tr><td>Whether a missing source is the same as an unreadable one</td><td>No. No source cited, and a cited path that does not exist, are findings. A source that could not be opened in this audit is "not read".</td></tr>
+          <tr><td>How much is enough on a repository too large to read in one go</td><td>List the files in scope and the entries in the verification skill's index, as far as they were found. Each one ends as read, not reached, or could not be opened. Nothing counts sentences.</td></tr>
+          <tr><td>What to read first</td><td>One order: anything offered as current proof, together with the command it names; then anything that sends a reader somewhere or has them run something; then copied numbers and lists.</td></tr>
+          <tr><td>What to say when it runs out of room</td><td>"Partial", with what it did not reach and what it could not open. A partial audit is never reported as clean. "None found" is said only about what was actually searched.</td></tr>
+          <tr><td>Whether a test run mentioned in prose counts as proof</td><td>No. A run counts only when the repository holds a record of a run of the exact commit being audited. Everything else is "not observed", with the reason.</td></tr>
+          <tr><td>What one entry in the verification index is</td><td>One of four kinds: a working scripted check, a manual route, a draft that is not usable yet, or a retired route. Only the first is expected to have a script. An entry with no label is treated as the first.</td></tr>
+          <tr><td>Whether relabelling an entry makes a missing check go away</td><td>No. A label says what the entry is today. If the repository still requires that check, it stays open.</td></tr>
+          <tr><td>Whether a missing source is the same as an unreadable one</td><td>No. No source cited, and a cited path that does not exist, are findings. A source that could not be opened in this audit is "could not be opened".</td></tr>
         </tbody>
       </table>
     </div>
-    <p>Four files change: the audit skill, its one reference, the layout reference of the verification-maintenance practice, and one step of that practice where it receives the audit's result. The audit skill grows by about 13 percent; the other three by 9, 8 and 1 percent.</p>
+    <p>Four files change: the audit skill, its one reference, the layout reference of the verification-maintenance practice, and one step of that practice where it receives the audit's result. Measured in words, the audit skill grows by about 15 percent (1,973 to 2,270) and the other three by about 12, 12 and 2 percent.</p>
 
     <h2 id="withdrawn">What the first review took out</h2>
-    <p>My first version had the audit count every checkable statement and work through four ordered groups. Two reviewers showed an agent could not follow either, and that the first use had not asked for them. Both are gone. The coverage list of files and entries replaces them.</p>
+    <p>The second version of this design had the audit count every checkable statement and work through four ordered groups. Two reviewers showed an agent could not follow either from the text. Both are gone. The list of files and entries replaces them.</p>
 
     <h2 id="unverified">What is not shown</h2>
-    <p>The evidence is one session on one repository. Each of the fifteen points was seen once. No agent has used the revised wording yet. The first check after this change ships is to run the audit again on the same repository and see whether those guesses are gone.</p>
+    <p>The evidence is one session on one repository. Each of the fifteen points was seen once. No agent has used the revised wording, and reviewing the text does not show how an agent will behave with it. The planned check, outside this change, is a fresh audit on a repository large enough to force a stop, looking for the cases this change names. It would not be a before-and-after comparison.</p>
+
+    <h2 id="parts">The four parts below</h2>
+    <p>Requirements: what is asked and why. Specification: the rules, each with a case it must pass. Skill design: where each rule lives in the files, and every decision with its reason. Skill verification: how the change is checked and what stays unproven.</p>
 
     <ex-markdown id="requirements" label="Requirements" src="./requirements.md"></ex-markdown>
 
