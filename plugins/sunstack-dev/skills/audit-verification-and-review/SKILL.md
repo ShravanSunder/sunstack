@@ -33,7 +33,7 @@ You work under your request and its permissions. An audit executes nothing the a
 
 ## Return
 
-Return the repository, commit and scope; the inventory, with what is absent; each standard's requirements with their results; the stale and unsupported claims with both anchors, and the kinds marked not applicable; the candidates; the unobserved claims with the run or setting each needs; and the findings in order with their recommendations. Say plainly that nothing in the audited repository was changed and nothing it owns was executed.
+Return, in the order step 6 gives: the repository, commit and scope; the findings in order with their recommendations; the candidates; the unobserved claims with the run or setting each needs; and what was not read. Behind those, as the record they rest on: the inventory, with what is absent; each standard's requirements with their results; and the stale and unsupported claims with both anchors, with the kinds marked not applicable. Say plainly that nothing in the audited repository was changed and nothing it owns was executed.
 
 ## Completion
 

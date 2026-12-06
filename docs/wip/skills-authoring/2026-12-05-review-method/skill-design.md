@@ -265,7 +265,9 @@ Checks on the corrected files: `sunstack lint` on the three skill folders, 0 err
 
 **Implementation review, round 2, on `288df8d0`.** The lead reopened the three corrected anchors: all closed, nothing else changed in the skill files, no finding open. Verdict: great. Ship decision: a candidate ready for a pull request; not released, installed or accepted by the owner.
 
-**Still owed.** Tasks F, G and H and the trigger trials, which have not been run; the posture stays "drafted from user intent; behavior not yet evaluated". The Codex quick validator from its bundled skill-creator was not run on the two new skill folders. The owner's read of the wording, and the merge.
+**First real use, 5 December evening.** The owner asked for the audit to be run on his two repositories. Two fresh Sol helpers ran the shipped skill at `163fe893`, read-only, on switchboard at `3600024a` (25 findings) and agent-collaboration at `4bada345` (30 findings); the Lead reopened 50 of the 55 at source. Both helpers were asked where the skill's text left them unsure, and both named one defect first: step 6 gives findings first, and the Return sentence listed them last. That is corrected here, inside the accepted boundary: the Return sentence now follows step 6's order and keeps every item it named, in the skill file and its draft alike. About twenty other notes from the two reports are kept with them in `tmp/practices-research/2026-12-05-review-method/audit-run-1/` and are not acted on in this change. The run is one use by two agents on the Lead's commission; it is not task G and shows no difference against a control.
+
+**Still owed.** Tasks F, G and H and the trigger trials, which have not been run; the posture stays "drafted from user intent; behavior not yet evaluated". The review lead's check of the Return sentence's correction. The owner's read of the wording, and the merge. The Codex quick validator was run on both new skill folders on 5 December evening and both are valid.
 
 ## Review record
 
