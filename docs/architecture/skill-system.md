@@ -109,6 +109,7 @@ After design review accepts the set, the executor uses `skill-creation` to chang
 | --- | --- |
 | Runtime skill instructions | Owning plugin's `skills/<name>/SKILL.md` and its references |
 | Runtime procedure with real shared consumers | Owning plugin's `shared-references/` |
+| Third-party skills carried unchanged | Owning plugin's `vendored-skills/`, pinned in `plugin-sources.json` |
 | Maintainer explanation of this repository | `docs/architecture/` |
 | Plugin-local maintainer index | Owning plugin's `docs/` and README |
 | Current skill-change design set | `docs/wip/skills-authoring/<date-name>/` |
@@ -118,3 +119,5 @@ After design review accepts the set, the executor uses `skill-creation` to chang
 | User-visible shipped changes | `docs/changelog/` |
 
 Shared references are runtime dependencies and should remain small. Similar headings alone do not justify sharing a packet whose fields mean different things in different skills. Keep phase-specific schemas, reducers, proof contracts and examples with their owner. Architecture links those owners without becoming another runtime contract.
+
+`vendored-skills/` sits beside `skills/` and `shared-references/` in a plugin and holds third-party skills carried unchanged with their licence. They are placed outside `skills/` so that a host's skill list does not show them, and they are meant to be reached only by a load from a skill of that plugin. Package installs on Claude Code and Codex were seen to keep the folder beside `skills/` with nothing from it under `skills/`; that no host lists or invokes them inside a session has not been checked. `sunstack-dev` carries `hegel` and `hegel-review` from `https://github.com/hegeldev/hegel-skill` (MIT, `LICENSE` in each folder), loaded by `practices-testing/references/generated-tests.md`. Each is pinned in [`plugin-sources.json`](../../plugin-sources.json) and synced or verified with `node scripts/sync-skills.ts --skill <name> --source-repo <checkout> [--check]`.
