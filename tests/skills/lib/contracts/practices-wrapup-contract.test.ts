@@ -92,7 +92,6 @@ describe("practices-wrapup contract", () => {
     const agents = readRepoFile("AGENTS.md");
     const rootReadme = readRepoFile("README.md");
     const baseReadme = readRepoFile("plugins/sunstack-dev/README.md");
-    const pluginsReadme = readRepoFile("plugins/README.md");
     const skillSystem = readRepoFile("docs/architecture/skill-system.md");
     const actualSkillCount = readdirSync(path.join(repoRoot, "plugins/sunstack-dev/skills"), {
       withFileTypes: true,
@@ -123,13 +122,8 @@ describe("practices-wrapup contract", () => {
     expect(agents).not.toContain("sunstack-workflow-v1:implementation-pr-wrapup");
     expect(rootReadme).toContain(`${actualSkillCount} maintained engineering practices`);
     expect(rootReadme).toContain("practices-wrapup");
-    expect(baseReadme).toContain(
-      `\`sunstack-dev\` ${expectedVersion} contains ${actualSkillCount} maintained engineering skills`,
-    );
-    expect(baseReadme).toContain("skills/practices-wrapup/SKILL.md");
-    expect(pluginsReadme).toContain(
-      `The maintained engineering base at ${expectedVersion}: ${actualSkillCount} skills`,
-    );
+    expect(baseReadme).toContain(`\`sunstack-dev\` (\`${expectedVersion}\`)`);
+    expect(baseReadme).toContain(`${actualSkillCount} skills`);
     expect(skillSystem).toContain(`maintained \`sunstack-dev\` base (${actualSkillCount} skills)`);
 
     expect(codexPlugin.version).toBe(expectedVersion);

@@ -223,7 +223,7 @@ flowchart LR
   - shared reference: `../../shared-references/humanizer.md`, `../../shared-references/diagram-rendering-and-fallbacks.md`
   - own reference: `references/workflows.md`, `references/changelog-runbooks.md`
   - outside this plugin: `../../docs/source-inspiration-catalog.md`
-- Named without a load call: `practices-show-me-your-work`, `debug-investigation`, `../../shared-references/phase-return-tokens.md`, `practices-delegation`
+- Named without a load call: `practices-show-me-your-work`, `debug-investigation`, `practices-delegation`
 - Cites in `SKILL.md`: none
 - Cites in its references: none
 - Returns: none

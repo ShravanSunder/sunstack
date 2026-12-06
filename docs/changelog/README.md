@@ -1,5 +1,6 @@
 # Changelog
 
+- [2026-12-01 Remove README cruft, slim plugin READMEs, tighten changelog rules, and drop dead base return tokens](2026-12-01-cruft-removal-readmes-and-tokens.md)
 - [2026-11-30 Move research routing, monorepo root, and gh stack into sunstack-dev skills](2026-11-30-phase1-skill-owned-moves.md)
 - [2026-11-30 Sidekick-Only Formal Delivery Roles and Provenance Guardrails in sunstack-workflow-v2](2026-11-30-v2-sidekick-provenance-guardrails.md)
 - [2026-11-30 Add practices-wrapup to sunstack-dev](2026-11-30-practices-wrapup.md)
