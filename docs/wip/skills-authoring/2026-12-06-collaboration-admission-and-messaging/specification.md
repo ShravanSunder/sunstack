@@ -2,25 +2,26 @@
 
 ## Run 1: `agent-collaboration` (tool manual) must
 
-- O1. Load when an agent is about to call the CLI or MCP for conversations, direct messages, boards, wakes, schedules, identity or admission, or holds a refused or uncertain result from one.
-- O2. Tell an agent in an owner-opened chat that Central-backed calls and `conversation create` need the chat admitted once, that the owner runs the admission, and what the agent hands the owner.
-- O3. Map each admission or address refusal the agent can see on `v0.1.181` (`sessionNotAdmitted`, `authenticationRequired`, `unknownSession`, `invalidAddress`, `centralUnavailable`, `noCentralLink`, `transportUnavailable`, a refused token file) to its meaning and its one next action.
-- O4. Say that `transportUnavailable` from `message`, `wake` or `schedule` on `v0.1.181` covers every connect or client error, including a rejected caller, so the agent reads stderr and checks a local call before treating it as an outage, and never loops on it.
-- O5. Give the direct-message address once: `{"machineId","sessionId"}` with Central's enrolled `machineId`, where to look it up, the same pair for `wake send --target`, and that `whoami`'s `machineId` is not it on `v0.1.181`, in one sentence that Track A can delete.
-- O6. Say how to confirm delivery (`message status`) and how an interactive chat receives replies (`message inbox`, including `--link` for one message), since it gets no pushed turn.
-- O7. Keep owner-side storage detail (credential database, token directory modes, token file naming) out of the agent path, except the path an agent must report when its token file is refused.
+- O1. Load when an agent is about to call the CLI or MCP for conversations, session inspection or observation, direct messages, boards, wakes, schedules, identity or admission, or holds a refused or uncertain result from one.
+- O2. Tell an agent in an owner-opened chat that Central-backed calls and `conversation create` need the chat admitted once, that the owner runs the admission, that each call proves the chat from the session variable in the calling shell (never from `--from`), and what the agent hands the owner.
+- O3. Map each refusal the agent can see on `v0.1.181`, qualified by command where the meaning differs (`sessionNotAdmitted`, `authenticationRequired` on create, an HTTP `401`, a token-file refusal, `unknownSession` for the caller vs an unknown recipient, `invalidAddress` vs a wake's `invalidArguments`, `centralUnavailable`, `noCentralLink`, `transportUnavailable`), to its meaning and the route it names.
+- O4. Say that `transportUnavailable` from `message`, `wake` or `schedule` on `v0.1.181` covers every connect, client or runtime error, a rejected caller included, so the agent reports the stderr reason or the outcome of its local checks, never loops, and checks a send's status before repeating it.
+- O5. Give the direct-message address once: the recipient's own `{"machineId","sessionId"}`, where each id comes from, that the inbox's `target` and `whoami` describe the caller and never a recipient, and that `whoami`'s `machineId` on `v0.1.181` is the local service id, in one clause Track A can delete.
+- O6. Say how to check a send (`message status`, reporting its strongest state with the request id), what Router does with a message (body in the inbox; a notice as a new turn or a steer only for a live session Router runs), and how an owner-opened chat reads replies (`message inbox`, `--link` for one).
+- O6a. Keep a named help route for board reads and posts.
+- O7. Keep owner-side storage detail (credential database, token directory modes, token file naming) out of the agent path, except the path and reason an agent must report when its token file is refused.
 
 ## Run 2: `practices-collaboration` (practice) must
 
-- O8. Send a message to a separate session through Router's direct message, and leave its address, flags and refusals to `agent-collaboration`.
-- O9. In waiting: tell an agent in an owner-opened chat that a reply arrives only in its inbox, so it reads `message inbox` before it stops and when it resumes, and says in its stop text that it did.
+- O8. Send a message to a separate session through Router's direct message, through one qualified load of `sunstack-workflow-v2:agent-collaboration`, and leave its address, flags and refusals to the manual.
+- O9. In waiting: tell an agent in an owner-opened chat that a reply arrives only in its inbox, so it reads the inbox once before it stops and once when it resumes, returns that read's outcome (messages, empty, refused), and names the outstanding reply in its stop text; the parent's return and completion, the red flags and the reference's completion all accept that path, and a read between those boundaries stays a poll.
 - O10. Carry the re-pinned `agent-collaboration` copy so the two skills agree at one upstream commit.
 
 ## Standards the skills state
 
-- S1 (run 1). A refusal is read for its next action before any retry; an outage is assumed only when the refusal says the link is down.
+- S1 (run 1). A refusal is read for its stated cause and the route it names before any retry; no refusal code alone shows an outage, and an uncertain write is checked before it is repeated.
 - S2 (run 1). An agent never admits its own chat, invents a session id, or switches identity or transport to get past a refusal.
-- S3 (run 1). A direct message or wake target is the recipient's Central enrolled `machineId` with its `sessionId`.
+- S3 (run 1). A direct message or wake target is the recipient's own Central enrolled `machineId` with its `sessionId`; a lookup that describes the caller never supplies it.
 - S4 (run 2). A practice says when, whom and why; the tool manual owns every address, flag and error code.
 - S5 (run 2). An agent that receives no pushed turn checks its inbox at its turn boundaries rather than waiting for one.
 
@@ -28,7 +29,7 @@
 
 | Rule | Case one: should hold elsewhere | Case two: a bad choice it never names | Verdict |
 | --- | --- | --- | --- |
-| S1 | A GitHub CLI call returns `HTTP 401: Bad credentials`: the rule says read it, report the credential gap, don't retry. Holds. | An agent wraps the call in `until …; do sleep 5; done`. The rule names no loop, and still rejects it: a retry came before reading the refusal. Holds. | passes |
+| S1 | A GitHub CLI call returns `HTTP 401: Bad credentials`: the rule says read it, report the credential gap, don't retry. Holds. A Go repository's package publish times out: the rule says the timeout alone shows no outage and the publish's state is checked before a second publish. Holds (the review's transfer case that broke the first wording). | An agent wraps the call in `until …; do sleep 5; done`. The rule names no loop, and still rejects it: a retry came before reading the refusal. Holds. | passes (revised after review F7) |
 | S2 | A cloud CLI says the profile is not logged in: the agent reports the login command instead of running a login with someone else's profile. Holds. | An agent exports another live session's id into `SWITCHBOARD_SESSION_ID` to borrow its admission. Never named; rejected as switching identity. Holds. | passes |
 | S3 | This is the product's own addressing fact, in the product's own repository (`calls-and-placement.md`, "A product's own workflow": a skill in its product's repository is outside that standard). Not a cross-repository rule. | — | adopted scope: the tool manual for `agent-collaboration`, in its own repository |
 | S4 | A Linear-tracking practice says when to open a ticket and leaves `linear issue create` flags to its CLI manual. Holds. | A wrap-up practice pastes a `gh pr checks` flag table. Never named; rejected as the practice owning a flag. Holds. | passes |

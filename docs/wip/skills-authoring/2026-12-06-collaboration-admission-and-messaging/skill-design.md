@@ -1,5 +1,7 @@
 # Skill Design
 
+Revision 2 (2026-12-06): answers the Sol design review's F1–F12 (`tmp/reviews/2026-12-06-design-review-report.md`). Each changed piece names the finding it answers.
+
 ## Targets and runs
 
 | Run | Target | Owner | Base | Branch / worktree |
@@ -13,8 +15,8 @@ Run 2 depends on run 1: its re-pin takes run 1's upstream commit.
 
 | Run | Trigger | Main path | Depth | Proof |
 | --- | --- | --- | --- | --- |
-| 1 | new description | `SKILL.md`: "Choose the call" bullets 24–28 replaced by three short sections; Identity line 57 de-duplicated | none (`references/mcp-usage.md` untouched) | static + trigger trial + named-example exercise |
-| 2 | unchanged | `SKILL.md:40` rewritten | `references/waiting-and-listening.md`: one row added | static + named-example exercise |
+| 1 | new description | `SKILL.md`: "Choose the call" bullets 24–28 replaced by three sections; one table row added; Identity line 57 de-duplicated | none (`references/mcp-usage.md` untouched) | static + pre-ship trigger trial + exercises E1, E2 |
+| 2 | unchanged | `SKILL.md` lines 10, 40, 46, 54 | `references/waiting-and-listening.md`: one row, one red-flag clause, two completion clauses | static + exercise E3 (named gap for the owner-opened resume) |
 
 ## Run 1: `agent-collaboration`
 
@@ -22,111 +24,119 @@ Run 2 depends on run 1: its re-pin takes run 1's upstream commit.
 
 Invocation stays model-invocable: agents must find it unprompted, and three practices reach it by name.
 
-Description (195 characters):
+Description (219 characters; F12 restores schedules, inspection and observation):
 
 ```text
-Use when calling the agent-collaboration CLI or agent-router MCP: conversations, direct messages, boards, wakes, identity or admission, or a refused or uncertain call. Not for when to coordinate.
+Use when calling the agent-collaboration CLI or agent-router MCP: conversations, session inspect or observe, direct messages, boards, wakes, schedules, identity, admission, or a refused call. Not for when to coordinate.
 ```
 
-Kept: the `Use when` opener, a positive loading condition in the CLI's own nouns, one boundary against the practice that decides when to coordinate. The current description omits messages, boards, wakes and refusals, the calls the hotfix was about.
+Kept: the `Use when` opener, a positive loading condition in the CLI's own nouns, one boundary against the practice that decides when to coordinate. Under the 225-character warning.
 
 ### Main path
 
-The lens is unchanged (line 8: a manual for how to call and read results; the caller decides when and why). The route stays "Choose the call → Identity → Act on evidence"; three sections are inserted after "Choose the call" so the agent meets them before acting:
+The lens is unchanged (line 8: a manual for how to call and read results; the caller decides when and why). The route stays "Choose the call → Identity → Act on evidence"; three sections are inserted after "Choose the call" so the agent meets them before acting.
 
-1. **Bullet 24, shortened:** "`show`, `approval` and `question` are gone; `message inbox --link <router-link>` reads one message. Direct messages (`message send|status|inbox`), boards, wakes, schedules and keep-warm go through Central." (The removed-local-storage history goes; the pointer that prevents calling `show` stays.)
-2. **Bullets 25–28 removed** and replaced by:
+1. **Bullet 24, shortened:** "`show`, `approval` and `question` are gone; `message inbox --link <router-link>` reads one message. Direct messages (`message send|status|inbox`), boards (`workspace`, `area`, `project`, `thread`, `post`, `work-trail`, `inbox`, `request`), wakes, schedules and keep-warm go through Central." The board families stay named (F9).
+2. **Table row added (F9):** `| Read or post on a board | agent-collaboration thread --help, post --help, inbox --help, work-trail --help (or the matching advertised MCP tools) | thread, post or inbox page, or the refusal |`.
+3. **Bullets 25–28 removed** and replaced by:
 
-**`## Admitted chats`** (four sentences):
+**`## Admitted chats`** (F2):
 
-> A chat the owner opened directly (Antigravity, Claude Code, Codex or Cursor), rather than one Router created, must be admitted once on its enrolled Mac before it makes Central-backed calls or `conversation create`. The owner admits it; never run `codex-router session admit` for your own chat. The CLI finds the chat's admission from its session identity (`SWITCHBOARD_SESSION_ID` when set, otherwise the harness variable) and presents it on each call. An admitted chat starts a delegate on another enrolled Mac with `conversation create --target-machine-id <machine-id>`; the creator stays a session on this Mac, so with no session variable set pass `--from` with the SessionRef that `session admit` printed.
+> A chat the owner opened directly (Antigravity, Claude Code, Codex or Cursor), rather than one Router created, must be admitted once on its enrolled Mac before it makes Central-backed calls or `conversation create`. The owner admits it; never run `codex-router session admit` for your own chat. Each call proves the chat from the session variable in the shell that runs it: `SWITCHBOARD_SESSION_ID` when set, otherwise the one harness variable; `--from` only names a creator and proves nothing. When `SWITCHBOARD_SESSION_ID` is set and no harness variable carries the same id, `conversation create` also needs `--from` with this chat's exact local SessionRef (`whoami --json` prints it). With no variable naming this chat, report that rather than guess an id. An admitted chat starts a delegate on another enrolled Mac with `conversation create --target-machine-id <machine-id>`; the creator is still this chat on this Mac.
 
-**`## When a call is refused`**: one lead sentence, a table, one bright line.
+**`## When a call is refused`** (F6, F7, F8): one lead sentence, a table, one bright line.
 
-> Read the refusal for its next action before any retry.
+> Read a refusal for its stated cause and the route it names before any retry. No refusal code alone shows a network outage, and a write whose outcome is uncertain is checked before it is repeated.
 
 | Refusal | Means | Next |
 | --- | --- | --- |
-| `sessionNotAdmitted`, or `authenticationRequired` on `conversation create` | this chat is not admitted | Stop the Central work. Report the refusal, your session id from `whoami --json`, your harness and `codex-router session admit --workspace <workspace-id> --session <session-id> --harness <antigravity\|claude\|codex\|cursor> --json` (`codex-router central workspaces --json` lists workspace ids). |
-| `unknownSession` | this Mac does not know the session | Check `whoami --json`; when the id is your real one, report as above. |
-| a `401` naming an unrecognized token | the admission token is stale | Report it; the owner re-runs the same admit command. |
-| a refused token file (stderr names the path: wrong mode, symlink, malformed, unsafe directory) | admission never overwrites an existing file | Report the path; the owner fixes or removes it and admits again. |
-| `invalidAddress` | the target is not a Central pair | Rebuild it as in Direct messages. |
-| `centralUnavailable`, `noCentralLink` | this Mac's link to Central is down | Retry later; do not re-admit. |
-| `transportUnavailable` (exit 3) from `message`, `wake` or `schedule` | on `v0.1.181`, any connect or client error, a rejected caller included | Read stderr, then run `whoami --json` and `endpoints list --json`. When those succeed, report the refusal, stderr and your session id as a possible admission gap; do not loop on it. |
+| `sessionNotAdmitted` | this chat is not admitted on this Mac | Stop the dependent work. Hand the owner the refusal, your session id and harness from `whoami --json`, and `codex-router session admit --workspace <workspace-id> --session <session-id> --harness <antigravity\|claude\|codex\|cursor> --json` (`codex-router central workspaces --json` lists workspace ids). |
+| `authenticationRequired` from `conversation create` | the creator was refused: not admitted, not the calling chat, an access level it may not request, or another start refusal | Read the detailed reason and follow its route; hand over admission only when it says the chat is not admitted. |
+| an HTTP `401` | the token was rejected; the response does not say why | Report it with the command and your session id. For a chat already admitted, the owner can re-run the same admit command, which re-binds its token. |
+| a token-file refusal on stderr | the named file, its directory or the Router root cannot be trusted; admission never overwrites it | Report the path and reason as printed; the owner applies the fix it names, then admits again. |
+| `unknownSession` for your own call | this Mac knows no session with your id | Check `whoami --json`; when it shows your real id, hand over admission as above. |
+| unknown recipient in `message status` | the recipient's session is not known where it was sent | Re-resolve the recipient's pair. |
+| `invalidAddress` from `message send`; `invalidArguments` from `wake send` | the target is not a well-formed pair, or (for a wake) another argument is wrong | Rebuild the pair; for a wake, fix the argument the diagnostic names. A well-formed pair can still name the wrong session. |
+| `centralUnavailable`, `noCentralLink` | the call could not go through Central or its proof step this time | Report it with any detail it gives and retry later; it does not call for admission. |
+| `transportUnavailable` (exit 3) from `message`, `wake` or `schedule` | on `v0.1.181`, any connect, client or runtime error, a rejected caller included | Report the stderr reason when there is one; otherwise report it with the results, passed or failed, of `whoami --json` and `endpoints list --json`. Do not loop on it. After a `message send`, check `message status --request-id <id> --json` before sending again. |
 
-> Never retry a refusal as a network blip, admit your own chat, invent a session id, or switch identity or transport to get past it. ("It's probably transient" is the rationalization this blocks: only `centralUnavailable` and `noCentralLink` say the link is down.)
+> Never retry a refusal blind, admit your own chat, invent or borrow a session id, or switch identity or transport to get past one. ("It's probably transient" is the rationalization this blocks.)
 
-**`## Direct messages`** (five sentences):
+**`## Direct messages`** (F1, F5, F8):
 
-> `message send --to` and `wake send --target` take the recipient's Central pair as exact JSON: `{"machineId":"<enrolled-machine-id>","sessionId":"<session-id>"}`; an `<endpoint>/<session>` string or a local SessionRef fails with `invalidAddress`. Read the enrolled `machineId` from `codex-router central machines --json`, or from `target.machineId` on a message in your inbox. On `v0.1.181`, `whoami --json` reports this Mac's local service id as `machineId`; do not use it as an address. Confirm delivery with `message status --request-id <id> --json`. Router pushes a new message as a turn only to a session it runs; a chat the owner opened gets no pushed turn, so read `message inbox --json` for replies.
+> `message send --to` and `wake send --target` take the recipient's Central pair as exact JSON: `{"machineId":"<recipient's enrolled machine id>","sessionId":"<recipient's session id>"}`; an `<endpoint>/<session>` string or a local SessionRef is refused. Both ids are the recipient's: take the pair your requester gave, or find the recipient's machine by its label in `codex-router central machines --json`. Your inbox's `target` and `whoami --json` describe you, never a recipient; on `v0.1.181`, `whoami`'s `machineId` is also this Mac's local service id, not its enrolled id. Check a send with `message status --request-id <id> --json` and report the strongest state it shows, with the request id. Router keeps the message body in the recipient's inbox and, for a live session Router runs, offers a notice that points there: a new turn when the session is idle, or a steer when its running turn accepts one. A chat the owner opened gets no notice; it reads replies with `message inbox --json` (one message: `--link <router-link>`).
 
-The third sentence is the Track A deletion point: when `whoami` reports the enrolled id, delete it and add `whoami --json` as a lookup in the second.
+The clause "on `v0.1.181`, `whoami`'s `machineId` is also this Mac's local service id, not its enrolled id" is the Track A deletion point.
 
-3. **Identity, line 57:** drop "or `unknownSession`" (the refusal table owns it); the rest stays.
+4. **Identity, line 57:** drop "or `unknownSession`" (the refusal table owns it); the rest stays.
 
-What the run removes (deletion test, sentence by sentence): `0600 credentials.sqlite`, the `0700 mcp-tokens/` directory and SHA-256 file naming (owner storage; no agent action changes without them); "Hop 1 bearer" (internal term); "Live pushed steer notices work on Router-managed ACP sessions" (replaced by the push sentence in Direct messages); the duplicated `sessionNotAdmitted` / `unknownSession` lookup paths.
+What the run removes (deletion test, sentence by sentence; the review confirmed none changes an agent action): `0600 credentials.sqlite`, the `0700 mcp-tokens/` directory and SHA-256 file naming; "Hop 1 bearer"; "Live pushed steer notices work on Router-managed ACP sessions" (replaced by the notice sentence, which keeps the steer branch, F5); the duplicated `sessionNotAdmitted` / `unknownSession` paths.
 
 Completion boundary: unchanged ("Act on evidence": report the observed result and any unresolved outcome).
 
 ### Calls
 
-No call site changes. Line 15's `IF using agent-router MCP … load references/mcp-usage.md` stays as it is.
+No call site changes. Line 15's `IF using agent-router MCP … load references/mcp-usage.md` stays.
 
 ## Run 2: `practices-collaboration`
 
-### Main path
+### Main path (F3, F10)
 
-`SKILL.md:40` becomes:
+- **Line 10:** "MUST load `sunstack-workflow-v2:agent-collaboration` for the call you are about to make and return its observed result." Qualified cross-plugin name, the form `sunstack-workflow-v2`'s `role-lead` uses for `sunstack-dev:` targets.
+- **Line 40** becomes:
 
-> A message to a separate session (another conversation or terminal on Antigravity, Codex, Claude Code, or Cursor) is a Router direct message; take its address and delivery check from `agent-collaboration`. Do not use host-native cross-session channels for that. Message your own in-session subagents and teammates natively. An empty active-session list does not prove a session is gone.
+> A message to a separate session (another conversation or terminal on Antigravity, Codex, Claude Code, or Cursor) is a Router direct message, sent with the recipient's verified address and checked for delivery through the manual's call above. Do not use host-native cross-session channels for that. Message your own in-session subagents and teammates natively. An empty active-session list does not prove a session is gone.
 
-Removed: "resolve its Central enrolled `machineId` and `sessionId` per `agent-collaboration`, then `message send` (use `SessionRef` for `conversation create`/`prompt`/`inspect`)", which restates the manual's address rule (S4).
+  Removed: the `machineId`/`sessionId` and `SessionRef` address detail (S4).
+- **Line 46** return becomes "the armed listener, saved wake, boundary inbox read, received activity, or exact capability gap".
+- **Line 54** completion: "any wait has a named listener, wake, boundary inbox read, or gap".
 
-### Depth
+### Depth (F3)
 
-`references/waiting-and-listening.md`, "Choose the waiting path" table: a new first row.
+`references/waiting-and-listening.md`:
+
+- "Choose the waiting path" table, new first row:
 
 | Dependency | Path |
 | --- | --- |
-| A direct-message reply, in a chat the owner opened | Router pushes replies as turns only to sessions it runs. Read your Router inbox through `agent-collaboration` before you stop and when you resume, and say in the stop text that you read it and what is still outstanding. |
+| A direct-message reply, in a chat the owner opened (Router sends it no notice) | Read your inbox through the manual's call once before you stop and once when you resume, and return the read's outcome: new messages, empty, or the refusal. Process what arrived, then stop with the outstanding reply named in the stop text. |
 
-No other row changes. The board-listener row stays, though v0.1.181 drift there is logged (Non-goals).
+- Red flags, first row's action gains: "An owner-opened chat's two boundary inbox reads are not this; a read between them is."
+- "When a collaborator still owns remaining work…" (line 17) gains "or, in an owner-opened chat, make the boundary inbox read".
+- Completion (line 40) gains "a boundary inbox read with its outcome and the outstanding reply named".
 
-### Calls
-
-Line 10's `MUST load agent-collaboration` stays. It is a cross-plugin call (sunstack-dev → sunstack-workflow-v2) to a host-listed, model-invocable skill, the same form `practices-delegation/references/execution-forms.md:30` uses. If `sunstack lint` flags it, the finding returns to this design (D5).
+No other line changes. The board-listener row stays; its v0.1.181 drift is logged (Non-goals).
 
 ### Vendored copy
 
-`node scripts/sync-skills.ts --skill agent-collaboration --source-repo <upstream checkout>` at run 1's commit, preserving `agents/openai.yaml`; `plugin-sources.json` `commit` moves to it.
+Set `plugin-sources.json` `commit` to run 1's commit first, then `node scripts/sync-skills.ts --skill agent-collaboration --source-repo <upstream checkout>`, preserving `agents/openai.yaml`; repeat both after the upstream squash merge (D9).
 
 ## Root topics applied
 
 | Topic | Governs |
 | --- | --- |
-| change-classes | both runs behavior-changing; claims above |
+| change-classes | both runs behavior-changing; claims in requirements |
 | descriptions-and-invocation | run 1 description, two-prompt trial |
-| main-path | three inserted sections each end in an action; branches by observable refusal code |
-| steering | deletion test on removed text; one bright line with its rationalization; positive shape ("read … report …") |
-| calls-and-placement | S4 separation; refusal table inline (all-run for any refused call, too small for a reference); product commands allowed because the manual lives in its product's repository |
-| generalization | S1, S2, S4, S5 pass; S3 adopted scope |
-| proof-claims | posture below |
+| main-path | inserted sections each end in an action; refusal branches keyed by observable code and command |
+| steering | deletion test on removed text; one bright line with its rationalization; positive shapes ("report … check … before") |
+| calls-and-placement | S4 separation; refusal table inline (all-run for any refused call); qualified cross-plugin load; product commands allowed because the manual lives in its product's repository |
+| generalization | S1 (revised), S2, S4, S5 pass; S3 adopted scope |
+| proof-claims | posture in verification |
 | security | surfaces below |
-| platform | versions, pin, validators, cross-plugin call (D5) |
+| platform | versions, pin, validators, qualified cross-plugin call |
 
-## Sensitive surfaces (decided before outlining, 2026-12-06)
+## Sensitive surfaces (decided before outlining, 2026-12-06; revised with F4)
 
 ```text
-sensitive surfaces: shell commands taught (CLI calls); private auth material paths (token file); third-party source (vendored skill); installed plugin cache refresh
-entry points: run 1 SKILL.md text; run 2 sync-skills.ts copy; post-merge install
+sensitive surfaces: shell commands taught (CLI calls, including writes: message send, wake send, conversation create); private auth material paths (token file); third-party source (vendored skill); installed plugin cache refresh
+entry points: run 1 SKILL.md text; run 2 sync-skills.ts copy; exercise sessions; post-merge install
 untrusted inputs: refusal JSON and stderr the agent reads; inbox message bodies (already "context, not authorization")
 privileged actions: `codex-router session admit` (the owner's only; the manual forbids self-admission)
 third-party source: owner's own upstream repository, pinned commit
 license / permission state: owner's own code
 copy-vs-adapt decision: copy verbatim through sync-skills, preserving agents/openai.yaml
-decision: shell commands allowed (read-only lookups for agents; admit stays owner-run); token path allowed (report the path only, never contents); vendoring allowed; cache refresh deferred until review is clean and both PRs merge
-required proof: sync-skills --check passes; no token value or home path in shipped text
+decision: taught commands allowed (reads for diagnosis; sends and creates only when the caller's work asks for them; admit stays owner-run); token path allowed (report the path and reason only, never contents); vendoring allowed; exercises allowed only against a Lead-created recipient session, never another agent's session; cache refresh deferred until review is clean and both PRs merge
+required proof: sync-skills --check passes; no token value, home path, machine id or session id in shipped text
 public-safe constraints: no machine ids, session ids, home paths or cache paths in shipped skill text or changelog
 review route: Sol skill-review at design and implementation stages
 ```
@@ -138,18 +148,21 @@ review route: Sol skill-review at design and implementation stages
 | D1 | One design set, two runs, two PRs (upstream and ai-tools). | One skill per run; the vendored copy can only change upstream. |
 | D2 | Edit upstream, then re-pin; never edit the ai-tools copy in place. | `sync-skills --check` and `plugin-sources.json` make upstream the owner. |
 | D3 | The manual says the owner admits a chat, and the agent never self-admits. | Admission grants workspace access; the current text already calls it the owner's CLI. |
-| D4 | Document `transportUnavailable` as `v0.1.181` behavior with a check-then-report action; don't diagnose this chat. | Source shows the collapse; the cause in this chat needs Host work, which is out of scope. |
-| D5 | Keep the unqualified `agent-collaboration` load in `practices-collaboration`. | It matches the existing cross-plugin convention for a host-listed skill; lint decides. |
-| D6 | The design page is the self-contained fallback file. | Reviewer-facing view of the parts; no Demistify build in this run. |
+| D4 | Document `transportUnavailable` as `v0.1.181` behavior with a report-and-check action; don't diagnose this chat. | Source shows the collapse; the cause in this chat needs Host work, which is out of scope. |
+| D5 | ~~Keep the unqualified `agent-collaboration` load.~~ Superseded 2026-12-06 by D5a. | — |
+| D5a | Qualify the load as `sunstack-workflow-v2:agent-collaboration` (F10). | The cross-plugin call standard; matches the qualified form other cross-plugin skills use. |
+| D6 | ~~Fallback page.~~ Superseded 2026-12-06 by D6a. | — |
+| D6a | Build the design page through `sunstack-dev:presentation-html` and record its checker (F11). | The host provides the practice, so the fallback does not apply. |
 | D7 | Log seat/board and `work-trail` flag drift as follow-ups. | Outside the commission's three gaps. |
-| D8 | Carry #527's claim that only Router-run sessions get pushed turns, and ask the reviewer to check it against source. | Not independently verified in this run. |
-| D9 | The ai-tools PR pins run 1's branch head for review, then re-pins to the upstream merge commit before merge. | Squash merge changes the commit. |
+| D8 | ~~Carry #527's push claim unverified.~~ Superseded 2026-12-06 by D8a. | — |
+| D8a | Teach the notice as the review verified it at `959fac3cd`: body in the inbox, a notice turn or steer only for a live Router-run session, nothing for an owner-opened chat (F5). | Source-verified by the reviewer (`provider_notice_delivery.rs:48-194`, `handover_notice.rs:196`). |
+| D9 | The ai-tools PR pins run 1's branch head for review, then re-pins to the upstream merge commit before merge, setting the pin before each sync. | Squash merge changes the commit; sync reads the pin. |
 
 ## Coordination
 
 - Run 1: upstream `main@959fac3cd`; nothing else edits `agent-skills/agent-collaboration/` (Track A edits Rust crates only). No version or changelog in that skill folder.
-- Run 2: ai-tools `origin/main@1e654e2a`; `sunstack-dev` 3.14.3 → 3.14.4, `sunstack-workflow-v2` 0.17.1 → 0.17.2 across every manifest and marketplace entry and both plugin READMEs and contract tests that carry versions; one changelog entry under `docs/changelog/` linked in its README.
-- Track A follow-up: one sentence in run 1's Direct messages section.
+- Run 2: ai-tools `origin/main@1e654e2a`; `sunstack-dev` 3.14.3 → 3.14.4, `sunstack-workflow-v2` 0.17.1 → 0.17.2 across every manifest and marketplace entry, the plugin READMEs and the contract tests that carry versions; one changelog entry under `docs/changelog/` linked in its README.
+- Track A follow-up: one clause in run 1's Direct messages section.
 
 ## Run status
 
@@ -160,4 +173,6 @@ review route: Sol skill-review at design and implementation stages
 
 ## Review record
 
-Pending: Sol `skill-review`, design stage.
+| Round | Revision | Reviewer | Verdict | Decision |
+| --- | --- | --- | --- | --- |
+| 1 | `cb494d36` | Sol `codex-local/01a24c2d-d161-7393-baeb-61b233028b05` (+ `01a24c2f-4b2a…`, `01a24c2f-7a85…`) | targeted-revision, 12 accepted (F1–F12) | revise-first |
