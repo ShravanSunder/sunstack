@@ -31,17 +31,17 @@ flowchart TD
       <table>
         <thead><tr><th>The agent had to guess</th><th>What the skill would now say</th></tr></thead>
         <tbody>
-          <tr><td>How much is enough on a repository too large to read in one go</td><td>List the files in scope and the entries in the verification skill's index, as far as they were found. Each one ends as read, not reached, or could not be opened. Nothing counts sentences.</td></tr>
+          <tr><td>How much is enough on a repository too large to read in one go</td><td>List the files in scope and the entries in the verification skill's index, as far as they were found. Each one ends as read, not reached, could not be opened, or searched for and not there. Nothing counts sentences.</td></tr>
           <tr><td>What to read first</td><td>One order: anything offered as current proof, together with the command it names; then anything that sends a reader somewhere or has them run something; then copied numbers and lists.</td></tr>
-          <tr><td>What to say when it runs out of room</td><td>"Partial", with what it did not reach and what it could not open. A partial audit is never reported as clean. "None found" is said only about what was actually searched.</td></tr>
+          <tr><td>What to say when it runs out of room</td><td>"Partial", with what it did not reach and what it could not open. A partial audit is never reported as clean. For each kind of claim it says one of three things: what it found; "none found in what was read"; or "not reached" when it never looked.</td></tr>
           <tr><td>Whether a test run mentioned in prose counts as proof</td><td>No. A run counts only when the repository holds a record of a run of the exact commit being audited. Everything else is "not observed", with the reason.</td></tr>
           <tr><td>What one entry in the verification index is</td><td>One of four kinds: a working scripted check, a manual route, a draft that is not usable yet, or a retired route. Only the first is expected to have a script. An entry with no label is treated as the first.</td></tr>
           <tr><td>Whether relabelling an entry makes a missing check go away</td><td>No. A label says what the entry is today. If the repository still requires that check, it stays open.</td></tr>
-          <tr><td>Whether a missing source is the same as an unreadable one</td><td>No. No source cited, and a cited path that does not exist, are findings. A source that could not be opened in this audit is "could not be opened".</td></tr>
+          <tr><td>Whether a missing source is the same as an unreadable one</td><td>No. No source cited, and a cited path that does not exist, are findings. A cited source that could not be opened in this audit is "not read", and that is not a finding.</td></tr>
         </tbody>
       </table>
     </div>
-    <p>Four files change: the audit skill, its one reference, the layout reference of the verification-maintenance practice, and one step of that practice where it receives the audit's result. Measured in words, the audit skill grows by about 15 percent (1,973 to 2,270) and the other three by about 12, 12 and 2 percent.</p>
+    <p>Four files change: the audit skill, its one reference, the layout reference of the verification-maintenance practice, and one step of that practice where it receives the audit's result. Measured in words, the audit skill grows by about 15 percent (1,973 to 2,262) and the other three by about 16, 13 and 2 percent.</p>
 
     <h2 id="withdrawn">What the first review took out</h2>
     <p>The second version of this design had the audit count every checkable statement and work through four ordered groups. Two reviewers showed an agent could not follow either from the text. Both are gone. The list of files and entries replaces them.</p>

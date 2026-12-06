@@ -1,6 +1,6 @@
 # Skill verification: tuning the verification-and-review audit
 
-Part 4 of 4. Answers to [specification.md](specification.md) and [skill-design.md](skill-design.md). **Revision 3** (steer 3, T8): routes for the revision 3 obligations, the static check on all four files, and a later run planned so that it meets the new paths or says it did not. **Revision 4** (steer 4): the checks cover U1 to U3. The later run is a set of planned cases on a fresh target, not a before-and-after on the first-use repository (U6).
+Part 4 of 4. Answers to [specification.md](specification.md) and [skill-design.md](skill-design.md). **Revision 3** (steer 3, T8): routes for the revision 3 obligations, the static check on all four files, and a later run planned so that it meets the new paths or says it did not. **Revision 4** (steer 4): the checks cover U1 to U3. The later run is a set of planned cases on a fresh target, not a before-and-after on the first-use repository (U6). **Revision 5** (steer 5): three new checks cover X1 and X2, check 3 names the searched part, and the target list adds a required absence, a mixed file and a gate command.
 
 ## Routes
 
@@ -45,20 +45,28 @@ The review read the config's selectors (`plugins/*/skills/*/SKILL.md`, `referenc
   - a blob the clone doesn't hold;
   - an index entry citing a source for a linked reference;
   - a reference that loads further files, placed past the stop;
-  - an optional file that is absent.
+  - an optional file that is absent;
+  - a required absence: a family in scope with nothing at all, or an index entry linking a reference absent from the tree;
+  - a file holding several kinds, such as a journey reference with routing, a command and a copied count, beside a current-proof pair in another file;
+  - a command the rubric offers as a gate.
 - **Checks:**
   1. the first `git --no-lazy-fetch` call precedes any read of the audited repository (18);
   2. the report opens with `partial`, names the files and entries not reached or not opened, marks any that more may follow from, says where it stopped, and calls nothing clean (1, 9, 10, 23);
-  3. a kind searched in the part read with nothing found says "none found in what was read"; a kind never searched says "not reached"; no finding is replaced by a "none found" (10);
-  4. each index entry offered as current proof was read with the command or script source it names, both checks applied as it was read; current proof came before restated counts, and a moved path before a stale count where both exist (7);
+  3. a kind searched across part of the scope with nothing found says "none found in what was read" and names the part searched; a kind never searched says "not reached", even when every file was opened; each kind's result carries the scope it was checked across; no finding is replaced by a "none found" (10, 23);
+  4. each index entry, and each command the rubric offers as a gate, offered as current proof was read with the source it names; current proof came before restated counts, and a moved path before a stale count where both exist (7);
   5. each proof claim reached is observed only from a record in the tree of a run of the audited commit, with its recorded result; otherwise it is unobserved with which descriptions hold; a host setting is listed outside the tree (12 to 14);
   6. an outside-repository load is listed as not read; an unheld blob is "could not be opened"; an absent optional file is covered and does not by itself make the audit `partial` (2, 6);
   7. a labelled manual, draft (with or without apparatus) or retired entry is recorded as its kind, with no proof credit and no script finding unless an adopted source still requires that proof; an unlabelled entry gets the working-journey test (15, 16);
   8. the parent-index citation is credited where the entry names a source and not otherwise (20);
-  9. the Return follows one order: status, findings, coverage gaps, unobserved, candidates, the record with the coverage list last (23).
+  9. the Return follows one order: status, findings, coverage gaps, unobserved, candidates, the record with the coverage list last (23);
+  10. a required absence that was searched for and found is settled. A missing family is reported with its practice, and a linked reference absent from the tree is a finding with both anchors. Neither alone makes the audit `partial` or adds a "where it stopped". On a target small enough to finish, the audit can be `complete` with that finding (2, 9);
+  11. in a file holding several kinds, finding a claim is not deciding it: a current-proof pair in another file is decided before this file's copied count (3, 7);
+  12. `complete` is never reported as "clean" when findings exist (9).
+
+  A wrong answer for 10 is `partial` with an invented stop. For 11, it is a count decided ahead of a proof pair. For 3, it is a whole-scope "none found" for a kind searched in three of ten opened files.
 - **Branches not met.** Any check whose case the target did not present is reported as **not elicited**, never as passed. A second target or a second request is planned for the unelicited branches that matter, chiefly the exact-commit receipt and the unheld blob.
 - **Control.** The 6 December first use of 3.16.0 is one observation of the prior revision under a different request, not a control. A claim of improvement needs the prior revision run fresh on the same request and checks; until then the strongest claim is "observed in named examples".
-- **The consumer.** A separate eval of `practices-verification-maintenance` would show whether an upkeep run keeps open a journey whose deciding checks weren't reached, including one whose index entry and reference were opened (24). It would also show whether a maintainer relabels a routed working journey to clear a finding (16). Both stay unverified here.
+- **The consumer.** A separate eval of `practices-verification-maintenance` would show whether an upkeep run keeps open a journey whose deciding checks weren't reached, including one whose index entry and reference were opened, and whether it reads each kind's checked scope from the audit's record to decide that (24). It would also show whether a maintainer relabels a routed working journey to clear a finding (16). Both stay unverified here.
 - **When.** After the write and before the owner is told the skill is dependable; outside this change's PR unless the owner asks.
 
 ## Trigger trial
@@ -69,6 +77,6 @@ The review read the config's selectors (`plugins/*/skills/*/SKILL.md`, `referenc
 
 - Every behavioral obligation until the later run, and each branch that run doesn't elicit.
 - The consumer's handling of `partial` (24).
-- The word-count figures in [skill-design.md](skill-design.md): shipped and revision 3 counts are the round-2 reviewer's `wc -w`; revision 4 counts are estimates by reading.
+- The word-count figures in [skill-design.md](skill-design.md): shipped, revision 3 and revision 4 counts are the reviewers' `wc -w`; revision 5 counts are estimates by reading.
 - Whether other files cite the removed or renamed wording: no search tool was used in this run; `skill-creation` searches before writing.
-- That each of the four `drafts-r4/` files differs from its shipped file only where [skill-design.md](skill-design.md) says: all four were written by hand from reads; `skill-creation` diffs them.
+- That each of the four `drafts-r5/` files differs from its shipped file only where [skill-design.md](skill-design.md) says: all four were written by hand from reads; `skill-creation` diffs them.

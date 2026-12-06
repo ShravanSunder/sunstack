@@ -6,6 +6,8 @@ Part 1 of 4. Then [specification.md](specification.md), [skill-design.md](skill-
 
 **Revision 4**, 6 December 2026: the Lead's steer 4 (`steer-4.md`) after design review round 2 (`tmp/skill-reviews/2026-12-06-audit-tuning-design-review-1/lead/verification-2.md`, `targeted-revision`, `revise-first`, nine findings down to six). Its rulings are decision rows U1 to U6. The small coverage model stays.
 
+**Revision 5**, 6 December 2026: the Lead's steer 5 (`steer-5.md`) after design review round 3 (`lead/verification-3.md`, `targeted-revision`, `revise-first`, six findings down to four, none new). Its rulings are decision rows X1 to X4. Each one rewords a sentence that already exists, and the audit's `SKILL.md` ends no larger than revision 4's 2,270 words.
+
 ## The change
 
 - **Class:** `behavior-changing`. It alters the main path of `sunstack-dev:audit-verification-and-review` (a coverage list of files and journey entries, what is followed, one reading order with a stop, `complete` or `partial`, one rule for proof), its reference `references/stale-claims.md`, the reader section and two definitions of `practices-verification-maintenance`'s `references/project-skill-layout.md`, and the return of that practice's step 3 call into the audit. No trigger or ownership boundary changes.
@@ -20,9 +22,10 @@ The owner's words, 6 December 2026: "can I depend on them to be audit and use? c
 
 Success, in the Lead's reading of the owner's words: the audit says honestly when it did not finish, and never credits a run nobody recorded. Observably, on a repository larger than one run can read, the audit:
 
-- reads current proof first, each index entry with the command or script source it names, and stops where it must;
+- reads current proof first, each index entry or gate command with the source it names, and stops where it must;
 - reports `partial` with the files and journey entries it did not reach or could not open, marking any that more may follow from;
-- says "none found in what was read" only for a kind it searched, and "not reached" for a kind it never searched;
+- treats a file it searched for and did not find as settled, never as a reason for `partial`;
+- says "none found in what was read" only for a kind it searched, naming where, and "not reached" for a kind it never searched; and returns each kind's result with the scope it was checked across;
 - marks a journey or command observed only from a record in the tree of a run of the audited commit. The fifteen guesses are answered by the skill text or recorded as owed to the change that owns them.
 
 ## Who reaches the skill, and when
@@ -41,9 +44,10 @@ Each signal is one observation from one session on one repository, or one review
 | First real use of the installed 3.16.0 skill on one large repository | 2026-12-06 | `tmp/first-use-evidence/codex-router-audit-2026-12-06.md`, "The result in five sentences" and "The entries" |
 | Fifteen quoted lines where the auditor had to guess | 2026-12-06 | same file, "How the skill was to use" |
 | What the auditor was asked | 2026-12-06 | `tmp/first-use-evidence/commission.md` |
-| The Lead's rulings: R1 to R10, S2-1 to S2-7, T1 to T8, U1 to U6 | 2026-12-06 | `tmp/skill-writing/2026-12-06-audit-first-use-tuning/commission.md`, `steer-2.md`, `steer-3.md`, `steer-4.md` |
+| The Lead's rulings: R1 to R10, S2-1 to S2-7, T1 to T8, U1 to U6, X1 to X4 | 2026-12-06 | `tmp/skill-writing/2026-12-06-audit-first-use-tuning/commission.md`, `steer-2.md`, `steer-3.md`, `steer-4.md`, `steer-5.md` |
 | Design review round 1 of revision 2: nine accepted findings S01 to S09, nineteen teaching candidates | 2026-12-06 | `tmp/skill-reviews/2026-12-06-audit-tuning-design-review-1/lead/verification-1.md`, `opus-teaching/candidates-1.md` |
 | Design review round 2 of revision 3: six open (S01, S02, S04 narrowed; N01, N02, N03), nine teaching candidates | 2026-12-06 | same folder, `lead/verification-2.md`, `opus-teaching/candidates-2.md` |
+| Design review round 3 of revision 4: four open (S01, S02, S04, N01, all narrowed), N02 and N03 closed, five teaching candidates F1 to F5 | 2026-12-06 | same folder, `lead/verification-3.md`, `opus-teaching/candidates-3.md` |
 
 ## Authoring basis
 
@@ -55,6 +59,6 @@ Each signal is one observation from one session on one repository, or one review
 - `practices-review-maintenance/references/review-file-shape.md` and `practices-review-maintenance/SKILL.md` are not edited; first-use rows 9, 10, 11 and 13 and the review practice's consumer line are owed to the review-practice change.
 - No new mechanism: no script, schema, checked rule, tool or new reference.
 - The descriptions and triggers of both skills stay as they are.
-- In `practices-verification-maintenance/SKILL.md`, only step 3's first audit call and the sentence after it change. In `project-skill-layout.md`, only these change: one sentence in "The canonical home"; in "What goes where", the label sentence, the sentence beside it, and "working scripted journey" in two places; and the reader section. `project-capability-generation.md` is not edited (U3; owed note in [skill-design.md](skill-design.md)).
+- In `practices-verification-maintenance/SKILL.md`, only step 3's first audit call and the sentence after it change. In `project-skill-layout.md`, only these change: in "The canonical home", one sentence and the diagram's script line (X3); in "What goes where", the label sentence, the sentence beside it, "working scripted journey" in two places, and the journey file's script clause (X3); and the reader section. `project-capability-generation.md` is not edited (U3; owed note in [skill-design.md](skill-design.md)).
 - No behavior run in this change (see [skill-verification.md](skill-verification.md)).
 - The return's length is not bounded; its order keeps a long one usable (S2-6).
