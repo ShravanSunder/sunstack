@@ -37,7 +37,7 @@
     <p>A <strong>behavior</strong> is something a user or caller can observe and depends on. Its <strong>owning test</strong> is the primary home of the evidence that it broke. A <strong>generated</strong> case is one a library draws, as Hegel does. A <strong>lane</strong> is a group of tests the repository runs together on one schedule. <strong>Verification</strong> judges an agreed outcome on its declared target; the <strong>suite</strong> is the tests kept in the repository.</p>
 
     <h2 id="additions">Added on the evening of 5 December: three things from the article</h2>
-    <p>You pasted an article on testing with coding agents and asked whether we follow it. Most of it was already in this set. Three things were missing from the shared skills, and your main repository already does all three, but says so only in its own review file. This revision proposes lifting them into the shared skills. The design review has read two drafts: fourteen findings on the first, six left on the second. This is the third, and it goes back to the same reviewers. None of it is written.</p>
+    <p>You pasted an article on testing with coding agents and asked whether we follow it. Most of it was already in this set. Three things were missing from the shared skills, and your main repository already does all three, but says so only in its own review file. This revision proposes lifting them into the shared skills. The design review has read three drafts: fourteen findings on the first, six left on the second, four on the third. It accepted the first part, draws and faults, and that part is now written. The mutation part is not written: four findings are still partly open on it, and it waits on your answer.</p>
     <div class="ex-table-scroll" data-width="canvas">
       <table>
         <thead><tr><th>Addition</th><th>What an agent now does</th><th>Where it is written</th><th>What your main repo already says</th></tr></thead>
@@ -195,7 +195,7 @@ flowchart TD
     <ex-markdown id="skill-verification" label="Skill verification" src="./skill-verification.md"></ex-markdown>
 
     <h2 id="drafts">The proposed text of the new skills</h2>
-    <p>The first three groups are the text the review accepted on the afternoon of 5 December, unchanged since. The last two groups are the evening's proposals, which the review has not yet accepted.</p>
+    <p>The first three groups are the text the review accepted on the afternoon of 5 December, unchanged since. The fourth is the evening's first addition, accepted and written. The fifth is the mutation proposal, which the review has not yet accepted.</p>
     <h3 id="draft-practices-testing">practices-testing</h3>
     <ex-markdown id="draft-testing-skill" label="practices-testing: SKILL.md" src="./drafts/practices-testing/SKILL.md"></ex-markdown>
     <ex-markdown id="draft-choosing" label="practices-testing: choosing the test" src="./drafts/practices-testing/references/choosing-the-test.md"></ex-markdown>
@@ -208,10 +208,10 @@ flowchart TD
     <h3 id="draft-audit-tests">audit-tests</h3>
     <ex-markdown id="draft-audit-skill" label="audit-tests: SKILL.md" src="./drafts/audit-tests/SKILL.md"></ex-markdown>
     <ex-markdown id="draft-false-confidence" label="audit-tests: false confidence" src="./drafts/audit-tests/references/false-confidence.md"></ex-markdown>
-    <h3 id="draft-additions-draws">Proposed on the evening of 5 December: draws and faults</h3>
-    <p>Not yet accepted by the review. Needs no answer from you. The skill file itself changes by one line in step 3, so only the two references are shown.</p>
-    <ex-markdown id="draft-add-generated" label="proposed: generated tests, with the new section on draws" src="./drafts/additions-draws/practices-testing/references/generated-tests.md"></ex-markdown>
-    <ex-markdown id="draft-add-choosing" label="proposed: choosing the test, with the fault item" src="./drafts/additions-draws/practices-testing/references/choosing-the-test.md"></ex-markdown>
+    <h3 id="draft-additions-draws">Accepted and written on the evening of 5 December: draws and faults</h3>
+    <p>The review accepted these in round 11 and they are the skill files on the branch. They needed no answer from you. The skill file itself changed by one line in step 3, so only the two references are shown.</p>
+    <ex-markdown id="draft-add-generated" label="written: generated tests, with the new section on draws" src="./drafts/additions-draws/practices-testing/references/generated-tests.md"></ex-markdown>
+    <ex-markdown id="draft-add-choosing" label="written: choosing the test, with the fault item" src="./drafts/additions-draws/practices-testing/references/choosing-the-test.md"></ex-markdown>
     <h3 id="draft-additions-mutation">Proposed on the evening of 5 December: mutation runs</h3>
     <p>Not yet accepted by the review, and held for your answer on when a mutation run is owed. Written whole or not at all.</p>
     <ex-markdown id="draft-add-testing-skill" label="proposed: practices-testing SKILL.md, with step 7's mutation branch" src="./drafts/additions-mutation/practices-testing/SKILL.md"></ex-markdown>

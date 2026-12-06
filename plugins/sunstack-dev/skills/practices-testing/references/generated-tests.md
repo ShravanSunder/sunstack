@@ -1,8 +1,8 @@
 # Generated Tests
 
-This reference owns what the practice adds when a library draws a test's cases: which library, the kinds of rule worth stating, counting what the run reached, case counts by lane, a component that doesn't repeat itself, and how such a test is reviewed. Where the expected answer comes from and which cases are pinned belong to the test principle, which the main path has already loaded.
+This reference owns what the practice adds when a library draws a test's cases: which library, the kinds of rule worth stating, draws that meet the rule, counting what the run reached, case counts by lane, a component that doesn't repeat itself, and how such a test is reviewed. Where the expected answer comes from and which cases are pinned belong to the test principle, which the main path has already loaded.
 
-Expected inputs: the rule, its source, and the boundary the test runs at. Return: the rule as stated, the outcomes the test must reach and by which source, how a missing one fails the test, and the lane each part runs in.
+Expected inputs: the rule, its source, and the boundary the test runs at. Return: the rule as stated, how its draws are shaped to meet it, the outcomes the test must reach and by which source, how a missing one fails the test, and the lane each part runs in.
 
 ## The library
 
@@ -20,6 +20,21 @@ A rule that only says "it doesn't crash" or "the result is well formed" can fail
 - **Progress, with its conditions:** once the stated condition holds (the fault has cleared, the peer is reachable), the stated result arrives within a stated bound. "Eventually" with no condition and no bound can't fail.
 
 State the accepting side and the refusing side. A validator tested only on valid input has half a test.
+
+## Draw inputs that meet the rule
+
+A sound rule passes forever over inputs that never meet it. Shape what the library draws, before the run and for the claim, so that the hard cases are likely; the counts in the next section then show whether they came up.
+
+- **Make coincidence likely when the rule is about it.** A rule about repeats, retries or two requests for one key needs the same key drawn twice. Identifiers drawn from a wide range almost never coincide, so a duplicate rule drawn that way runs without meeting a duplicate. Draw them from a handful of values, or let a later draw reuse an earlier one.
+- **Build a valid input instead of filtering for one.** Draw the parts and assemble what the code accepts. Drawing anything and discarding what fails a check spends the run on discards, and what survives is the simplest shape that passes.
+- **For the refusing side, break a valid input in one place.** Arbitrary bytes are refused at the first check. An input that is right except for one field, one length or one ordering reaches the check the rule names.
+- **Draw a later value from an earlier one.** An index into the list just drawn, an operation on an item the sequence already created, a second request that reuses the first one's key. Values drawn apart rarely refer to each other.
+- **Let sizes cross the limits the rule names.** Empty, one, the limit and one past it. Bound a size for what it costs to build, never below the capacity the rule is about.
+- **Draw the faults with the operations.** When the rule is about a partition, a crash or a lost reply, where the fault lands is an input like any other: draw it into the sequence.
+
+Say beside a shaped draw what it is shaped for. A claim about every input keeps a draw that covers them: a round-trip rule for all text is not tested by ASCII alone, so a draw shaped for one hard case never displaces the broad one. Both can feed one test, each with its own counts; a second test is kept only for what it alone supplies. Shaping is chosen for the claim, before the run. Narrowing a draw because an input failed there hides the failure.
+
+When a needed generated count is zero, repair the draw. Lowering the requirement, or pinning the case and counting it as generated, leaves the rule untested where it was.
 
 ## Count what the run reached
 
@@ -39,6 +54,7 @@ Send a test back when it shows one of these:
 
 - its input range was narrowed, or a class of value excluded, after a failure there;
 - it is a fixed list of inputs dressed as a rule;
+- its draws can't meet its rule: identifiers that never repeat under a rule about duplicates, sizes that stop below a limit the rule names, or most draws discarded by a filter;
 - it checks only the accepting side, or only that nothing crashed;
 - it asserts shape or range where the value could be checked;
 - a tolerance was added to an exact contract;
@@ -47,4 +63,4 @@ Send a test back when it shows one of these:
 
 ## When to stop
 
-Stop when the rule is stated with both sides, each required outcome has its two counts and the one it needs fails the test at zero, and each part of the run has its lane.
+Stop when the rule is stated with both sides, its draws are shaped for each outcome it needs, each required outcome has its two counts and the one it needs fails the test at zero, and each part of the run has its lane.
