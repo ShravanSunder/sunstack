@@ -2,7 +2,7 @@
 
 Longer record for [the changelog entry](../2026-12-05-review-file-practice-and-method-audit.md).
 
-- **Plugin:** `sunstack-dev` `3.15.0` -> `3.16.0` (51 maintained skills). `sunstack-workflow-v2` is unchanged at `0.18.0`; the base floor it states stays 3.15.0.
+- **Plugin:** `sunstack-dev` `3.15.0` -> `3.16.0` (53 maintained skills). `sunstack-workflow-v2` is unchanged at `0.18.0`; the base floor it states stays 3.15.0.
 - **Added:** `plugins/sunstack-dev/skills/practices-review-maintenance/` (`SKILL.md`, `references/review-file-shape.md`, `references/past-misses.md`, `references/review-file-upkeep.md`, `agents/openai.yaml`); `plugins/sunstack-dev/skills/audit-verification-and-review/` (`SKILL.md`, `references/stale-claims.md`, `agents/openai.yaml`); `tests/skills/lib/contracts/audit-standard-sections-contract.test.ts`.
 - **Updated:** `practices-verification-maintenance/references/project-skill-layout.md` (one new section, "Checking a finished skill by reading"), plugin READMEs, `docs/architecture/skill-system.md`, and the Claude, Codex and Cursor plugin and marketplace manifests for `sunstack-dev`.
 - **Behavior change:**
