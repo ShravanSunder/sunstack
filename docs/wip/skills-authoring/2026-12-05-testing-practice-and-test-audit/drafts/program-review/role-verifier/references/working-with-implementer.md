@@ -25,7 +25,7 @@ Before your first action on a declared target, check that what you are about to 
 Your Implementer is the recipient of every observed product failure and every test finding on its slice. Send each with its target, the action you drove or the test you read, the result you saw and where the evidence lives, and say which kind it is:
 
 - An observed product failure, whether a regression the tests don't cover or behavior that contradicts the adopted outcome: send it as `sunstack-dev:practices-verification`'s Return carries each observed failure, with your Implementer as its recipient.
-- A weak or redundant test, as the test check found it: name the test, the question it fails, the wrong behavior and the layer where it stays real, with your scratch run when you made one.
+- A weak or redundant test: send the test check's finding for it with its evidence, meaning the test, the question it fails with the line that shows it, the wrong behavior and the layer where it stays real, and your scratch run when you made one. For a redundancy, add the survivor it names and the comparison: the failure both reject, the target and schedule both run on, and that the test supplies nothing the survivor doesn't.
 - A gap in the offered set: an obligation, or a negative or edge case that matters, that no test answering the test check covers. Name what's missing, and leave the test to the Implementer.
 - A route that can't reach the outcome. Say what the route lacks.
 
