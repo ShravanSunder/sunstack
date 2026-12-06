@@ -26,6 +26,8 @@ Regenerate it in the same change as any skill edit: run `pnpm --dir tests/skills
 | discuss-clarify-mental-models | 168 | `diagram-rendering-and-fallbacks` | `practices-show-me-your-work`, `presentation-tui`, `model-shapes`, `provenance-decomposition` | none | none |
 | discuss-pathfinding | 188 | `question-craft`, `decisions-and-docs` | `design-documents`, `user-requirements-extraction`, `diagram-rendering-and-fallbacks` | none | `program-design-gap`, `verification-design-gap`, `specification-gap` |
 | docs-maintain | 121 | `doc-roles`, `staleness-and-purge` | `practices-decisions`, `humanizer`, `diagram-rendering-and-fallbacks`, `workflows`, `changelog-runbooks`, `source-inspiration-catalog` | none | none |
+| hegel | 43 | none | none | none | none |
+| hegel-review | 25 | none | none | none | none |
 | implement-plan | 46 | `canonical-implementation-plan`, `execution-and-proof`, `sunstack-dev:practices-preflight`, `sunstack-dev:practices-verification` | `practices-manage-agents`, `implementer-verifier-pairing`, `sunstack-dev:practices-cleanup` | none | none |
 | implementation-handoff | 96 | `handoff-template`, `copy-paste-prompts` | `canonical-implementation-plan` | none | none |
 | implementation-pr-wrapup | 114 | `local-branch-state`, `public-artifact-safety`, `github-pr-state`, `monitor-loop`, `practices-manage-agents`, `code-review-feedback-handling`, `merge-gates` | `merge-cleanup`, `pr-outline-views` | none | none |
@@ -224,6 +226,30 @@ flowchart LR
   - own reference: `references/workflows.md`, `references/changelog-runbooks.md`
   - outside this plugin: `../../docs/source-inspiration-catalog.md`
 - Named without a load call: `practices-show-me-your-work`, `debug-investigation`, `practices-delegation`
+- Cites in `SKILL.md`: none
+- Cites in its references: none
+- Returns: none
+
+### hegel
+
+- Lines: 43
+- Always loads:
+  - none
+- Loads when a condition holds:
+  - none
+- Named without a load call: `techniques/surfaces.md`, `techniques/directions.md`, `techniques/generators.md`, `techniques/scale.md`, `techniques/running.md`, `techniques/triage.md`, `techniques/adversarial-review.md`, `hegel-review`
+- Cites in `SKILL.md`: none
+- Cites in its references: none
+- Returns: none
+
+### hegel-review
+
+- Lines: 25
+- Always loads:
+  - none
+- Loads when a condition holds:
+  - none
+- Named without a load call: none
 - Cites in `SKILL.md`: none
 - Cites in its references: none
 - Returns: none

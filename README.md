@@ -27,7 +27,7 @@ codex plugin add <name>@sunstack
 
 | Plugin | Description |
 |--------|-------------|
-| [`sunstack-dev`](plugins/sunstack-dev/) | 49 maintained engineering practices (including `practices-decisions`, `practices-testing`, `audit-tests`, `practices-wrapup`, and vendored `demistify-explainer`), principles, domains, discussion, presentation, debugging, docs and operations |
+| [`sunstack-dev`](plugins/sunstack-dev/) | 51 maintained engineering practices (including `practices-decisions`, `practices-testing`, `audit-tests`, `practices-wrapup`, and vendored `demistify-explainer`, `hegel` and `hegel-review`), principles, domains, discussion, presentation, debugging, docs and operations |
 | [`sunstack-workflow-v1`](plugins/sunstack-workflow-v1/) | 23 frozen legacy roles, orchestrators, design/planning/delivery phases and handoffs; requires sunstack-dev |
 | [`sunstack-workflow-v2`](plugins/sunstack-workflow-v2/) | Editable v2: four design skills, planning, six role skills and agent management, plus bundled `agent-collaboration`; requires sunstack-dev; does not replace frozen v1 |
 | [`dev-workflow-tools`](plugins/dev-workflow-tools/) | Common development tool skills, including native macOS UI testing with Peekaboo CLI |

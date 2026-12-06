@@ -162,22 +162,21 @@ flowchart LR
     </script></ex-mermaid>
 
     <h2 id="hegel">How Hegel's skills are carried</h2>
-    <p>The diagram above leaves Hegel out; this one shows it. You asked for Hegel's skills to be vendored and called by our skill. The plan is to copy both byte for byte at the commit I read, with their license, into a folder beside <code>skills/</code>, so that an agent reads them only when <code>practices-testing</code> sends it there. Nothing has been copied yet.</p>
+    <p>The diagram above leaves Hegel out; this one shows it. You asked for Hegel's skills to be vendored and called by our skill. Both are copied byte for byte at the commit I read, with their license, into the plugin's <code>skills/</code> folder and pinned in <code>plugin-sources.json</code>, the same way <code>demistify-explainer</code>, <code>agent-collaboration</code> and <code>agentstudio</code> are carried. I first put them in a separate <code>vendored-skills/</code> folder to keep them off host skill lists; you struck that on 6 December, and they moved.</p>
     <ex-mermaid id="hegel-route" label="How an agent reaches Hegel's two skills" data-width="canvas"><script type="text/plain">
 flowchart TD
   step["practices-testing, step 3:<br/>a test's cases are generated"] --> ref["generated-tests reference"]
   verifier["Verifier's test check"] --> ref
-  ref -- "the library is Hegel" --> guide["vendored-skills/hegel<br/>Hegel's writer guide, unchanged"]
-  ref -- "any generated test, at review" --> review["vendored-skills/hegel-review<br/>twelve ways a property test goes weak"]
+  ref -- "the library is Hegel" --> guide["skills/hegel<br/>Hegel's writer guide, unchanged"]
+  ref -- "any generated test, at review" --> review["skills/hegel-review<br/>twelve ways a property test goes weak"]
     </script></ex-mermaid>
     <p>Example: an agent changes a retry rule in a Rust service that uses Hegel. Step 3 sends it to the generated-tests reference, which loads Hegel's guide for how to write the property. Hegel's guide is written for testing a whole library: it asks for a test, or a stated reason, on every public module and on every sibling of a method it tests, with thousands of cases for each property, and it treats what the code does as evidence of what it should do. The loading line keeps all of that with our skill and the contract. The agent writes one property for the retry rule, runs the long part on the slow lane, and returns a failure the contract doesn't decide as a question.</p>
     <div class="ex-table-scroll" data-width="canvas">
       <table>
         <thead><tr><th>Status</th><th>Claim</th><th>Result</th></tr></thead>
         <tbody>
-          <tr><td>Checked</td><td>The sync script can place both skills outside <code>skills/</code>, unchanged.</td><td>Synced in a scratch copy; the check passed, and failed when I changed one byte.</td></tr>
-          <tr><td>One host tried</td><td>A host does not list them as skills from there.</td><td>Claude Code, in a scratch plugin with that layout, registered only its one real skill. No installed package has been read.</td></tr>
-          <tr><td>Not checked</td><td>Codex and Cursor leave them out of their skill lists, and every host can still read them when sent.</td><td>A gate before release, read from a test install of the package and never from your live plugin cache. A host that fails holds the Hegel route there and comes back to you.</td></tr>
+          <tr><td>Checked</td><td>Both skills in <code>skills/</code> equal Hegel's published files at the pinned commit.</td><td>The sync check passes for both after the move (8 files and 1 file), and failed earlier when I changed one byte.</td></tr>
+          <tr><td>Not checked</td><td>Listed beside <code>practices-testing</code>, Hegel's guide does not take a test request away from it.</td><td>Hegel's description says to use it "whenever the user asks to write tests", and a host now lists it. No session has been run with both listed. If it takes requests it should not, the fix is a change to how the plugin carries it, which comes back to you.</td></tr>
           <tr><td>Gap</td><td>Hegel covers Swift.</td><td>It does not. Swift code uses the library its repository names; with none, that is reported when a claim needs generated cases.</td></tr>
         </tbody>
       </table>
@@ -203,7 +202,7 @@ flowchart TD
       <table>
         <thead><tr><th>Decision</th><th>Your answer</th><th>What the draft does now</th></tr></thead>
         <tbody>
-          <tr><td>Hegel's skills in the shared plugin</td><td>Vendor them, and have our skill call them.</td><td>Designed and reviewed: carried unchanged outside <code>skills/</code> and loaded by <code>practices-testing</code>. Held until you answer the first question at the top.</td></tr>
+          <tr><td>Hegel's skills in the shared plugin</td><td>Vendor them, and have our skill call them.</td><td>Carried unchanged in <code>skills/</code>, pinned like the other vendored skills, and loaded by <code>practices-testing</code>.</td></tr>
           <tr><td>The audit of verification and review method</td><td>Yes, as the next set.</td><td>Staged next, starting with the agent-collaboration repository. Your ask stays open until it delivers.</td></tr>
           <tr><td>Which lane a test runs in</td><td>Yes, by what it keeps real.</td><td>One line in the code standards, shown above.</td></tr>
         </tbody>
