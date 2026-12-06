@@ -156,6 +156,8 @@ Under the owner's set:
 
 IF a test proves async behavior, MUST load `../principle-write-tests-that-can-fail/SKILL.md` and return a step held open with a blocking test double and the wait bounded with `tokio::time::timeout`, never `sleep`; for the hot path, that double shows forwarding still completes while a side effect blocks.
 
+A test that explores schedules of network faults, crashes or restarts between Tokio services may run on the repository's deterministic simulation; where the repository adopts one under the owner's set, that is Turmoil. One placed fault needs no simulation: a seam the test holds is enough. Register each service with `Sim::host`, which takes a factory, so `bounce` can start it again after `crash`. Place faults with `partition`, `repair`, `hold` and `release`. Set `Builder::rng_seed` from a value the test prints, because the default seed is random. Reach sockets through `turmoil::net`, which mirrors `tokio::net`. Code that can't take its sockets that way can't use this route: say so, and place the fault with a seam the test controls, never with `sleep`. A Turmoil run shows nothing about the real transport, the operating system or what survives on a real disk.
+
 ## Signs you skipped it
 
 - `status: String`, a pair of `bool`s standing for a state, or `serde_json::Value` where the shape is known.
