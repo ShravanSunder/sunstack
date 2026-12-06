@@ -262,7 +262,7 @@ These are owed to the repositories' own verification skills and the manual, not 
 
 | Run | State | Evidence |
 | --- | --- | --- |
-| 1 | proposed | drafts under `tmp/…/drafts/` |
+| 1 | implemented | Written on 6 December 2026 from the accepted drafts, byte for byte (`cmp` against the round 5 frozen copies). No deviation. |
 
 ## Review record
 
@@ -272,4 +272,4 @@ These are owed to the repositories' own verification skills and the manual, not 
 | 2 | 3 | `targeted-revision` | `revise-first` | `…/lead/verification-2.md`; teaching `…/opus-teaching/candidates-2.md`; eight findings to nine |
 | 3 | 4 | `targeted-revision` | `revise-first` | `…/lead/verification-3.md`; nine findings to three, none new |
 | 4 | 5 | `targeted-revision` | `revise-first` | `…/lead/verification-4.md`; three findings to two (N04 new, S06 minor) |
-| 5 | 6 | pending | pending | — |
+| 5 | 6 | `great` (two findings to none, none new) | `accepted-to-implement` at `72177814` | `…/lead/verification-5.md`; teaching `…/opus-teaching/candidates-5.md` |

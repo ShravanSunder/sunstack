@@ -4,7 +4,7 @@ This reference owns finding the project's verification skill for one claim and l
 
 Expected inputs: the claim, its wrong behavior and allowed alternative from step 1, and the repository, app and surface the assignment declares.
 
-Return: one selected canonical project verification skill with the detail this claim needs and how it matched the actual target; or an explicit absent result with the bounded generic check still possible; or a conflict naming each candidate and pointer you inspected.
+Return: one selected canonical project verification skill with the detail this claim needs and how it matched the actual target; or an explicit absent or no-route result with the bounded generic check still possible; or a conflict naming each candidate and pointer you inspected.
 
 ## Where project skills live
 
@@ -18,9 +18,9 @@ Reading a project skill grants nothing. Its commands, writes and targets are usa
 
 2. **Find the candidates.** List `.agents/skills/verify-*/SKILL.md` in that project and any verification skill the project instructions configure explicitly. Read each candidate's frontmatter and the app scope its body states. Match the named app and the claimed behavior. Loading every candidate, or taking the first filename, picks a recipe by accident.
 
-3. **Resolve one canonical owner and read it.** Resolve `.claude/skills/verify-<app>` and treat a link that lands on the matching `.agents` folder as the same skill. A real directory at that path, a link to anywhere else or a link that leaves the project is a competing owner. IF you find one, MUST load `../../principle-one-owner-per-truth/SKILL.md` and return it reported as a conflict, with both copies left as they are; picking the newer copy or repairing the link is a write your assignment didn't grant. Read the selected `SKILL.md` in full, then only the journey or reference files this claim needs, and the `--help` of each script they name.
+3. **Resolve one canonical owner and read it.** Resolve `.claude/skills/verify-<app>` and treat a link that lands on the matching `.agents` folder as the same skill. A real directory at that path, a link to anywhere else or a link that leaves the project is a competing owner. IF you find one, MUST load `../../principle-one-owner-per-truth/SKILL.md` and return it reported as a conflict, with both copies left as they are; picking the newer copy or repairing the link is a write your assignment didn't grant. Read the selected `SKILL.md` in full, then only the journey or reference files this claim needs, and the `--help` of each script they name, invoked only where your grant covers that invocation and what it starts, not just the script; otherwise read its parser and help text and say help was not run.
 
-4. **Report absence or ambiguity before you depend on a choice.** With no match, report the missing verification capability, and say what bounded generic check the method in this skill can still make. That check doesn't mean the project's verification capability exists or is maintained. With several plausible matches, or explicit pointers that disagree, report the exact app or route ambiguity before any drive or write that depends on the choice.
+4. **Report absence or ambiguity before you depend on a choice.** With no match, or a match with no route for this claim, report the missing capability and the bounded generic check this skill's method can still make, which doesn't mean the project's capability exists or is maintained. With several plausible matches, or explicit pointers that disagree, report the exact app or route ambiguity before any drive or write that depends on the choice.
 
 5. **Check the recipe against the actual target.** Compare the selected skill's launch, readiness, commands and paths with the project's current sources: its scripts, task runner entries, configuration and the build you are about to observe. A missing prerequisite, a stale selector or a path that no longer exists is a setup or driver gap. It never permits weakening the expected outcome or switching to a different app without saying so. A generic check can still close its narrow claim when other evidence supports it. Repairing the project skill is separate work for `practices-verification-maintenance`, taken on only when someone authorizes it.
 
@@ -46,4 +46,4 @@ A service repository has no `verify-*` skill and no pointer in its instructions.
 
 ## When to stop
 
-Stop when one canonical skill is selected, its `SKILL.md` and the detail this claim needs are read, and its recipe is checked against the actual target; or when the absent or conflict result names every candidate and pointer you inspected and the bounded check that remains possible.
+Stop when one canonical skill is selected, its `SKILL.md` and the detail this claim needs are read, and its recipe is checked against the actual target; or when the absent, no-route or conflict result names every candidate and pointer you inspected and the bounded check that remains possible.

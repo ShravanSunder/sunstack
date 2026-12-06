@@ -253,8 +253,8 @@ The friction paragraph's labelled-retired case is answered by step 4's "nor an e
 
 | Run | State | Evidence |
 | --- | --- | --- |
-| 1 | proposed | `drafts-r6/…/audit-verification-and-review/` |
-| 2 | proposed | `drafts-r6/…/practices-verification-maintenance/` |
+| 1 | implemented | Written on 6 December 2026 from the accepted `drafts-r6/…/audit-verification-and-review/` files, byte for byte (`cmp` against the round 5 frozen copies). No deviation. |
+| 2 | implemented | Written the same way from `drafts-r6/…/practices-verification-maintenance/`. No deviation. |
 
 ## Review record
 
@@ -264,4 +264,4 @@ The friction paragraph's labelled-retired case is answered by step 4's "nor an e
 | 2 | 3 | `targeted-revision` (nine findings down to six) | `revise-first` | `tmp/skill-reviews/2026-12-06-audit-tuning-design-review-1/lead/verification-2.md` |
 | 3 | 4 | `targeted-revision` (six findings down to four, none new) | `revise-first` | `…/lead/verification-3.md`; teaching `…/opus-teaching/candidates-3.md` |
 | 4 | 5 | `targeted-revision` (four findings down to two, none new) | `revise-first` | `…/lead/verification-4.md` |
-| 5 | 6 | pending | pending | — |
+| 5 | 6 | `great` (two down to none, none new) | `accepted-to-implement` at `2cdbc668` | `…/lead/verification-5.md`; teaching `…/opus-teaching/candidates-5.md` |
