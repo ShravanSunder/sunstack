@@ -18,12 +18,44 @@
   </ex-presentation>
   <ex-document id="content">
     <h1>Design set: a testing skill, a test audit, and no more "many unit tests"</h1>
-    <ex-callout title="One reading of mine to confirm; nothing else here waits on you" tone="question" icon="clock">
-      <p>On 6 December you answered the open questions, and those answers are drafted below as named pieces. The last piece, rule-first tests, rests on my reading of your words: a rule with generated cases is the first test to reach for, a state-machine test comes first wherever earlier operations change what a caller sees, and fixed examples are the exception, with pinned cases still required where a claim names them. If that reading is wrong, say so and the piece changes before it is reviewed further.</p>
+    <ex-callout title="Three readings of mine to confirm when you read the wording" tone="question" icon="user">
+      <p>You settled where the default lives, that roles compose practices, and the call form. Three things in the text below are still my rulings from those answers and you have not confirmed them: how far the default reaches (anyone who loads <code>practices-testing</code>, and repositories on your standards), the three complete answers that need no generated test, and that a design names a generated shape only where the rule has one.</p>
     </ex-callout>
 
-    <h2 id="december-6">What your answers of 6 December add</h2>
-    <p>Each row is a separate piece of proposed text, reviewed together and written as each is accepted. Two are written so far: Turmoil and the Implementer's call.</p>
+    <h2 id="current">Current: what changed after the review of the whole program (revision 32)</h2>
+    <p>On 6 December one independent reviewer read this pull request against the next one and against your decisions of that day, and would not land it as it stood. You then chose where the default lives. This section is the current state; the sections after it are kept as they were written and are history where they disagree.</p>
+    <ex-mermaid id="current-choice" label="How a new test's cases are chosen now" data-width="canvas"><script type="text/plain">
+flowchart TD
+  start["A behavior needs a test"] --> whole["Does a complete answer cover the whole claim?<br/>a small space walked in full,<br/>one exact history pinned,<br/>one fixed fact the contract gives"]
+  whole -- "yes" --> done["That case set is the test"]
+  whole -- "no" --> state["Can earlier operations change<br/>what a caller observes?"]
+  state -- "yes" --> machine["State-machine test<br/>drawn sequences"]
+  state -- "no" --> property["Property<br/>drawn inputs"]
+  machine --> pins["Exact limits and known<br/>regressions pinned beside it"]
+  property --> pins
+    </script></ex-mermaid>
+    <div class="ex-table-scroll" data-width="canvas">
+      <table>
+        <thead><tr><th>Change</th><th>Why</th><th>Where</th></tr></thead>
+        <tbody>
+          <tr><td>The principle teaches which cases tell a wrong behavior apart. "Start from the rule" is the default in the practice, with three complete answers.</td><td>Your answer: "A. In practices-testing; the principle keeps the judgment".</td><td>The test principle; <code>practices-testing</code> and <code>references/choosing-the-test.md</code></td></tr>
+          <tr><td>A complete answer counts only when it covers the whole claim. A walk over every state and operation pair does not cover a claim about longer histories.</td><td>Design review 3.</td><td><code>choosing-the-test.md</code></td></tr>
+          <tr><td>One definition of the fast lane. A test that keeps a process, a socket, real time or real storage real runs in the integration lane, even when it is short.</td><td>The program review found two definitions.</td><td><code>domain-code-standards</code> keeps it; the practice refers to it</td></tr>
+          <tr><td>A test is redundant only when a surviving test rejects the same failure, on the same target, on the same schedule, and the candidate adds nothing the survivor lacks.</td><td>Three skills each had their own version.</td><td><code>practices-testing</code> step 5; <code>audit-tests</code> and both roles use it</td></tr>
+          <tr><td>The check of a test offered as proof has one home, and the Verifier role loads it. The role's own rule, a real integration test for every interaction, is gone.</td><td>"Roles should be a composition of practices."</td><td>New <code>references/offered-tests.md</code>; <code>role-verifier</code></td></tr>
+          <tr><td>Testing never removes a verification journey. It names the surviving command and sends the proposed change to the owner of that recipe.</td><td>Design review 3.</td><td><code>practices-testing</code> step 5</td></tr>
+          <tr><td>A design proposes a generated shape where the rule has one, and carries a complete case set where that already decides the rule.</td><td>The program review: a shape for every check went past your words.</td><td><code>design-verification</code></td></tr>
+          <tr><td>Preflight lists what the plan's chosen checks need, a separate reader for a changed Hegel test included.</td><td>The program review.</td><td><code>practices-preflight</code></td></tr>
+          <tr><td>Extending an existing state-machine test loads the state-machine reference, which now says how to extend one.</td><td>Design review 3 and the implementation review.</td><td><code>references/state-machine-tests.md</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>How it was reviewed: design review 3 went 14, 7, 0 open findings; the implementation review of the written files went 5, 2, 0. The skills tests pass (416 passed, 2 skipped). The skill rules report 0 errors and 0 warnings; nine pieces came back unsure in the sixteen-file run, three on changed lines, each read and kept. No agent has been run with this wording.</p>
+    <p>One cost of your choice, so it is not a surprise: a session that loads only the test principle, with no practice, gets the judgment and not the default. One line in your global instructions pointing at <code>practices-testing</code> closes that, and is a separate change.</p>
+
+    <h2 id="december-6">History: what your answers of 6 December added</h2>
+    <p><strong>Superseded in part by the current section above.</strong> The "rule-first" row and its picture describe the default as it was first placed, in the principle.</p>
+    <p>Each row is a separate piece of text. All except mutation runs are now written.</p>
     <div class="ex-table-scroll" data-width="canvas">
       <table>
         <thead><tr><th>Piece</th><th>Your words</th><th>What it changes</th></tr></thead>
@@ -44,12 +76,12 @@ flowchart TD
   state -- "yes" --> machine["State-machine test<br/>a small model of the contract,<br/>driven through drawn sequences"]
   state -- "no" --> rule["2. Is it a rule over inputs?"]
   rule -- "yes" --> property["Property<br/>the rule, accepting and<br/>refusing sides, over drawn inputs"]
-  rule -- "no" --> example["Example test, with the reason:<br/>one fixed fact, or<br/>no rule can be stated"]
+  rule -- "no" --> example["Example test<br/>as first written; see the<br/>current picture above"]
   machine --> pins["Fixed cases beside it, still required:<br/>exact limits, known regressions,<br/>the history the rule is about"]
   property --> pins
     </script></ex-mermaid>
     <p>This governs the test reached for when a behavior needs a new owner. It is not a duty to convert an existing example test each time one is touched. The cost, recorded from the 4 December review: a weak property is worse than a good example, and generated runs take lane time. The guards for that are already in the written skill and stay: draws that can meet the rule, outcomes counted by where they came from, case counts per lane, and the review list. Not in this piece: whether a Specification must carry a transition table for every stateful rule. That changes what a Specification holds and comes to you separately.</p>
-    <p>This is revision 26, after two design review rounds of these pieces. The Turmoil paragraph and the Implementer's call were accepted and are written into the skills. The Hegel piece, rule-first and preflight took six more targeted corrections after round 2 and go to a third round. The afternoon and evening of 5 December are described below as they were written.</p>
+    <p>These pieces took four design review rounds (11, 6, 1, 0 open findings) and two implementation review rounds (5, 0) before the program review. The afternoon and evening of 5 December are described below as they were written.</p>
     <p>A <strong>behavior</strong> is something a user or caller can observe and depends on. Its <strong>owning test</strong> is the primary home of the evidence that it broke. A <strong>generated</strong> case is one a library draws, as Hegel does. A <strong>lane</strong> is a group of tests the repository runs together on one schedule. <strong>Verification</strong> judges an agreed outcome on its declared target; the <strong>suite</strong> is the tests kept in the repository.</p>
 
     <h2 id="additions">Added on the evening of 5 December: three things from the article</h2>
@@ -208,12 +240,12 @@ flowchart TD
     <h2 id="what-happens">What happens next</h2>
     <ex-mermaid id="next-steps" label="The steps from this set to a merged change" data-width="canvas"><script type="text/plain">
 flowchart TD
-  a["1. Everything from 5 December:<br/>reviewed, written, in pull request 261"] --> b["2. The 6 December pieces:<br/>two review rounds done,<br/>a third on the last corrections"]
-  b --> c["3. The accepted pieces are written,<br/>Hegel's guide first, then rule-first"]
-  c --> d["4. Rules, tests and<br/>an implementation review"]
-  d --> e["5. Pull request 261 is updated.<br/>You read the wording and merge"]
+  a["1. 5 and 6 December pieces:<br/>reviewed and written"] --> b["2. The program review<br/>and your answer on the default"]
+  b --> c["3. Revision 32:<br/>design review to zero,<br/>written, implementation review to zero"]
+  c --> d["4. Pull request 261 is updated"]
+  d --> e["5. You read the wording and merge"]
     </script></ex-mermaid>
-    <p>The 6 December pieces are written once the design review accepts them. Mutation runs stay held. Left out on purpose: any change to a repository's own tier text or tests, setting up Hegel in a repository, and running the audit on the agent-collaboration repository. The review work follows as a second pull request, stacked on this one.</p>
+    <p>Mutation runs stay held. Left out on purpose: any change to a repository's own tier text or tests, setting up Hegel in a repository, and running the audit on the agent-collaboration repository. The review work follows as a second pull request, stacked on this one.</p>
 
     <h2 id="part-requirements">Requirements</h2>
     <ex-markdown id="requirements" label="Requirements" src="./requirements.md"></ex-markdown>
@@ -266,6 +298,22 @@ flowchart TD
     <ex-markdown id="draft-implementer" label="proposed: role-implementer, one sentence's opening" src="./drafts/implementer-call/role-implementer/SKILL.md"></ex-markdown>
     <h3 id="draft-additions-mutation">Proposed on the evening of 5 December: mutation runs</h3>
     <p>Not yet accepted by the review, and held for your answer on when a mutation run is owed. Written whole or not at all.</p>
+    <p><strong>Current text, as written from revision 32.</strong> These are the files the current section describes.</p>
+    <ex-markdown id="draft-pr-principle" label="current: the test principle" src="./drafts/program-review/principle-write-tests-that-can-fail/SKILL.md"></ex-markdown>
+    <ex-markdown id="draft-pr-testing" label="current: practices-testing SKILL.md" src="./drafts/program-review/practices-testing/SKILL.md"></ex-markdown>
+    <ex-markdown id="draft-pr-choosing" label="current: choosing the test" src="./drafts/program-review/practices-testing/references/choosing-the-test.md"></ex-markdown>
+    <ex-markdown id="draft-pr-generated" label="current: generated tests" src="./drafts/program-review/practices-testing/references/generated-tests.md"></ex-markdown>
+    <ex-markdown id="draft-pr-machines" label="current: state-machine tests" src="./drafts/program-review/practices-testing/references/state-machine-tests.md"></ex-markdown>
+    <ex-markdown id="draft-pr-offered" label="current: offered tests (new)" src="./drafts/program-review/practices-testing/references/offered-tests.md"></ex-markdown>
+    <ex-markdown id="draft-pr-audit" label="current: audit-tests SKILL.md" src="./drafts/program-review/audit-tests/SKILL.md"></ex-markdown>
+    <ex-markdown id="draft-pr-preflight" label="current: practices-preflight SKILL.md" src="./drafts/program-review/practices-preflight/SKILL.md"></ex-markdown>
+    <ex-markdown id="draft-pr-design" label="current: design-verification SKILL.md" src="./drafts/program-review/design-verification/SKILL.md"></ex-markdown>
+    <ex-markdown id="draft-pr-observation" label="current: design-verification, choosing the observation" src="./drafts/program-review/design-verification/references/choosing-the-observation.md"></ex-markdown>
+    <ex-markdown id="draft-pr-implementer" label="current: role-implementer" src="./drafts/program-review/role-implementer/SKILL.md"></ex-markdown>
+    <ex-markdown id="draft-pr-verifier" label="current: role-verifier" src="./drafts/program-review/role-verifier/SKILL.md"></ex-markdown>
+    <ex-markdown id="draft-pr-pairing" label="current: role-verifier, working with the Implementer" src="./drafts/program-review/role-verifier/references/working-with-implementer.md"></ex-markdown>
+    <ex-markdown id="draft-pr-reviewer" label="current: role-reviewer" src="./drafts/program-review/role-reviewer/SKILL.md"></ex-markdown>
+
     <ex-markdown id="draft-add-testing-skill" label="proposed: practices-testing SKILL.md, with step 7's mutation branch" src="./drafts/additions-mutation/practices-testing/SKILL.md"></ex-markdown>
     <ex-markdown id="draft-add-mutation-runs" label="proposed: practices-testing, mutation runs" src="./drafts/additions-mutation/practices-testing/references/mutation-runs.md"></ex-markdown>
     <ex-markdown id="draft-add-mutation-reading" label="proposed: shared reference, mutation result reading" src="./drafts/additions-mutation/shared-references/mutation-result-reading.md"></ex-markdown>

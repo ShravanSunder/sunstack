@@ -24,6 +24,25 @@
       <p>On 6 December you chose to name Bombadil as the default exploration tool now. The reference's "The tool" item now carries the order, and two other sentences in the reference follow it. The design review accepted that in its second round and it is written into the skill. The tool is chosen in this order: the one the assignment names, else the one the repository's instructions name, else the one the repository already has, else, in a repository on your standards, Bombadil. The cost you accepted stands as written when I asked: it has run on two small targets only, and I compared it with no other tool.</p>
     </ex-callout>
 
+    <h2 id="current">Current: an observed failure is handed back from the practice (revision 15)</h2>
+    <p>Added on 6 December after the review of the whole program. The instruction to send an observed failure and its reproduction to the Implementer used to sit in the Verifier role's reference, so an agent running <code>practices-verification</code> without that role never got the step. It now sits in the practice.</p>
+    <ex-mermaid id="handback" label="Where an observed failure goes, by its kind" data-width="canvas"><script type="text/plain">
+flowchart LR
+  seen["A failure observed<br/>on the target"] --> product["Product defect or<br/>disputed expectation"]
+  seen --> apparatus["Setup, driver or<br/>fixture failure"]
+  seen --> unknown["Cause or owner unknown"]
+  product --> owner["Its owner, with the reproduction<br/>and the cheapest boundary for a test"]
+  apparatus --> known["Its own known owner"]
+  unknown --> caller["The caller"]
+    </script></ex-mermaid>
+    <ul>
+      <li>The practice's Return now carries, for each failure it observed: its kind, the source that says it is wrong (or, where no product expectation decides it, exactly that), the action or history that reached it, the reproduction or the reason there is none, and who receives it.</li>
+      <li>The caller is the fallback whenever the recipient can't be resolved. Nothing is invented to fill the source.</li>
+      <li>The run call in step 4 names its condition literally: a run is needed and the declared target shows its readiness signal.</li>
+      <li>The exploration reference keeps its trace mechanics and refers to this hand-back.</li>
+    </ul>
+    <p>This revision was reviewed with the testing set: design review 14, 7, 0 open findings and implementation review 5, 2, 0. No agent has been run with the wording.</p>
+
     <h2 id="what-ran">What the evaluation ran</h2>
     <p>A Sol helper evaluated release 0.8.1, and I ran the browser part because its sandbox could not start Chrome. Five words first. A <strong>property</strong> is one statement that must be true after every action, such as "the balance shown is the committed balance". A <strong>witness</strong> is a second statement that fails unless the action the property is about was actually taken. A <strong>trace</strong> is the tool's recording of a run. To <strong>replay</strong> is to feed a trace's actions back to a target; to <strong>shrink</strong> is to search for a shorter trace that still fails.</p>
     <ex-mermaid id="loop" label="The loop an exploration tool runs" data-width="canvas"><script type="text/plain">
@@ -98,6 +117,8 @@ flowchart LR
 
     <h2 id="drafts">The accepted text, as written into the skill</h2>
     <p>The new reference is first, because it is nearly all of the change. In the skill file there are two new sentences: the one in step 2 that starts "IF the assignment asks you to explore", and the one in step 4 that starts "IF step 2 returned an exploration route". In the browser reference, it is the last sentence under "Choose how to drive it".</p>
+    <ex-markdown id="draft-pr-skill" label="current: practices-verification SKILL.md, with the hand-back in its Return" src="./drafts/program-review/practices-verification/SKILL.md"></ex-markdown>
+    <ex-markdown id="draft-pr-exploration" label="current: the exploration reference" src="./drafts/program-review/practices-verification/references/interface-exploration.md"></ex-markdown>
     <ex-markdown id="draft-exploration" label="written: practices-verification, exploring an interface with generated actions" src="./drafts/practices-verification/references/interface-exploration.md"></ex-markdown>
     <ex-markdown id="draft-skill" label="written: practices-verification SKILL.md, with step 2's new branch" src="./drafts/practices-verification/SKILL.md"></ex-markdown>
     <ex-markdown id="draft-browser" label="written: practices-verification, browser observation, with one new sentence" src="./drafts/practices-verification/references/browser-observation.md"></ex-markdown>
