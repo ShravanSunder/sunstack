@@ -4,7 +4,7 @@
 
 **Class:** behavior-changing. **Claim:** `practices-verification` gains a branch at step 2 that selects a new observation route, exploring a running interface with a tool that chooses its own actions, and a new reference that teaches it; one sentence in step 4 has an agent on that route run it as the reference says; one sentence in `references/browser-observation.md` says the route is not the same thing as driving a page yourself. An agent asked to explore a page or a terminal program does different work after the change. **Run:** update, one run, on `practices-verification`.
 
-**Revision 10, 6 December 2026:** the owner chose Bombadil as the default exploration tool (E10). The reference gains one sentence saying so; the class, claim and run are unchanged. **Revision 11:** the Lead ruled the order in which the tool is chosen, with the default last (X13 in the skill design part); his diff of the revision 10 draft is E11.
+**Revision 10, 6 December 2026:** the owner chose Bombadil as the default exploration tool (E10). The reference gains one sentence saying so; the class, claim and run are unchanged. **Revision 11:** the Lead ruled the order in which the tool is chosen, with the default last (X13 in the skill design part); his diff of the revision 10 draft is E11. **Revision 12:** design review finding B01; the other sentences that name the tool take that order (X14). The need and success are unchanged.
 
 **Reusable behavior:** this skill helps agents reliably explore a running browser page or terminal program with generated actions, and report only what such a run establishes, when an assignment asks for exploration, when a wrong behavior depends on how several user actions combine, or when they are handed such a run's trace to judge.
 

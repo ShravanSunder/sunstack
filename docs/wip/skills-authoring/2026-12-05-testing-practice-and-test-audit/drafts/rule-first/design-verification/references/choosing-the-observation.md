@@ -26,9 +26,9 @@ Start from the wrong build, not from a test layer. MUST load `sunstack-dev:princ
 
 A check in the automated-behavior class names its shape, and still names no test file, command or library:
 
-- **A rule with generated cases:** the rule, on its accepting and refusing sides, and what must be drawn for its hard cases to come up.
-- **A model driven through sequences:** the model taken from the Program Design's state table, the operations a caller can perform, and the invariants taken from the rule's cases.
-- **Fixed examples:** the examples, and why no rule fits, such as a published example or an exact wire value the contract fixes.
+- **A rule with generated cases:** the rule, on its accepting and refusing sides, what must be drawn for its hard cases to come up, and the pins the rule's cases require.
+- **A model driven through sequences:** the model taken from the Program Design's state table or an equivalent lifecycle model bound to the governing rules; the operations a caller can perform, the calls it refuses among them; the invariants taken from the rule's cases; the pinned histories the rule's cases name; and, where every state and operation pair fits the lane's time, the walk of them all. When the Program Design lacks the transitions needed to choose this proof, record a `program-design-gap`.
+- **Fixed examples:** the examples, and why no rule fits, such as a published example or an exact wire value the contract fixes. When no rule fits because the rule's cases don't give one, that is a `specification-gap`, not a check of examples.
 
 | Obligation | Wrong build it must catch | Where the wrong behavior stays real | Class |
 | --- | --- | --- | --- |
@@ -38,7 +38,7 @@ A check in the automated-behavior class names its shape, and still names no test
 | search answers within 300 ms at p95 | the large index is slow | the named endpoint under the named workload | performance measurement against that threshold |
 | an outage pages on-call | the alert rule never fires | the page reaching its channel | metric and alert observation, not a log line |
 | line totals round half-up to the cent | 0.125 rounds to 0.12 | the pricing rule alone | focused automated test, no app launch: a rule with generated amounts, the half-cent pinned |
-| a session's operations follow its state table | an operation is accepted in a state the table forbids, such as a finished session started again | the component that owns the state | automated behavior: a state-machine check from the state table |
+| a session's operations follow its state table | an operation is accepted in a state the table forbids, such as a finished session started again | the component that owns the state | automated behavior: a state-machine check from the state table or its equivalent lifecycle model, the forbidden operation among its refused calls |
 | the plugin manifest declares the new skill | the entry is missing | the manifest file | structural check, naming "the skill loads in a session" as unevaluated |
 
 Bad choices:

@@ -9,10 +9,9 @@ Expected inputs: the rule, its source, and the boundary the test runs at. Return
 The library follows whose standards the repository is on, which its instructions say, and you follow those instructions for it, including any skill they name.
 
 - **A repository on its own standards** uses the property-testing library its instructions name, or the one it already has where they name none. A new generated test goes in that library, and no second library is added beside it.
-- **A repository on the toolkit owner's standards, in TypeScript or Rust,** writes every new generated test with Hegel. Tests it already has in another library stay as they are; moving them is not part of the job.
-- **A repository on the owner's standards in any other language** uses its own library.
+- **A repository on the toolkit owner's standards** follows the library item of the standards it selected: which library a new generated test uses, what happens to tests already in another library, and what a hand-written pin may be while the library is missing.
 
-Where the library a claim needs is not set up, that is a gap: add it only when your assignment covers that setup, and otherwise return the gap to whoever sets the repository's standards. Don't report the rule as tested by examples alone, and don't write the new test in another library meanwhile. A hand-written pin the claim names needs no library and can be written now; it is reported as a pin and never as a test of the rule, which stays a gap until the library is set up.
+What this practice adds, on either, when the library a claim needs is not set up: add it only when your assignment covers that setup; otherwise return the gap to whoever sets the repository's standards, and don't report the rule as tested by examples alone.
 
 IF that library is Hegel, load `../../../vendored-skills/hegel/SKILL.md` (Hegel's own guide, carried unchanged: stating a property in both directions, generators, shrinking, investigating a failure) and return each property with the contract line it rests on, and the technique files you opened. The guide supplies the mechanics: how a property is stated, generated, shrunk and investigated. It was written for testing a whole library from its public interface, and it is not the authority on anything else. Everything else stays where it was:
 
