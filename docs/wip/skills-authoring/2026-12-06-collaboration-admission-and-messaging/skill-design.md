@@ -199,3 +199,5 @@ review route: Sol skill-review at design and implementation stages
 | 4 | `1becb029` | same review lead | targeted-revision; F8, F10, F12 closed; F13 open (important); converging (4 → 1) | revise-first |
 | 5 | `33aaa955` | same review lead | targeted-revision; F13 closed; new F14 (same-id resend after terminal `notSent`); flat (1 → 1) | revise-first |
 | 6 | `e188b8ed` | same review lead | great; F14 closed; 0 open (12 → 7 → 4 → 1 → 1 → 0) | **accepted-to-implement** |
+
+Implementation review (same review lead; reviewers `codex-local/01a24c5d-d226…`, `01a24c5d-d225-…0c0c`, `01a24c5d-d225-…b15d`, all gpt-6.2-sol high): rounds at upstream `d9fdcb39` / `b9fcaee9` / `2ff1878a` / `ced4a36b` and ai-tools `5fdf64aa` / `6d73c492` / `33956c93` / `9405a2f2`; open findings 10 → 5 → 2 → 1. Text findings I2–I10 closed; **I1 (proof sequencing) open pending the owner's decision**; ship decision `blocked` by I1 only. Run status stays `implemented` until I1 is settled and the review returns `great`.
