@@ -15,6 +15,8 @@ Write the contract down before the test: for each operation, when it is accepted
 - **Preconditions.** A rule may say there is nothing to act on now: no session exists to read, and the contract says nothing about the call. That step is skipped and never counted; what the runner does after a skip is the runner's own behavior. A precondition is never a filter for calls the product must refuse. Starting a session that has completed is a rule's business: make the call, and assert the refusal and what the contract says it leaves. Those calls are where defects are usually found.
 - **Invariants.** What must hold whatever happened: the real thing's observable state equals the model's; no cancelled session has work running.
 
+Where the contract depends on time and the clock can be controlled at the test's boundary, time is part of the model, and advancing the test-owned clock is a rule the runner draws and replays like any other; the run never waits on a real clock. Check the real thing before and after an expiry: the same read that served the entry before the bound refuses or misses it after. Where the claim depends on what owns the timing, keep that real.
+
 A transition, here, is one operation from one state with the result the contract gives it. A refusal that leaves the state as it was is a transition, and so is an accepted call that changes nothing: "start on a completed session is refused and the session stays completed" is counted exactly as "start on a pending session runs it" is.
 
 Count a transition only after the checks that judge it, the resulting state included. A count taken when the call was accepted credits a step whose effect was wrong.
@@ -74,4 +76,4 @@ Use the repository's property library, and its own documentation for the calls. 
 
 ## When to stop
 
-Stop when the model is written from the contract; each operation a caller can perform is a rule, the refused calls included; each precondition comes before any change; the invariants that must see every step are marked; each transition the claim names, the refusals among them, is counted after the checks that judge it, in a collector that spans the run and is kept apart for each boundary, and fails the test at zero; a history the claim depends on is pinned; and each boundary the machine runs at is named with its lane.
+Stop when the model is written from the contract; each operation a caller can perform is a rule, the refused calls included, and so is advancing a controlled clock where the contract depends on time; each precondition comes before any change; the invariants that must see every step are marked; each transition the claim names, the refusals among them, is counted after the checks that judge it, in a collector that spans the run and is kept apart for each boundary, and fails the test at zero; a history the claim depends on is pinned; and each boundary the machine runs at is named with its lane.

@@ -24,7 +24,7 @@ Ask two questions, in this order:
 
 Otherwise it is an example test, with the reason: the behavior is one fixed fact the contract gives, such as a published example or an exact wire value. Where no rule can be stated because the contract doesn't give one, name the missing expectation and who owns it, keep any examples the contract does specify as evidence for those cases only, and leave the rule open as a gap.
 
-These questions choose the test for a behavior that needs a new owner, or has a rule and no test that states it; a new operation, or a behavior the existing examples don't state, is one of those. They are no duty to convert an existing example test whenever you touch it: a named case added to an existing example owner of that behavior is a pin, and extending that owner is still step 2's rule. Existing examples leave only by step 5's redundant route, once a property or a model has been added and shown to catch what they caught.
+These questions choose the test for a behavior that needs a new owner, or has a rule and no test that states it; a new operation, or a behavior the existing examples don't state, is one of those. A new operation inside a lifecycle that an existing state-machine test already owns at the same boundary is not: it is a new rule in that machine, with its refusals and transitions. They are no duty to convert an existing example test whenever you touch it: a named case added to an existing example owner of that behavior is a pin, and extending that owner is still step 2's rule. Existing examples leave only by step 5's redundant route, once a property or a model has been added and shown to catch what they caught.
 
 Then combine these as the claim needs:
 
