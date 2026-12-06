@@ -1,0 +1,58 @@
+# Requirements
+
+## The change
+
+**Class:** behavior-changing. **Claim:** `practices-verification` gains a branch at step 2 that selects a new observation route, exploring a running interface with a tool that chooses its own actions, and a new reference that teaches it; one sentence in `references/browser-observation.md` says the route is not the same thing as driving a page yourself. An agent asked to explore a page or a terminal program does different work after the change. **Run:** update, one run, on `practices-verification`.
+
+**Reusable behavior:** this skill helps agents reliably explore a running browser page or terminal program with generated actions, and report only what such a run establishes, when an assignment asks for exploration or a claim must hold whatever order a user acts in.
+
+**Existing owner:** none. No skill or shared reference under `plugins/` teaches a tool that chooses its own actions on an interface (searched 5 December 2026 for the tool's name, "fuzz" and "exploration"; the hits are unrelated uses of the words).
+
+**Baseline:** `plugins/sunstack-dev/skills/practices-verification/` on branch `skills/testing-and-verification` at `6416e672`, unchanged there from `main`. Step 2 chooses a route from the project's commands, drivers and harnesses; step 4 loads depth by surface (browser, native, terminal, service, driver work); step 5 asks for a known-good and a known-bad case where sensitivity is uncertain; step 6 treats a probe as residue unless it is promoted to a lasting journey. `references/browser-observation.md` says to drive a page yourself with computer use or the Chrome plugin and never with Playwright.
+
+## The need, and the success definition in the owner's words
+
+On the evening of 5 December 2026 the owner pasted an article on testing in the agentic era and asked whether the shared guidance follows it. The article names Bombadil for random exploration of a user interface. The Lead left it out of that evening's additions on a second-hand summary that called it experimental and said it could not replay a failure. The owner, at 21:13 EST:
+
+> Take a look at Bombadil again. Don't drop it. Make it a follow-up here because it was very useful. And I don't care if it's experimental, a lot of things are, but I want to make sure that it's properly evaluated. Spin up a Sol to do that.
+
+The evaluation was made that evening (E3 to E8). What success looks like, as the Lead reads that request against the evaluation; the owner's words above are the source, and these four are the Lead's reading of them:
+
+1. An agent asked to explore a page or a terminal program writes a property from the contract over what a user can see, adds a witness that the case came up, makes the property fail once on purpose, and keeps each run's trace and exact command.
+2. On a violation it replays the trace unchanged and tells three results apart: it reproduces, it does not, or the replay diverged. It names the violation as the product's, the property's or the fixture's before anything is repaired.
+3. On a green run it says what was sampled and what was not shown, and it does not offer the run in place of a generated test, a placed fault, a required journey or a look at the page.
+4. It explores only a disposable target, and it does not turn exploration into a check every change must pass.
+
+## Who reaches the skill, and when
+
+- The Verifier, through `role-verifier`, when its commission asks for exploration or names a claim that must hold whatever order a user acts in.
+- Any agent already in `practices-verification` whose claim has that form.
+- A person who asks an agent to "see if this page holds up" or to run the tool on a target.
+
+The new reference is reached only through step 2's branch.
+
+## Evidence
+
+| Id | Signal | Source and date |
+| --- | --- | --- |
+| E1 | The owner's direction quoted above | Lead session `206c69e5`, 5 December 2026, 21:13 EST |
+| E2 | The Lead had left the tool out on a summary that was months stale: release 0.8.1 was one day old, with a manual, a terminal driver, replay from a trace and shrinking | The same session; the tool's release list and manual, read 5 December 2026 |
+| E3 | Evaluation of Bombadil 0.8.1 (source commit `982d99a`) by a Sol helper, with the browser runs made by the Lead because the helper's sandbox could not start headless Chrome. Report and every receipt: `tmp/practices-research/2026-12-05-bombadil-evaluation/` in the main checkout | 5 December 2026 |
+| E4 | Terminal, run: a specification with two weighted actions, one property and a witness passed three times against a correct fixture, with the commit as the 21st, 16th and 41st action. Against a fixture that prints the wrong balance it failed in 1.37 s after seven pings and the commit. The trace replayed to the same violation; replayed against the correct fixture the same eight actions passed; shrinking took eight actions to one after reproducing 3 of 3; with one action removed from the specification the replay stopped with exit 1 | `work/logs/terminal-evidence-summary.jsonl`, `terminal-shrink.log`, `terminal-replay-divergence.log` in E3's folder |
+| E5 | Browser, run: on a frozen copy of a generated page, three 12-second runs of a property "a click on the theme control flips the theme" passed with 151 flips seen and no violation; a deliberately false property failed in 0.79 s, replayed, and shrank from two actions to one. Each 12-second trace was about 8 MB | `work/logs/browser-evidence-summary.jsonl` in E3's folder |
+| E6 | The tool's built-in checks are narrower than their names. The terminal check for a clean exit ignores a death by signal: a fixture that killed itself with SIGTERM passed, exit 0. The browser check for HTTP errors reads the navigation entry's status only: a run in which the page asked for a script its server did not have stayed green | Read by the Lead in the tool's source, `specification/terminal/defaults/properties.ts` and `specification/browser/defaults/properties.ts` at `982d99a`; run in `terminal-default-sigterm.log` and `lead-default.log` |
+| E7 | The released command line has no seed option (`--seed 42` was refused). A failure comes back from its trace. The tool's help marks the terminal driver, `shrink` and `fuzz` experimental; its changelog shows the trace format changed at 0.8.0 | `work/logs/cli-help.log`, `terminal-seed-cli.log`; the tool's changelog |
+| E8 | Not exercised: a sign-in path, an Electron or externally started browser, the many-run mode, mouse and resize actions in a terminal, a full-screen terminal program, any hosted or CI run. No flake rate was measured | E3's report, "What I could not run or read" |
+| E9 | The evaluation's recommendation: teach it as optional, bounded exploration by a verifier; a violation is a lead for a deterministic regression; a green run replaces neither a generated test, a placed fault nor a required journey; not a check on every change | E3's report, "Recommendation and tradeoffs" |
+
+## Authoring basis
+
+**User-directed intent.** No agent has been observed exploring an interface badly under these skills; the change is drafted from the owner's direction and the evaluation. Proof posture: drafted from user intent; behavior not yet evaluated.
+
+## Non-goals
+
+- Naming an exploration tool in the owner's standards as a default. That is the owner's choice to make and is raised on the page as a question; nothing here depends on it.
+- Any change to `practices-testing`, `role-verifier`, `practices-verification-maintenance` or `audit-tests`.
+- Installing the tool anywhere, or adding it to a repository's lanes.
+- The tool's many-run mode, its attachment to an externally started browser or Electron app, and native desktop interfaces. None was exercised (E8).
+- A lasting test of a defect an exploration finds. That is testing work; the reference says so and stops.
