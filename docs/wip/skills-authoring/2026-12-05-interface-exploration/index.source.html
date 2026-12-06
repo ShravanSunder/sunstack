@@ -18,7 +18,7 @@
   </ex-presentation>
   <ex-document id="content">
     <h1>Design set: exploring a page or a terminal program with generated actions</h1>
-    <p>You said not to drop Bombadil and to have it properly evaluated. It was, on the evening of 5 December, and it earned a place. This set adds it to <code>practices-verification</code> as one more way to observe a claim: a tool drives a running page or terminal program with actions it chooses itself and checks a statement after every one. It is a proposal, and no skill file has changed. The review read the first draft and returned twelve findings, two of them blockers about safety; this is the second draft, which answers all twelve and is being rechecked.</p>
+    <p>You said not to drop Bombadil and to have it properly evaluated. It was, on the evening of 5 December, and it earned a place. This set adds it to <code>practices-verification</code> as one more way to observe a claim: a tool drives a running page or terminal program with actions it chooses itself and checks a statement after every one. It is a proposal, and no skill file has changed. The review has read two drafts: twelve findings on the first, two of them blockers about safety, and a narrower remainder on ten of them after the second. This is the third draft, which answers those and is being rechecked.</p>
 
     <ex-callout title="One question for you. Nothing in this set waits on it" tone="question" icon="clock">
       <p><strong>Should your standards name Bombadil as the default exploration tool?</strong> A default would mean: where a repository of yours wants this kind of check and has no tool for it, an agent reaches for Bombadil without asking. My recommendation is not yet, for two reasons. It has run on two small targets only, and I compared it with no other tool. Pilot it on a generated page and a terminal program of yours first. With a no, or no answer, the skill is exactly as proposed here: it teaches the method and lists Bombadil's calls for a repository or an assignment that names the tool.</p>
@@ -38,7 +38,7 @@ flowchart TD
       <table>
         <thead><tr><th>Run</th><th>What happened</th><th>What it shows</th></tr></thead>
         <tbody>
-          <tr><td>Correct program, three times</td><td>All passed. The first sample showing a commit was the 21st in one run, the 16th in another, the 41st in the third.</td><td>These three runs took different walks. Three greens are three samples, not a rate.</td></tr>
+          <tr><td>Correct program, three times</td><td>All passed. The commit first showed at state 21 in one run, state 16 in another and state 41 in the third; the tool numbers its samples as states, from 0.</td><td>These three runs took different walks. Three greens are three samples, not a rate.</td></tr>
           <tr><td>A copy built to print the wrong balance</td><td>Failed in 1.37 seconds: seven pings, the commit, then <code>BALANCE:8</code>.</td><td>The property can see this failure. Before this run, a green one had shown nothing.</td></tr>
           <tr><td>That trace, replayed</td><td>Against the wrong copy it failed the same way. Against the correct program the same eight actions passed.</td><td>The failure comes back from its trace, and for this walk the result followed the program.</td></tr>
           <tr><td>That trace, shrunk</td><td>Eight actions became one, the commit, after the original reproduced three times out of three. The short trace failed again when replayed.</td><td>An agent gets a short failure to hand back.</td></tr>
@@ -52,12 +52,12 @@ flowchart TD
     <ex-mermaid id="owners" label="Which observation decides which claim" data-width="canvas"><script type="text/plain">
 flowchart LR
   q{"What could<br/>be wrong?"}
-  q -- "one action, or a path<br/>already scripted" --> script["That scripted check.<br/>No exploration needed"]
+  q -- "one action, or a path<br/>already scripted" --> script["That scripted check decides it.<br/>Exploration, if asked for, is extra"]
   q -- "a rule over<br/>many inputs" --> gen["A generated test of the rule<br/>itself, below the interface"]
   q -- "a fault at<br/>one moment" --> fault["A test that places the fault"]
   q -- "a path a user<br/>must complete" --> journey["Its scripted journey"]
   q -- "how several actions<br/>combine" --> explore["Exploration, once what the<br/>target can reach is known"]
-  explore --> red["A violation: replay it,<br/>hand it back with its trace"]
+  explore --> red["A violation: replay it, hand back<br/>where its trace is kept"]
   explore --> green["A green run: say what<br/>was and wasn't shown"]
     </script></ex-mermaid>
     <p>A generated test draws many inputs for one rule, as Hegel does. Placing a fault means the test itself holds a step, or a simulator such as Turmoil does, so a reply is lost exactly where the claim needs it. Exploration replaces neither. An agent reaches it only when its assignment asks for it, when the wrong behavior depends on how several actions combine, or when it is handed a trace and asked "is it fixed?". It is never a check every change must pass unless a repository's own instructions say so.</p>
@@ -68,7 +68,7 @@ flowchart LR
       <table>
         <thead><tr><th>Default</th><th>Why</th><th>What it costs</th></tr></thead>
         <tbody>
-          <tr><td>It lives in <code>practices-verification</code>, not <code>practices-testing</code>.</td><td>The evaluation recommends starting with a verifier's own runs, and verification already owns "what does this result establish". The review agreed.</td><td>An Implementer writing tests is not led to it. If a repository adopts a regular run of it, the testing skill needs a sentence then.</td></tr>
+          <tr><td>It lives in <code>practices-verification</code>, not <code>practices-testing</code>.</td><td>The evaluation recommends starting with a verifier's own runs, and verification already owns "what does this result establish". The review agreed.</td><td>An Implementer writing tests is not led to it. If a repository adopts a lane for it, meaning a group of checks it runs together, the testing skill needs a sentence then.</td></tr>
           <tr><td>Nothing runs until every backend, file path and network destination the target can reach is known and allowed.</td><td>The tool clicks whatever it finds. A fresh local copy can still write to a shared database. The review blocked my first draft for leaving this vague.</td><td>Some harmless explorations are not run, and come back as a setup gap.</td></tr>
           <tr><td>A target behind a sign-in is not explored, unless the project's own verification skill already supplies a test identity.</td><td>Nothing was run against a signed-in target, and a credential on a kept command line is a leak. Also a review blocker.</td><td>Most real products sit behind a sign-in. Until a project supplies a test identity, exploration reaches only what is public or local.</td></tr>
           <tr><td>The skill names Bombadil in one labelled table, with the version its calls were run at.</td><td>You asked for this tool, and its calls were run. The same form as the Hegel table.</td><td>The table ages with the tool. The text says to check each name against the version in use.</td></tr>
