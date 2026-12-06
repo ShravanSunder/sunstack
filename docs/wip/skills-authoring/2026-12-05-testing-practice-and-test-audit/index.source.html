@@ -33,11 +33,11 @@
         </tbody>
       </table>
     </div>
-    <p>This is revision 10. It changes seven skills in one pull request and proposes changes to two more, the Rust and TypeScript standards, which joined on the evening of 5 December with the additions below and are held. Automated testing gets a skill of its own, <code>practices-testing</code>. A second new skill, <code>audit-tests</code>, assesses an existing suite and changes nothing. The line that tells agents to keep many unit tests goes, and the Implementer and Verifier roles are pointed at the new skill. The full design also brings Hegel's two published skills into the plugin unchanged, called by <code>practices-testing</code> for how a property test is written; that part is held until you answer the first question.</p>
+    <p>This is revision 11. It changes seven skills in one pull request and proposes changes to two more, the Rust and TypeScript standards, which joined on the evening of 5 December with the additions below and are held. Automated testing gets a skill of its own, <code>practices-testing</code>. A second new skill, <code>audit-tests</code>, assesses an existing suite and changes nothing. The line that tells agents to keep many unit tests goes, and the Implementer and Verifier roles are pointed at the new skill. The full design also brings Hegel's two published skills into the plugin unchanged, called by <code>practices-testing</code> for how a property test is written; that part is held until you answer the first question.</p>
     <p>A <strong>behavior</strong> is something a user or caller can observe and depends on. Its <strong>owning test</strong> is the primary home of the evidence that it broke. A <strong>generated</strong> case is one a library draws, as Hegel does. A <strong>lane</strong> is a group of tests the repository runs together on one schedule. <strong>Verification</strong> judges an agreed outcome on its declared target; the <strong>suite</strong> is the tests kept in the repository.</p>
 
     <h2 id="additions">Added on the evening of 5 December: three things from the article</h2>
-    <p>You pasted an article on testing with coding agents and asked whether we follow it. Most of it was already in this set. Three things were missing from the shared skills, and your main repository already does all three, but says so only in its own review file. This revision proposes lifting them into the shared skills. The design review read the first draft and sent back fourteen findings; this is the corrected proposal, and it goes back to the same reviewers. None of it is written.</p>
+    <p>You pasted an article on testing with coding agents and asked whether we follow it. Most of it was already in this set. Three things were missing from the shared skills, and your main repository already does all three, but says so only in its own review file. This revision proposes lifting them into the shared skills. The design review has read two drafts: fourteen findings on the first, six left on the second. This is the third, and it goes back to the same reviewers. None of it is written.</p>
     <div class="ex-table-scroll" data-width="canvas">
       <table>
         <thead><tr><th>Addition</th><th>What an agent now does</th><th>Where it is written</th><th>What your main repo already says</th></tr></thead>
@@ -195,20 +195,29 @@ flowchart TD
     <ex-markdown id="skill-verification" label="Skill verification" src="./skill-verification.md"></ex-markdown>
 
     <h2 id="drafts">The proposed text of the new skills</h2>
-    <p>These seven files are the wording the skill design part points at. They become skill files only after review and your read. The two mutation references are new in the evening's additions, and the other practices-testing files and the audit skill carry those additions as proposals.</p>
+    <p>The first three groups are the text the review accepted on the afternoon of 5 December, unchanged since. The last two groups are the evening's proposals, which the review has not yet accepted.</p>
     <h3 id="draft-practices-testing">practices-testing</h3>
     <ex-markdown id="draft-testing-skill" label="practices-testing: SKILL.md" src="./drafts/practices-testing/SKILL.md"></ex-markdown>
     <ex-markdown id="draft-choosing" label="practices-testing: choosing the test" src="./drafts/practices-testing/references/choosing-the-test.md"></ex-markdown>
     <ex-markdown id="draft-generated" label="practices-testing: generated tests" src="./drafts/practices-testing/references/generated-tests.md"></ex-markdown>
-    <ex-markdown id="draft-mutation-runs" label="practices-testing: mutation runs" src="./drafts/practices-testing/references/mutation-runs.md"></ex-markdown>
-    <ex-markdown id="draft-mutation-reading" label="shared reference: mutation result reading" src="./drafts/shared-references/mutation-result-reading.md"></ex-markdown>
+
     <h3 id="draft-written-now">practices-testing, as written before you answer</h3>
-    <p>The same skill without the Hegel lines: the two files that differ, as the review accepted them in round 4, with the evening's proposed additions.</p>
+    <p>The same skill without the Hegel lines: the two files that differ, as the review accepted them in round 4. These are the skill files on the branch.</p>
     <ex-markdown id="draft-testing-skill-now" label="practices-testing, write-now: SKILL.md" src="./drafts/written-now/practices-testing/SKILL.md"></ex-markdown>
     <ex-markdown id="draft-generated-now" label="practices-testing, write-now: generated tests" src="./drafts/written-now/practices-testing/references/generated-tests.md"></ex-markdown>
     <h3 id="draft-audit-tests">audit-tests</h3>
     <ex-markdown id="draft-audit-skill" label="audit-tests: SKILL.md" src="./drafts/audit-tests/SKILL.md"></ex-markdown>
     <ex-markdown id="draft-false-confidence" label="audit-tests: false confidence" src="./drafts/audit-tests/references/false-confidence.md"></ex-markdown>
+    <h3 id="draft-additions-draws">Proposed on the evening of 5 December: draws and faults</h3>
+    <p>Not yet accepted by the review. Needs no answer from you. The skill file itself changes by one line in step 3, so only the two references are shown.</p>
+    <ex-markdown id="draft-add-generated" label="proposed: generated tests, with the new section on draws" src="./drafts/additions-draws/practices-testing/references/generated-tests.md"></ex-markdown>
+    <ex-markdown id="draft-add-choosing" label="proposed: choosing the test, with the fault item" src="./drafts/additions-draws/practices-testing/references/choosing-the-test.md"></ex-markdown>
+    <h3 id="draft-additions-mutation">Proposed on the evening of 5 December: mutation runs</h3>
+    <p>Not yet accepted by the review, and held for your answer on when a mutation run is owed. Written whole or not at all.</p>
+    <ex-markdown id="draft-add-testing-skill" label="proposed: practices-testing SKILL.md, with step 7's mutation branch" src="./drafts/additions-mutation/practices-testing/SKILL.md"></ex-markdown>
+    <ex-markdown id="draft-add-mutation-runs" label="proposed: practices-testing, mutation runs" src="./drafts/additions-mutation/practices-testing/references/mutation-runs.md"></ex-markdown>
+    <ex-markdown id="draft-add-mutation-reading" label="proposed: shared reference, mutation result reading" src="./drafts/additions-mutation/shared-references/mutation-result-reading.md"></ex-markdown>
+    <ex-markdown id="draft-add-audit-skill" label="proposed: audit-tests SKILL.md, with steps 2 and 4" src="./drafts/additions-mutation/audit-tests/SKILL.md"></ex-markdown>
   </ex-document>
 </body>
 </html>

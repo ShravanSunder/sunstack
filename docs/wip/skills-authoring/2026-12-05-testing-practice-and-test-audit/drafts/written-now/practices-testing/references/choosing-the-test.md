@@ -10,7 +10,6 @@ The test principle decides this: the cheapest boundary at which the wrong behavi
 
 - A failure of wiring, assembly, a round trip or state across a restart is real only on the real path, so its test goes through the entry point with only the outside world controlled.
 - A failure of logic (parsing, arithmetic, a policy with several limits, a transition table) is real in the logic alone, so its cases run there.
-- A failure that needs a fault at one moment (a partition during delivery, a crash between a write and its acknowledgement, a reply that arrives after the caller gave up) is real only when the fault lands at that moment. Place it with something the test controls: a seam that holds a message or a step until the test releases it, or, when many schedules are to be explored, a simulated network and clock whose schedule comes from a seed, so that a failing schedule runs again. A real network and a sleep place it by luck. Keep real whatever owns the failure. A simulation shows how the parts behave under the faults it models, and nothing about the real transport, the operating system, or storage it doesn't model. When the claim is that committed data survives a crash, the storage stays real, or the claim comes back as a gap.
 - A journey fitting a behavior is no reason to put every rule's cases in it. When a journey finds a defect, the fast regression goes beneath it.
 
 Thin code that only passes values along has no logic cases, and a unit test of it proves the mock.
