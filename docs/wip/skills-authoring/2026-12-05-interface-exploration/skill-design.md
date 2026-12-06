@@ -1,6 +1,6 @@
 # Skill design
 
-Revision 6, 5 December 2026, late evening: design review round 5 accepted the set to implement, and its three files are written from their drafts, unchanged. Revision 5 came after design review round 4, which closed two of the three and left one sentence: the record of what a run reached was read after the first run only. It is now read after every run, replay and shrink. Revision 4 answered round 3, which had closed eight more findings and left three: two small remainders and a page built before its last source edit. Revision 3 answered round 2, which had closed two of the twelve findings and left a narrower remainder on each of the other ten. Revision 2 answered round 1's twelve findings, two of them blockers on what a run may reach and on credentials. Revision 1 was drafted the same evening from the owner's direction and the evaluation.
+Revision 7, 5 December 2026, late evening: implementation review round 1 returned five findings on the written text, corrected here in the drafts and the written files together. Revision 6: design review round 5 accepted the set to implement, and its three files were written from their drafts, unchanged. Revision 5 came after design review round 4, which closed two of the three and left one sentence: the record of what a run reached was read after the first run only. It is now read after every run, replay and shrink. Revision 4 answered round 3, which had closed eight more findings and left three: two small remainders and a page built before its last source edit. Revision 3 answered round 2, which had closed two of the twelve findings and left a narrower remainder on each of the other ten. Revision 2 answered round 1's twelve findings, two of them blockers on what a run may reach and on credentials. Revision 1 was drafted the same evening from the owner's direction and the evaluation.
 
 ## Target, owner and run
 
@@ -103,7 +103,7 @@ Why the terminal run is the worked example: it is small, and it shows a pass, a 
 
 | Run | Status |
 | --- | --- |
-| 1 `practices-verification` | implemented: written on 5 December 2026 from `df686205`; its implementation review has not yet returned; the six agent tasks have not been run |
+| 1 `practices-verification` | implemented: written on 5 December 2026 from `df686205`; implementation review round 1 returned five findings, corrected in revision 7 and not yet rechecked, so its ship decision is `blocked`; the six agent tasks have not been run |
 
 ## Review record
 
@@ -174,3 +174,15 @@ Gaps: one cut, the piece above; none unread, unresolved or not run. Exclusions, 
 Other checks on the written files: `pnpm --dir tests/skills test`, 44 of 44 files, 416 passed, 2 skipped, exit 0 (`tmp/skills-test-run-interface-exploration-1.log`); `typecheck` exit 0; `claude plugin validate .` exit 0. No test in `tests/skills` pins a sentence this run changed. The changelog entry gained one bullet and one file list and is 19 lines.
 
 Still owed: the implementation review of the three files; the six agent tasks, none run; and everything under "What stays unverified" in the verification part.
+
+**Implementation review, round 1, on `fd405c86`.** The same pair, on the three written files. Each equals its accepted draft, and nothing else under `plugins/` moved. Verdict: `targeted-revision`; ship decision `blocked`; five accepted findings. The review lead ruled on the cut piece: the accepted sentence stands, the limit is the rule engine's, and no rewrite is justified by the cut. It also ruled that the five corrections carry existing permission, meaning and evidence boundaries and need no owner choice. Records: `tmp/skill-reviews/2026-12-05-interface-exploration-implementation-review-1/opus-teaching/candidates-1.md` and `lead/verification-1.md`.
+
+| Finding | Correction, in the drafts and the written files together |
+| --- | --- |
+| F01: the replay rows said to keep the original's other options, and the explore row has an option a replay refuses or is cut short by | A replay keeps the specification and every option that affects the target, its size or what is sampled, and changes only the options that decide when a run stops. The browser replay row says it refuses `--time-limit` and `--exit-on-violation`; the terminal row says to leave out `--exit-on-violation` and to leave any time limit room for the whole recording |
+| F02: a handed trace that is to be replayed had no plan in step 2's return, and step 4 bound only an exploration route | Both returns carry "the same plan for a replay where one is needed and your grant covers it"; step 4's branch reads "a plan for an exploration run or for a replay" |
+| F03: the table did not say a generator must be exported | The actions row says exported by name, and that a specification exporting none does not start |
+| F04: a violation of the witness alone was sent down the defect path | It stops at step 1 of reading a violation: not a defect, not replayed or shrunk; the claim is unknown and what was not reached is named. The stop's unknown branch names it. Task I-5 gains that run |
+| F05: the changelog dropped two qualifiers and reported the lint run of the first push as covering this skill | "Unless a repository's own instructions make it one" and "where the grant covers a replay" are restored; the validation line reports this skill's run apart |
+
+After the corrections the three written files again equal `drafts/practices-verification/`. `sunstack lint`, `tmp/lint/interface-exploration-3.json`: 0 errors, 0 warnings, five unsure pieces on the call-completeness rule, the same five lines that are unsure on the unchanged skill (`SKILL.md` 14, 20, 24 and 37, and `project-verification-selection.md` 21); line 20 is still the cut piece, read by hand and kept. `pnpm --dir tests/skills test`: 44 of 44 files, 416 passed, 2 skipped, exit 0, `tmp/skills-test-run-interface-exploration-2.log`.

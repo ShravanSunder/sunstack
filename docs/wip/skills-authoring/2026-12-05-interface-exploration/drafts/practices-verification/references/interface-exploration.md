@@ -4,7 +4,7 @@ This reference owns one observation route: a tool drives a running browser page 
 
 Expected inputs: the claim, its wrong behavior and allowed alternative from step 1, or the request to explore with the expectations that govern the target; your grant; the exploration tool the repository has or the assignment names; or a trace or result you were handed.
 
-Return, at step 2, one of four route results. For a run: each property with the source it comes from, the actions offered, the witness, what the run can reach and the grant that covers it, the pinned inputs and the budget, and what a green run will and won't establish. For a result you were handed: what it supports. For a claim this route doesn't decide: the observation that does, with what you may run of it under your grant and what goes back to your caller. Or the setup gap. The sections from "Before any run" on apply as you reach steps 4 to 7, and what they have you record goes into those steps' returns.
+Return, at step 2, one of four route results. For a run: each property with the source it comes from, the actions offered, the witness, what the run can reach and the grant that covers it, the pinned inputs and the budget, and what a green run will and won't establish. For a result you were handed: what it supports, and, where a replay is needed and your grant covers it, the same plan for that replay. For a claim this route doesn't decide: the observation that does, with what you may run of it under your grant and what goes back to your caller. Or the setup gap. The sections from "Before any run" on apply as you reach steps 4 to 7, and what they have you record goes into those steps' returns.
 
 ## What this route decides
 
@@ -64,9 +64,9 @@ Report either run as made on purpose, in the order the runs happened.
 
 ## Reading a violation
 
-1. Keep the original trace and the exact command before anything else, and never write over them. The reproduce command a tool prints may leave arguments out.
+1. Keep the original trace and the exact command before anything else, and never write over them. The reproduce command a tool prints may leave arguments out. Where the only property that failed is the witness, stop here: the action or the state never came up inside the budget. That is not a defect to replay or shrink. Keep the trace, name what was not reached, and return the claim as unknown; a run with other weights or a longer budget is a new run.
 2. Read the failing sample: the action taken before it, the outcome before and after, and which property failed.
-3. Reset the fixture and replay the trace against the same build, with the same specification and options, to a new trace file. Check that the replay ran to its end and took the same actions on the same controls; a tool that replays raw positions can click something else and report green. Then it is one of five things:
+3. Reset the fixture and replay the trace against the same build, to a new trace file. Keep the specification and every option that affects the target, its size or what is sampled; the options that only decide when a run stops may have to change for a replay, so that it runs to the end of the recording. Check that the replay ran to its end and took the same actions on the same controls; a tool that replays raw positions can click something else and report green. Then it is one of five things:
    - the same named violation, with the same actions: it reproduces. Only a replay shows that; a fresh exploration that comes back green is another walk;
    - the same actions and no violation: it did not reproduce, and why is not known yet. Say that, and name what would decide it. Don't supply timing or leftover state as the cause without evidence;
    - a different violation: a second finding. The first is still undecided;
@@ -118,13 +118,13 @@ Use the exploration tool the repository has or the assignment names, and its own
 | | Browser page | Terminal program |
 | --- | --- | --- |
 | Explore | `bombadil browser test --headless --time-limit <t> --exit-on-violation --output-path <trace> <url> <spec>` | `bombadil terminal test --specification <spec> --time-limit <t> --exit-on-violation --output-path <trace> -- <program>` |
-| Replay | `bombadil browser test --headless --reproduce <trace> --output-path <new trace> <url> <spec>`, with the original's other options. It takes no time limit, so bound it yourself | `bombadil terminal test --specification <spec> --reproduce <trace> --output-path <new trace> -- <program>`, with the original's other options |
+| Replay | `bombadil browser test --headless --reproduce <trace> --output-path <new trace> <url> <spec>`, with the original's size. It refuses `--time-limit` and `--exit-on-violation` beside `--reproduce`, so bound it yourself | `bombadil terminal test --specification <spec> --reproduce <trace> --output-path <new trace> -- <program>`, with the original's size and without `--exit-on-violation`, which would stop it before the recording ends; any time limit must leave room for the whole recording |
 | Shrink | `bombadil browser shrink --headless --trace <trace> --property <name> --output-path <smaller> <url> <spec>`. It replays the original three times first by default, and `--time-limit <t>` bounds it, keeping the smallest trace found by then. A shrink stopped before those replays finish has no result | `bombadil terminal shrink --trace <trace> --property <name> --specification <spec> --output-path <smaller> -- <program>`, on the same terms |
 | Read a trace | `bombadil trace --json <trace>`; `--screenshots <dir>` writes the pictures into a directory you name | `bombadil trace --json --screen <trace>` |
 | Size | `--width`, `--height` | `--columns`, `--rows` |
 | The outcome | `extract((state) => ...)` from `@antithesishq/bombadil/browser`, over `state.document` and `state.window` | `extract((state) => ...)` from `@antithesishq/bombadil/terminal`, over `state.grid` |
 | The action taken | `state.lastAction` inside an `extract` | the same |
-| Which actions | `actions(() => [...])` and `weighted([[n, generator], ...])`; a click is `{ Click: { fingerprint: getFingerprint(element), point } }` | `weighted([[n, { TypeText: { Regexp: "..." } }], ...])` |
+| Which actions | `actions(() => [...])` and `weighted([[n, generator], ...])`, exported by name: a specification that exports no generator does not start. A click is `{ Click: { fingerprint: getFingerprint(element), point } }` | `weighted([[n, { TypeText: { Regexp: "..." } }], ...])`, exported by name on the same terms |
 | The property and the witness | `always(...)`, `next(...)` and `eventually(...).within(n, "seconds")` from `@antithesishq/bombadil`, each exported by name | `always(...)` and `eventually(...).within(n, "seconds")`, on the same terms |
 | Built-in checks | exported from `@antithesishq/bombadil/browser/defaults`. A specification of your own includes only the ones it exports again | exported from `@antithesishq/bombadil/terminal/defaults`, on the same terms |
 | Exit status | 2 when a property was violated. 1 for an error of any kind, a diverged replay and a stalled browser among them: read the message. 0 otherwise, an interrupted run included. From `shrink`, 0 means a trace was written | 2 when a property was violated. 1 for an error, a diverged replay among them. 0 otherwise, a stalled or interrupted run included. From `shrink`, 0 means a trace was written |
@@ -139,5 +139,5 @@ Stop at the one of these that happened, and return it as that:
 - **A green run that supports the claim:** the property names its source; the witness was reached; the property failed on the known-wrong behavior; the run's trace, command and tool version are kept; and the result is stated with its counts and with what it did not show.
 - **No violation seen, sensitivity not shown:** the same, without the known-wrong run. Return it as an observation with that gap named, and the claim as unknown.
 - **A violation:** the original trace is kept, and either a replay has placed it among the five results, with one that reproduced named as the product's, the property's or the fixture's, or no replay could be made and its reproducibility is returned as unknown with the reason.
-- **Unknown:** a run or replay that did not finish, diverged or did not reproduce, returned with what was seen and what would decide it.
+- **Unknown:** a run whose only violation was its witness, or a run or replay that did not finish, diverged or did not reproduce, returned with what was seen and what would decide it.
 - **Another route or a setup gap:** the observation that decides the claim, or the thing that was unknown or unsafe before a run, named.
