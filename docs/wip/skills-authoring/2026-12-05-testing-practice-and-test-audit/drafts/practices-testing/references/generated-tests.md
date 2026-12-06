@@ -34,14 +34,16 @@ State the accepting side and the refusing side. A validator tested only on valid
 
 ## Draw inputs that meet the rule
 
-A sound rule passes forever over inputs that never meet it. Shape what the library draws so that the hard cases are likely; the counts in the next section then show whether they came up.
+A sound rule passes forever over inputs that never meet it. Shape what the library draws, before the run and for the claim, so that the hard cases are likely; the counts in the next section then show whether they came up.
 
-- **Draw from a small pool when the rule is about things that coincide.** A rule about repeats, retries or two requests for one key needs the same key drawn twice. Identifiers drawn from a wide range almost never coincide, so a duplicate rule drawn that way runs without meeting a duplicate. Say beside the draw that it is narrow on purpose, and leave the wide range to a rule that is not about coincidence.
+- **Make coincidence likely when the rule is about it.** A rule about repeats, retries or two requests for one key needs the same key drawn twice. Identifiers drawn from a wide range almost never coincide, so a duplicate rule drawn that way runs without meeting a duplicate. Draw them from a handful of values, or let a later draw reuse an earlier one.
 - **Build a valid input instead of filtering for one.** Draw the parts and assemble what the code accepts. Drawing anything and discarding what fails a check spends the run on discards, and what survives is the simplest shape that passes.
 - **For the refusing side, break a valid input in one place.** Arbitrary bytes are refused at the first check. An input that is right except for one field, one length or one ordering reaches the check the rule names.
 - **Draw a later value from an earlier one.** An index into the list just drawn, an operation on an item the sequence already created, a second request that reuses the first one's key. Values drawn apart rarely refer to each other.
 - **Let sizes cross the limits the rule names.** Empty, one, the limit and one past it. Bound a size for what it costs to build, never below the capacity the rule is about.
-- **Draw the faults with the operations.** When the rule is about a partition, a crash or a lost reply, where the fault lands is an input like any other: draw it into the sequence, on a network and clock the test controls.
+- **Draw the faults with the operations.** When the rule is about a partition, a crash or a lost reply, where the fault lands is an input like any other: draw it into the sequence.
+
+Say beside a shaped draw what it is shaped for. A claim about every input keeps a draw that covers them: a round-trip rule for all text is not tested by ASCII alone, so a test shaped for one hard case sits beside the broad one and never replaces it. Shaping is chosen for the claim, before the run. Narrowing a draw because an input failed there hides the failure.
 
 When a needed generated count is zero, repair the draw. Lowering the requirement, or pinning the case and counting it as generated, leaves the rule untested where it was.
 
