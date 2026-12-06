@@ -8,6 +8,8 @@ Part 2 of 4. Answers to [requirements.md](requirements.md); designed in [skill-d
 
 **Revision 5.** X1 to X4 from steer 5 restate obligations 2, 3, 7, 9, 10, 15 and 23. Each restatement rewords an existing sentence. No mechanism is added, and there is no row per file and kind.
 
+**Revision 6.** Z1 from steer 6 restates obligation 24.
+
 ## What the skills must do
 
 1. The audit's coverage list is what was found: each file in scope and, for a verification skill, each entry of its journey index; nothing counts claims. A file that names further files or entries (the journey index, a file that tells its reader to load others) and was not reached or could not be opened is named with "more may follow", and nothing beyond it is guessed or counted. (T1, U1)
@@ -41,7 +43,7 @@ Part 2 of 4. Answers to [requirements.md](requirements.md); designed in [skill-d
     - last, the records (each kind's result with the scope it was checked across, and its claims with both anchors) and the coverage list.
 
     Step 6 says how each part is decided and points at Return for the order. The per-kind scope is what obligation 24's deciding-checks rule reads; there is no row per file and kind. (S2-6, U4, X2)
-24. `practices-verification-maintenance` step 3 takes `complete` or `partial`, the files and journey entries not reached or not opened, and the kinds not reached. A journey counts as checked only when the checks that decide it were reached, not when its index entry and reference were merely opened. (S2-7, D24, U2)
+24. `practices-verification-maintenance` step 3 takes `complete` or `partial`, the files and journey entries not reached or not opened, the kinds not reached, and each kind's result with the scope checked. It decides "clean" for a journey from that scope. A journey is clean only when the kinds that decide it were checked across the files and entries that hold its claims, and found clean. It is not clean when its index entry and reference were merely opened, or when a kind was reached elsewhere. Two partial audits that opened the same files and differ only in which journey's claims were searched come out differently. Nothing else in the call changes: no copy of the audit's Return, no new record, no second run. (S2-7, D24, U2, Z1)
 25. The guarded pin, "none is a finding until both sides are open", the separation of "not applicable", "none found" and unknown, and the reader-only carve-outs stay as they are. (Keep)
 
 ## Standards the skills state
@@ -64,4 +66,5 @@ Case one: a materially different repository where the rule should hold. Case two
 | The app (17) | A web app driving a front end, an API and a worker: one app, three boundaries. | An auditor demands one verification skill per container. Rejected. | passes |
 | Guard and receipts (18) | A Rust repository audited on a remote host: request and installed skill read, guard runs, then the tree is read. | A CI artifact downloaded to a shared folder offered as a receipt: outside the tree; listed as not read. | passes |
 | Source failure states and the parent index (19, 20) | A library whose journey cites a specification in a submodule the clone lacks: not read, not a finding. An index entry "reset — `references/reset.md`; outcomes from `docs/contracts/auth.md`": the reference cites that contract. | An auditor marks an outcome unsupported because a cited wiki page wouldn't load; rejected. A README "see our specs folder" is not an index entry naming a source; rejected as a citation. | passes |
+| Upkeep reads the checked scope (24) | A partial audit opened the Login and Reset references and searched path claims only in Login, with nothing found. On upkeep, Login's path kind is clean and Reset's is an open check. | A second partial audit opened the same two files and searched paths only in Reset. The maintainer marks both journeys clean in both audits, because the files were read and the path kind was reached. Rejected: only each kind's checked scope tells the two audits apart, and it decides. | passes |
 | Hand-off (21) | A rubric saying changes under `api/` must ask for the API journey, and never routing it: a finding with that line. | A finding that a new subcommand "should have a journey" with nothing requiring it: a candidate at most. | passes |

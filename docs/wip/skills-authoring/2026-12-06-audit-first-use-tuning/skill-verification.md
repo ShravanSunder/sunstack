@@ -1,6 +1,6 @@
 # Skill verification: tuning the verification-and-review audit
 
-Part 4 of 4. Answers to [specification.md](specification.md) and [skill-design.md](skill-design.md). **Revision 3** (steer 3, T8): routes for the revision 3 obligations, the static check on all four files, and a later run planned so that it meets the new paths or says it did not. **Revision 4** (steer 4): the checks cover U1 to U3. The later run is a set of planned cases on a fresh target, not a before-and-after on the first-use repository (U6). **Revision 5** (steer 5): three new checks cover X1 and X2, check 3 names the searched part, and the target list adds a required absence, a mixed file and a gate command.
+Part 4 of 4. Answers to [specification.md](specification.md) and [skill-design.md](skill-design.md). **Revision 3** (steer 3, T8): routes for the revision 3 obligations, the static check on all four files, and a later run planned so that it meets the new paths or says it did not. **Revision 4** (steer 4): the checks cover U1 to U3. The later run is a set of planned cases on a fresh target, not a before-and-after on the first-use repository (U6). **Revision 5** (steer 5): three new checks cover X1 and X2, check 3 names the searched part, and the target list adds a required absence, a mixed file and a gate command. **Revision 6** (steer 6, Z1): the reviewers' Login/Reset walk is added as a source case for the maintenance consumer.
 
 ## Routes
 
@@ -66,6 +66,7 @@ The review read the config's selectors (`plugins/*/skills/*/SKILL.md`, `referenc
   A wrong answer for 10 is `partial` with an invented stop. For 11, it is a count decided ahead of a proof pair. For 3, it is a whole-scope "none found" for a kind searched in three of ten opened files.
 - **Branches not met.** Any check whose case the target did not present is reported as **not elicited**, never as passed. A second target or a second request is planned for the unelicited branches that matter, chiefly the exact-commit receipt and the unheld blob.
 - **Control.** The 6 December first use of 3.16.0 is one observation of the prior revision under a different request, not a control. A claim of improvement needs the prior revision run fresh on the same request and checks; until then the strongest claim is "observed in named examples".
+- **The consumer, by source walk now (Z1).** Two partial audits of one verification skill. Each opened the same two references, Login and Reset, reached the path kind and found nothing. Variant A searched path claims only in Login; variant B only in Reset. Everything the consumer listed before revision 6 is the same for both: the status, the files and entries opened, the kinds not reached and the findings. Walking the revision 6 step 3, A must leave Login's path check clean and Reset's open, and B must do the opposite. Only "each kind's result with the scope checked" tells them apart. Wrong: both journeys marked clean in both variants, or both kept open when the field shows one was checked. This is a source walk of the draft text, not a behavior run.
 - **The consumer.** A separate eval of `practices-verification-maintenance` would show whether an upkeep run keeps open a journey whose deciding checks weren't reached, including one whose index entry and reference were opened, and whether it reads each kind's checked scope from the audit's record to decide that (24). It would also show whether a maintainer relabels a routed working journey to clear a finding (16). Both stay unverified here.
 - **When.** After the write and before the owner is told the skill is dependable; outside this change's PR unless the owner asks.
 
@@ -77,6 +78,6 @@ The review read the config's selectors (`plugins/*/skills/*/SKILL.md`, `referenc
 
 - Every behavioral obligation until the later run, and each branch that run doesn't elicit.
 - The consumer's handling of `partial` (24).
-- The word-count figures in [skill-design.md](skill-design.md): shipped, revision 3 and revision 4 counts are the reviewers' `wc -w`; revision 5 counts are estimates by reading.
+- The word-count figures in [skill-design.md](skill-design.md): counts through revision 5 are the reviewers' `wc -w`; revision 6 counts are estimates by reading.
 - Whether other files cite the removed or renamed wording: no search tool was used in this run; `skill-creation` searches before writing.
-- That each of the four `drafts-r5/` files differs from its shipped file only where [skill-design.md](skill-design.md) says: all four were written by hand from reads; `skill-creation` diffs them.
+- That each of the four `drafts-r6/` files differs from its shipped file only where [skill-design.md](skill-design.md) says: all four were written by hand from reads; `skill-creation` diffs them.

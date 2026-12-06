@@ -8,6 +8,8 @@ Part 1 of 4. Then [specification.md](specification.md), [skill-design.md](skill-
 
 **Revision 5**, 6 December 2026: the Lead's steer 5 (`steer-5.md`) after design review round 3 (`lead/verification-3.md`, `targeted-revision`, `revise-first`, six findings down to four, none new). Its rulings are decision rows X1 to X4. Each one rewords a sentence that already exists, and the audit's `SKILL.md` ends no larger than revision 4's 2,270 words.
 
+**Revision 6**, 6 December 2026, from the Lead's steer 6 (`steer-6.md`) after design review round 4 (`lead/verification-4.md`, `targeted-revision`, four findings down to two). One ruling, Z1: the maintenance practice asks for each kind's checked scope and decides "clean" from it.
+
 ## The change
 
 - **Class:** `behavior-changing`. It alters the main path of `sunstack-dev:audit-verification-and-review` (a coverage list of files and journey entries, what is followed, one reading order with a stop, `complete` or `partial`, one rule for proof), its reference `references/stale-claims.md`, the reader section and two definitions of `practices-verification-maintenance`'s `references/project-skill-layout.md`, and the return of that practice's step 3 call into the audit. No trigger or ownership boundary changes.
@@ -31,7 +33,7 @@ Success, in the Lead's reading of the owner's words: the audit says honestly whe
 ## Who reaches the skill, and when
 
 - An agent unprompted, or a person by name, when asked whether a repository's review rubric or verification skill is still accurate (unchanged).
-- `practices-verification-maintenance` step 3 on upkeep. Its return now takes `complete` or `partial`, the files and journey entries not reached or not opened, and the kinds not reached. It counts a journey as checked only when the checks that decide it were reached.
+- `practices-verification-maintenance` step 3 on upkeep. Its return now takes `complete` or `partial`, the files and journey entries not reached or not opened, the kinds not reached, and each kind's result with the scope checked (Z1). It counts a journey as clean only when the kinds that decide it were checked across the files and entries that hold its claims.
 - `practices-review-maintenance`, whose matching line is owed to the review-practice change.
 - The audit loads the layout reference's reader section; that is run 2's target.
 
@@ -48,6 +50,7 @@ Each signal is one observation from one session on one repository, or one review
 | Design review round 1 of revision 2: nine accepted findings S01 to S09, nineteen teaching candidates | 2026-12-06 | `tmp/skill-reviews/2026-12-06-audit-tuning-design-review-1/lead/verification-1.md`, `opus-teaching/candidates-1.md` |
 | Design review round 2 of revision 3: six open (S01, S02, S04 narrowed; N01, N02, N03), nine teaching candidates | 2026-12-06 | same folder, `lead/verification-2.md`, `opus-teaching/candidates-2.md` |
 | Design review round 3 of revision 4: four open (S01, S02, S04, N01, all narrowed), N02 and N03 closed, five teaching candidates F1 to F5 | 2026-12-06 | same folder, `lead/verification-3.md`, `opus-teaching/candidates-3.md` |
+| Design review round 4 of revision 5: two open (S02 at the maintenance consumer; N01, page copy), S01 and S04 closed; ruling Z1 | 2026-12-06 | same folder, `lead/verification-4.md`; `steer-6.md` |
 
 ## Authoring basis
 
@@ -59,6 +62,6 @@ Each signal is one observation from one session on one repository, or one review
 - `practices-review-maintenance/references/review-file-shape.md` and `practices-review-maintenance/SKILL.md` are not edited; first-use rows 9, 10, 11 and 13 and the review practice's consumer line are owed to the review-practice change.
 - No new mechanism: no script, schema, checked rule, tool or new reference.
 - The descriptions and triggers of both skills stay as they are.
-- In `practices-verification-maintenance/SKILL.md`, only step 3's first audit call and the sentence after it change. In `project-skill-layout.md`, only these change: in "The canonical home", one sentence and the diagram's script line (X3); in "What goes where", the label sentence, the sentence beside it, "working scripted journey" in two places, and the journey file's script clause (X3); and the reader section. `project-capability-generation.md` is not edited (U3; owed note in [skill-design.md](skill-design.md)).
+- In `practices-verification-maintenance/SKILL.md`, only step 3's first audit call and the sentence after it change (S2-7, U2, Z1). In `project-skill-layout.md`, only these change: in "The canonical home", one sentence and the diagram's script line (X3); in "What goes where", the label sentence, the sentence beside it, "working scripted journey" in two places, and the journey file's script clause (X3); and the reader section. `project-capability-generation.md` is not edited (U3; owed note in [skill-design.md](skill-design.md)).
 - No behavior run in this change (see [skill-verification.md](skill-verification.md)).
 - The return's length is not bounded; its order keeps a long one usable (S2-6).

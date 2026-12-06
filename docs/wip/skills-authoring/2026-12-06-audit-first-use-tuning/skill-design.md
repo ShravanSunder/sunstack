@@ -8,6 +8,8 @@ Part 3 of 4. Answers to [specification.md](specification.md).
 
 **Revision 5**, 6 December 2026, from the Lead's steer 5 (`steer-5.md`) after design review round 3 (`lead/verification-3.md`, `targeted-revision`, `revise-first`, six findings down to four; teaching handback `opus-teaching/candidates-3.md`). Rulings X1 to X4. Each rewords an existing sentence, and no mechanism is added. Drafts are under `drafts-r5/plugins/sunstack-dev/skills/…`; earlier folders stay as reviewed bases. Three files change: the audit `SKILL.md`, `stale-claims.md` and `project-skill-layout.md`. The maintenance `SKILL.md` is copied unchanged (D34). The audit's `SKILL.md` ends no larger than revision 4's measured 2,270 words.
 
+**Revision 6**, 6 December 2026, from the Lead's steer 6 (`steer-6.md`) after design review round 4 (`lead/verification-4.md`, `targeted-revision`, four findings down to two). One ruling, Z1, which replaces D34. Drafts are under `drafts-r6/…`, copied from revision 5. Only the maintenance `SKILL.md` step 3 changes: its first audit call's return and the sentence after it.
+
 ## Targets and runs
 
 Owner plugin: `sunstack-dev`. Two runs, each one skill.
@@ -71,9 +73,9 @@ Unchanged for both skills; no two-prompt trial owed. The review's trigger-routin
 | --- | --- | --- | --- | --- |
 | Audit step 3, verification | `IF a verification skill is in scope, load` | `../practices-verification-maintenance/references/project-skill-layout.md` | one result with its anchor per property, and a record of its kind for each journey-index entry read | return extended (R7, T6) |
 | Audit step 4 | `MUST load` | `references/stale-claims.md` | for each kind of claim it names, its result with the scope checked (revision 5), and each stale or unsupported claim with both anchors | inline kind list removed (R10); return extended (X2) |
-| Maintenance step 3, first audit call | `IF the outcome is maintain, load` | `../audit-verification-and-review/SKILL.md` | adds "whether it is `complete` or `partial`", "each file or journey entry it did not reach or could not open" and (revision 4) "each kind it did not reach". The next sentence now reads "Only a journey whose deciding checks the audit reached and found clean skips a second source check; any other, including one whose index entry and reference were opened but whose deciding checks a `partial` audit did not reach, is an open check" | return extended (S2-7, D24, U2) |
+| Maintenance step 3, first audit call | `IF the outcome is maintain, load` | `../audit-verification-and-review/SKILL.md` | adds "whether it is `complete` or `partial`", "each file or journey entry it did not reach or could not open", (revision 4) "each kind it did not reach" and (revision 6) "each kind's result with the scope checked". The next sentence, at revision 6, reads "Decide clean from that scope: only a journey whose deciding kinds were checked across the files and entries holding its claims, and found clean, skips a second source check; any other, including one whose index entry and reference were opened but whose claims a `partial` audit did not search for a deciding kind, is an open check, returned as that gap." | return extended (S2-7, D24, U2, Z1) |
 
-Unchanged: the audit's step 3 rubric load, the maintenance practice's second audit call and every other call. Revision 5 changes no maintenance call. The first audit call's return still names "each kind it did not reach", and it now receives each kind's checked scope through the audit's record (D34). No call added, moved or removed. All targets are same-plugin relative paths.
+Unchanged: the audit's step 3 rubric load, the maintenance practice's second audit call and every other call. Revision 5 changed no maintenance call (D34). Revision 6 extends the first audit call's return with "each kind's result with the scope checked" and decides clean from it (Z1, replacing D34). No call added, moved or removed. All targets are same-plugin relative paths.
 
 The audit's report is a result two skills consume: `practices-verification-maintenance` step 3 here, and `practices-review-maintenance`, whose line is owed to the review-practice change. Its shape is owned once, by the audit's Return (U4); step 6 decides each part and points at Return for the order. No new shape reference.
 
@@ -94,16 +96,20 @@ The audit's report is a result two skills consume: `practices-verification-maint
 | `calls-and-placement.md` | call table above |
 | `security.md` | one surface, below |
 
-**Size.** Shipped and revision 3 figures are the round-2 reviewer's measured `wc -w`, and revision 4 figures are the round-3 reviewer's. Revision 5 figures are my estimates, counted sentence by sentence against the measured revision 4 file, with no tool.
+**Size.** All counts up to revision 5 were measured by the reviewers with `wc -w`. Revision 6 figures are my estimates, counted against the measured revision 5 files, with no tool.
 
-| File | Shipped | Revision 3 (measured) | Revision 4 (measured) | Revision 5 (estimate) |
-| --- | --- | --- | --- | --- |
-| audit `SKILL.md` | 1,973 | 2,278 (+15.5%) | 2,270 (+15.1%) | about 2,267, no larger than revision 4 |
-| `stale-claims.md` | 1,320 | 1,461 (+10.7%) | 1,484 (+12.4%) | about 1,532 (+16%) |
-| `project-skill-layout.md` | 1,969 | 2,141 (+8.7%) | 2,205 (+12.0%) | about 2,226 (+13%) |
-| maintenance `SKILL.md` | 2,655 | 2,688 (+1.2%) | 2,702 (+1.8%) | 2,702, unchanged |
+| File | Shipped | Revision 3 | Revision 4 | Revision 5 | Revision 6 (estimate) |
+| --- | --- | --- | --- | --- | --- |
+| audit `SKILL.md` | 1,973 | 2,278 | 2,270 | 2,262 (+14.6%) | 2,262, unchanged |
+| `stale-claims.md` | 1,320 | 1,461 | 1,484 | 1,534 (+16.2%) | 1,534, unchanged |
+| `project-skill-layout.md` | 1,969 | 2,141 | 2,205 | 2,226 (+13.1%) | 2,226, unchanged |
+| maintenance `SKILL.md` | 2,655 | 2,688 | 2,702 | 2,702 (+1.8%) | about 2,724 (+2.6%) |
 
-In the audit `SKILL.md`, revision 5 spends words on these:
+Revision 6 adds about 22 words to the maintenance `SKILL.md`:
+- "each kind's result with the scope checked," in the return: +7;
+- the clean decision, 46 words before and 61 after: +15.
+
+At revision 5, the audit `SKILL.md` spent words on these:
 
 - step 2's absence sentence, about +7;
 - the gate command, +4;
@@ -118,11 +124,11 @@ It saves words here:
 - step 5's receipt location is cut, −6 (D31);
 - "check in this order, in one pass", −2.
 
-The net is about −3, a thin margin, so the Lead's `wc -w` decides. If it lands over, step 6's "Give all of it in the order Return sets" (−8) can go: Return opens "Return, in this order". The steer puts no bound on the other three files. `stale-claims.md` grows because it is now the one home of the kind results.
+That revision 5 estimate was a net of about −3. The measured result was −8, within the cap. The steer puts no bound on the other three files. `stale-claims.md` grows because it is now the one home of the kind results.
 
 ## Sensitive surfaces
 
-The contemporaneous decision is the writer's commission of 6 December 2026, `tmp/skill-writing/2026-12-06-audit-first-use-tuning/commission.md`, sixth ruling: the first guarded Git command precedes any read of the audited repository, and receipts count only in the tree. That was in writing before the first drafts. The formal row below was written into this set after the first drafts existed; it is left as written (S2-2, T7). Revision 3 changes no command: the guarded form, its first command and the no-fetch rule are as shipped. Revisions 4 and 5 change no command either.
+The contemporaneous decision is the writer's commission of 6 December 2026, `tmp/skill-writing/2026-12-06-audit-first-use-tuning/commission.md`, sixth ruling: the first guarded Git command precedes any read of the audited repository, and receipts count only in the tree. That was in writing before the first drafts. The formal row below was written into this set after the first drafts existed; it is left as written (S2-2, T7). Revision 3 changes no command: the guarded form, its first command and the no-fetch rule are as shipped. Revisions 4 to 6 change no command either.
 
 ```text
 sensitive surfaces: shell commands or subprocess behavior — the guarded Git reads run 1 teaches (permissions paragraph; step 1)
@@ -142,7 +148,7 @@ Run 2 touches no sensitive surface.
 
 ## Decisions
 
-The user may strike any row. R1 to R10 are the Lead's rulings; D11 to D17 the writer's defaults in revision 1; S2-1 to S2-7 the Lead's steer-2 rulings; T1 to T8 the Lead's steer-3 rulings; D18 to D24 the writer's defaults in revision 3; U1 to U6 the Lead's steer-4 rulings; D25 to D27 the writer's defaults in revision 4; X1 to X4 the Lead's steer-5 rulings; D28 onward the writer's defaults in revision 5. Each later row names any row it supersedes. Rows are never rewritten.
+The user may strike any row. R1 to R10 are the Lead's rulings; D11 to D17 the writer's defaults in revision 1; S2-1 to S2-7 the Lead's steer-2 rulings; T1 to T8 the Lead's steer-3 rulings; D18 to D24 the writer's defaults in revision 3; U1 to U6 the Lead's steer-4 rulings; D25 to D27 the writer's defaults in revision 4; X1 to X4 the Lead's steer-5 rulings; D28 to D37 the writer's defaults in revision 5; Z1 the Lead's steer-6 ruling. Each later row names any row it supersedes. Rows are never rewritten.
 
 | # | Decision | Rationale |
 | --- | --- | --- |
@@ -208,6 +214,7 @@ The user may strike any row. R1 to R10 are the Lead's rulings; D11 to D17 the wr
 | D35 | Revision 5 drafts go in `drafts-r5/`; earlier folders stay as reviewed bases. | Steer 5. |
 | D36 | `stale-claims.md`'s Return gives each kind's result with its checked scope, names the part searched for "none found in what was read", and adds "not checked" for the part a limited scope leaves out. | Its Return now matches its stop, the one list the audit points at (D28). |
 | D37 | Step 2's current proof reads "an index entry or a gate command the rubric offers, with the source it names", replacing "each index entry with the command or script source it names". | X2's gate command, in about four more words. "The source it names" covers both the command or script source of an entry and the workflow behind a gate. |
+| Z1 (2026-12-06) | In the maintenance practice's step 3, the first audit call's return names "each kind's result with the scope checked" beside what it already lists. The sentence after it decides "clean" for a journey from that scope: a journey is clean only when the kinds that decide it were checked across the files and entries that hold its claims. Two partial audits that opened the same files and differ only in which journey's claims were searched come out differently, and only that field tells them apart. There is no copy of the audit's Return, no new record and no second run. The verification part gains the reviewers' walk as a source case. Replaces D34. | Round-4 S02 and teaching G2: the audit produced the scope, but the consumer's listed return did not select it, so a literal upkeep run could clear a journey whose claims were never searched. |
 
 ## The fifteen first-use rows
 
@@ -237,17 +244,17 @@ The friction paragraph's labelled-retired case is answered by step 4's "nor an e
 
 - Base: branch `skills/audit-first-use-tuning`. Round 1 pinned `51196a39` and round 2 pinned `d0ae5b07`, and the shipped skill trees did not change from `23ad4205` (review receipts). Not re-checked in this run.
 - Pending elsewhere: the review-practice change is rewriting `practices-review-maintenance/references/review-file-shape.md`; owed to it are first-use rows 9, 10, 11 and 13, and the matching consumer line in `practices-review-maintenance/SKILL.md` (S2-7). If that change renames "Checking a finished file by reading", the audit's step 3 rubric call changes with it.
-- The page (`index.source.html`, `index.html`) in this folder embeds revision 5's four parts once the Lead has rebuilt it (X4).
+- The page (`index.source.html`, `index.html`) in this folder embeds revision 6's four parts once the Lead has rebuilt it (X4). Its P:36 wording is the Lead's to correct (round-4 N01).
 - Owed elsewhere (U3): `practices-verification-maintenance/references/project-capability-generation.md` line 41 ("The journey index names each journey's script…, and each script meets the script rules in the layout reference") is not edited. It sends the writer to the layout reference for the script rules, which now carry the working-journey scope. It needs its own edit if a create run, following it, writes a placeholder script for a manual or draft entry, or leaves a non-working entry unlabelled; or if a reviewer reading it beside the layout reference finds the two disagree on whether every index entry needs a script.
-- Before writing, `skill-creation` searches the repository for wording this change removes or renames: the "Scripts" bullet of the layout reader section, "with its path and size", step 4's list of kinds, "Inventory what exists", "the grant's first command", and "each journey's script" in the layout reference. It also diffs each `drafts-r5/` file against its shipped file; all four were written by hand from reads of the shipped and earlier revision text, and the maintenance `SKILL.md` should match `drafts-r4/` exactly.
+- Before writing, `skill-creation` searches the repository for wording this change removes or renames: the "Scripts" bullet of the layout reader section, "with its path and size", step 4's list of kinds, "Inventory what exists", "the grant's first command", and "each journey's script" in the layout reference. It also diffs each `drafts-r6/` file against its shipped file. All four were written by hand from reads. The first three should match `drafts-r5/` exactly, and the maintenance `SKILL.md` should differ from `drafts-r5/` only in step 3's first paragraph.
 - Version and changelog: `sunstack-dev` minor bump and one `docs/changelog/` entry at write time.
 
 ## Run status
 
 | Run | State | Evidence |
 | --- | --- | --- |
-| 1 | proposed | `drafts-r5/…/audit-verification-and-review/` |
-| 2 | proposed | `drafts-r5/…/practices-verification-maintenance/` |
+| 1 | proposed | `drafts-r6/…/audit-verification-and-review/` |
+| 2 | proposed | `drafts-r6/…/practices-verification-maintenance/` |
 
 ## Review record
 
@@ -256,4 +263,5 @@ The friction paragraph's labelled-retired case is answered by step 4's "nor an e
 | 1 | 2 | `significant-rewrite` | `revise-first` | `tmp/skill-reviews/2026-12-06-audit-tuning-design-review-1/lead/verification-1.md` |
 | 2 | 3 | `targeted-revision` (nine findings down to six) | `revise-first` | `tmp/skill-reviews/2026-12-06-audit-tuning-design-review-1/lead/verification-2.md` |
 | 3 | 4 | `targeted-revision` (six findings down to four, none new) | `revise-first` | `…/lead/verification-3.md`; teaching `…/opus-teaching/candidates-3.md` |
-| 4 | 5 | pending | pending | — |
+| 4 | 5 | `targeted-revision` (four findings down to two, none new) | `revise-first` | `…/lead/verification-4.md` |
+| 5 | 6 | pending | pending | — |
