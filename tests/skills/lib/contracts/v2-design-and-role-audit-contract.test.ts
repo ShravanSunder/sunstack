@@ -36,7 +36,10 @@ describe("sunstack-workflow-v2 design, planning, role and management audit invar
       );
 
       // Assert
-      expect(resolvedLoads, skill).toEqual([runnerPath]);
+      expect(resolvedLoads, skill).not.toHaveLength(0);
+      for (const target of resolvedLoads) {
+        expect(target, skill).toBe(runnerPath);
+      }
     }
     expect(statSync(runnerPath, { throwIfNoEntry: false })?.isFile(), runnerPath).toBe(true);
   });

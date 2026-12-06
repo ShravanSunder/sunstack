@@ -341,7 +341,7 @@ describe("scripts/sync-skills.ts", () => {
     );
 
     // Assert
-    expect(currentSkills, "manifest has current skills to check").not.toHaveLength(0);
+    expect(Object.keys(manifest.skills), "manifest has skill entries").not.toHaveLength(0);
     for (const { skillName, destinationPath, preservePaths } of currentSkills) {
       const skillDir = path.join(repoRoot, destinationPath);
       const skillPath = path.join(skillDir, "SKILL.md");

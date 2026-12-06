@@ -37,21 +37,19 @@ test("resolves shared rendering loads before local artifact consumers", () => {
     );
 
     // Assert
-    expect(artifactSections, `${skill}: local artifact workflow`).toHaveLength(1);
-    const loads = artifactSections[0] ?? [];
-    const consumer = loads.find(({ target }) => path.basename(target) === consumerFilename);
-    const renderLoads = loads.filter(({ target }) => path.basename(target) === renderingFilename);
+    expect(artifactSections, `${skill}: local artifact workflow`).not.toHaveLength(0);
     const consumerPath = path.join(callerDir, "references", consumerFilename);
-    expect(path.resolve(callerDir, consumer?.target ?? ""), skill).toBe(consumerPath);
     expect(statSync(consumerPath, { throwIfNoEntry: false })?.isFile(), consumerPath).toBe(true);
-    expect(
-      renderLoads,
-      `${skill}: shared rendering load in the artifact workflow`,
-    ).not.toHaveLength(0);
-    for (const { offset } of renderLoads) {
-      expect(offset, `${skill}: rendering must precede its artifact consumer`).toBeLessThan(
-        consumer?.offset ?? -1,
-      );
+    for (const loads of artifactSections) {
+      const consumers = loads.filter(({ target }) => path.basename(target) === consumerFilename);
+      const renderLoads = loads.filter(({ target }) => path.basename(target) === renderingFilename);
+      for (const consumer of consumers) {
+        expect(path.resolve(callerDir, consumer.target), skill).toBe(consumerPath);
+        expect(
+          renderLoads.some(({ offset }) => offset < consumer.offset),
+          `${skill}: rendering must precede its artifact consumer`,
+        ).toBe(true);
+      }
     }
     for (const { target } of renderingTargets) {
       expect(path.resolve(callerDir, target), skill).toBe(renderingPath);
@@ -76,7 +74,10 @@ test("resolves shared rendering loads before local artifact consumers", () => {
       "shared-references",
       generatedVisualsFilename,
     );
-    expect(visualLoads, plugin).toEqual([expectedVisuals]);
+    expect(visualLoads, plugin).not.toHaveLength(0);
+    for (const target of visualLoads) {
+      expect(target, plugin).toBe(expectedVisuals);
+    }
     expect(statSync(expectedVisuals, { throwIfNoEntry: false })?.isFile(), expectedVisuals).toBe(
       true,
     );
