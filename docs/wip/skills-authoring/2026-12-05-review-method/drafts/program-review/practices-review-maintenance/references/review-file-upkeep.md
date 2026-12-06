@@ -6,12 +6,15 @@ A rubric goes stale without anyone editing it. The code gains a job, a lane or a
 
 ## From the audit's findings to corrections
 
-The audit compared the rubric with the repository at one commit, and its findings are the list of what is stale. Don't walk the rubric again for the same comparisons; open the two anchors behind each finding before you act on it.
+The audit compared the rubric with the repository at the target commit, and its findings are the list of what is stale. Don't walk the rubric again for the same comparisons; open the two anchors behind each finding before you act on it.
+
+Two outcomes look alike and aren't. A part the audit checked and found clean needs no second check. A part it did not examine, returned as not read, or returned as not checked or not checkable by reading, is not clean: its check stays open. Return it as that gap, or load the audit again for it once what stopped it has changed; don't fill it with a comparison of your own. A working-tree-only edit step 1 named is outside what the audit read, and so is every part of the rubric it bears on.
 
 - **A finding whose correction the sources settle.** Correct it. For a restated count, list or path, point at the code that defines it rather than restating the new value. Where the code and an adopted source disagree, the rubric follows the adopted source, and the disagreement goes back to whoever owns it.
 - **A finding the audit sent to an owner to decide, or a conflict between two of the repository's files.** Return it to that owner; a correction doesn't settle it.
 - **A finding on a rule's basis, its trigger or a gate that may replace it.** It is a candidate rule change: admit, change or retire it below, with its own evidence. A job that now rejects a rule's case retires nothing by itself.
 - **A routed test that can't turn red for the claim its row names.** The row's owed proof doesn't decide the claim. A row an adopted source requires stays as it is, and the weak test goes to its owner with the finding. Otherwise changing what the row owes is a candidate change to what the rules require.
+- **A named test missing at the target commit.** If the change that removed or renamed it is the one under upkeep and the row still owes the same proof, correcting the name is a kept fact; otherwise it is a candidate change to what the rules require.
 - **A candidate.** It is the owner's to take or leave; record it and change nothing for it.
 
 Two things the audit can't do are yours. Check each pattern under "Not findings" is still intended, by its reason and the adopted sources. And name each audit finding you leave as it is, with the reason.
@@ -36,4 +39,4 @@ A rule that is merely old stays. A rule nobody remembers the reason for gets its
 
 ## When to stop
 
-Stop when every finding of the audit is corrected with its anchor, returned to its owner, or left with a reason; each "Not findings" pattern was checked; each admitted or changed rule has its basis and its replay or the reason none was possible; and each retired rule has the evidence its route needs.
+Stop when every finding of the audit is corrected with its anchor, returned to its owner, or left with a reason; every part the audit did not examine or could not settle is returned as an open check; each "Not findings" pattern was checked; each admitted or changed rule has its basis and its replay or the reason none was possible; and each retired rule has the evidence its route needs.
