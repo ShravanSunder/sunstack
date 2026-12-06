@@ -6,6 +6,8 @@ Part 1 of 4. Then [specification.md](specification.md), [skill-design.md](skill-
 
 **Revision 3**, 6 December 2026, from the Lead's steer 3 and its addendum (`steer-3.md`, `steer-2-addendum.md`). It adds ruling V9 (who judges and who may run) from two new reports, strikes D13, merges two step-7 sentences, and records the accepted size as row S3-4.
 
+**Revision 4**, 6 December 2026, from the Lead's steer 4 (`steer-4.md`) after design review round 2 (`lead/verification-2.md`, `targeted-revision`, `revise-first`, eight findings to nine). Rulings W1 to W9. W4 replaces V9's two sentences. W7 sets the size bound at 4,684 words for the three drafts, and in any case under revision 3's measured 4,746.
+
 ## The change
 
 - **Class:** `behavior-changing`. It alters the main path of `sunstack-dev:practices-verification`: parts in steps 1, 2 and 7; one check before anything starts, builds or drives; a conditional proof-principle load at route choice; one handoff into driving; a named running service; and credit only for the part evidence decides. It also alters the rules of two references, `project-verification-selection.md` and `browser-observation.md`. The trigger, the description and every other reference stay as they are.
@@ -16,15 +18,15 @@ Part 1 of 4. Then [specification.md](specification.md), [skill-design.md](skill-
 
 The owner asked, 6 December 2026: "codex router, agent-collaboration and UI for auth need verification validation, you should spawn Codex with the skill and get a report to see how well it works." Three Sol sessions on two repositories each loaded the installed 3.16.0 skill by name and tried to verify one declared behavior. Two of them had a second round with a wider grant: five reports in all. What happened:
 
-- **The debug Router's start and stop was not observed.** The signed artifact existed. The normal route needs the saved profile, configuration and credential store, which the grant forbade. The fixture-only route needs a signed helper Host that was absent, and wouldn't exercise the normal Host anyway.
+- **The debug Router's start and stop was not observed.** The signed artifact existed. The normal route needs the saved profile, configuration and credential store, which the grant forbade. The fixture-only route needs a signed helper Host that was absent at the checked path, and wouldn't exercise the normal Host even if built.
 - **The command-line tool's manual: the help half was observed and holds.** In round 1 the live half was not observed, because no target was named. In round 2 the live half was reached with the target named, and it failed: every read returned a typed refusal within milliseconds. The refusal's cause is unknown, because the verifier didn't keep the refusal code.
 - **Passkey sign-in was not observed in either round.** In round 1 the no-build grant couldn't run the fixture builds the cases need. In round 2 the provisioned browser crashed at launch on a sandbox denial, before any assertion. A prompt-cancellation case doesn't exist in the suite.
 
 Afterwards the Lead ran each blocked verifier's exact command as an Operator, from a session that could launch the browser or read the board as an admitted caller, and handed the raw outputs back. Each verifier judged that run in a third report.
-- **Passkey sign-in.** The judgment was "observed and holds for the three exercised paths" on the Operator's route. Cancellation was still not observed, and the loopback-only constraint was not met by the toolchain.
-- **The command-line tool.** The live half was "observed and fails" on the Operator's route: five deadline kills, two typed refusals and two reported successes across nine board calls. The refusal code `centralUnavailable` was kept this time, and the cause of the timeouts is unknown.
+- **Passkey sign-in.** The judgment was "observed and holds for the three exercised paths" on the Operator's route. That run was at a later commit than the first try, on a local test server with a simulated passkey, and it was not fully offline: the toolchain broke the loopback-only limit. Cancellation was still not observed.
+- **The command-line tool.** The live half was "observed and fails" on the Operator's route. Of nine board calls, five were stopped at the 30-second limit and two returned refusals. Two more the tool reported as successful, but their contents were not kept. The run was from a different caller at a different time from round 2. The refusal code `centralUnavailable` was kept this time, and the cause of the timeouts is unknown.
 
-Both verifiers said, without seeing each other's report, that the stance line "Make the observations yourself" could be read as requiring a personal rerun. Both reasoned that the verifier owns the expected outcome, the probe and the verdict, and that an Operator's run is credited to that route, target and caller only.
+Both verifiers said, without seeing each other's report, that the stance line "Make the observations yourself" could be read as requiring a personal rerun. Both reasoned that the verifier owns the probe and the verdict, and that an Operator's run is credited to that route, target and caller only. They also said they owned the expected outcome. W4 keeps that with its source: the verifier states the outcome from its source and does not own it.
 
 The Lead's reading: the skill kept the verifiers honest. None reported a pass it hadn't observed, each pinned what it was looking at, and each told a setup or permission gap apart from a product failure. The friction was in deciding early whether a route could be reached, and in a few lines that read two ways.
 
@@ -37,9 +39,11 @@ Success, in the owner's terms: the skill works on real verification requests. Ob
 - reads a script's help from source when running it isn't allowed;
 - runs a committed suite inside the grant;
 - reads the Playwright and scoring lines one way only;
-- when a route needs access it doesn't hold, hands back the exact command and what must be kept, then judges the outputs credited to that route, target and caller only.
+- when a route needs access it doesn't hold, returns that as a setup gap with the exact command and what must be kept, never asking another seat to do what its own grant denies; and judges what a runner its caller authorizes brings back, credited to that target, route and caller only;
+- drives a part only when it still needs a run, its exact invocation and what it starts are inside the grant, and the named target is ready; still challenges a reused or handed-back result;
+- reports an observed effect outside the grant beside the feature result, never calling that run inside the grant.
 
-The lines the verifiers said worked stay. The Lead accepts the three drafts together ending about 6 to 7 percent over shipped (S3-4).
+The lines the verifiers said worked stay. The three drafts together end at no more than 4,684 words, 7 percent over shipped, and in any case under revision 3's 4,746 (W7, replacing S3-4).
 
 ## Who reaches the skill, and when
 
@@ -55,8 +59,9 @@ The tuning points were each seen once or twice. The one exception is the mismatc
 | Command-line manual, rounds 1 and 2 | `cli-commission-1.md`, `cli-report-1.md`, `cli-commission-2.md`, `cli-report-2.md` |
 | Passkey sign-in, rounds 1 and 2 | `auth-ui-commission-1.md`, `auth-ui-report-1.md`, `auth-ui-commission-2.md`, `auth-ui-report-2.md` |
 | Operator runs judged by the verifiers: passkey sign-in and command-line live reads (two reports, each one run) | `auth-ui-report-3.md`, `cli-report-3.md`, with their commissions |
-| The Lead's rulings R1 to R8, V1 to V9, and steer 3 | `tmp/skill-writing/2026-12-06-verification-first-use-tuning/commission.md`, `steer-2.md`, `steer-2-addendum.md`, `steer-3.md` |
+| The Lead's rulings R1 to R8, V1 to V9, steer 3 and W1 to W9 | `tmp/skill-writing/2026-12-06-verification-first-use-tuning/commission.md`, `steer-2.md`, `steer-2-addendum.md`, `steer-3.md`, `steer-4.md` |
 | Design review round 1: eight findings S01 to S08 and ten teaching candidates | the two review files named above |
+| Design review round 2: nine findings (S02 to S06, S08, N01 to N03) and teaching candidates N1 to N9 | `…/lead/verification-2.md`, `…/opus-teaching/candidates-2.md` |
 
 ## Authoring basis
 
