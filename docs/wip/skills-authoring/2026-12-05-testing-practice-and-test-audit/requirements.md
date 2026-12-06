@@ -2,7 +2,7 @@
 
 ## The change
 
-Revision 5, 5 December evening. The owner asked for three additions from an article he pasted: how to shape what a generator draws, mutation runs, and faults placed by a seeded simulation. Nine runs, each on one skill. Runs 8 and 9 and the additions to runs 2 and 3 are new in this revision; the rest is as revision 4, written after design review round 5, has it. Runs 1 to 7 give automated testing a skill of its own, add a skill that audits a test suite, remove the wording that tells agents to write many unit tests, and bring Hegel's two published skills into the plugin as pinned reading that `practices-testing` loads for the mechanics of a property test.
+Revision 6, 5 December evening, after design review round 9. The owner asked for additions from an article he pasted: how to shape what a generator draws, mutation runs, and faults placed at an exact moment. Nine runs, each on one skill. Runs 8 and 9 and the additions to runs 2 and 3 are proposed and not written; runs 8 and 9 are held for his answer on which tools his standards name. The rest is as revision 4, written after design review round 5, has it. Runs 1 to 7 give automated testing a skill of its own, add a skill that audits a test suite, remove the wording that tells agents to write many unit tests, and bring Hegel's two published skills into the plugin as pinned reading that `practices-testing` loads for the mechanics of a property test.
 
 | Run | Skill | Kind | Class and claim |
 | --- | --- | --- | --- |
@@ -16,7 +16,7 @@ Revision 5, 5 December evening. The owner asked for three additions from an arti
 | 8 | `sunstack-dev:domain-rust` | update | Behavior-changing. Two paragraphs in "Tests": the deterministic simulation and the mutation tool the owner's Rust standards name, with the options that keep a run repeatable and the checkout unchanged. Adds stated standards. |
 | 9 | `sunstack-dev:domain-typescript` | update | Behavior-changing. One paragraph in "Tests": the mutation tool the owner's TypeScript standards name. Adds a stated standard. |
 
-Revision 5 also adds to run 2 one section and one review check in its generated-tests reference, one item in its choosing-the-test reference, a new reference `mutation-runs.md` and one conditional load in step 7; and to run 3 one sentence in step 2 and one conditional load in step 4.
+The additions also propose, for run 2, one section and one review check in its generated-tests reference, one item in its choosing-the-test reference, a new reference `mutation-runs.md` and one conditional load in step 7; for run 3, one sentence in step 2 and one conditional load in step 4; and one new shared reference of the plugin, `mutation-result-reading.md`, which both skills load.
 
 Reusable behavior, one sentence each:
 
@@ -82,13 +82,13 @@ Success, as observable behavior:
 8. An agent that writes a generated test in a repository whose property library is Hegel reads Hegel's own guide, unchanged, through `practices-testing`, and still takes the expected behavior, the scope, the lane and the budget from the contract and that skill; and on each supported host Hegel's two skills are not offered as skills of this plugin.
 9. Under the owner's standards a claim that needs generated cases uses the repository's own property library, or Hegel by default where it has none and the language is supported; a missing library comes back as a gap when such a claim needs it; and a test's lane follows what it keeps real.
 10. An agent that writes a generated test shapes what the library draws so that the rule's hard cases come up (the same key twice for a rule about duplicates, a valid input broken in one place for a refusal, sizes that cross the limit), and repairs the draw, not the requirement, when a needed generated count is zero.
-11. An agent that tests a fault at one moment, such as a partition during delivery or a crash between a write and its acknowledgement, runs the real parts on a network and clock the test controls, with a seeded schedule, and does not cite that run for the real transport.
-12. In a repository that has a mutation tool, an agent runs it on the code it changed in a form that leaves the checkout alone, gives each missed mutant one decision from reading it, and never treats the share caught as a target or a gate; an audit uses a mutation result as evidence of what the tests that reach that code don't catch.
-13. Under the owner's standards, Rust has a named simulation and a named mutation tool, and TypeScript a named mutation tool, each with the options that keep a run repeatable and the checkout unchanged.
+11. An agent that tests a fault at one moment, such as a lost acknowledgement or a crash between a write and its acknowledgement, places the fault with something the test controls and never with a sleep, keeps real whatever owns the failure, and cites a simulated run only for what its fault model can express.
+12. An agent makes a mutation run on a change only where the repository's instructions call for one. It settles first where the tool works and writes, declares the run's scope, gives each mutant no test caught one class from reading it, and never treats the share caught as a target or a gate. An audit uses a mutation result as evidence only once it has settled what the result is about, and writes nothing.
+13. Under the owner's standards, the Rust standards name a simulation and a mutation tool. This one is held: which tools his standards name, and as what, is his answer to give (D31).
 
 Success 8 and the library half of success 9 rest on D24 and D25, which the owner has not answered. They are held: the first pull request delivers 1 to 7 and the lane half of 9. The skill design part's "Write-now profile" binds that scope.
 
-Success 10 to 13 rest on neither decision and are in that scope.
+Success 10 to 13 rest on neither decision. They are a separate, proposed scope, and none of it is written: 12 waits on his answer about when a mutation run is owed (D30), and 13 on D31.
 
 ## Who reaches each skill, and when
 
@@ -154,8 +154,8 @@ Hypotheses, not findings: that the wording in E6 caused the sizes in E1 to E4; a
 - Any repository's five-tier text, its lanes, or its tests. Removing the per-change accounting of every tier and running the audit on codex-router are follow-up work in those repositories.
 - A script that counts tests. The first audit states its commands; a script is earned when a second audit repeats them.
 - Lint or sunstack rules for the new standards. A later phase.
-- Random exploration of a web interface with Bombadil, the fourth thing the Lead named from the article. Its README calls it experimental and no replay of a failing run was found (E31), and the practice requires that a generated failure can run again. It is revisited when it can.
+- Random exploration of a web interface with Bombadil, the fourth thing the Lead named from the article and the owner asked to integrate. The Lead proposes leaving it out for now, and that is the owner's to accept (D32): its README calls it experimental and no replay of a failing run was found (E31), and the practice requires that a generated failure can run again.
 - Installing a mutation tool or a simulation in any repository, and a mutation score as a merge gate anywhere. A repository without the tool owes no run.
 - A simulation library for TypeScript. None is named; the practice's item about a controlled network and clock applies in any language.
-- Changing the test principle for these additions. What a mutation result means is taught once, in `practices-testing`, and `audit-tests` loads it.
+- Changing the test principle for these additions. What a mutation result shows is taught once, in a shared reference that `practices-testing` and `audit-tests` both load.
 - Any change to frozen `sunstack-workflow-v1`.

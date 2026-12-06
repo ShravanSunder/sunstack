@@ -1,46 +1,45 @@
 # Mutation Runs
 
-This reference owns what a mutation run is for and how to read one. A mutation tool makes the deliberate break the test principle asks for, mechanically and many times: it changes the code in one small way, runs the tests, and records whether any of them failed. Each change it makes is a **mutant**. Expected inputs: the code in scope (what this change touched, or what an audit examines) and the repository's mutation tool. Return: each mutant no test caught, with its decision; what the run covered and what it left out; or that no run was made, with the reason.
+This reference owns making a mutation run on a change: when one is owed, what to settle before it starts, and what to do with what it finds. A mutation tool repeats the deliberate break the test principle asks for, mechanically and many times. Expected inputs: the code this change touched, the tests that guard it, and the repository's instructions for its mutation tool. Return: the run's declared scope; each mutant no test caught, with its class and what was done about it; or that no run was made, with the reason.
 
-## The tool
+## When a run is owed
 
-Use the mutation tool the repository already has, and follow the repository's own instructions for it: the packages it allows, its timeouts and where its report goes. Where the repository has none, no run is owed, and choosing a tool is a question for whoever sets its standards.
+A run is owed when the repository's instructions call for one on a change like this one, and only then. A tool that is merely installed, or that the repository runs on a schedule, asks nothing of a change. Where the instructions ask for proof that a guard can fail and their tool doesn't cover that code, the proof is the deliberate break the test principle already describes, made by hand on a copy of the tree.
 
-Run it only in a form that leaves the checkout as it found it: on a copy of the tree, with its report written outside the tree or where the repository already ignores it. A mode that edits the working files while it runs is for a checkout nobody else is using, and never for one a run is measuring.
+A change that edits only tests has a scope too: the production code those tests guard.
 
-## What to break
+When no run is made, say why. Never report a share or a clean result for a run that didn't happen.
 
-A mutant is worth a test's attention when it changes what the code does and leaves what it declares alone: a deadline check dropped, a guard skipped, a limit moved by one, a refusal turned into an acceptance, a duplicate check left out. A mutant that changes only a stored literal, a schema or a constant is caught by any test that copies that literal, and its red shows nothing about behavior.
+## Before it starts
 
-Scope the run to what it can finish. On a change, limit it to the code the change touched. A run over a whole package belongs to the slow lane.
+Use the command the repository's instructions name, on the packages they allow, within the time they give. Then settle four things, from the tool's documentation and the repository's configuration:
 
-## Reading the result
+- **Where it works.** On a copy of the tree, or on the working files. A mode that edits the working files is never used in a checkout anyone else is using.
+- **What its tests can reach.** A copy of the source is not a copy of a database, a shared cache or a live service. Tests that write to shared state or reach a live target do so from the copy too.
+- **Where it writes.** Its report, and any cache it keeps. A cache from an earlier run is not a result of this one.
+- **What can fail the run.** Whether the repository's configuration sets a threshold on the share caught.
 
-Tools name these differently; read the tool's own words for each.
+If one of these is unknown, or unsafe under your grant, make no run and say which. Don't invent an option to move an output, and don't switch off a repository's threshold. A threshold that conflicts with this practice goes back, as a question, to whoever owns the repository's standards.
 
-- **Missed** (some tools say survived): every test passed with the code changed. Either this is a wrong implementation that no test catches, or no caller could observe the change. Read it before deciding which.
-- **Caught:** some test failed. That shows a test is sensitive to the change. It doesn't show that the test written for that behavior is the one that failed, or that it failed at its assertion. For a guard this change added or altered, open the failure and judge it as you would any red.
-- **Did not build, or timed out:** nothing was learned about that mutant. A timeout is also a lead: a test may hang on wrong behavior where it should fail.
-- **Not run:** code the run was not pointed at, or that the tool could not change, has no result. Say what was left out.
+Declare the scope before the run starts, and report it with the result: which files, which packages, which tests. Limiting a run to the code a change touched is scope. Narrowing it after a mutant survived is not.
 
-## Deciding a missed mutant
+## Reading and acting
 
-Each missed mutant in scope gets one decision:
+MUST load `../../../shared-references/mutation-result-reading.md` and return each mutant in scope that no test caught, with its class and what shows it. Then, by class:
 
-- **Strengthen the owner.** The mutant is a wrong behavior a caller could observe. Name it, and give the owning test the case that catches it; that case is designed and shown red like any other.
-- **Leave it, as unobservable.** Say what makes the two versions indistinguishable to every caller. "It looks equivalent" is not that.
-- **Return it as a gap.** The behavior is real, and no honest test for it fits inside the assignment.
+- **A wrong behavior nothing catches.** Give the owning test the case that shows it. That case is designed and seen to fail like any other: red against the mutant at the assertion you expect, and green once the mutant is removed. Then run again what step 7 ran, on the files as they now are.
+- **Unobservable.** Leave it, with what makes it so.
+- **Not reached.** The behavior has no owning test. Take it to step 2 of the main path: an owner to write, or no test with its reason.
+- **Undecided,** or real and beyond the assignment: return it as a gap.
 
-A mark that makes the tool skip some code is a decision of the second kind, and its reason sits beside the mark. Never mark, exclude or narrow a run to make its report clean.
+A missed mutant stays in the result. A mark that makes the tool skip code changes what every later run counts. It needs its reason beside it and the say of whoever owns that code's standards, and it is never added to make a report clean.
 
-The share of mutants caught describes a run. It is never a target and never a gate on a change: tests that assert on everything the code happens to do raise the share and protect nothing a caller depends on.
+## A run, badly and well
 
-## A result, badly and well
-
-- **Bad:** "Mutation score 91%, up from 84%." Nothing says which wrong behaviors still pass.
-- **Bad:** the three missed mutants in the retry module were marked to be skipped, and the nightly report is clean.
-- **Good:** "Run on the two files this change touched, on a copy of the tree: 41 mutants, 37 caught, 1 did not build, 3 missed. Missed: the retry cutoff's `<` changed to `<=`, and no test sends a request at exactly the cutoff; that case is now pinned in the retry table and is red against the mutant. The other two change the value a logging call returns, which no caller reads; left as unobservable."
+- **Bad:** the three missed mutants in the retry module were marked to be skipped, and the next report is clean.
+- **Bad:** a missed mutant was answered with a new test that is red against the mutant, and the suites were not run again. The new test also fails on the real code.
+- **Good:** "The repository's instructions ask for a mutation run on changes to retry guards. Scope, declared first: the two files this change touched and the full unit lane, on the tool's copy of the tree; report and cache under the path the repository ignores; no threshold set. 41 mutants: 37 caught, 1 did not build, 3 not caught. The cutoff's `<` became `<=`, and no test sends a request at exactly the cutoff. That case is now pinned in the retry table, red against the mutant and green without it, and the unit and integration lanes were run again. The other two change a value a logging call returns, which no caller reads: left as unobservable."
 
 ## When to stop
 
-Stop when each missed mutant in scope has its decision, the run's scope and what it left out are stated, and nothing was marked, excluded or narrowed to change the result; or when no run was made and the reason is given.
+Stop when the run's scope was declared before it started and is reported; each mutant not caught has its class and what was done; any test changed has its red, its green and the lanes run again; and nothing was marked, excluded or narrowed after the fact. Or stop when no run was made and the reason is given.

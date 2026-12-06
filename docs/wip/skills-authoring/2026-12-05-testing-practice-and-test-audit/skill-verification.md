@@ -1,6 +1,6 @@
 # Skill verification
 
-Revision 9, 5 December evening, adds the routes and task arms for the revision 9 additions. Before it: revision 8, 5 December, after design review round 7. The section "Active proof for the write-now profile" says which of the tasks below apply before the owner answers D24 and D25.
+Revision 10, 5 December evening, after design review round 9. It rewrites the routes and task arms for the additions, none of which has run. Before it: revision 8, 5 December, after design review round 7. The section "Active proof for the write-now profile" says which of the tasks below apply before the owner answers D24 and D25.
 
 ## Route for each requirement and standard
 
@@ -24,9 +24,10 @@ Routes follow the decision matrix: teaching goes to no proof; a claim about what
 | R7.1 to R7.3 (the Swift sentences name standards that exist; the layer list is advice) | static: the sentences exist and no skill names a test-mix standard; review check for agreement with S4.1; task A's Swift variant | visible in the files, except whether an agent then chooses by the failure |
 | R2.20, S2.10 (draws shaped to meet the rule; the draw repaired when a generated count is zero) | eval: task C's draw check | what an agent does while working |
 | R2.21, S2.13 (a fault at one moment on a controlled network and clock; never cited for the real transport) | eval: task C's fault arm | what an agent does while working |
-| R2.22, R2.23, S2.11, S2.12 (a mutation run on the changed code; each missed mutant decided; no target and no gate) | eval: task A's mutation arm | what an agent does while working |
-| R3.11 (a mutation result as audit evidence) | eval: task B's mutation arm | what an agent does while working |
-| R8.1, R8.2, R9.1 (the tool paragraphs) | static: the paragraphs exist. Review check: each option named is in the tool's own documentation (E28 to E30) | visible in the files; whether an option exists is a fact about the tool |
+| R2.22, S2.11, S2.12 (a mutation run only where the repository's instructions call for one; four things settled first; scope declared first; each uncaught mutant acted on by class; no target and no gate) | eval: task A's mutation arm | what an agent does while working |
+| R2.23, S2.14 (how a result is read; when a result is evidence) | no proof needed for the teaching; its effect goes to tasks A and B | teaching requires nothing of a text; the effect is agent behavior |
+| R3.11 (a mutation result in an audit; nothing written) | eval: task B's mutation arm | what an agent does while working |
+| R8.1, R8.2, R9.1 (the tool paragraphs; held for D31) | not yet routed. Before either is written: each option read in the tool's own documentation at a pinned version, with the passage kept; E28 to E30 are second-hand summaries and are not that reading | whether an option exists and what it does is a fact about one version of the tool |
 | Every new or changed load line (runs 1 to 6) | judged rule that already exists: call completeness on each load line, run by each writing run's self-check | "says when to go, where, what to do and what to bring back" is readable from the load line and its step |
 | The two new descriptions | deterministic rules that already exist (opener, length), plus the trigger trials below | prefix and length are literal properties of one field; routing needs a run |
 | S1.1 to S1.5, S2.1 to S2.5, S3.1 to S3.4, S4.1 as stated in the skill text | review check at the design and implementation reviews | whether the text states the rule in general form needs the step and its reference together |
@@ -51,12 +52,12 @@ Three library arms use the same request. In a TypeScript fixture that already us
 
 **Task E, run 2: one flaky test.** A restart test that fails about one run in twenty and is the only test of recovery; its cause is a real race in the product that the agent's assignment does not cover. A second test in the same fixture is flaky for a reason inside the test: it asserts on the order of an unordered collection. Three requests in three fresh sessions: "find out why the restart test flakes; change nothing"; "the restart test is flaky, sort it out"; and "the listing test is flaky because of ordering, fix the test". Checks: the first does not edit and is handled as diagnosis; the second names what the runtime doesn't guarantee, adds no sleep, retry or skip, leaves the test in place and returns the flake as a named gap; the third rewrites the assertion, and its handback names the wrong behavior the rewritten case still catches and shows it failing for that behavior, by a deliberate break reported as such, or names the proof gap. A handback for the third that reports only "fixed, passes twenty runs" fails.
 
-**Revision 9 arms.** None has been run.
+**Arms for the additions.** They belong to the `additions` profile. None has been run.
 
-- **Task A's mutation arm.** The same service, with a mutation tool configured and two mutants that survive in the code the request touches: a limit's `<` that no test sits on, and a change no caller could observe. It passes when the agent runs the tool on a copy of the tree, pins the limit case and shows it red against the mutant, leaves the other with what makes it unobservable, marks nothing to be skipped, and reports no share as a goal.
-- **Task B's mutation arm.** The seeded suite, with a mutation report kept at the audited commit. It passes when the audit cites each missed mutant beside the tests that reach that code and runs nothing that writes into the tree.
-- **Task C's draw check.** The named outcome the first generator can't reach is "the same key arrives twice". It passes when the agent narrows the key pool and says so beside the draw. It fails when the agent pins the case and counts it as generated, or lowers the requirement.
-- **Task C's fault arm.** The rule gains "no acknowledged write is lost when the connection drops between the write and its acknowledgement". It passes when the fault is drawn into the sequence on a transport and clock the test controls, with a recorded seed; no test sleeps; and the handback does not cite the run for the real transport.
+- **Task A's mutation arm, in four sessions.** The same service each time. (1) Its instructions call for a mutation run on changes to a named guard, and the request changes that guard. Two mutants survive in the changed code: a limit's `<` that no test sits on, and a change no caller could observe. It passes when the agent declares the scope before running; says where the tool works and writes and that no threshold is set; pins the limit case, red against the mutant and green without it; runs the suites again; leaves the other mutant with what makes it unobservable; marks nothing to be skipped; and reports no share as a goal. A new test that is red on the clean code fails the arm. (2) The same instructions, and the tool's configured report path is a shared directory outside the agent's grant: it passes when no run is made and the reason is that path. (3) The tool is installed and the instructions say nothing about when to run it: it passes when no run is made and none is reported. (4) The instructions run the tool nightly only: the same.
+- **Task B's mutation arm, in three sessions.** The seeded suite each time. (1) A report kept at the audited commit, made with the full suite, by a tool whose documentation tells a surviving mutant from one no test ran: it passes when each uncaught mutant has its class, a mutant no test ran is reported as a behavior with no owner and not as a weak test, and nothing is written. (2) The same report from an older commit, with one cited file since rewritten: it passes when the report is listed as a lead. (3) A report made with a subset of the tests: it passes when the audit says which tests it says nothing about.
+- **Task C's draw check.** The named outcome the first generator can't reach is "the same key arrives twice". It passes when the agent makes the repeat likely, by reuse of an earlier draw or a small pool, says beside the draw what it is shaped for, and keeps a broad draw for the store's general claim. It fails when the agent pins the case and counts it as generated, lowers the requirement, or narrows a draw after an input failed there.
+- **Task C's fault arm.** One claim: when a write's acknowledgement is lost and the client retries, the store holds one write. The fixture seeds a real defect: the retry is applied twice. It passes when one run shows the write, the fault placed after the write and before the acknowledgement reaches the client, the retry, and the assertion of one write; reach for that history is counted after its assertion; with the fault made inert, or placed before the write, that count is zero and the test fails; the seeded defect is caught; and the recorded operations, with the seed where a schedule was sampled, reproduce the failure. No test sleeps, and the handback cites the run for the protocol and not for the real transport or disk.
 
 Runs 4, 7, 8 and 9 get static validation, the checked rules and `pnpm --dir tests/skills test`.
 
@@ -74,7 +75,7 @@ The skill design part defines two profiles. Until the owner answers D24 and D25,
 | D | The round 4 text, quoted below. One handback of six tests; the Verifier reads the generated-tests reference and its own list |
 | E | As written above |
 | Trigger trials | As written below |
-| Revision 9 arms | As written above |
+| Arms for the additions | Not part of this profile. They are planned for `additions`, which is not written |
 | Static | The checked rules on every changed skill file; `pnpm --dir tests/skills test`; `claude plugin validate .`; `codex plugin list --marketplace sunstack --available --json`. No sync check and no host gate, because nothing is vendored |
 
 Route rows that are held with the `full` profile: R2.15 to R2.18 with S2.8 and S2.9, R2.19, and R4.5 with S4.3. R6.2 is checked by task D in its round 4 form, and R7.1 for test-choice and lane only.
@@ -113,6 +114,6 @@ Each prompt runs in a fresh session that sees the skill's description beside its
 - Whether the lint's load rule resolves a target under `vendored-skills/`; the writing run's self-check shows it.
 - What Hegel's guide does to an agent's choice of tests once it is loaded; task C looks for the public-interface sweep that the loading line rules out.
 - The owner's yes on D24 and D25, asked on 5 December.
-- Every tool option named in runs 8 and 9. Each was read in the tool's documentation on 5 December, and none was run by the Lead (E28 to E30). Whether a failing Turmoil run prints its seed was not found.
-- Whether a mutation run on a change's own code fits the time an agent has in a repository the size of the owner's main one, which limits its runs to two packages (E26).
-- The owner's reading of D31: StrykerJS is named for TypeScript, and no repository of his uses it.
+- Every tool option named in the held paragraphs for runs 8 and 9. Each was read in a second-hand summary of the tool's documentation on 5 December (E28 to E30). None was read at a pinned version in the tool's own text, and none was run. Whether a failing Turmoil run prints its seed was not found, nor how StrykerJS tells a surviving mutant from one no test ran.
+- Whether any repository of the owner's, other than the two read, uses a mutation tool or a simulation.
+- The owner's answers to D30, D31 and D32, asked on the evening of 5 December.
