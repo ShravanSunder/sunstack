@@ -9,7 +9,7 @@ A gap you know about and call "later" comes back as a block in the middle of the
 
 ## Main path
 
-1. List the needs. From the plan, spec or commission at hand, name every gate the work must pass, such as slice acceptance, milestone proof, hosted tests, review and merge. For each gate, list its inputs, access, credentials by name, services, tools, the agents the plan assigns with model and effort, and the disk its builds take. Completion: every required gate has its needs listed, or `none` against it.
+1. List the needs. From the plan, spec or commission at hand, name every gate the work must pass, such as slice acceptance, milestone proof, hosted tests, review and merge. For each gate, list its inputs, access, credentials by name, services, tools, the libraries and tools the repository's standards require for the planned work, the skills the plan's steps load, the agents the plan assigns with model and effort, and the disk its builds take. Completion: every required gate has its needs listed, or `none` against it.
 
 2. Check each need for real. MUST load `../principle-read-ground-truth-first/SKILL.md` and return, for each need you count as met, a check you ran that says so; "the key is set" is a claim, a plan line or your memory of an earlier session only says where to look, and a read that failed from a sandbox or without a grant is an access gap, not proof the thing is missing.
 
@@ -20,7 +20,9 @@ A gap you know about and call "later" comes back as a block in the middle of the
    | credential | read it into memory and test its shape without printing it |
    | service | a call or health check that exercises what the gate uses, with a timeout |
    | tool | run it and read its version |
+   | standard's library or tool | what the repository's standards require for the planned work. A library, such as its property-testing library: find its entry in the manifest the work builds from, and import it. A tool: find where the gate will get it (its toolchain file, container or task runner) and run the configured binary once there. A missing library is a gap, and so is a tool found only globally, where the gate can't see it |
    | agent | its route on the plan's model and effort, checked without sending the job |
+   | skill | a skill the plan's steps or the repository's instructions name, such as a design skill or a language standard, other than the project's verification skill, which has its own row: resolve it the way the host resolves skills and open it on the host that will run the work. A missing one is a gap: whoever holds the grant to install it does so, or the step that needs it is told `skill unavailable: <name>` before it starts, and a step that can't do without it waits |
    | verification skill | when a proof gate observes through the project's `verify-<app>` skill, open it and find each journey in scope; a missing skill or journey is a gap whose fix is a Verifier commission to build or update it |
    | disk | `df -h` on the volume, against the work's build and test output |
 
@@ -34,11 +36,11 @@ A gap you know about and call "later" comes back as a block in the middle of the
 
    Completion: each need has the check you ran and its result: met, or a gap.
 
-3. Close each gap before the work that depends on it. Fix what is yours to fix, such as a missing tool or a stopped local service. Ask the owner once for credentials and access, naming the need, the gate and what you checked. For a dependency that isn't built yet, plan a stand-in at a named boundary and record it in the trace. A stand-in never satisfies a required gate, so work that depends on that gate waits for the real thing.
+3. Close each gap before the work that depends on it. Fix what is yours to fix, such as a missing tool or a stopped local service. A missing library or tool that the repository's standards require is closed the same way: add it when the setup is small and inside the work, or put the setup in the commission of whoever will need it; a commission never goes out with the library missing and its setup unassigned. Setup that is assigned is recorded as assigned, and counts as closed only once it is observed on the host that will run the work. Ask the owner once for credentials and access, naming the need, the gate and what you checked. For a dependency that isn't built yet, plan a stand-in at a named boundary and record it in the trace. A stand-in never satisfies a required gate, so work that depends on that gate waits for the real thing.
 
    A credential that a required gate needs is a start prerequisite: raise it now, and hold the workstream whose gate needs it until it resolves. Don't accept "This only matters at the proof step, so the work can start without it."
 
-   Completion: each gap is resolved, asked, or covered by a stand-in with the gates that wait on it.
+   Completion: each gap is closed, meaning its resolution was observed on the host that will run the work, or listed as open with the gates that wait on it: asked, assigned, a skill reported unavailable with the step that waits on it, or covered by a stand-in.
 
 4. Clear your merged worktrees and make room. IF the trace names a worktree of this work whose PR GitHub shows as merged, load `../practices-cleanup/SKILL.md` with its path and PR number and return it removed or held with its reason, whatever the free disk. IF free disk is below what the work needs, load `../practices-cleanup/SKILL.md` and return the space reclaimed and what was held.
 

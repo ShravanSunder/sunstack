@@ -336,9 +336,17 @@ describe("scripts/sync-skills.ts", () => {
       "agent-collaboration",
       "agentstudio",
       "demistify-explainer",
+      "hegel",
+      "hegel-review",
     ]);
     expect(manifest.skills["demistify-explainer"]?.destinationPath).toBe(
       "plugins/sunstack-dev/skills/demistify-explainer",
+    );
+    expect(manifest.skills["hegel"]?.destinationPath).toBe(
+      "plugins/sunstack-dev/vendored-skills/hegel",
+    );
+    expect(manifest.skills["hegel-review"]?.destinationPath).toBe(
+      "plugins/sunstack-dev/vendored-skills/hegel-review",
     );
     expect(manifest.skills["agent-collaboration"]?.destinationPath).toBe(
       "plugins/sunstack-workflow-v2/skills/agent-collaboration",

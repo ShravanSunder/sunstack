@@ -20,7 +20,7 @@ When the project skill names the launch, the fixture and the readiness signal, u
 
 ## Choose how to drive it
 
-A browser suite the project already commits runs through the project's own command, inside your grant. Read its setup before you count it: it may stub the network, sign in through a shortcut or run against a different build. When you drive or inspect the page yourself, use computer use or the Chrome plugin. Never drive the page with Playwright and never add Playwright to the project as a new route; when neither tool can reach the page, return that as the gap.
+A browser suite the project already commits runs through the project's own command, inside your grant. Read its setup before you count it: it may stub the network, sign in through a shortcut or run against a different build. When you drive or inspect the page yourself, use computer use or the Chrome plugin. Never drive the page with Playwright and never add Playwright to the project as a new route; when neither tool can reach the page, return that as the gap. An exploration tool that starts its own browser and chooses its own actions is a different route, selected at step 2 by its own condition; what you pin about the page here applies to it as well.
 
 ## What counts as the outcome
 

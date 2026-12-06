@@ -1,0 +1,8 @@
+# 2026-12-06 Add `practices-testing` and `audit-tests`; tests start from a rule; drop the unit-test ratio
+
+- **Plugins:** `sunstack-dev` `3.14.3` -> `3.15.0` (49 skills); `sunstack-workflow-v2` `0.17.1` -> `0.18.0`, which now requires `sunstack-dev` 3.15.0 or later.
+- **Added:** `practices-testing`, `audit-tests` (read-only), `practices-verification/references/interface-exploration.md`, and `hegel` and `hegel-review` vendored unchanged (MIT, pinned in `plugin-sources.json`) under `plugins/sunstack-dev/vendored-skills/`.
+- **Changed:** no skill states a unit, integration and end-to-end ratio. A test starts from a rule with generated cases (a state-machine test where earlier operations change what a caller observes, otherwise a property), pins its exact limits, and stays an example for a fixed fact. Under the owner's standards new generated tests in TypeScript and Rust use Hegel. `practices-preflight` lists the libraries, tools and skills the standards and the plan need, `design-verification` names each automated check's shape, and the Implementer loads `practices-testing` before changing tests. Mutation runs are held.
+- **Validated (static):** `sunstack lint` (0 errors, 0 warnings; unsure pieces on unchanged lines, read and kept), `pnpm --dir tests/skills test` and `typecheck`, `claude plugin validate .`, `sync-skills --check` on both vendored skills.
+- **Not evaluated:** agent behavior with the new wording. The installed-package check of the vendored skills covers folder layout on Claude Code and Codex only. Installed caches were not refreshed.
+- **Detail:** [references/2026-12-06-testing-practice-and-test-audit.md](references/2026-12-06-testing-practice-and-test-audit.md).

@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Design set: a testing skill, a test audit, and no more "many unit tests"</title>
+  <link rel="stylesheet" href="https://demistify.getagentstudio.dev/v1/theme.css">
+  <script type="module" src="https://demistify.getagentstudio.dev/v1/runtime.js"></script>
+</head>
+<body>
+  <ex-nav for="content"></ex-nav>
+  <ex-presentation id="read-the-set" title="Read the design set in order"
+    description="Four stops: why, what must hold, the proposed wording, and how it would be checked.">
+    <ex-step to="requirements">The need in your words, the evidence with dates, and what is left out.</ex-step>
+    <ex-step to="specification">Each obligation as one sentence, and each rule tried on two unfamiliar cases.</ex-step>
+    <ex-step to="skill-design">Which skill each run changes, the proposed wording, the decisions I defaulted, and what else must change with it.</ex-step>
+    <ex-step to="skill-verification">How each claim would be checked, and what stays unverified.</ex-step>
+  </ex-presentation>
+  <ex-document id="content">
+    <h1>Design set: a testing skill, a test audit, and no more "many unit tests"</h1>
+    <ex-callout title="One reading of mine to confirm; nothing else here waits on you" tone="question" icon="clock">
+      <p>On 6 December you answered the open questions, and those answers are drafted below as named pieces. The last piece, rule-first tests, rests on my reading of your words: a rule with generated cases is the first test to reach for, a state-machine test comes first wherever earlier operations change what a caller sees, and fixed examples are the exception, with pinned cases still required where a claim names them. If that reading is wrong, say so and the piece changes before it is reviewed further.</p>
+    </ex-callout>
+
+    <h2 id="december-6">What your answers of 6 December add</h2>
+    <p>Each row is a separate piece of proposed text, reviewed together and written as each is accepted. Two are written so far: Turmoil and the Implementer's call.</p>
+    <div class="ex-table-scroll" data-width="canvas">
+      <table>
+        <thead><tr><th>Piece</th><th>Your words</th><th>What it changes</th></tr></thead>
+        <tbody>
+          <tr><td>Hegel's own guide and its second reader</td><td>"yes to b"; "we use Hegel in TS and Rust"</td><td>Hegel's two published skills join the plugin unchanged. <code>practices-testing</code> loads the guide when the library is Hegel, and every Hegel job gets a second reader who can't open the tests, or reports that the step did not run. A repository on your standards in TypeScript or Rust writes every new generated test in Hegel; tests it already has in another library stay.</td></tr>
+          <tr><td>Rule-first tests</td><td>"We need to write tests with a new paradigm"; "design-* should start proposing property based tests"; "for testing state machines we can use Hegel too"</td><td>The test principle's third call, <code>practices-testing</code> and its two references, and <code>design-verification</code> lead with a rule and generated cases. See the picture below.</td></tr>
+          <tr><td>Preflight lists what the standards and the plan's skills need</td><td>"Preflight skill can answer questions on the tools and things missing, say a repo missing Hegel or design skills"</td><td><code>practices-preflight</code> gains two needs: the libraries and tools the repository's standards require for the planned work, and the skills the plan's steps load. A missing one is closed before the work that needs it starts. Where its setup can only be assigned to someone, or nobody may install a missing skill, it stays listed as open and the step that needs it waits.</td></tr>
+          <tr><td>Turmoil in the Rust standards</td><td>Decision 2, answer A</td><td>One paragraph in <code>domain-rust</code>. I read each call it names in the crate's source at the version your Router pins.</td></tr>
+          <tr><td>The Implementer's call</td><td>Your question on whether skill calls follow the house form</td><td>One sentence's opening in <code>role-implementer</code>, to the form the call rules give.</td></tr>
+          <tr><td>Mutation runs</td><td>"I'm not ready"</td><td>Held, unchanged. Nothing about mutation runs is written.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>An invented example of rule-first: a basket discount has six example tests, for 0, 1, 99 and 100 items, an empty basket and a refused negative quantity. Stated as a rule, the discount applies from 100 items on and a negative quantity is refused. That becomes one property that draws baskets across the limit, with exactly 99 and exactly 100 kept as fixed cases beside it. The other four examples leave once the property is shown to catch what each caught.</p>
+    <ex-mermaid id="rule-first" label="The two questions an agent asks before writing a test, in order" data-width="canvas"><script type="text/plain">
+flowchart TD
+  start["A behavior needs a test"] --> state["1. Can earlier operations change<br/>what a caller observes from it?<br/>a session, a queue, a store with a promise about history"]
+  state -- "yes" --> machine["State-machine test<br/>a small model of the contract,<br/>driven through drawn sequences"]
+  state -- "no" --> rule["2. Is it a rule over inputs?"]
+  rule -- "yes" --> property["Property<br/>the rule, accepting and<br/>refusing sides, over drawn inputs"]
+  rule -- "no" --> example["Example test, with the reason:<br/>one fixed fact, or<br/>no rule can be stated"]
+  machine --> pins["Fixed cases beside it, still required:<br/>exact limits, known regressions,<br/>the history the rule is about"]
+  property --> pins
+    </script></ex-mermaid>
+    <p>This governs the test reached for when a behavior needs a new owner. It is not a duty to convert an existing example test each time one is touched. The cost, recorded from the 4 December review: a weak property is worse than a good example, and generated runs take lane time. The guards for that are already in the written skill and stay: draws that can meet the rule, outcomes counted by where they came from, case counts per lane, and the review list. Not in this piece: whether a Specification must carry a transition table for every stateful rule. That changes what a Specification holds and comes to you separately.</p>
+    <p>This is revision 26, after two design review rounds of these pieces. The Turmoil paragraph and the Implementer's call were accepted and are written into the skills. The Hegel piece, rule-first and preflight took six more targeted corrections after round 2 and go to a third round. The afternoon and evening of 5 December are described below as they were written.</p>
+    <p>A <strong>behavior</strong> is something a user or caller can observe and depends on. Its <strong>owning test</strong> is the primary home of the evidence that it broke. A <strong>generated</strong> case is one a library draws, as Hegel does. A <strong>lane</strong> is a group of tests the repository runs together on one schedule. <strong>Verification</strong> judges an agreed outcome on its declared target; the <strong>suite</strong> is the tests kept in the repository.</p>
+
+    <h2 id="additions">Added on the evening of 5 December: three things from the article</h2>
+    <p>You pasted an article on testing with coding agents and asked whether we follow it. Most of it was already in this set. Three things were missing from the shared skills, and your main repository already does all three, but says so only in its own review file. This work lifts them into the shared skills. The design review has read three drafts: fourteen findings on the first, six left on the second, four on the third. It accepted the first part, draws and faults, and that part is written; a second review of the written text found six things, which are corrected and going back to it. The mutation part is not written: its last four findings are answered and not yet rechecked, and it waits on your answer above.</p>
+    <div class="ex-table-scroll" data-width="canvas">
+      <table>
+        <thead><tr><th>Addition</th><th>What an agent now does</th><th>Where it is written</th><th>What your main repo already says</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Draws that meet the rule</strong></td><td>Shapes what the generator draws so the hard case comes up: the same key twice for a rule about duplicates, a valid input broken in one place for a refusal, sizes that cross the limit. When a generated count is zero, it repairs the draw and not the requirement.</td><td>A new section in the generated-tests reference of <code>practices-testing</code>.</td><td>"generators can starve rare transitions"</td></tr>
+          <tr><td><strong>Mutation runs</strong></td><td>Where a repo's instructions call for a mutation run, first settles where the tool works and writes, and declares the run's scope. Reads each change no test caught and gives it one class: a wrong behavior nothing catches, nothing a caller could observe, code no test ran, or undecided. A test added for one is red against that change, green without it, and the suites run again. The share caught is never a target or a gate.</td><td>A new reference in <code>practices-testing</code> for making a run, and a new shared reference for reading a result, which <code>audit-tests</code> also loads and changes nothing with.</td><td>"a finding to inspect, not proof that a test is missing"; "No blanket score gate is imposed"</td></tr>
+          <tr><td><strong>Faults placed at an exact moment</strong></td><td>Places a lost reply or a crash with something the test controls: a step it holds, or a seeded simulation when many schedules are explored. Never a sleep. Keeps real whatever owns the failure, and does not cite a simulated run for the real transport or disk.</td><td>One item in the choosing-the-test reference. Turmoil's calls would go in the Rust standards, which wait on your answer above.</td><td>"zero wall-clock sleeps"; "Local fixtures stay local"</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>Bombadil stays in, as a follow-up.</strong> You said not to drop it and to have it properly evaluated. My first reading of it was second-hand and stale. A Sol helper evaluated release 0.8.1 that evening, on a terminal program and on one of your generated pages: it caught a deliberate violation on each, replayed it from its trace and shrank it. What the skills should say about it is its own small design set, <a href="../2026-12-05-interface-exploration/index.html">exploring a page or a terminal program with generated actions</a>, which lands in this pull request. No skill text about it is in this set.</p>
+
+    <h2 id="state-machines">Added at your request: state-machine tests with Hegel</h2>
+    <p>You asked for a skill or reference file on using Hegel for implicit or explicit state machines. It is a new reference in <code>practices-testing</code>, loaded when a rule is about any sequence of operations on something that keeps state. The review took it from nine findings to none over four rounds and accepted it, and it is written into the skill from that text. The review of the written text then found five more things, each about a test that could pass without ever making the call the product must refuse. They are corrected, and the review closed the written text with none open.</p>
+    <div class="ex-table-scroll" data-width="canvas">
+      <table>
+        <thead><tr><th>What it teaches</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>The code needs no state machine of its own. The test models what a caller can observe, from a table of operations and states written from the contract.</td><td>"Implicit" machines, such as four methods and a map or a transport behind a socket, are the common case.</td></tr>
+          <tr><td>A call the product must refuse is a rule: make it and assert the refusal. A precondition is only for "nothing to act on".</td><td>Guarding away the refused calls removes the cases that find defects.</td></tr>
+          <tr><td>Three facts about how Hegel runs a machine: a dropped step is not undone, invariants are sampled unless marked, and a case may leave a rule out.</td><td>Each one changes what an agent must write: where a precondition goes, which invariants to mark, and why rare transitions are counted.</td></tr>
+          <tr><td>Let the library choose and shrink the sequence. Don't write your own loop over drawn operations.</td><td>Hegel has this built in for Rust and TypeScript, as your note said.</td></tr>
+          <tr><td>The same machine runs in process and against the real service, behind a small adapter.</td><td>Your repositories already do this in two places.</td></tr>
+          <tr><td>A table of Hegel's own calls for Rust and TypeScript, with the versions I read them at.</td><td>Two details in the text you pasted are wrong at the versions your repositories pin: <code>tc.draw</code> takes no label, and Rust rules can't be asynchronous.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>I ran one such test before writing it. On correct code it passed and counted all twenty pairs of operation and state, the rarest only 7 times in about 5,900 steps. With a completed session made startable it failed in four steps: create, start, finish, start. With a cancel that was accepted and left the session running it failed in three. With two cases instead of two hundred, the test failed because six pairs were never reached.</p>
+
+    <h2 id="which-skills">Which skills change</h2>
+    <p>The drawing shows the first seven runs. Runs 8 and 9 would add paragraphs to the Rust and TypeScript standards and load nothing; both are held.</p>
+    <ex-mermaid id="seven-runs" label="The seven runs, the skill each changes, and what loads what" data-width="canvas"><script type="text/plain">
+flowchart TD
+  principle["Run 1: test principle<br/>adds: which cases a test runs"]
+  testing["Run 2: practices-testing (new)<br/>one owning test per failure"]
+  audit["Run 3: audit-tests (new)<br/>assesses a suite, edits nothing"]
+  standards["Run 4: code standards<br/>ratio line out, lane rule in"]
+  implementer["Run 5: Implementer role"]
+  verifier["Run 6: Verifier role"]
+  swift["Run 7: Swift standards<br/>two changes"]
+  implementer --> testing
+  verifier -- "its generated-tests reference" --> testing
+  testing -. "wider redundancy goes to" .-> audit
+  swift -- "points at" --> standards
+  testing --> principle
+  audit --> principle
+  standards --> principle
+    </script></ex-mermaid>
+    <div class="ex-table-scroll" data-width="canvas">
+      <table>
+        <thead><tr><th>Run</th><th>Skill</th><th>What changes</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><code>principle-write-tests-that-can-fail</code></td><td>Drops "many focused tests, fewer integration tests", in the body and in its example. Adds a third decision: pin the cases the claim depends on, walk a space that fits, generate the rest, and count what ran.</td></tr>
+          <tr><td>2</td><td><code>practices-testing</code>, new</td><td>List the behaviors; find each one's owning test and extend it; design every new or changed case and watch it fail; run it in the lane its cost belongs to; merge what it makes redundant; fix a flaky test or return it as a gap; run what the merge check runs. In a Hegel repo it loads Hegel's writer guide; for any generated test it loads Hegel's review list.</td></tr>
+          <tr><td>3</td><td><code>audit-tests</code>, new</td><td>For a few tests, a subsystem or a repository: what each test would catch, which test owns each behavior, and a recommendation with evidence for the rest. Edits nothing.</td></tr>
+          <tr><td>4</td><td><code>domain-code-standards</code></td><td>"Keep many unit tests" is replaced. Two lines are added: a test's lane follows what it keeps real, and which property library a claim uses.</td></tr>
+          <tr><td>5</td><td><code>role-implementer</code></td><td>Loads <code>practices-testing</code> before adding, changing or removing a test.</td></tr>
+          <tr><td>6</td><td><code>role-verifier</code></td><td>A test that adds no failure, boundary, reach or run schedule that another test lacks is a finding. A generated test is checked for the ways it goes weak.</td></tr>
+          <tr><td>7</td><td><code>domain-swift</code></td><td>It said the "test-mix" standard applies to Swift, and run 4 removes that standard. Its list that assigns a kind of test to each layer becomes advice.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="one-test">How a test is chosen now</h2>
+    <p>The first version made the agent pick one "kind" of test. Both reviewers showed that was wrong: a test through the real store can also generate its cases and compare old with new. The draft now has three separate choices.</p>
+    <ex-mermaid id="three-choices" label="The three separate choices that make one test, with one worked case" data-width="canvas"><script type="text/plain">
+flowchart LR
+  claim(["The wrong behavior<br/>the test must catch"]) --> where["Where it runs<br/>the cheapest place the failure is real"]
+  claim --> cases["Where its cases come from<br/>pinned, walked (every case tried),<br/>generated, or a mix"]
+  claim --> compare["What it is compared with<br/>contract value, small model,<br/>a stated relation, or the old version"]
+  where --> example["Example: a store moving to a new engine<br/>runs on the real store, generates histories,<br/>pins the one that once lost a message,<br/>compares old with new and with a small model"]
+  cases --> example
+  compare --> example
+    </script></ex-mermaid>
+
+    <h2 id="hegel">How Hegel's skills are carried</h2>
+    <p>The diagram above leaves Hegel out; this one shows it. You asked for Hegel's skills to be vendored and called by our skill. The plan is to copy both byte for byte at the commit I read, with their license, into a folder beside <code>skills/</code>, so that an agent reads them only when <code>practices-testing</code> sends it there. Nothing has been copied yet.</p>
+    <ex-mermaid id="hegel-route" label="How an agent reaches Hegel's two skills" data-width="canvas"><script type="text/plain">
+flowchart TD
+  step["practices-testing, step 3:<br/>a test's cases are generated"] --> ref["generated-tests reference"]
+  verifier["Verifier's test check"] --> ref
+  ref -- "the library is Hegel" --> guide["vendored-skills/hegel<br/>Hegel's writer guide, unchanged"]
+  ref -- "any generated test, at review" --> review["vendored-skills/hegel-review<br/>twelve ways a property test goes weak"]
+    </script></ex-mermaid>
+    <p>Example: an agent changes a retry rule in a Rust service that uses Hegel. Step 3 sends it to the generated-tests reference, which loads Hegel's guide for how to write the property. Hegel's guide is written for testing a whole library: it asks for a test, or a stated reason, on every public module and on every sibling of a method it tests, with thousands of cases for each property, and it treats what the code does as evidence of what it should do. The loading line keeps all of that with our skill and the contract. The agent writes one property for the retry rule, runs the long part on the slow lane, and returns a failure the contract doesn't decide as a question.</p>
+    <div class="ex-table-scroll" data-width="canvas">
+      <table>
+        <thead><tr><th>Status</th><th>Claim</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td>Checked</td><td>The sync script can place both skills outside <code>skills/</code>, unchanged.</td><td>Synced in a scratch copy; the check passed, and failed when I changed one byte.</td></tr>
+          <tr><td>One host tried</td><td>A host does not list them as skills from there.</td><td>Claude Code, in a scratch plugin with that layout, registered only its one real skill. No installed package has been read.</td></tr>
+          <tr><td>Not checked</td><td>Codex and Cursor leave them out of their skill lists, and every host can still read them when sent.</td><td>A gate before release, read from a test install of the package and never from your live plugin cache. A host that fails holds the Hegel route there and comes back to you.</td></tr>
+          <tr><td>Gap</td><td>Hegel covers Swift.</td><td>It does not. Swift code uses the library its repository names; with none, that is reported when a claim needs generated cases.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="lane">The lane rule, with examples</h2>
+    <p>The one point in dispute was whether "integration test" names a lane or a folder. Your standard today ties them together. The new line separates them: the lane follows what the test keeps real, and the file stays where it can reach the code.</p>
+    <div class="ex-table-scroll" data-width="canvas">
+      <table>
+        <thead><tr><th>Test</th><th>What it keeps real</th><th>Lane</th><th>Where the file sits</th></tr></thead>
+        <tbody>
+          <tr><td>A Rust parser test that reads a checked-in fixture and runs in milliseconds</td><td>Nothing</td><td>Fast</td><td>Beside its module, in its <code>_test.rs</code> sibling</td></tr>
+          <tr><td>A service test that starts the server and opens a socket</td><td>A process and a socket</td><td>Integration</td><td>Under <code>tests/integration/</code></td></tr>
+          <tr><td>A Rust test of a private function that writes a real database file</td><td>Real storage</td><td>Integration</td><td>Beside its module, because it can't reach the function from <code>tests/</code></td></tr>
+          <tr><td>A Swift test that waits on the real clock</td><td>Real time</td><td>Integration</td><td>Where the repository's Swift convention puts it; your standards name a place only for Swift unit tests</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>When a runner can't put a beside-module test in the integration lane, the agent reports that. It does not make private code public to move the test.</p>
+
+    <h2 id="decisions">What you decided on 5 December</h2>
+    <div class="ex-table-scroll" data-width="canvas">
+      <table>
+        <thead><tr><th>Decision</th><th>Your answer</th><th>What the draft does now</th></tr></thead>
+        <tbody>
+          <tr><td>Hegel's skills in the shared plugin</td><td>Vendor them, and have our skill call them.</td><td>Designed and reviewed: carried unchanged outside <code>skills/</code> and loaded by <code>practices-testing</code>. Held until you answer the first question at the top.</td></tr>
+          <tr><td>The audit of verification and review method</td><td>Yes, as the next set.</td><td>Staged next, starting with the agent-collaboration repository. Your ask stays open until it delivers.</td></tr>
+          <tr><td>Which lane a test runs in</td><td>Yes, by what it keeps real.</td><td>One line in the code standards, shown above.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="review">What the review found</h2>
+    <p>Rounds 1 to 4 took the first six runs from a significant rewrite (nineteen findings) to accepted. Round 5 read only what your decisions added and accepted thirteen findings, four of them blockers; rounds 6 to 8 closed all of them. The reviewer accepted everything except the lines that wait for your two answers. Every list, with what was done about each, is in the review record at the end of the skill design part.</p>
+    <div class="ex-table-scroll" data-width="canvas">
+      <table>
+        <thead><tr><th>Round 5 blocker</th><th>What changed</th></tr></thead>
+        <tbody>
+          <tr><td>Once loaded, Hegel's guide could decide what the code should do, and lead to a product edit.</td><td>The expected behavior stays with the contract. What the code suggests is a lead; an undecided failure is returned as a question.</td></tr>
+          <tr><td>My claim that no host lists the carried skills rested on one scratch run.</td><td>It is now a gate before release, read from a test install of the package on each host.</td></tr>
+          <tr><td>My library line put Hegel ahead of a library a repo already uses.</td><td>The repo's own library comes first.</td></tr>
+          <tr><td>I had narrowed Hegel's required reviewer without showing you.</td><td>It is the first question at the top of this page.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The five from the first rounds that changed the design most:</p>
+    <div class="ex-table-scroll" data-width="canvas">
+      <table>
+        <thead><tr><th>Finding</th><th>What changed</th></tr></thead>
+        <tbody>
+          <tr><td>Picking one "kind" ruled out generated tests on a real boundary.</td><td>Three separate choices, shown above.</td></tr>
+          <tr><td>Adding a row to an existing test, or rewriting a case while fixing a flaky one, skipped the "watch it fail" step.</td><td>Every new or changed case names the wrong behavior it catches and shows it can fail, wherever it sits and however the agent got there.</td></tr>
+          <tr><td>"Never remove without a survivor" and "delete a flaky test with a note" contradicted each other.</td><td>A test leaves as redundant, with its owner shown to catch the same failure, or as retired, with the decision behind it. An unexplained flaky guard stays and is returned as a gap.</td></tr>
+          <tr><td>Merging could move forty unit cases into a slow journey, and a fast test beside a nightly one was rejected.</td><td>A test is merged only when it adds nothing: no failure, no reach and no run schedule its owner lacks. A fast guard beside a slow owner is kept.</td></tr>
+          <tr><td>My audit drafts were too close to the wording of the skill they learned from.</td><td>Rewritten with new names, sentences and examples.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="what-happens">What happens next</h2>
+    <ex-mermaid id="next-steps" label="The steps from this set to a merged change" data-width="canvas"><script type="text/plain">
+flowchart TD
+  a["1. Everything from 5 December:<br/>reviewed, written, in pull request 261"] --> b["2. The 6 December pieces:<br/>two review rounds done,<br/>a third on the last corrections"]
+  b --> c["3. The accepted pieces are written,<br/>Hegel's guide first, then rule-first"]
+  c --> d["4. Rules, tests and<br/>an implementation review"]
+  d --> e["5. Pull request 261 is updated.<br/>You read the wording and merge"]
+    </script></ex-mermaid>
+    <p>The 6 December pieces are written once the design review accepts them. Mutation runs stay held. Left out on purpose: any change to a repository's own tier text or tests, setting up Hegel in a repository, and running the audit on the agent-collaboration repository. The review work follows as a second pull request, stacked on this one.</p>
+
+    <h2 id="part-requirements">Requirements</h2>
+    <ex-markdown id="requirements" label="Requirements" src="./requirements.md"></ex-markdown>
+
+    <h2 id="part-specification">Specification</h2>
+    <ex-markdown id="specification" label="Specification" src="./specification.md"></ex-markdown>
+
+    <h2 id="part-skill-design">Skill design</h2>
+    <ex-markdown id="skill-design" label="Skill design" src="./skill-design.md"></ex-markdown>
+
+    <h2 id="part-skill-verification">Skill verification</h2>
+    <ex-markdown id="skill-verification" label="Skill verification" src="./skill-verification.md"></ex-markdown>
+
+    <h2 id="drafts">The proposed text of the new skills</h2>
+    <p>The first three groups are the text the review accepted on the afternoon of 5 December, unchanged since. The fourth and fifth are the evening's additions the review accepted, both written: draws and faults, and state-machine tests. The 6 December pieces follow, proposed and not yet reviewed. The last group, mutation runs, is held at your word and is not written.</p>
+    <h3 id="draft-practices-testing">practices-testing</h3>
+    <ex-markdown id="draft-testing-skill" label="practices-testing: SKILL.md" src="./drafts/practices-testing/SKILL.md"></ex-markdown>
+    <ex-markdown id="draft-choosing" label="practices-testing: choosing the test" src="./drafts/practices-testing/references/choosing-the-test.md"></ex-markdown>
+    <ex-markdown id="draft-generated" label="practices-testing: generated tests" src="./drafts/practices-testing/references/generated-tests.md"></ex-markdown>
+
+    <h3 id="draft-written-now">practices-testing, as written on 5 December</h3>
+    <p>The same skill without the Hegel lines: the two files that differ, as the review accepted them in round 4. These are the skill files on the branch.</p>
+    <ex-markdown id="draft-testing-skill-now" label="practices-testing, write-now: SKILL.md" src="./drafts/written-now/practices-testing/SKILL.md"></ex-markdown>
+    <ex-markdown id="draft-generated-now" label="practices-testing, write-now: generated tests" src="./drafts/written-now/practices-testing/references/generated-tests.md"></ex-markdown>
+    <h3 id="draft-audit-tests">audit-tests</h3>
+    <ex-markdown id="draft-audit-skill" label="audit-tests: SKILL.md" src="./drafts/audit-tests/SKILL.md"></ex-markdown>
+    <ex-markdown id="draft-false-confidence" label="audit-tests: false confidence" src="./drafts/audit-tests/references/false-confidence.md"></ex-markdown>
+    <h3 id="draft-additions-draws">Accepted and written on the evening of 5 December: draws and faults</h3>
+    <p>The review accepted these in round 11 and they are the skill files on the branch. They needed no answer from you. The skill file itself changed by one line in step 3, so only the two references are shown.</p>
+    <ex-markdown id="draft-add-generated" label="written: generated tests, with the new section on draws" src="./drafts/additions-draws/practices-testing/references/generated-tests.md"></ex-markdown>
+    <ex-markdown id="draft-add-choosing" label="written: choosing the test, with the fault item" src="./drafts/additions-draws/practices-testing/references/choosing-the-test.md"></ex-markdown>
+    <h3 id="draft-additions-state-machines">Accepted and written on the evening of 5 December: state-machine tests</h3>
+    <p>The skill file itself gains one sentence in step 3, so only the new reference is shown.</p>
+    <ex-markdown id="draft-add-state-machines" label="written: practices-testing, state-machine tests" src="./drafts/additions-state-machines/practices-testing/references/state-machine-tests.md"></ex-markdown>
+    <h3 id="draft-rule-first">Proposed on 6 December: rule-first tests</h3>
+    <p>Not yet reviewed. Built on the Hegel piece where that piece changes the same file.</p>
+    <ex-markdown id="draft-rf-principle" label="proposed: the test principle, third call reordered" src="./drafts/rule-first/principle-write-tests-that-can-fail/SKILL.md"></ex-markdown>
+    <ex-markdown id="draft-rf-testing" label="proposed: practices-testing SKILL.md" src="./drafts/rule-first/practices-testing/SKILL.md"></ex-markdown>
+    <ex-markdown id="draft-rf-choosing" label="proposed: choosing the test, two questions first" src="./drafts/rule-first/practices-testing/references/choosing-the-test.md"></ex-markdown>
+    <ex-markdown id="draft-rf-machines" label="proposed: state-machine tests, first reach for stateful code" src="./drafts/rule-first/practices-testing/references/state-machine-tests.md"></ex-markdown>
+    <ex-markdown id="draft-rf-design" label="proposed: design-verification SKILL.md" src="./drafts/rule-first/design-verification/SKILL.md"></ex-markdown>
+    <ex-markdown id="draft-rf-observation" label="proposed: design-verification, choosing the observation" src="./drafts/rule-first/design-verification/references/choosing-the-observation.md"></ex-markdown>
+    <h3 id="draft-hegel">Proposed on 6 December: Hegel's guide and the library rule</h3>
+    <ex-markdown id="draft-hg-generated" label="proposed: generated tests, with Hegel's guide and its second reader" src="./drafts/additions-hegel/practices-testing/references/generated-tests.md"></ex-markdown>
+    <ex-markdown id="draft-hg-standards" label="proposed: domain-code-standards, the library item" src="./drafts/additions-hegel/domain-code-standards/SKILL.md"></ex-markdown>
+    <h3 id="draft-preflight">Proposed on 6 December: preflight</h3>
+    <ex-markdown id="draft-pf" label="proposed: practices-preflight SKILL.md" src="./drafts/preflight-standards-needs/practices-preflight/SKILL.md"></ex-markdown>
+    <h3 id="draft-small">Proposed on 6 December: Turmoil and the Implementer's call</h3>
+    <ex-markdown id="draft-turmoil" label="proposed: domain-rust, with the Turmoil paragraph" src="./drafts/rust-turmoil/domain-rust/SKILL.md"></ex-markdown>
+    <ex-markdown id="draft-implementer" label="proposed: role-implementer, one sentence's opening" src="./drafts/implementer-call/role-implementer/SKILL.md"></ex-markdown>
+    <h3 id="draft-additions-mutation">Proposed on the evening of 5 December: mutation runs</h3>
+    <p>Not yet accepted by the review, and held for your answer on when a mutation run is owed. Written whole or not at all.</p>
+    <ex-markdown id="draft-add-testing-skill" label="proposed: practices-testing SKILL.md, with step 7's mutation branch" src="./drafts/additions-mutation/practices-testing/SKILL.md"></ex-markdown>
+    <ex-markdown id="draft-add-mutation-runs" label="proposed: practices-testing, mutation runs" src="./drafts/additions-mutation/practices-testing/references/mutation-runs.md"></ex-markdown>
+    <ex-markdown id="draft-add-mutation-reading" label="proposed: shared reference, mutation result reading" src="./drafts/additions-mutation/shared-references/mutation-result-reading.md"></ex-markdown>
+    <ex-markdown id="draft-add-audit-skill" label="proposed: audit-tests SKILL.md, with steps 2 and 4" src="./drafts/additions-mutation/audit-tests/SKILL.md"></ex-markdown>
+  </ex-document>
+</body>
+</html>

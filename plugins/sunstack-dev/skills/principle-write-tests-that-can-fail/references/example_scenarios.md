@@ -66,6 +66,14 @@ Each scenario is a real or realistic case: what happened, the move it teaches, a
 
 **Better.** Assert what the platform does: the text field's current editor holds focus. Check an expected value against the real boundary's documented behavior before "fixing" code to match it.
 
+## The expectation that moved with the code
+
+**What happened.** A change made cancellation stop refunding the unused part of a month. The same change edited the test: the expected refund went from `12.50` to `0.00`, under the message "update test". Nothing in the pricing policy had changed; the author had misread a ticket about a different plan. The test went from catching the defect to certifying it.
+
+**The move.** An oracle changes when its source changes, with the source as evidence.
+
+**Better.** The expected refund comes from the policy's worked example. When the test goes red, find out which is wrong: the code, or the expectation's reading of the policy. Change the expectation only with the changed policy line, or the proof it had been misread, cited in the same change. Here there was neither, so the red was the code's.
+
 ## The field the schema didn't know
 
 **What happened.** The Swift side added an optional field to an event. The web side's strict schema didn't declare it, so the worker rejected the frame and broke the recovered stream. Unit tests on each side passed, because each side tested its own types.
@@ -78,15 +86,23 @@ Each scenario is a real or realistic case: what happened, the move it teaches, a
 
 **What happened.** Team invitations had forty end-to-end tests: every rule (an invite expires after seven days, a member can't invite an admin, a second invite to the same address replaces the first) was driven through a browser against the full stack. The suite took twenty minutes, flaked weekly, and when a rule broke, the failure said only that a page didn't show the expected text.
 
-**The move.** Above the floor, choose the cheapest honest layer: the pyramid is a distribution.
+**The move.** Above the floor, choose the cheapest honest layer: no layer has a quota.
 
 **Better.** Lay the same claims out by what each one needs to stay real:
 
-- **Unit, many** (p95 under 25 ms, ideally under 10): the rules as functions over invitation values with a controlled clock and literal dates. Expiry at the boundary, role limits, replacement, malformed addresses. Each failure names the rule.
-- **Integration, fewer** (p95 under 250 ms, ideally under 100): an invite is stored and its email job enqueued through the real database and queue; accepting a link adds the member in one transaction. The email provider is a double that honors its real contract, including a rejected address.
-- **End-to-end, one or two journeys**: an admin invites someone, the invitee follows the link, and lands in the workspace with the right role. These prove the wiring only the whole stack shows, not the rules again.
+- **Where a rule alone can be wrong** (p95 under 25 ms, ideally under 10): the rules as functions over invitation values with a controlled clock and literal dates. Expiry at the boundary, role limits, replacement, malformed addresses. Each failure names the rule.
+- **Where storage, the queue or a transaction can be wrong** (p95 under 250 ms, ideally under 100): an invite is stored and its email job enqueued through the real database and queue; accepting a link adds the member in one transaction. The email provider is a double that honors its real contract, including a rejected address.
+- **Where only the whole stack can be wrong**: an admin invites someone, the invitee follows the link, and lands in the workspace with the right role. These journeys prove the wiring only the whole stack shows, not the rules again.
 
-Forty browser tests became about thirty unit tests, five integration tests, and two journeys. The suite runs in under a minute, and a broken rule fails at the unit test that names it.
+Forty browser tests became about thirty unit tests, five integration tests, and two journeys. Nobody aimed at those numbers; they are what the claims needed. The suite runs in under a minute, and a broken rule fails at the unit test that names it.
+
+## The run that never reached the boundary
+
+**What happened.** A store was reported covered by a generated campaign: thousands of operation sequences, all green, cited as proof that a write at the size limit is refused. A literal test beside it asserted that the limit constant was 1,024, and it was green too. When someone counted, the generator had drawn payloads of up to 256 bytes, so no sequence had ever offered a write at the limit. A write of exactly the limit was accepted and truncated, and that shipped.
+
+**The move.** Pin the boundary, and count what ran after the assertion that judges it.
+
+**Better.** One pinned case writes one byte under the limit and asserts it is stored whole; another writes exactly the limit and asserts the refusal the caller sees. The generated test counts "refused at the limit" right after that assertion and fails when its generated count is zero; widening the payload range past the limit gave it hundreds. The report gives the pinned and the generated counts apart. The test of the constant leaves only as redundant: with the limit moved down the first pinned case fails, and with it moved up the second does, and both were seen to. Until that is shown, it stays.
 
 ## The reset link that worked twice
 
