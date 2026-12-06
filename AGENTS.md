@@ -48,7 +48,7 @@ Claude Code can load the same skill tree when a plugin also has `.claude-plugin/
 
 Read [docs/architecture/README.md](docs/architecture/README.md) for the current system model, [skill-system.md](docs/architecture/skill-system.md) for layers, roles and the four-document workflow, and [skill-standards-linter.md](docs/architecture/skill-standards-linter.md) for executable standards and their proof limits. Runtime instructions stay in their owning skills and shared references.
 
-Keep the current inventories in [sunstack-dev/README.md](plugins/sunstack-dev/README.md), [sunstack-workflow-v1/README.md](plugins/sunstack-workflow-v1/README.md), [sunstack-workflow-v2/README.md](plugins/sunstack-workflow-v2/README.md), and [skill-authoring/README.md](plugins/skill-authoring/README.md). Historical proposals do not override shipped source.
+Keep each active plugin's `README.md` to two succinct paragraphs: what the plugin is and how to install it. Historical proposals do not override shipped source.
 
 ## Frozen workflow archive
 
@@ -139,7 +139,7 @@ Design-view ownership follows the same split: `shared-references/diagram-renderi
 
 ### Skill layers
 
-Orchestrators route whole jobs; phases own individual steps. Roles own assigned responsibility and use practices. Practices, operations, audits, presentation and tool manuals do not call upward into phases, orchestrators or roles; role tables and charter values are data exceptions. Phases and orchestrators commission roles through `practices-manage-agents`. Same-layer references and cycles are allowed. Upward work returns the token and payload from `shared-references/phase-return-tokens.md`; the caller selects the next owner within the existing scope.
+Orchestrators route whole jobs; phases own individual steps. Roles own assigned responsibility and use practices. Practices, operations, audits, presentation and tool manuals do not call upward into phases, orchestrators or roles; role tables and charter values are data exceptions. Phases commission roles through `practices-manage-agents`. Same-layer references and cycles are allowed; when a base practice finds an upstream gap, it returns the gap and evidence to the Lead.
 
 Principles are the bottom layer: one judgment each, hidden from model invocation and read in full at their citing decision. Domains sit just above them, are hidden from model invocation and are loaded when the subject applies. The [architecture](docs/architecture/skill-system.md#layers-and-calls) explains call forms, role/form/model separation and the dependency rules. Session-level instructions remain outside this graph.
 
@@ -149,24 +149,10 @@ Retired skill source is preserved under `plugins/sunstack-dev/retired-skills/` a
 
 ### Changelog Expectations
 
-When a plugin or sidecar change is user-visible, update `docs/changelog/` in the same changeset.
+For user-visible plugin or sidecar changes, add one dated entry under `docs/changelog/` and link it newest-first in `docs/changelog/README.md`.
 
-For plugin changes, record:
-
-- marketplace-facing plugin name and new version
-- affected skills, commands, hooks, manifests, marketplace entries, and README sections
-- user-visible behavior change
-- validation commands and results
-- refresh/reinstall status for Codex and Claude when applicable
-
-Keep each dated changelog entry to 20 lines or less. Keep entries public-safe: `~/dev/ai-tools` is public; do not include credentials, private machine config, work-fork details, or local cache hashes. Put evidence snippets and longer validation notes under `docs/changelog/references/`.
-
-Use the changelog system as the durable release memory:
-
-- add one dated entry under `docs/changelog/`
-- add that entry to `docs/changelog/README.md` newest-first
-- use `docs/changelog/references/` only for longer evidence, excerpts, or validation notes
-- do not bury release behavior only in chat, commits, or plugin README text
+- Keep each entry ultra-succinct (4 to 8 lines): plugin + version bump, what changed, key validation results, and platform/refresh status.
+- Keep entries public-safe (no credentials, private machine config, work-fork details, or local cache hashes); put longer evidence under `docs/changelog/references/` only when needed.
 
 ### Adding a New Skill
 
@@ -183,10 +169,10 @@ Skills encode judgment, house style, and repeatable failure prevention. Prefer i
 
 - Treat this section as repo-local guardrails. Use `Skill Work SOP` above and the `skill-authoring` skills before relying on these bullets.
 - When creating, editing, evaluating, or pressure-testing one named skill, use the `skill-authoring` skills. `domain-skill-crafting`'s references adapt Matt-style great-skill vocabulary, pressure-proof lessons from `superpowers:writing-skills`, and platform mechanics from `skill-creator`. For broad portfolio questions, use `skill-audit` instead.
-- Name skills namespace-first in hyphen-case: lead with the domain family, then the searchable action or role (`implementation-review`, `spec-design`, `plan-handoff`). The namespace table in `plugins/sunstack-dev/README.md` owns the family list.
+- Name skills namespace-first in hyphen-case: lead with the domain family, then the searchable action or role (`practices-wrapup`, `design-specification`, `ops-linear-tracking`).
 - Write the frontmatter `description` as a trigger: start with `Use when`, `Trigger when`, `Always use when` or `Always trigger when`, name concrete situations and symptoms, and do not summarize the workflow.
 - Keep `SKILL.md` concise and progressive. Move heavy examples, rubrics, templates, and long prompt packets into `references/`; use `scripts/` for deterministic mechanics.
-- Human-facing workflow README files may live inside skill folders when the user explicitly requests them. Keep them concise and non-authoritative: link to `SKILL.md` and its references instead of duplicating the runtime contract.
+- Do not add per-skill `README.md` files unless explicitly requested by the owner.
 - Cross-reference other skills by skill name, not fragile installed-cache paths.
 - Treat skill writing like TDD for process documentation: first identify the failure the agent shows without the skill (or, for a change drafted from the user's intent, its approved success definition), then write the smallest wording that prevents it or meets it, then retest and close loopholes.
 - Capture the rationalizations the agent used to go wrong, especially "I already know this", "this is obvious", "I'll verify later", and "the user probably meant..."; turn those into explicit red flags or gates in the skill.
@@ -256,6 +242,5 @@ plugins/<plugin-name>/
 1. Create `plugins/<name>/` with `.codex-plugin/plugin.json` for Codex, `.claude-plugin/plugin.json` for Claude Code, and `.cursor-plugin/plugin.json` for Cursor if needed
 2. Add commands, agents, skills, or hooks as needed
 3. Add an entry to the matching marketplace manifest
-4. Add a `README.md` in the plugin directory
-5. Update `plugins/README.md` with the new plugin listing
-6. Validate with the relevant plugin CLI
+4. Add a two-paragraph `README.md` in the plugin directory (what the plugin is + how to install it)
+5. Validate with the relevant plugin CLI

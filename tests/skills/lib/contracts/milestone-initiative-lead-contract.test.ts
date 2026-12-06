@@ -28,7 +28,6 @@ const targetFiles = {
   v2Readme: "plugins/sunstack-workflow-v2/README.md",
   v2Agents: "plugins/sunstack-workflow-v2/AGENTS.md",
   rootReadme: "README.md",
-  pluginsReadme: "plugins/README.md",
   rootAgents: "AGENTS.md",
 } as const;
 
@@ -306,7 +305,6 @@ describe("milestone and initiative lead contracts (S1-S8)", () => {
     const readme = readRepoFile(targetFiles.v2Readme);
     const v2Agents = readRepoFile(targetFiles.v2Agents);
     const rootReadme = readRepoFile(targetFiles.rootReadme);
-    const pluginsReadme = readRepoFile(targetFiles.pluginsReadme);
     const rootAgents = readRepoFile(targetFiles.rootAgents);
 
     // Act
@@ -328,10 +326,6 @@ describe("milestone and initiative lead contracts (S1-S8)", () => {
     expect(v2Agents).not.toContain("selected four-role schema/model changes");
     expect(rootReadme).toContain("Editable six-role design and management");
     expect(rootReadme).toContain("six role skills and agent management");
-    expect(pluginsReadme).toContain("Editable v2 workflow at 0.18.0");
-    expect(pluginsReadme).toContain(
-      "six role skills (Initiative Lead, Lead, Implementer, Verifier, Reviewer and Operator)",
-    );
     expect(rootAgents).toContain("Editable six-role design and management workflow");
   });
 

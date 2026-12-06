@@ -1,6 +1,10 @@
 # Changelog
 
 - [2026-12-01 Frontier Model Gating, Anti-Label-Laundering, and Cross-Repo Lead Guardrails in sunstack-workflow-v2](2026-12-01-v2-frontier-gating-and-lead-guardrails.md)
+- [2026-12-06 Collaboration admission and messaging, authored through skill-authoring](2026-12-06-collaboration-admission-and-messaging.md)
+- [2026-12-06 Sync vendored agent-collaboration skill to codex-router v0.1.181+#527 and fix practices-collaboration DM addressing](2026-12-05-sync-agent-collaboration-v01181.md)
+- [2026-12-01 Remove README cruft, slim plugin READMEs, tighten changelog rules, and drop dead base return tokens](2026-12-01-cruft-removal-readmes-and-tokens.md)
+- [2026-11-30 Move research routing, monorepo root, and gh stack into sunstack-dev skills](2026-11-30-phase1-skill-owned-moves.md)
 - [2026-11-30 Sidekick-Only Formal Delivery Roles and Provenance Guardrails in sunstack-workflow-v2](2026-11-30-v2-sidekick-provenance-guardrails.md)
 - [2026-11-30 Add practices-wrapup to sunstack-dev](2026-11-30-practices-wrapup.md)
 - [2026-11-30 Sync vendored agent-collaboration skill to codex-router v0.1.176](2026-11-30-sync-agent-collaboration-v01176.md)

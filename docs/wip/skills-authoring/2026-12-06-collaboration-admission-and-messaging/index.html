@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Design set: collaboration admission and messaging</title>
+  <link rel="stylesheet" href="https://demistify.getagentstudio.dev/v1/theme.css">
+  <script type="module" src="https://demistify.getagentstudio.dev/v1/runtime.js"></script>
+</head>
+<body>
+  <ex-nav for="content"></ex-nav>
+  <ex-document id="content">
+    <h1>Design set: collaboration admission and messaging</h1>
+    <p>This design set changes two skills, one run each. Run 1 rewrites the admission, refusal and direct-message guidance in the upstream <code>agent-collaboration</code> tool manual (markdown only) and gives it a description that loads for messages, boards, wakes, schedules and refused calls. Run 2 trims <code>practices-collaboration</code> so it decides when to message and how an owner-opened chat waits for a reply, leaving every address, flag and refusal code to the manual, and re-pins the vendored manual.</p>
+    <p>Open: the Sol design review of revision 5 (rounds 2 to 4 closed twelve of thirteen findings; this revision answers the last one); an admitted owner-opened chat's populated inbox has no exercise, so it stays a named proof gap; the cause of <code>transportUnavailable</code> in owner-opened chats is documented, not diagnosed.</p>
+    <h2 id="walkthrough">Walkthrough</h2>
+    <ol>
+      <li><a href="#requirements">Requirements</a>: the change, the need and success in the commission's words, evidence, basis and non-goals.</li>
+      <li><a href="#specification">Specification</a>: what each run must do, the standards the skills state, and each rule's transfer test.</li>
+      <li><a href="#skill-design">Skill design</a>: runs, surface allocation, the exact new text, calls, security decisions, decisions table, coordination and status.</li>
+      <li><a href="#skill-verification">Skill verification</a>: each item's proof route, the exercises and trigger trial, and what stays unverified.</li>
+    </ol>
+    <h2 id="requirements">Requirements</h2>
+    <ex-markdown id="requirements-part" label="Requirements" src="./requirements.md"></ex-markdown>
+    <h2 id="specification">Specification</h2>
+    <ex-markdown id="specification-part" label="Specification" src="./specification.md"></ex-markdown>
+    <h2 id="skill-design">Skill design</h2>
+    <ex-markdown id="skill-design-part" label="Skill design" src="./skill-design.md"></ex-markdown>
+    <h2 id="skill-verification">Skill verification</h2>
+    <ex-markdown id="skill-verification-part" label="Skill verification" src="./skill-verification.md"></ex-markdown>
+  </ex-document>
+</body>
+</html>
