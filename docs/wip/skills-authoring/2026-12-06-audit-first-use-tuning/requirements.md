@@ -2,53 +2,49 @@
 
 Part 1 of 4. Then [specification.md](specification.md), [skill-design.md](skill-design.md), [skill-verification.md](skill-verification.md).
 
-**Revision 2**, 6 December 2026: the Lead's steer 2 (`tmp/skill-writing/2026-12-06-audit-first-use-tuning/steer-2.md`) on revision 1, which the Lead accepted as the base. Its rulings are decision rows S2-1 to S2-7 in [skill-design.md](skill-design.md).
+**Revision 3**, 6 December 2026: the Lead's steer 3 (`tmp/skill-writing/2026-12-06-audit-first-use-tuning/steer-3.md`) after design review round 1. Revision 2 had added the steer-2 rulings to revision 1. Revision 3 withdraws the claim inventory and the four ordered groups. Its rulings are decision rows T1 to T8 in [skill-design.md](skill-design.md).
 
 ## The change
 
-- **Class:** `behavior-changing`. It alters the main path of `sunstack-dev:audit-verification-and-review` (what the inventory holds, the order claims are decided in, a new `partial` result, what is read, the states of proof), the rules of its one reference `references/stale-claims.md`, the reader section of `practices-verification-maintenance`'s `references/project-skill-layout.md`, and (revision 2) the return of that practice's step 3 call into the audit. No trigger, description, plugin boundary or ownership boundary changes.
-- **Run kind:** `update`, in two runs, one per skill (see [skill-design.md](skill-design.md)).
-- **Reusable behavior:** This skill helps agents reliably audit a repository's review rubric and verification skill by reading only, when the material is too large to check every sentence, so that what the audit decided, what it did not reach and what only a run could show are never confused with a clean result.
+- **Class:** `behavior-changing`. It alters the main path of `sunstack-dev:audit-verification-and-review` (a coverage list of files and journey entries, what is followed, one reading order with a stop, `complete` or `partial`, one rule for proof), its reference `references/stale-claims.md`, the reader section and two definitions of `practices-verification-maintenance`'s `references/project-skill-layout.md`, and the return of that practice's step 3 call into the audit. No trigger or ownership boundary changes.
+- **Run kind:** `update`, in two runs, one per skill.
+- **Reusable behavior:** This skill helps agents reliably audit a repository's review rubric and verification skill by reading only, so that an audit that did not finish says so and names what it didn't reach, and no run nobody recorded is credited.
 
 ## The need and the success definition
 
-`audit-verification-and-review` merged on 6 December 2026 (3.16.0) after a text-only review. The same day one Sol session loaded the installed skill by name and audited one large real repository's review file, review skill and verification skill, reading only. The audit worked: it returned sixteen findings, and the Lead reopened the most serious at source and it holds. The auditor also listed fifteen places where the skill made it guess, each with the quoted line.
+`audit-verification-and-review` merged on 6 December 2026 (3.16.0) after a text-only review. The same day one Sol session loaded the installed skill by name and audited one large real repository's review file, review skill and verification skill, reading only. It returned sixteen findings; the Lead reopened the most serious at source and it holds. The auditor also listed fifteen places where the skill made it guess, each with the quoted line.
 
-The owner's words, 6 December 2026: "can I depend on them to be audit and use? can I use them now?" Success, in those words: an agent can depend on the audit and use it now. Observably: on a repository whose material is larger than one run can check, the audit says what it counted, decides the claims that cost a reader most first, stops at a stated point when it must, and never reports an unfinished audit as clean; and the fifteen guesses the first auditor recorded are either answered by the skill text or recorded as owed to the change that owns them.
-
-The owner has not asked for new mechanisms. The skills should get shorter or stay level in what an agent must hold, except for the denominator, the partial status and the proof states, whose growth the Lead accepted (S2-1).
+The owner's words, 6 December 2026: "can I depend on them to be audit and use? can I use them now?" He wants the skill dependable; he did not ask for a census. Success, in the Lead's reading of those words at steer 3: the audit says honestly when it did not finish, and never credits a run nobody recorded. Observably: on a repository larger than one run can read, the audit reads current proof first, stops where it must, reports `partial` with the files and journey entries it did not reach or could not open, says "none found in what was read" rather than "none found", and marks a journey or command observed only from an in-tree receipt of a run at the pinned commit. The fifteen guesses are answered by the skill text or recorded as owed to the change that owns them.
 
 ## Who reaches the skill, and when
 
 - An agent unprompted, or a person by name, when asked whether a repository's review rubric or verification skill is still accurate (unchanged).
-- `practices-verification-maintenance` step 3, which loads the audit on upkeep with one app's verification skill as its only scope. Revision 2 adds `partial` and "not reached" to what that call returns, and names a journey a partial audit did not reach as an open check, which its existing rule already implied.
-- `practices-review-maintenance`, whose matching line is owed to the review-practice change (S2-7).
-- The audit loads `practices-verification-maintenance`'s `references/project-skill-layout.md` at its reader section; that section is the second run's target.
+- `practices-verification-maintenance` step 3 on upkeep. Its return now takes `complete` or `partial` and the files and journey entries not reached or not opened, and keeps a journey whose index entry or reference file wasn't reached open.
+- `practices-review-maintenance`, whose matching line is owed to the review-practice change.
+- The audit loads the layout reference's reader section; that is run 2's target.
 
 ## Evidence
 
-Each signal is one observation from one session on one repository. None is a recurring failure, and none was reproduced.
+Each signal is one observation from one session on one repository, or one review round. None is a recurring failure, and none was reproduced.
 
 | Signal | Date | Source |
 | --- | --- | --- |
-| First real use of the installed 3.16.0 skill on one large repository: sixteen findings, the most serious confirmed by the Lead at source | 2026-12-06 | `tmp/first-use-evidence/codex-router-audit-2026-12-06.md`, "The result in five sentences" and "The entries" |
-| Fifteen quoted lines where the auditor had to guess, and two closing paragraphs (friction that produced nothing; what worked) | 2026-12-06 | same file, "How the skill was to use" |
-| What the auditor was asked: load by name, follow the skill, read only | 2026-12-06 | `tmp/first-use-evidence/commission.md` |
-| The Lead's ten rulings on those rows | 2026-12-06 | `tmp/skill-writing/2026-12-06-audit-first-use-tuning/commission.md`, "The Lead's rulings" |
-| The owner's question | 2026-12-06 | quoted in the Lead's commission, "The need, with its evidence" |
-
-The real return was 338 lines for one repository; that length is context for the cost of a per-claim inventory, not a requirement.
+| First real use of the installed 3.16.0 skill on one large repository | 2026-12-06 | `tmp/first-use-evidence/codex-router-audit-2026-12-06.md`, "The result in five sentences" and "The entries" |
+| Fifteen quoted lines where the auditor had to guess | 2026-12-06 | same file, "How the skill was to use" |
+| What the auditor was asked | 2026-12-06 | `tmp/first-use-evidence/commission.md` |
+| The Lead's rulings: R1 to R10, S2-1 to S2-7, T1 to T8 | 2026-12-06 | `tmp/skill-writing/2026-12-06-audit-first-use-tuning/commission.md`, `steer-2.md`, `steer-3.md` |
+| Design review round 1 of revision 2: nine accepted findings S01 to S09, nineteen teaching candidates | 2026-12-06 | `tmp/skill-reviews/2026-12-06-audit-tuning-design-review-1/lead/verification-1.md`, `opus-teaching/candidates-1.md` |
 
 ## Authoring basis
 
-`user-directed intent`: the Lead's ten rulings, under the owner's request for a dependable skill. The first-use rows are signals that motivated the rulings, not a reproduced failure: the auditor resolved each guess and the audit's result held. No causal fix is claimed.
+`user-directed intent`: the Lead's rulings, under the owner's request for a dependable skill. The first-use rows and the review findings are signals; no causal fix is claimed.
 
 ## Non-goals
 
-- `practices-review-maintenance/references/review-file-shape.md` is out of scope: a separate change in flight is rewriting it. Its four rows from the first use are recorded in [skill-design.md](skill-design.md) as owed to that change.
+- No claim inventory, no claim counting, and no fixed order beyond the one reading order (T1, T3).
+- `practices-review-maintenance/references/review-file-shape.md` and `practices-review-maintenance/SKILL.md` are not edited; first-use rows 9, 10, 11 and 13 and the review practice's consumer line are owed to the review-practice change.
 - No new mechanism: no script, schema, checked rule, tool or new reference.
-- The description and trigger of both skills stay as they are.
-- `practices-verification-maintenance/SKILL.md` other than step 3's audit return, and every section of `project-skill-layout.md` other than the reader section and the definition it rests on, stay as they are.
-- `practices-review-maintenance/SKILL.md` is not edited here; its line that takes the audit's results is owed to the review-practice change.
+- The descriptions and triggers of both skills stay as they are.
+- In `practices-verification-maintenance/SKILL.md`, only step 3's first audit call and the sentence after it change. In `project-skill-layout.md`, only one sentence in "The canonical home", one in "What goes where", and the reader section change.
+- No behavior run in this change (see [skill-verification.md](skill-verification.md)).
 - The return's length is not bounded; its order keeps a long one usable (S2-6).
-- No behavior run in this change; a fresh audit run is a named later step (see [skill-verification.md](skill-verification.md)).

@@ -13,7 +13,7 @@
     <h1>Design set: tuning the audit skill after its first real use</h1>
 
     <ex-callout title="Nothing here needs a decision from you" tone="note">
-      <p>You asked whether you can depend on the new audit skill. It was used for real once on 6 December and it worked, with rough edges. This change smooths those edges. It adds no new mechanism beyond letting the audit say "I did not finish" honestly.</p>
+      <p>You asked whether you can depend on the new audit skill. It was used for real once on 6 December and it worked, with rough edges. This change smooths those edges so that an audit which did not finish says so, and never counts a test run nobody recorded.</p>
     </ex-callout>
 
     <h2 id="what-happened">What happened on the first real use</h2>
@@ -31,16 +31,19 @@ flowchart TD
       <table>
         <thead><tr><th>The agent had to guess</th><th>What the skill now says</th></tr></thead>
         <tbody>
-          <tr><td>How much is enough on a repository with thousands of sentences</td><td>Count only statements a reader would act on: a command to run, a file to open, a number copied from elsewhere, an expected result. List them first, so there is a known total.</td></tr>
-          <tr><td>What to check first</td><td>What costs a reader most when wrong: anything offered as current proof, then routing, then copied numbers, then links and names.</td></tr>
-          <tr><td>What to say when it runs out of room</td><td>"Partial": what was decided, what was not reached, and where it stopped. A partial audit is never reported as clean.</td></tr>
-          <tr><td>Whether an old test run mentioned in prose counts as proof</td><td>Three states are kept apart and none is a pass: the tooling is not in the repository; it is there with no record of a run at this commit; a run is only claimed in prose.</td></tr>
-          <tr><td>What one "journey" is when an entry names several things</td><td>One record per index entry, of one kind: scripted, manual, a draft with nothing to run, or retired.</td></tr>
+          <tr><td>How much is enough on a repository too large to read in one go</td><td>List the files in scope and the entries in the verification skill's index. Each one ends as read, not reached, or could not be opened. Nothing counts sentences.</td></tr>
+          <tr><td>What to read first</td><td>One order: anything offered as current proof; then anything that sends a reader somewhere or has them run something; then copied numbers and lists.</td></tr>
+          <tr><td>What to say when it runs out of room</td><td>"Partial", with the files and entries it did not reach. A partial audit is never reported as clean, and "none found" becomes "none found in what was read".</td></tr>
+          <tr><td>Whether a test run mentioned in prose counts as proof</td><td>No. A run counts only when the repository holds a record of it at the exact commit being audited. Everything else is "not observed", with the reason.</td></tr>
+          <tr><td>What one entry in the verification index is</td><td>One of four kinds: a working scripted check, a manual route, a draft with nothing to run yet, or a retired route. Only the first is expected to have a script.</td></tr>
           <tr><td>Whether a missing source is the same as an unreadable one</td><td>No. No source cited, and a cited path that does not exist, are findings. A source that could not be opened in this audit is "not read".</td></tr>
         </tbody>
       </table>
     </div>
-    <p>Three files change: the audit skill, its one reference, and the reading section of the verification-maintenance layout reference, plus one line where the maintenance practice receives the audit's result. The audit skill grows by about a sixth; that is the count, the partial result and the three proof states.</p>
+    <p>Four files change: the audit skill, its one reference, the layout reference of the verification-maintenance practice, and one step of that practice where it receives the audit's result. The audit skill grows by about 13 percent; the other three by 9, 8 and 1 percent.</p>
+
+    <h2 id="withdrawn">What the first review took out</h2>
+    <p>My first version had the audit count every checkable statement and work through four ordered groups. Two reviewers showed an agent could not follow either, and that the first use had not asked for them. Both are gone. The coverage list of files and entries replaces them.</p>
 
     <h2 id="unverified">What is not shown</h2>
     <p>The evidence is one session on one repository. Each of the fifteen points was seen once. No agent has used the revised wording yet. The first check after this change ships is to run the audit again on the same repository and see whether those guesses are gone.</p>
