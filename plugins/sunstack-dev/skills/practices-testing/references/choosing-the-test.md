@@ -62,4 +62,4 @@ An expected answer computed by the very code path whose defect the test must cat
 
 ## When to stop
 
-Stop when each behavior has its three choices with the claim behind each, or "no test" with one of the reasons above, and each behavior given only fixed examples has the reason no rule or model fits. A behavior that fits nothing here goes back to the main path as a question about what it promises.
+Stop when each behavior has its three choices with the claim behind each, or "no test" with one of the reasons above, and each behavior given only fixed examples says which of two it is: a pin added to an existing example owner, naming that owner, or a first owner written as examples, with why no rule or model fits. A behavior that fits nothing here goes back to the main path as a question about what it promises.
