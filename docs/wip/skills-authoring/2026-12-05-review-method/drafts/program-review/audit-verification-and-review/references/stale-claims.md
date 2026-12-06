@@ -39,4 +39,4 @@ Say what a finding does not show. The example above shows the file disagrees wit
 
 ## When to stop
 
-Stop when each kind above has findings with both anchors, a "none found" with its search, a "not applicable" with the scope that excludes it, or, for where the rules are read from, "checked in step 3"; no finding rests on a guess about the other side; and every finding is one of the three things a finding can be.
+Stop when each kind above has findings with both anchors, a "none found" with its search, a "not applicable" with the scope that excludes it, or, for where the rules are read from, "checked in step 3"; and when a kind could be settled only in part, such as a whole-app claim under a journey-limited scope, it names the part checked with its result and returns the rest as not checked with what it needs, never implying that the unexamined part passed; no finding rests on a guess about the other side; and every finding is one of the three things a finding can be.

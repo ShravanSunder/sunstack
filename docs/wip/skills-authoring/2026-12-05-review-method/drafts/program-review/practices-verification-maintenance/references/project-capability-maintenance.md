@@ -54,7 +54,8 @@ A repaired script follows the script rules in the layout reference.
 
 ## Outcomes
 
-- `clean`: every journey in coverage was checked and found clean by the audit, or its drift was decided, and has a live observation or applicable reuse, and nothing needed changing. A journey with an open source check is not `clean`. Nothing to commit.
+- `clean`: every journey in coverage was checked and found clean by the audit, or its drift was decided, and has a live observation or applicable reuse, and nothing needed changing. A journey with an open source check is not `clean`. `clean` covers the journeys in coverage and nothing wider: a skill-wide claim the audit returned as not checked because it needs a journey outside coverage is reported beside the outcome as outside this run's scope, and neither makes the run `clean` for that claim nor `blocked`. Nothing to commit.
+- An upkeep that ends with open checks on journeys in coverage and no correction is `blocked`, with each open check and its prerequisite.
 - `changed`: corrections were made, and each was driven again.
 - `blocked`: coverage stopped short, or a correction couldn't be proven. Name exactly what stopped it.
 
