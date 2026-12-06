@@ -1,5 +1,7 @@
 # Skill design
 
+**Note, 6 December 2026: the `drafts/` folder this document names was working material and is no longer in the repository.** Each accepted draft was compared byte for byte with the skill file written from it, so the shipped files under `plugins/` are the record; a path below that starts with `drafts/` names a file that existed while the set was being reviewed.
+
 Revision 14, 6 December 2026. **Not yet reviewed.** Design review round 4 on revision 13 left two findings partly open (E16); revision 14 answers them under D51 and D52, in review maintenance's step 3 completion and "not done" clause and in the audit's grant and step 1, and touches nothing a closed finding rests on. No call changes.
 
 Revision 13, 6 December 2026. Design review round 3 on revision 12 left five findings open (E15); revision 13 answers them under D46 to D50 in the same draft files, and touches nothing the closed findings rest on beyond what is listed under D47. The text below is earlier revisions', with later changes marked.
