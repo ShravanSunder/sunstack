@@ -8,6 +8,8 @@ Revision 4 (2026-12-06): answers round 3's open F8, F10, F12 and new F13 (`tmp/r
 
 Revision 5 (2026-12-06): answers round 4's remaining F13 (`tmp/reviews/2026-12-06-design-review-round4-report.md`).
 
+Revision 7 (2026-12-06, after implementation review I1–I10, `tmp/reviews/2026-12-06-implementation-review-report.md`): corrections inside the settled behavior, written straight into the skill files, which now carry the governing text. Run 1: admission sentence scoped to calls that need it (a read may still return a local or empty result) and CLI vs MCP identity separated (I6); `invalidCaller` row (I4); `invalidRequestId` row of its own, exit 2, nothing sent (I5); `endpointRegistered: false` no longer read as "unregistered" (I4); notices: a steer refused outright leaves the message unreadable, and the inbox lists recent messages newest first, including read ones, so a reply is matched to its message (I3, I7). Run 2: every inbox clause scoped to a pending direct-message reply; an arrived reply unblocks work (I2, I3). Changelog says "names" (I8). E2's oracle credits submission or delivery only from the matching status (I10). I1 (proof sequencing) is an owner decision, not a text change.
+
 Revision 6 (2026-12-06): answers round 5's F14 (`tmp/reviews/2026-12-06-design-review-round5-report.md`): no same-id resend is taught; `notSent` is final and a still-needed message goes as a new message with a new id.
 
 ## Targets and runs
