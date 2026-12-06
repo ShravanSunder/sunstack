@@ -4,11 +4,13 @@ This reference owns what a mutation result shows and what it doesn't. A mutation
 
 ## Is this result about this code?
 
-A result describes one tree, one selection of tests and one configuration. Before reading it, settle three things:
+A result describes one tree, one selection of tests and one configuration. Before reading it, settle five things:
 
 - **The tree.** A result you just made on your own working copy is about that copy. A report someone kept is about the commit it names; compare that commit, and any local changes, with the code in front of you. A report from another commit is a lead to follow, cited as that, and never a finding about this one.
 - **The tests.** Which tests ran against each mutant: all of them, or a selection? A mutant that passed a selection says nothing about the tests left out.
-- **The tool's words.** Read how this tool names its outcomes in its own documentation, and whether it tells "every test that ran this code passed" apart from "no test ran this code". Tools differ, and the difference decides the class below.
+- **The configuration.** The features, targets and settings the tests ran under. A report made at this commit with a stubbed dependency or another feature set is about that build, and not about the one in question.
+- **Where each row came from.** Some tools carry results over from earlier runs. A row carried over is the earlier run's result. Check that it was made on the same code, tests and configuration, or treat that row as a lead.
+- **The tool's words.** Read how this tool names its outcomes in its own documentation, and whether it tells "every test that ran this code passed" apart from "no test ran this code". Tools differ, and the difference decides the class below. Where a tool reports only that a mutant was missed, the miss alone doesn't say which. A record that a test executed the changed line in this run settles it: the tool's own per-mutant coverage, or a coverage record made with the same tests and configuration. A test that calls the function somewhere is not that record.
 
 Say what you can't settle. A result of unknown origin is not evidence.
 
@@ -28,8 +30,8 @@ What makes a mutant matter is what a caller could observe, never which token cha
 
 - **A wrong behavior nothing catches.** Tests ran the code, and a caller could observe the difference. Name the difference and the case that would show it.
 - **Unobservable.** No caller could tell the two versions apart. Say what makes that so, against the contract. "It looks equivalent" is not that.
-- **Not reached.** No test ran the code. This is a behavior without an owning test, or code nothing uses. It says nothing about how strong any existing test is.
-- **Undecided.** Whether a caller could observe it can't be settled from what you have. Say what would settle it.
+- **Not reached.** No test in this run ran the code. That says nothing about how strong any existing test is. It shows a behavior without an owning test, or code nothing uses, only when the run included every test that could own it, under the configuration in question. A test left out of the selection, or one that runs under another configuration, may own it.
+- **Undecided.** Whether tests ran the code, or whether a caller could observe the change, can't be settled from what you have. Say what would settle it.
 
 The share of mutants caught describes one run. It is never a target and never a gate on a change: tests that assert on everything the code happens to do raise the share and protect nothing a caller depends on.
 
@@ -37,8 +39,8 @@ The share of mutants caught describes one run. It is never a target and never a 
 
 - **Bad:** "Mutation score 91%, up from 84%." Nothing says which wrong behaviors still pass.
 - **Bad:** "The nightly report lists three survivors in the retry module, so its tests are weak." The report is from last week's commit, and two of the three are in a function no test calls.
-- **Good:** "The report was made at the audited commit with the full suite. Three mutants in the retry module were not caught. The cutoff's `<` became `<=`; the retry table's tests ran that line; and a request at exactly the cutoff would be retried where the contract refuses it. That is a wrong behavior nothing catches. The other two are in a function no test runs: not reached."
+- **Good:** "The report was made at the audited commit, with the full suite under the default features, and no row was carried over from an earlier run. Three mutants in the retry module were not caught. The cutoff's `<` became `<=`; the retry table's tests ran that line; and a request at exactly the cutoff would be retried where the contract refuses it. That is a wrong behavior nothing catches. The other two are in a function no test in the suite runs, under any configuration the repository builds: not reached, and a behavior with no owner."
 
 ## When to stop
 
-Stop when the result's tree, tests and outcome names are settled or named as unknown; each mutant in scope that wasn't caught has one class with what shows it; and what the result left out is stated.
+Stop when the result's tree, tests, configuration, the origin of its rows and its outcome names are settled or named as unknown; each mutant in scope that wasn't caught has one class with what shows it; and what the result left out is stated.

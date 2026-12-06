@@ -2,7 +2,7 @@
 
 ## The change
 
-Revision 6, 5 December evening, after design review round 9. The owner asked for additions from an article he pasted: how to shape what a generator draws, mutation runs, and faults placed at an exact moment. Nine runs, each on one skill. Runs 8 and 9 and the additions to runs 2 and 3 are proposed and not written; runs 8 and 9 are held for his answer on which tools his standards name. The rest is as revision 4, written after design review round 5, has it. Runs 1 to 7 give automated testing a skill of its own, add a skill that audits a test suite, remove the wording that tells agents to write many unit tests, and bring Hegel's two published skills into the plugin as pinned reading that `practices-testing` loads for the mechanics of a property test.
+Revision 7, 5 December evening, after design review round 10. The owner asked for additions from an article he pasted: how to shape what a generator draws, mutation runs, and faults placed at an exact moment. Nine runs, each on one skill. Runs 8 and 9 and the additions to runs 2 and 3 are proposed and not written; runs 8 and 9 are held for his answer on which tools his standards name. The rest is as revision 4, written after design review round 5, has it. Runs 1 to 7 give automated testing a skill of its own, add a skill that audits a test suite, remove the wording that tells agents to write many unit tests, and bring Hegel's two published skills into the plugin as pinned reading that `practices-testing` loads for the mechanics of a property test.
 
 | Run | Skill | Kind | Class and claim |
 | --- | --- | --- | --- |
@@ -83,12 +83,12 @@ Success, as observable behavior:
 9. Under the owner's standards a claim that needs generated cases uses the repository's own property library, or Hegel by default where it has none and the language is supported; a missing library comes back as a gap when such a claim needs it; and a test's lane follows what it keeps real.
 10. An agent that writes a generated test shapes what the library draws so that the rule's hard cases come up (the same key twice for a rule about duplicates, a valid input broken in one place for a refusal, sizes that cross the limit), and repairs the draw, not the requirement, when a needed generated count is zero.
 11. An agent that tests a fault at one moment, such as a lost acknowledgement or a crash between a write and its acknowledgement, places the fault with something the test controls and never with a sleep, keeps real whatever owns the failure, and cites a simulated run only for what its fault model can express.
-12. An agent makes a mutation run on a change only where the repository's instructions call for one. It settles first where the tool works and writes, declares the run's scope, gives each mutant no test caught one class from reading it, and never treats the share caught as a target or a gate. An audit uses a mutation result as evidence only once it has settled what the result is about, and writes nothing.
+12. An agent makes a mutation run on a change only where the repository's instructions call for one or its assignment asks for one. It settles first where the tool works and writes, declares the run's scope, gives each mutant no test caught one class from reading it, and never treats the share caught as a target or a gate. An audit uses a mutation result as evidence only once it has settled what the result is about, makes a run only when asked, and writes nothing.
 13. Under the owner's standards, the Rust standards name a simulation and a mutation tool. This one is held: which tools his standards name, and as what, is his answer to give (D31).
 
 Success 8 and the library half of success 9 rest on D24 and D25, which the owner has not answered. They are held: the first pull request delivers 1 to 7 and the lane half of 9. The skill design part's "Write-now profile" binds that scope.
 
-Success 10 to 13 rest on neither decision. They are a separate, proposed scope, and none of it is written: 12 waits on his answer about when a mutation run is owed (D30), and 13 on D31.
+Success 10 to 13 rest on neither decision. They are a separate, proposed scope, and none of it is written. 10 and 11 need no decision of his. All of 12 waits on his answer about when a mutation run is owed (D30), its reading half included, because the shared reference is written together with both of its consumers. 13 waits on D31.
 
 ## Who reaches each skill, and when
 

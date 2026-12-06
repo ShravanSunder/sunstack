@@ -1,6 +1,6 @@
 # Specification
 
-Revision 10, 5 December evening, after design review round 9. Revision 9 added R2.20 to R2.23, S2.10 to S2.13, R3.11 and runs 8 and 9, for the additions the owner asked for. Revision 10 rewrites them from that round's fourteen findings and adds S2.14. Three decisions behind them wait on the owner (D30, D31, D32), and nothing in them rests on D24 or D25. Before that: revision 8, 5 December, after design review round 7. Revision 4 was accepted by the design review for six runs. Rounds 5 to 7 changed R2.15 to R2.19, S2.8, R4.4, R4.5, S4.3 and run 7, and added S2.9. "Profiles" at the end says which requirements are active before the owner answers D24 and D25. The review record of the skill design part lists each change.
+Revision 11, 5 December evening, after design review round 10. Revision 9 added R2.20 to R2.23, S2.10 to S2.13, R3.11 and runs 8 and 9, for the additions the owner asked for. Revision 10 rewrote them from round 9's fourteen findings and added S2.14. Revision 11 answers the six that round 10 left open, splits R3.11 into reading and running (R3.12), and binds the additions as two exact projections. Three decisions behind them wait on the owner (D30, D31, D32), and nothing in them rests on D24 or D25. Before that: revision 8, 5 December, after design review round 7. Revision 4 was accepted by the design review for six runs. Rounds 5 to 7 changed R2.15 to R2.19, S2.8, R4.4, R4.5, S4.3 and run 7, and added S2.9. "Profiles" at the end says which requirements are active before the owner answers D24 and D25. The review record of the skill design part lists each change.
 
 Terms used below. A **behavior** is something a user or caller of the code can observe and depends on, named at the size of one claim. Its **owning test** is the primary home of the failure evidence for that behavior: the test that fails when it breaks. A test is described by three separate choices: **where it runs** (the boundary), **where its cases come from** (pinned, walked or generated, in any combination) and **what it is compared with** (a value from the contract, a small model, a relation the contract states, or a previous implementation). A **generated** case is one a library draws. An **oracle** is the source of a test's expected answer. **Reach** is the number of times a named outcome ran all the way to its assertion, counted apart for pinned and for generated cases. A **lane** is a group of tests the repository runs together on one schedule. The **suite** is the tests kept in the repository and run on its lanes. **Verification** judges an agreed outcome on its declared target. A **draw** is one value a generator produces. A **mutant** is one small change a mutation tool makes to the code before it runs the tests. It is **caught** when a test fails with it in place, **not caught** when none does, and **not reached** when no test ran the changed code.
 
@@ -59,7 +59,7 @@ What the skill must do:
 - R2.19 The plugin carries Hegel's two skills at one pinned commit, byte for byte, with their license, in a folder outside `skills/`. On each supported host the installed package is gated on two readings: neither appears in the host's skill catalog or can be invoked as a skill, and the directed read resolves from that same package. A host that fails either holds the Hegel route there and comes back to the owner.
 - R2.20 When cases are generated, it has the agent shape the draws, before the run and for the claim, so that the inputs meet the rule: coincidence made likely where the rule is about it, valid inputs built and not filtered for, a valid input broken in one place for the refusing side, later values drawn from earlier ones, sizes that cross the limits the rule names, and faults drawn with the operations. It has a shaped draw say what it is shaped for, keeps a broad draw for a broad claim, and has the agent repair the draw when a needed generated count is zero.
 - R2.21 It says that a failure which needs a fault at one moment is placed by something the test controls, a held step or message or a seeded simulation, and that whatever owns the failure stays real: a simulation is cited only for what its fault model can express.
-- R2.22 It asks for a mutation run only where the repository's instructions call for one on a change like this one. For such a run it has the agent settle, before it starts, where the tool works, what its tests can reach, where it writes and what can fail it; declare the scope first and report it; and act on each mutant no test caught by its class. A case added for one is seen red against the mutant and green without it, and the suites are run again. With no run, it has the agent say why.
+- R2.22 It asks for a mutation run only where the repository's instructions call for one on a change like this one. For such a run, and for one the agent's assignment asks for, it has the agent settle, before it starts, where the tool works, what its tests can reach, where it writes and what can fail it; declare the scope first and report it; and act on each mutant no test caught by its class. A case added for one is seen red against the mutant and green without it, and the suites are run again. With no run, it has the agent say why.
 - R2.23 The plugin teaches once, in a shared reference that this skill and `audit-tests` both load, how a mutation result is read: whether it is about this code, what each outcome shows, that a mutant is judged by what a caller would see, the four classes for a mutant not caught, and that the share caught is never a target or a gate.
 
 Standards:
@@ -77,7 +77,7 @@ Standards:
 - S2.11 A mutation run's scope is declared before it starts and reported with its result; a mutant no test caught is decided by reading it, and is never taken out of a result by a mark, an exclusion or a narrower run.
 - S2.12 The share of mutants caught describes a run; it never sets a target and never gates a change.
 - S2.13 A fault that must land at one moment is placed by something the test controls, never by a sleep; and a run is cited only for what its fault model can express, never a simulated network for the real transport or a simulated stop for real durability.
-- S2.14 A mutation result is evidence about a tree only when its commit, its selection of tests and the meaning of its outcomes are settled; otherwise it is a lead.
+- S2.14 A mutation result is evidence about a tree only when its commit, its configuration, its selection of tests, the origin of each row and the meaning of its outcomes are settled; otherwise it is a lead. A mutant that no test in a run reached shows a behavior with no owner only when that run included every test that could own it.
 
 | Rule | Case one | Case two | Verdict |
 | --- | --- | --- | --- |
@@ -94,7 +94,7 @@ Standards:
 | S2.11 | A Python billing module's run is declared for the two files a change touched. It reports that `>=` became `>` on the free-tier limit and every test passed. The rule has the agent read it: a customer at exactly the limit can observe the difference, so that case is pinned in the owning test, red against the mutant and green without it. | After a survivor appears, a team adds a skip mark to its line, reruns, and reports the same scope with a higher share. The rule never names marks, and rejects it: a mutant was taken out of the result after the fact. | passes |
 | S2.12 | A Java team is asked to "get to 90% mutation score". The rule has the report say which wrong behaviors still pass, and lets the share fall where it falls. | A check fails any change that lowers the share by a point, and agents answer by asserting on log text until it recovers. The rule never names logs, and rejects the check. | passes |
 | S2.13 | An Elixir cluster must not apply a write twice when its acknowledgement is lost. The rule accepts a test that holds the acknowledgement at a seam, lets the client retry, releases it, and asserts one write; it needs no seed, because one schedule is placed and none is sampled. | An agent cites a green simulated host stop as proof that committed rows survive power loss on the real disk. The rule never names disks, and rejects the citation: the simulation doesn't model the storage that owns that failure. | passes |
-| S2.14 | A Ruby service keeps a mutation report for every merge commit, made with the full suite. An audit at that commit uses it as evidence, after reading how the tool tells a surviving mutant from one no test ran. | An agent cites a survivor list from a three-week-old branch build as proof that today's retry tests are weak. The rule never names branches, and rejects it: the report is a lead until its tree and tests are settled. | passes |
+| S2.14 | A Ruby service keeps a mutation report for every merge commit, made with the full suite. An audit at that commit uses it as evidence, after reading how the tool tells a surviving mutant from one no test ran. | A report names the audited commit and the same tests, but it was made with a stubbed payment feature, and a third of its rows were carried over from an earlier run. The rule never names features or caches, and rejects it as evidence about the shipped build: those rows are leads. In the same report a mutant sits in code no test ran, and the test that owns that code was outside the selection; the rule refuses "no owner" for it. | passes |
 
 The practice names one tool, in one branch: its generated-tests reference says to use the repository's library, and loads Hegel's own guide only when that library is Hegel. The review list it loads is Hegel's and is written for any property library.
 
@@ -114,7 +114,8 @@ What the skill must do:
 - R3.8 It reports failing and unrunnable tests and never recommends removing a failing test to make a run green.
 - R3.9 It names mechanical findings as candidates for a lint or path check.
 - R3.10 It claims no more scope than it examined.
-- R3.11 Where a mutation result exists for the scope, it settles what the result is about before using it, and gives each mutant that wasn't caught one class (a wrong behavior nothing catches, unobservable, not reached, or undecided) tied to the tests it concerns, or lists the result as a lead. It makes a run itself only under its grant, on a copy of the tree, with tests that reach no shared state or live target and nothing written inside the tree. It recommends and never writes the test.
+- R3.11 Where a mutation result exists for the scope, it settles what the result is about before using it, and gives each mutant that wasn't caught one class (a wrong behavior nothing catches, unobservable, not reached, or undecided) tied to the tests it concerns, or lists the result as a lead. It calls a mutant no test reached a behavior with no owner only when the run covered the tests that could own it. It recommends and never writes the test.
+- R3.12 It makes a mutation run itself only when its request asks for one, on a disposable copy of the tree, with tests that reach no shared state or live target and nothing written inside the tree. It establishes each of those from the repository's configuration, the named command and the tool's documentation, and makes no run when one is unknown.
 
 Standards:
 
@@ -179,24 +180,24 @@ No new standard; R7.2 applies S4.1. Found on 5 December while closing D16: `doma
 
 ## Run 8: `domain-rust`
 
-- R8.1 The owner's Rust test standards say that a test which places a network fault, a crash or a restart between Tokio services runs on the repository's deterministic simulation, name Turmoil as the owner's choice with the calls that place hosts, faults, restarts and the seed, and return code that can't run on it as a gap.
-- R8.2 The owner's Rust test standards name the mutation tool, the repository's or `cargo-mutants` as the owner's choice, with the options that keep the checkout unchanged and limit a run, where its results are, and what its exit codes mean.
+- R8.1 The owner's Rust test standards say that a test which explores schedules of network faults, crashes or restarts between Tokio services may run on the repository's deterministic simulation; name Turmoil as the default where a repository adopts one, with the calls that place hosts, faults, restarts and the seed; return code that can't run on it as a gap; and say what such a run does not show: the real transport, the operating system, and what survives on a real disk. A single placed fault needs no simulation (S2.13).
+- R8.2 The owner's Rust test standards name the mutation tool, the repository's or `cargo-mutants` as the default where a repository adopts one, with the option that must not be used in an assigned checkout, the options that limit a run, where its results are, and what its exit codes mean.
 
 No new standard; R8.1 gives S2.13 its Rust mechanics, and R8.2 gives S2.11 and S3.4 theirs. **Held for D31:** whether the owner's Rust standards name these two tools, and as what, is his to say.
 
 ## Run 9: `domain-typescript`
 
-- R9.1 The owner's TypeScript test standards name the mutation tool, the repository's or StrykerJS with its Vitest runner as the owner's choice, with the options that keep the checkout unchanged and limit a run, and say that its break threshold stays unset.
+- R9.1 The owner's TypeScript test standards name the mutation tool, the repository's or StrykerJS with its Vitest runner, with the option that must not be set in an assigned checkout and the option that limits a run, and have the agent read the effective break threshold before a run and never switch it off.
 
 No new standard; R9.1 gives S2.11, S2.12 and S3.4 their TypeScript mechanics. **Held for D31:** the owner has not named a TypeScript mutation tool, and the Lead recommends leaving it unnamed.
 
 ## Coverage of the success definition
 
-Success 1 is carried by R1.1, R4.1 and R7.1. Success 2 by R2.2 to R2.6 and R5.1. Success 3 by R2.9 to R2.11 and R6.1. Success 4 by R1.2 to R1.6, R2.7 and R6.2. Success 5 by R2.12. Success 6 by R3.1 to R3.10. Success 7 by R2.1. Success 8 by R2.15 to R2.19. Success 9 by R4.4 and R4.5. Success 10 by R2.20 and S2.10. Success 11 by R2.21 and S2.13. Success 12 by R2.22, R2.23, S2.11, S2.12, S2.14 and R3.11. Success 13 by R8.1, R8.2 and R9.1.
+Success 1 is carried by R1.1, R4.1 and R7.1. Success 2 by R2.2 to R2.6 and R5.1. Success 3 by R2.9 to R2.11 and R6.1. Success 4 by R1.2 to R1.6, R2.7 and R6.2. Success 5 by R2.12. Success 6 by R3.1 to R3.10. Success 7 by R2.1. Success 8 by R2.15 to R2.19. Success 9 by R4.4 and R4.5. Success 10 by R2.20 and S2.10. Success 11 by R2.21 and S2.13. Success 12 by R2.22, R2.23, S2.11, S2.12, S2.14, R3.11 and R3.12. Success 13 by R8.1, R8.2 and R9.1.
 
 ## Profiles
 
-The skill design part defines two profiles. `full` is everything above. `write-now` is what is written before the owner answers D24 and D25.
+The skill design part defined two profiles before the additions. `full` is runs 1 to 7 as the sections above have them, with the held Hegel route; it does not include the additions. `write-now` is what was written before the owner answers D24 and D25.
 
 | | Active in `write-now` | Held with `full` |
 | --- | --- | --- |
@@ -209,15 +210,16 @@ The skill design part defines two profiles. `full` is everything above. `write-n
 | Run 7 | R7.1 for the test-choice and lane standards; R7.2; R7.3 | "property-library" in R7.1 |
 | Success | 1 to 7, and the lane half of 9 | 8, and the library half of 9 |
 
-The additions of revisions 9 and 10 are a third profile, `additions`. None of it is written, and `write-now` above is exactly what was accepted in round 8 and written.
+The additions of revisions 9 to 11 are not in either profile. None of it is written, and `write-now` above is exactly what was accepted in round 8 and written. They are bound as two projections, each a set of whole files in its own drafts folder, plus two held paragraphs.
 
-| | Proposed in `additions` | Waits on |
+| Projection | Requirements and standards | Waits on |
 | --- | --- | --- |
-| Run 2 | R2.20, R2.21, R2.23, S2.10, S2.12, S2.13, S2.14 | the design review's acceptance |
-| Run 2 | R2.22, S2.11 | the design review's acceptance, and the owner's answer on when a mutation run is owed (D30) |
-| Run 3 | R3.11 | the design review's acceptance |
-| Run 8 | R8.1, R8.2 | the owner's answer on which tools his standards name (D31) |
-| Run 9 | R9.1 | the same answer; the Lead recommends leaving it out |
-| Success | 10, 11 and 12 | as their requirements; 13 waits on D31 |
+| `additions-draws`: how a generator's draws are shaped, and where a fault at one moment is placed | R2.20, R2.21, S2.10, S2.13 | the design review's acceptance. No owner decision |
+| `additions-mutation`: everything about mutation runs and results, as one cutover. It contains `additions-draws` | R2.22, R2.23, S2.11, S2.12, S2.14, R3.11, R3.12 | the design review's acceptance, and the owner's answer on when a mutation run is owed (D30) |
+| Held paragraph, run 8 | R8.1, R8.2 | the owner's answer on which tools his standards name (D31), then a first-party reading of each option |
+| Held paragraph, run 9 | R9.1 | the same answer; the Lead recommends leaving it out |
+| Success | 10 and 11 with `additions-draws`; 12 with `additions-mutation`; 13 with D31 | |
+
+The reading of a result (R2.23, S2.14, R3.11) decides no policy, and it still waits with the rest of `additions-mutation`: the shared reference has two consumers by design, and writing it with one of them held would leave it with a single loader.
 
 In `write-now`, the paragraph under run 2's transfer table reads as it did in round 4: the practice names no tool, and its generated-tests reference names Hegel once, as the toolkit owner's choice where a repository under his standards has none.
