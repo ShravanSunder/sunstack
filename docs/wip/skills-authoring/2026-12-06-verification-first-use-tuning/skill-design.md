@@ -8,6 +8,13 @@ Part 3 of 4. Answers to [specification.md](specification.md).
 
 **Revision 4**, 6 December 2026, from the Lead's steer 4 after design review round 2. Rulings W1 to W9. All three drafts change, and together they end shorter than revision 3 (W7). The round-2 copies under the review folder (`drafts-round-2/`) stay frozen.
 
+**Revision 5**, 6 December 2026, from the Lead's steer 5 after design review round 3 (`lead/verification-3.md`; nine findings down to three). There are three rulings, Y1 to Y3. Changes:
+- `SKILL.md` step 4: the service sentence moves under the drive gate.
+- `SKILL.md` step 6: gains the out-of-grant effect line.
+- The browser reference: drops its copy of that line.
+
+The selection reference is unchanged. The drafts end no larger than revision 4's measured 4,689 words.
+
 ## Target and run
 
 Owner plugin `sunstack-dev`; one run, one skill, `practices-verification`.
@@ -15,7 +22,7 @@ Owner plugin `sunstack-dev`; one run, one skill, `practices-verification`.
 | Surface | Change |
 | --- | --- |
 | Trigger | none |
-| Main path | intro's fourth paragraph; steps 1, 2, 4 and 7; Return |
+| Main path | intro's fourth paragraph; steps 1, 2, 4, 6 (revision 5) and 7; Return |
 | Depth | selection reference (Return, step 3's help, step 4's no-route, When to stop); browser reference ("Choose how to drive it") |
 | Proof | the static check and the design review now; fresh behavior runs later ([skill-verification.md](skill-verification.md)) |
 
@@ -23,9 +30,9 @@ Owner plugin `sunstack-dev`; one run, one skill, `practices-verification`.
 
 **Lens, unchanged:** turn an adopted outcome into an observation on the real target that tells it apart from a named wrong behavior, and report exactly what the evidence establishes.
 
-This table shows the proposal as it stands at revision 4. Earlier wording is in the decision rows and the frozen review copies.
+This table shows the proposal as it stands at revision 5; rows revision 5 changed are marked. Earlier wording is in the decision rows and the frozen review copies.
 
-| Step | Shipped | Revision 4 | Ruling |
+| Step | Shipped | Revision 5 | Ruling |
 | --- | --- | --- | --- |
 | Intro, fourth paragraph | "Make the observations yourself." | "The choice of probe and the judgment are yours, whoever makes the run." The delegation load is unchanged. Then: "Access the route needs and you don't hold is a setup gap: return the exact command and what must be kept. Judge what a helper, or a runner your caller authorizes, brings back, credited to that target, route and caller only, naming what it doesn't show." | W4 (replaces V9) |
 | 1 | "write the claim the way the user or caller would see it"; completion names "the wrong behavior and the allowed alternative" | "…part by part where it has several"; completion: "the wrong behavior and the allowed alternative for each part that needs its own" | R2, V3 |
@@ -35,8 +42,9 @@ This table shows the proposal as it stands at revision 4. Earlier wording is in 
 | 2 | "or scores a prompt, classifier or skill" | "or measures a prompt, classifier or skill against a comparator" | R7, D20 |
 | 2 | "Before a build exists, judge whether the route can reach the outcome at all and what it still needs, and describe no future observation as if it ran." | "Before you start, build or drive anything, check each part's route against your grant on the named target, per the proof principle's return, if loaded; name what any route lacks, such as an unmade build, a build step, install, credential or tool's home outside your grant, or an unnamed target, with what would open it, and describe no future observation as if it ran." | V1, V2, W5, W7 |
 | 2 | Completion: "…or the feasibility answer names what the route still needs" | "for each part, the route names what stays real…, or what it lacks and what would open it" | V1, V3 |
-| 4 | "When a run is needed, find the signal…, and isolate the state or instance the run uses." | "…isolate the state or instance the run starts." Then: "Read a running service the request names within your grant, starting no second instance and repointing no tool to another home; an unnamed one goes back to your caller as the question." | R4, V2, W7, D18 |
-| 4 | `IF a run is needed and the declared target shows its readiness signal, MUST load ../principle-prove-it-works/SKILL.md and return the action…, or the exact gap that stopped it.` | "Drive a part only when it still needs a run, its route, exact invocation and what it starts are inside your grant, and its named target shows that signal; see its consequence…, or name the gap that stopped it. Otherwise reused or handed-back results still face step 5; missing-route results and setup gaps go to step 6." | W1, W6 |
+| 4 | "When a run is needed, find the signal…, and isolate the state or instance the run uses." | "…isolate the state or instance the run starts." (Revision 5: the service sentence moves to the next row.) | R4, V2 |
+| 4 | `IF a run is needed and the declared target shows its readiness signal, MUST load ../principle-prove-it-works/SKILL.md and return the action…, or the exact gap that stopped it.` | "Drive a part only when it still needs a run, its route, exact invocation and what it starts are inside your grant, and its named target shows that signal; see its consequence…, or name the gap that stopped it." Revision 5: "A running service named as the target is read under that gate, starting no second instance and repointing no tool to another home; an unnamed one is a question for your caller. Otherwise reused or handed-back results still face step 5; only missing-route and setup results skip it." | W1, W6, Y1, D25, D26 |
+| 6 | (none) | Revision 5, after the first sentence: "Return an observed effect outside your grant with the limit it crossed, apart from the feature result, never calling that run in-grant." | Y2, D27 |
 | 4 | "Load the depth for the surface the route crosses" | "for each surface" | D9 |
 | 7 | "return, for each claim, whether the evidence supports it…" | "for each claim and part"; then: "Evidence credits only the part it decides (help text decides what the help says, not what the tool does); the whole is supported when every required part is, unsupported when any required part is, whether or not its cause is known; otherwise unknown." | V3, W2, D19 |
 | 7 | "A feasibility answer says whether the route is viable and what it still needs, and claims nothing about the feature." | "A route your grant doesn't allow claims nothing about the feature." | V1, D14, W7 |
@@ -54,14 +62,14 @@ This table shows the proposal as it stands at revision 4. Earlier wording is in 
 | Step 4, proof principle | was `IF a run is needed and the declared target shows its readiness signal, MUST load` | same | — | removed; its driving obligation is step 4's drive gate (V4, W1) |
 | Step 2, experiment principle | `IF … , MUST load` | `../principle-experiment-before-proposing/SKILL.md` | unchanged | condition reworded (R7; "against a comparator", D20) |
 
-No call is added at revision 4. The stance's handback (W4) is plain text, not a load: it names no skill and dispatches nothing.
+No call is added at revision 4, and revision 5 changes no call. The stance's handback (W4) is plain text, not a load: it names no skill and dispatches nothing.
 
 **Principle-load form (V4, W5).** Only some runs of step 2 reach a real-path judgment, so the load is `IF <observable moment>, MUST load`. The parenthetical makes the moment observable both ways: a library's public call is a real entry point; a focused internal rule or a structural check has none. The before-you-start sentence now names "the proof principle's return, if loaded", not "that return where it loaded", which could have pointed at the exploration return loaded later in the same step. **Read cost:** the condition keeps the principle's full read out of pure domain, skill-only and schema-only work. A prior full read in the session still satisfies the load.
 
 ## References: contracts
 
 - **`project-verification-selection.md`.** Caller: step 2 (`MUST load`). Its Return and stop name "absent or no-route" as one selection result kind beside conflict, with the bounded generic check still possible. Step 3: a script's `--help` is invoked only where the grant covers that invocation and what it starts, not just the script; otherwise the parser and help text are read and help is reported as not run (W1). Step 4 reports a match with no route for this claim the same way as no match. Taught from: CLI report 1 (help half; owner found, no route), auth report 1 (help that would run loader code).
-- **`browser-observation.md`.** Caller: step 4 (`IF the claim requires browser behavior`). One rule for a committed suite: it runs through the project's own command inside a grant covering what that command starts, and an effect outside that grant observed during the run is returned with the limit it crossed, apart from the feature result, and the run isn't called in-grant (W3). One branch for driving or inspecting the page yourself, which alone carries "when neither can reach the page, return that as the gap". Taught from: auth reports 1, 2 and 3.
+- **`browser-observation.md`.** Caller: step 4 (`IF the claim requires browser behavior`). One rule for a committed suite: it runs through the project's own command inside a grant covering what that command starts. Revision 5 drops its copy of the out-of-grant effect line, which `SKILL.md` step 6 now carries for every surface (Y2, D28). One branch for driving or inspecting the page yourself, which alone carries "when neither can reach the page, return that as the gap". Taught from: auth reports 1, 2 and 3.
 
 ## Root topics that apply
 
@@ -75,20 +83,28 @@ No call is added at revision 4. The stance's handback (W4) is plain text, not a 
 | `calls-and-placement.md` | call table; conditional principle-load form |
 | `security.md` | four surfaces, below |
 
-**Size, against the shipped files.** Shipped and revision 3 counts are the reviewers' `wc -w`. Revision 4 counts are my estimates, made by counting each changed sentence against the measured revision 3 file; my earlier estimates ran up to 1.4 points low, so the Lead's `wc -w` decides.
+**Size, against the shipped files.** Shipped, revision 3 and revision 4 counts are measured with `wc -w`. Revision 5 counts are my estimates, counted sentence by sentence against the measured revision 4 file; the Lead's `wc -w` decides.
 
-| File | Shipped | Revision 3 (measured) | Revision 4 (estimate) |
-| --- | --- | --- | --- |
-| `SKILL.md` | 2,556 | 2,879 (+12.6%) | about 2,808 (+9.9%) |
-| `project-verification-selection.md` | 957 | 993 (+3.8%) | about 992 (+3.7%) |
-| `browser-observation.md` | 865 | 874 (+1.0%) | about 888 (+2.7%) |
-| Together | 4,378 | 4,746 (+8.4%) | about 4,689 (+7.1%) |
+| File | Shipped | Revision 3 (measured) | Revision 4 (measured) | Revision 5 (estimate) |
+| --- | --- | --- | --- | --- |
+| `SKILL.md` | 2,556 | 2,879 (+12.6%) | 2,809 (+9.9%) | about 2,830 (+10.7%) |
+| `project-verification-selection.md` | 957 | 993 (+3.8%) | 992 (+3.7%) | 992, unchanged |
+| `browser-observation.md` | 865 | 874 (+1.0%) | 888 (+2.7%) | about 865 (level with shipped) |
+| Together | 4,378 | 4,746 (+8.4%) | 4,689 (+7.1%) | about 4,687 (+7.1%) |
 
-The current bound is W7: at most 4,684 words together, and under 4,746 in any case. The estimate is under 4,746 by about 57 words and about 5 words over 4,684, which is inside my estimating error either way. W7 replaces S3-4's "about 6 to 7 percent", and the 4 percent target from steer 2 that S3-4 already superseded is marked replaced here too.
+What the bound is now. 4,684 words was the computed target in steer 4 (W7). The Lead's recorded decision, below, accepts revision 4's measured 4,689 as meeting W7. That is the current bound, and revision 5 is held to it (Y3). The Lead's measurement of revision 5 replaces the estimate here when made. W7 replaced S3-4's "about 6 to 7 percent" and, through it, steer 2's 4 percent target.
+
+Revision 5's word changes, by place:
+- `SKILL.md` step 4's service sentence: 32 words, level with revision 4 (D25).
+- `SKILL.md` step 4's hand-forward: −1 (D26).
+- `SKILL.md` step 6: +22 (Y2, D27).
+- The browser line: −23 (D28).
 
 Measured by the Lead with `wc -w` on 6 December 2026 after revision 4: 4,689 words together (`SKILL.md` 2,809, selection 992, browser 888), 7.1 percent over shipped and 57 under revision 3. The Lead accepts this as meeting W7. Five words over the computed bound is inside what "about 7 percent" meant, and no guard or ruling is cut to close it.
 
-Where revision 4 saves and spends, in `SKILL.md`:
+Measured by the Lead with `wc -w` after revision 5: 4,686 words together (`SKILL.md` 2,829, selection 992, browser 865), 7.0 percent over shipped and 3 under revision 4.
+
+Where revision 4 saved and spent, in `SKILL.md` (history):
 
 - saved: the before-you-start sentence (about −20), the running-service pair (about −15), the step-7 feasibility repeat (about −11), the stance's handback (about −15), the merged verdict sentence (about −10), the experiment condition (−3), Return (about −8);
 - spent: the principle parenthetical and "and dependencies" (about +14), the drive gate with the reuse hand-forward (about +3 net).
@@ -102,7 +118,7 @@ The browser reference spends about 14 words on W3. The selection reference is le
 ```text
 sensitive surfaces:
   1. invoking a project script's help (selection reference, step 3)
-  2. reading an already-running service (SKILL.md step 4)
+  2. reading an already-running service named as the target, under step 4's drive gate (SKILL.md step 4; Y1)
   3. running a suite the project commits, including the setup steps, subprocesses and network use its command starts (browser reference)
   4. judging evidence from a run someone other than the verifier made, under the caller's authority (SKILL.md intro, fourth paragraph)
 entry points: the help invocation; reads of the named service; the project's own suite command; the packet a caller-authorized runner hands back
@@ -111,7 +127,7 @@ privileged actions: none added
 third-party source: none
 license / permission state: not applicable
 copy-vs-adapt decision: not applicable
-decision (surfaces 1 to 3, V7): allowed only inside the assignment's grant; the skill text adds no permission; when a known effect of the command is outside the grant, the command is not run; an effect outside the grant that was not expected and is observed is returned with the limit it crossed, apart from the feature result (W3). No census of a command's dependencies is asked for.
+decision (surfaces 1 to 3, V7): allowed only inside the assignment's grant; the skill text adds no permission; when a known effect of the command is outside the grant, the command is not run; an effect outside the grant that was not expected and is observed is returned with the limit it crossed, apart from the feature result (W3), in step 6 for any surface (Y2). No census of a command's dependencies and no monitoring duty is asked for.
 decision (surface 4, W4): judging evidence from a run the caller authorized is allowed; prompting, arranging or requesting such a run is not the verifier's; no value from the runner's environment is asked for beyond what the claim needs. Credit goes to that target, route and caller only, and what the packet doesn't show is named.
 required proof: design review of the four sentences; later fresh runs with a help that would build, a named and an unnamed running service, a committed suite the grant covers and one with an out-of-grant effect, and a caller-authorized packet that is valid, mismatched or stripped
 public-safe constraints: no repository, product, path or credential enters the skill text
@@ -120,7 +136,7 @@ review route: skill-review design stage
 
 ## Decisions
 
-R1 to R8 are the Lead's rulings from the commission. D9 to D12 are the writer's defaults in revision 1. V1 to V8 are the Lead's steer-2 rulings, and V9 is its addendum. D13 to D16 are the writer's defaults in revision 2. S3-2 to S3-5 are the Lead's steer-3 rulings. W1 to W9 are the Lead's steer-4 rulings, and D17 to D24 are the writer's defaults in revision 4. Each later row names the rows it replaces. Rows are never rewritten. The Lead may strike any row.
+R1 to R8 are the Lead's rulings from the commission. D9 to D12 are the writer's defaults in revision 1. V1 to V8 are the Lead's steer-2 rulings, and V9 is its addendum. D13 to D16 are the writer's defaults in revision 2. S3-2 to S3-5 are the Lead's steer-3 rulings. W1 to W9 are the Lead's steer-4 rulings, and D17 to D24 are the writer's defaults in revision 4. Y1 to Y3 are the Lead's steer-5 rulings, and D25 to D28 are the writer's defaults in revision 5. Each later row names the rows it replaces. Rows are never rewritten. The Lead may strike any row.
 
 | # | Decision | Rationale |
 | --- | --- | --- |
@@ -170,6 +186,13 @@ R1 to R8 are the Lead's rulings from the commission. D9 to D12 are the writer's 
 | D22 | W3's line sits in the browser reference's committed-suite rule, not in step 6. | It is shorter there and sits where the suite's effects are named. A non-browser run's out-of-grant effect is not yet named anywhere; recorded as a gap in report 4. |
 | D23 | W4's limit on the verifier ("never asks another seat"; "the caller decides") is carried by the stance naming only two actions, return the setup gap and judge what a caller-authorized runner brings back, with no sentence that arranges a run. No explicit "never ask" sentence is added. | Toward W7. The decision row and sensitive surface 4 state the limit; the Lead may prefer it explicit in the skill (report 4). |
 | D24 | The stance's helper and runner judgments are one sentence: "Judge what a helper, or a runner your caller authorizes, brings back, …". | The size review: merge the repeated "judge" procedure while keeping target, route, caller and what is not shown. |
+| Y1 (2026-12-06) | Step 4's service sentence gets its binding back. It applies when the observation still needed is on a running service the request names as the target. A service named for another reason (a comparison, an example, something forbidden) is not selected, and a part with an adequate reused result is not read again. "Start no second instance and point no tool at another home" and the one question for a service described and not named stay; "exact" stays dropped. Reverses D18's "'as the target' dropped". | Round-3 S02 and teaching P1: "a running service the request names" could select a service only mentioned, and the read stood outside the still-needed predicate. |
+| Y2 (2026-12-06) | The out-of-grant effect line moves from the browser reference to step 6, which owns evidence for every surface: an effect outside the grant observed during a run is returned with the limit it crossed, apart from the feature result, and that run is not described as inside the grant. The browser rule keeps its grant clause and drops its copy. A known effect outside the grant still means the command is not run. No monitoring duty or dependency list. Moves W3's placement; replaces D22. | Round-3 S05 and teaching P3: a non-browser run never loads the browser reference, so its observed effect had no rule. |
+| Y3 (2026-12-06) | The parts' own claims are corrected. The coordination line says no rebuild is pending. 4,684 is labelled as steer 4's computed target, with the Lead's recorded acceptance of 4,689 as the current decision, to be updated to the Lead's revision 5 measurement. The Router's test program is said not to exercise the Router's normal owning Host, which is narrower than "the real Router". The two command-line runs show different results without showing a cause, because caller and time both changed. The sign-in run's internet lookup is shown by the files the run left, with no record of the traffic. The Lead rebuilds the page. Extends W9. | Round-3 S06. |
+| D25 | Y1's sentence sits right after the drive gate and is bound to it: "A running service named as the target is read under that gate, starting no second instance and repointing no tool to another home; an unnamed one is a question for your caller." "Under that gate" carries "still needs a run", the grant and readiness, so no predicate is restated. "The request" is dropped from "the request names as the target", because the target is the request's (step 3). "Repointing no tool to another home" stays from revision 4, where Y1 quoted "point no tool at another home". The unnamed-service question is shortened. | Y1 at no extra words (32, level with revision 4), so Y2 can fit under the bound. |
+| D26 | Step 4's hand-forward reads "Otherwise reused or handed-back results still face step 5; only missing-route and setup results skip it." | W6's meaning in one fewer word; "skip it" is step 5. |
+| D27 | Y2's step-6 line reads "Return an observed effect outside your grant with the limit it crossed, apart from the feature result, never calling that run in-grant." It is placed after step 6's first sentence on keeping evidence. | Y2's sentence in 22 words. |
+| D28 | The browser rule keeps its revision 4 grant clause, "inside a grant covering what that command starts", rather than steer 5's quoted "inside your grant, which covers what the command starts". | Same meaning, two fewer words, and the wording round 3 called correct. |
 
 ## Friction points about `practices-verification`, with dispositions at revision 2
 
@@ -187,7 +210,7 @@ R1 to R8 are the Lead's rulings from the commission. D9 to D12 are the writer's 
 | 10 | Selection step 3: "the `--help` of each script they name" (auth 1) | Answered, R5, V2, W1 |
 | 11 | Browser: "Never drive the page with Playwright" (auth 1) | Answered, R6, V5 |
 | 12 | Step 7, "an inconclusive run is not a pass", and a runner's "1 failed" on a setup failure (auth 2) | No change: step 6's setup kind carries it |
-| 13 | Browser: a project command's own background network reach (auth 2, auth 3) | Answered, V5 (the grant covers what the command starts), V7 and W3 (an observed out-of-grant effect returned with its limit) |
+| 13 | Browser: a project command's own background network reach (auth 2, auth 3) | Answered, V5 (the grant covers what the command starts), V7, W3 and Y2 (an observed out-of-grant effect returned with its limit, in step 6, on any surface) |
 | 14 | Intro: "Make the observations yourself" read as a personal rerun (auth 3, CLI 3) | Answered, W4 |
 
 What worked stays unchanged. That covers the four lines above, the readiness line, and "Wait on a bounded completion signal that the operation owns".
@@ -217,8 +240,8 @@ These are owed to the repositories' own verification skills and the manual, not 
 
 ## Coordination
 
-- Base: branch `skills/audit-first-use-tuning`; the round-2 review pinned `74a195a4` and saw no change to these skill paths since `23ad4205`. Not re-checked here.
-- The page (`index.source.html`, `index.html`) is the Lead's to rebuild against revision 4 (W9). This line said "revision 2" through revision 3; corrected.
+- Base: branch `skills/audit-first-use-tuning`; the round-3 review pinned `d76bb612` and saw no change to these skill paths since `23ad4205`. Not re-checked here.
+- The page (`index.source.html`, `index.html`) is the Lead's, and it embeds the four parts as of its latest build. Round 3 found revision 4's four parts embedded exactly (Y3).
 - Before writing, `skill-creation` searches the repository for the shipped wording revision 4 removes: "feasibility answer", "scores a prompt, classifier or skill", "Before a build exists", "isolate the state or instance the run uses", "Make the observations yourself", "IF a run is needed and the declared target shows its readiness signal" and "runs with whatever it uses". The round-2 reviewer found the removed phrases only in the shipped practice files. `skill-creation` also diffs each draft against its shipped file; all three were written by hand from reads.
 - Version and changelog: `sunstack-dev` minor bump and one `docs/changelog/` entry at write time, after the audit-tuning change if it lands first.
 
@@ -234,4 +257,5 @@ These are owed to the repositories' own verification skills and the manual, not 
 | --- | --- | --- | --- | --- |
 | 1 | 1 | `targeted-revision` | `revise-first` | `tmp/skill-reviews/2026-12-06-verification-tuning-design-review-1/lead/verification-1.md` |
 | 2 | 3 | `targeted-revision` | `revise-first` | `…/lead/verification-2.md`; teaching `…/opus-teaching/candidates-2.md`; eight findings to nine |
-| 3 | 4 | pending | pending | — |
+| 3 | 4 | `targeted-revision` | `revise-first` | `…/lead/verification-3.md`; nine findings to three, none new |
+| 4 | 5 | pending | pending | — |
