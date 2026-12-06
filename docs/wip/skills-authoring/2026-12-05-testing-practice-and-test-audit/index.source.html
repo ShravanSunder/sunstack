@@ -23,7 +23,7 @@
     </ex-callout>
 
     <h2 id="december-6">What your answers of 6 December add</h2>
-    <p>Each row is a separate piece of proposed text. None is written into a skill yet. They go through one design review together, then are written in the order shown.</p>
+    <p>Each row is a separate piece of proposed text, reviewed together and written as each is accepted. Two are written so far: Turmoil and the Implementer's call.</p>
     <div class="ex-table-scroll" data-width="canvas">
       <table>
         <thead><tr><th>Piece</th><th>Your words</th><th>What it changes</th></tr></thead>
@@ -49,7 +49,7 @@ flowchart TD
   property --> pins
     </script></ex-mermaid>
     <p>This governs the test reached for when a behavior needs a new owner. It is not a duty to convert an existing example test each time one is touched. The cost, recorded from the 4 December review: a weak property is worse than a good example, and generated runs take lane time. The guards for that are already in the written skill and stay: draws that can meet the rule, outcomes counted by where they came from, case counts per lane, and the review list. Not in this piece: whether a Specification must carry a transition table for every stateful rule. That changes what a Specification holds and comes to you separately.</p>
-    <p>This is revision 25, after the first design review of these pieces: the Turmoil paragraph was accepted, and the other five each took one targeted revision for eleven findings. The afternoon and evening of 5 December are described below as they were written.</p>
+    <p>This is revision 26, after two design review rounds of these pieces. The Turmoil paragraph and the Implementer's call were accepted and are written into the skills. The Hegel piece, rule-first and preflight took six more targeted corrections after round 2 and go to a third round. The afternoon and evening of 5 December are described below as they were written.</p>
     <p>A <strong>behavior</strong> is something a user or caller can observe and depends on. Its <strong>owning test</strong> is the primary home of the evidence that it broke. A <strong>generated</strong> case is one a library draws, as Hegel does. A <strong>lane</strong> is a group of tests the repository runs together on one schedule. <strong>Verification</strong> judges an agreed outcome on its declared target; the <strong>suite</strong> is the tests kept in the repository.</p>
 
     <h2 id="additions">Added on the evening of 5 December: three things from the article</h2>
@@ -208,7 +208,7 @@ flowchart TD
     <h2 id="what-happens">What happens next</h2>
     <ex-mermaid id="next-steps" label="The steps from this set to a merged change" data-width="canvas"><script type="text/plain">
 flowchart TD
-  a["1. Everything from 5 December:<br/>reviewed, written, in pull request 261"] --> b["2. The 6 December pieces:<br/>design review round 1 done,<br/>round 2 on the corrections"]
+  a["1. Everything from 5 December:<br/>reviewed, written, in pull request 261"] --> b["2. The 6 December pieces:<br/>two review rounds done,<br/>a third on the last corrections"]
   b --> c["3. The accepted pieces are written,<br/>Hegel's guide first, then rule-first"]
   c --> d["4. Rules, tests and<br/>an implementation review"]
   d --> e["5. Pull request 261 is updated.<br/>You read the wording and merge"]

@@ -9,7 +9,7 @@ Expected inputs: the rule, its source, and the boundary the test runs at. Return
 The library follows whose standards the repository is on, which its instructions say, and you follow those instructions for it, including any skill they name.
 
 - **A repository on its own standards** uses the property-testing library its instructions name, or the one it already has where they name none. A new generated test goes in that library, and no second library is added beside it.
-- **A repository on the toolkit owner's standards** follows the library item of the standards it selected: which library a new generated test uses, what happens to tests already in another library, and what a hand-written pin may be while the library is missing.
+- **A repository on the toolkit owner's standards** follows the library item in those standards: which library a new generated test uses, what happens to tests already in another library, and what a hand-written pin may be while the library is missing. IF you have not read that item in this session, load `../../domain-code-standards/SKILL.md` (its Tests item on a claim that needs generated cases) and return the library a new generated test uses here and the setup or pin constraint that applies.
 
 What this practice adds, on either, when the library a claim needs is not set up: add it only when your assignment covers that setup; otherwise return the gap to whoever sets the repository's standards, and don't report the rule as tested by examples alone.
 

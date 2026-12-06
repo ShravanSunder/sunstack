@@ -40,7 +40,7 @@ A gap you know about and call "later" comes back as a block in the middle of the
 
    A credential that a required gate needs is a start prerequisite: raise it now, and hold the workstream whose gate needs it until it resolves. Don't accept "This only matters at the proof step, so the work can start without it."
 
-   Completion: each gap is resolved, asked, assigned, or covered by a stand-in, and each gap not yet observed closed has the gates that wait on it.
+   Completion: each gap is closed, meaning its resolution was observed on the host that will run the work, or listed as open with the gates that wait on it: asked, assigned, a skill reported unavailable with the step that waits on it, or covered by a stand-in.
 
 4. Clear your merged worktrees and make room. IF the trace names a worktree of this work whose PR GitHub shows as merged, load `../practices-cleanup/SKILL.md` with its path and PR number and return it removed or held with its reason, whatever the free disk. IF free disk is below what the work needs, load `../practices-cleanup/SKILL.md` and return the space reclaimed and what was held.
 
