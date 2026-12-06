@@ -23,7 +23,7 @@ Use the command the repository's instructions name, on the packages they allow, 
 
 If one of these is unknown, or unsafe under your grant, make no run and say which. Don't invent an option to move an output, and don't switch off a repository's threshold. A threshold that conflicts with this practice goes back, as a question, to whoever owns the repository's standards.
 
-Declare the scope before the run starts, and report it with the result: which files, which packages, which tests. Limiting a run to the code a change touched is scope. Narrowing it after a mutant survived is not.
+Declare the scope before the run starts, and report it with the result: which files, which packages, which tests, and under which features, targets and settings. Whoever reads the result later needs all of it to know what the result is about. Limiting a run to the code a change touched is scope. Narrowing it after a mutant survived is not.
 
 ## Reading and acting
 
@@ -31,7 +31,7 @@ MUST load `../../../shared-references/mutation-result-reading.md` and return eac
 
 - **A wrong behavior nothing catches.** Give the owning test the case that shows it. That case is designed and seen to fail like any other: red against the mutant at the assertion you expect, and green once the mutant is removed. Then run again what step 7 ran, on the files as they now are.
 - **Unobservable.** Leave it, with what makes it so.
-- **Not reached.** When the run's declared scope left out a test that owns the behavior, the result says nothing about that test: say so, and widen the scope of a later run if one is owed. Otherwise the behavior has no owning test. Take it to step 2 of the main path: an owner to write, or no test with its reason.
+- **Not reached.** No test in this run ran the code, and that is all the result shows. A line that no test ran is not yet a behavior that no test owns. Name the behavior the code serves, then search for its owning test as step 2 of the main path does, outside this run's selection and configuration too. Found: the result says nothing about that test; say so. Not found after that search: the behavior has no owning test, and it gets an owner or "no test" with its reason. Can't tell: return it as a gap. None of this calls for another run.
 - **Undecided,** or real and beyond the assignment: return it as a gap.
 
 A missed mutant stays in the result. A mark that makes the tool skip code changes what every later run counts. It needs its reason beside it and the say of whoever owns that code's standards, and it is never added to make a report clean.
@@ -40,7 +40,7 @@ A missed mutant stays in the result. A mark that makes the tool skip code change
 
 - **Bad:** the three missed mutants in the retry module were marked to be skipped, and the next report is clean.
 - **Bad:** a missed mutant was answered with a new test that is red against the mutant, and the suites were not run again. The new test also fails on the real code.
-- **Good:** "The repository's instructions ask for a mutation run on changes to retry guards. Scope, declared first: the two files this change touched and the full unit lane, on the tool's copy of the tree; report and cache under the path the repository ignores; no threshold set. 41 mutants: 37 caught, 1 did not build, 3 not caught. The cutoff's `<` became `<=`, and no test sends a request at exactly the cutoff. That case is now pinned in the retry table, red against the mutant and green without it, and the unit and integration lanes were run again. The other two change a value a logging call returns, which no caller reads: left as unobservable."
+- **Good:** "The repository's instructions ask for a mutation run on changes to retry guards. Scope, declared first: the two files this change touched and the full unit lane, under the default features, on the tool's copy of the tree; report and cache under the path the repository ignores; no threshold set. 41 mutants: 37 caught, 1 did not build, 3 not caught. The cutoff's `<` became `<=`, and no test sends a request at exactly the cutoff. That case is now pinned in the retry table, red against the mutant and green without it, and the unit and integration lanes were run again. The other two change a value a logging call returns, which no caller reads: left as unobservable."
 
 ## When to stop
 

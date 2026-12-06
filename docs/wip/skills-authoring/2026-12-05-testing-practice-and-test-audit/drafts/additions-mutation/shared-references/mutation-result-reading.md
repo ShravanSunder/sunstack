@@ -30,7 +30,7 @@ What makes a mutant matter is what a caller could observe, never which token cha
 
 - **A wrong behavior nothing catches.** Tests ran the code, and a caller could observe the difference. Name the difference and the case that would show it.
 - **Unobservable.** No caller could tell the two versions apart. Say what makes that so, against the contract. "It looks equivalent" is not that.
-- **Not reached.** No test in this run ran the code. That says nothing about how strong any existing test is. It shows a behavior without an owning test, or code nothing uses, only when the run included every test that could own it, under the configuration in question. A test left out of the selection, or one that runs under another configuration, may own it.
+- **Not reached.** No test in this run ran the code. That says nothing about how strong any existing test is, and a line no test ran is not yet a behavior no test owns. It shows a behavior without an owning test, or code nothing uses, only with positive evidence: the behavior the code serves is named, and every test that could own it, in every lane and configuration, was in the run or was looked for and not found. A test left out of the selection, or one that runs under another configuration, may own it. Without that evidence the result is "not reached in this run", and whether the behavior has an owner is unknown.
 - **Undecided.** Whether tests ran the code, or whether a caller could observe the change, can't be settled from what you have. Say what would settle it.
 
 The share of mutants caught describes one run. It is never a target and never a gate on a change: tests that assert on everything the code happens to do raise the share and protect nothing a caller depends on.

@@ -18,8 +18,8 @@
   </ex-presentation>
   <ex-document id="content">
     <h1>Design set: a testing skill, a test audit, and no more "many unit tests"</h1>
-    <ex-callout title="Five questions need your yes or no; the lines that depend on them are held" tone="question" icon="clock">
-      <p>The first two are from the afternoon: the whole Hegel route waits on the first, and one line in the code standards and two words in the Swift standards wait on the second. Everything else from the afternoon is written from the text the review accepted. The last three are about the evening's additions, none of which is written yet.</p>
+    <ex-callout title="Four questions need your yes or no; the lines that depend on them are held" tone="question" icon="clock">
+      <p>The first two are from the afternoon: the whole Hegel route waits on the first, and one line in the code standards and two words in the Swift standards wait on the second. Everything else from the afternoon is written from the text the review accepted. The last two are about the evening's additions.</p>
     </ex-callout>
     <div class="ex-table-scroll" data-width="canvas">
       <table>
@@ -29,15 +29,15 @@
           <tr><td><strong>Does "all repos use property-based testing" mean: keep each repo's own property library, with Hegel as the default only where there is none?</strong></td><td>A repo keeps the library it already uses. Where it has none and the language is supported, the default is Hegel. A missing library is reported when a claim needs generated cases, and is added only when the assignment covers that setup.</td><td>It does not put a library in every repo today. That is a setup task for each repo.</td></tr>
           <tr><td><strong>When must an agent run a mutation tool? My recommendation: only where a repo's own instructions call for it.</strong> Evening of 5 December. Your main repo asks for an observed red on high-risk guards and limits its tool to two packages.</td><td>The shared skill never requires a run. It teaches how to make one safely and how to read one. A tool that is merely installed asks nothing of a change, and no score gates a change.</td><td>A repo that wants mutation runs has to say so in its own instructions. The other answers are a run on every change where the tool exists, or a run whenever a guard changes.</td></tr>
           <tr><td><strong>Which tools do your standards name? My recommendation: Turmoil and cargo-mutants for Rust, as the default where a repo adopts one, and nothing for TypeScript.</strong> Evening of 5 December. The review blocked my first draft, which named StrykerJS for TypeScript without your say.</td><td>Two paragraphs join the Rust standards, after I read each option in the tool's own documentation. Nothing installs either tool.</td><td>TypeScript has no named mutation tool. A no to the Rust names leaves both languages unnamed, and the shared guidance still applies.</td></tr>
-          <tr><td><strong>Is it right to leave out random exploration of a web page (Bombadil)?</strong> Evening of 5 December. You asked me to integrate four things and I proposed three.</td><td>It stays out of both pull requests, and I revisit it when the tool can replay a failing run. Its own README calls it experimental.</td><td>Nothing in the skills covers unexpected sequences of clicks and typing.</td></tr>
+
         </tbody>
       </table>
     </div>
-    <p>This is revision 11. It changes seven skills in one pull request and proposes changes to two more, the Rust and TypeScript standards, which joined on the evening of 5 December with the additions below and are held. Automated testing gets a skill of its own, <code>practices-testing</code>. A second new skill, <code>audit-tests</code>, assesses an existing suite and changes nothing. The line that tells agents to keep many unit tests goes, and the Implementer and Verifier roles are pointed at the new skill. The full design also brings Hegel's two published skills into the plugin unchanged, called by <code>practices-testing</code> for how a property test is written; that part is held until you answer the first question.</p>
+    <p>This is revision 12. It changes seven skills in one pull request and proposes changes to two more, the Rust and TypeScript standards, which joined on the evening of 5 December with the additions below and are held. Automated testing gets a skill of its own, <code>practices-testing</code>. A second new skill, <code>audit-tests</code>, assesses an existing suite and changes nothing. The line that tells agents to keep many unit tests goes, and the Implementer and Verifier roles are pointed at the new skill. The full design also brings Hegel's two published skills into the plugin unchanged, called by <code>practices-testing</code> for how a property test is written; that part is held until you answer the first question.</p>
     <p>A <strong>behavior</strong> is something a user or caller can observe and depends on. Its <strong>owning test</strong> is the primary home of the evidence that it broke. A <strong>generated</strong> case is one a library draws, as Hegel does. A <strong>lane</strong> is a group of tests the repository runs together on one schedule. <strong>Verification</strong> judges an agreed outcome on its declared target; the <strong>suite</strong> is the tests kept in the repository.</p>
 
     <h2 id="additions">Added on the evening of 5 December: three things from the article</h2>
-    <p>You pasted an article on testing with coding agents and asked whether we follow it. Most of it was already in this set. Three things were missing from the shared skills, and your main repository already does all three, but says so only in its own review file. This revision proposes lifting them into the shared skills. The design review has read three drafts: fourteen findings on the first, six left on the second, four on the third. It accepted the first part, draws and faults, and that part is now written. The mutation part is not written: four findings are still partly open on it, and it waits on your answer.</p>
+    <p>You pasted an article on testing with coding agents and asked whether we follow it. Most of it was already in this set. Three things were missing from the shared skills, and your main repository already does all three, but says so only in its own review file. This work lifts them into the shared skills. The design review has read three drafts: fourteen findings on the first, six left on the second, four on the third. It accepted the first part, draws and faults, and that part is written; a second review of the written text found six things, which are corrected and going back to it. The mutation part is not written: its last four findings are answered and not yet rechecked, and it waits on your answer above.</p>
     <div class="ex-table-scroll" data-width="canvas">
       <table>
         <thead><tr><th>Addition</th><th>What an agent now does</th><th>Where it is written</th><th>What your main repo already says</th></tr></thead>
@@ -48,7 +48,24 @@
         </tbody>
       </table>
     </div>
-    <p>The fourth thing in the article, random exploration of a web page with Bombadil, is not proposed, and whether that is right is the last question above. Its own README calls it experimental, and I found no way to replay a failing run, which this set requires of any generated test.</p>
+    <p><strong>Bombadil stays in, as a follow-up.</strong> You said not to drop it and to have it properly evaluated. My first reading of it was second-hand and stale. A Sol helper is evaluating release 0.8.1, which has a manual and a terminal driver beside the browser one. In the runs so far it caught a deliberate violation on one of your generated pages, replayed it from its trace and shrank it. What the skills should say about it is designed after that evaluation is read, and no skill text about it is in this revision.</p>
+
+    <h2 id="state-machines">Added at your request: state-machine tests with Hegel</h2>
+    <p>You asked for a skill or reference file on using Hegel for implicit or explicit state machines. It is a new reference in <code>practices-testing</code>, loaded when a rule is about any sequence of operations on something that keeps state. The review has not read it yet.</p>
+    <div class="ex-table-scroll" data-width="canvas">
+      <table>
+        <thead><tr><th>What it teaches</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>The code needs no state machine of its own. The test models what a caller can observe, from a table of operations and states written from the contract.</td><td>"Implicit" machines, such as four methods and a map or a transport behind a socket, are the common case.</td></tr>
+          <tr><td>A call the product must refuse is a rule: make it and assert the refusal. A precondition is only for "nothing to act on".</td><td>Guarding away the refused calls removes the cases that find defects.</td></tr>
+          <tr><td>Three facts about how Hegel runs a machine: a dropped step is not undone, invariants are sampled unless marked, and a case may leave a rule out.</td><td>Each one changes what an agent must write: where a precondition goes, which invariants to mark, and why rare transitions are counted.</td></tr>
+          <tr><td>Let the library choose and shrink the sequence. Don't write your own loop over drawn operations.</td><td>Hegel has this built in for Rust and TypeScript, as your note said.</td></tr>
+          <tr><td>The same machine runs in process and against the real service, behind a small adapter.</td><td>Your repositories already do this in two places.</td></tr>
+          <tr><td>A table of Hegel's own calls for Rust and TypeScript, with the versions I read them at.</td><td>Two details in the text you pasted are wrong at the versions your repositories pin: <code>tc.draw</code> takes no label, and Rust rules can't be asynchronous.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>I ran one such test before writing it: on correct code it passed and reached all twenty pairs of operation and state, the rarest only 14 times in 6,000 steps. With a planted defect it failed and reported four steps: create, start, finish, start.</p>
 
     <h2 id="which-skills">Which skills change</h2>
     <p>The drawing shows the first seven runs. Runs 8 and 9 would add paragraphs to the Rust and TypeScript standards and load nothing; both are held.</p>
@@ -195,7 +212,7 @@ flowchart TD
     <ex-markdown id="skill-verification" label="Skill verification" src="./skill-verification.md"></ex-markdown>
 
     <h2 id="drafts">The proposed text of the new skills</h2>
-    <p>The first three groups are the text the review accepted on the afternoon of 5 December, unchanged since. The fourth is the evening's first addition, accepted and written. The fifth is the mutation proposal, which the review has not yet accepted.</p>
+    <p>The first three groups are the text the review accepted on the afternoon of 5 December, unchanged since. The fourth is the evening's first addition, accepted and written. The fifth and sixth are proposals the review has not yet accepted: state-machine tests, and mutation runs.</p>
     <h3 id="draft-practices-testing">practices-testing</h3>
     <ex-markdown id="draft-testing-skill" label="practices-testing: SKILL.md" src="./drafts/practices-testing/SKILL.md"></ex-markdown>
     <ex-markdown id="draft-choosing" label="practices-testing: choosing the test" src="./drafts/practices-testing/references/choosing-the-test.md"></ex-markdown>
@@ -212,6 +229,9 @@ flowchart TD
     <p>The review accepted these in round 11 and they are the skill files on the branch. They needed no answer from you. The skill file itself changed by one line in step 3, so only the two references are shown.</p>
     <ex-markdown id="draft-add-generated" label="written: generated tests, with the new section on draws" src="./drafts/additions-draws/practices-testing/references/generated-tests.md"></ex-markdown>
     <ex-markdown id="draft-add-choosing" label="written: choosing the test, with the fault item" src="./drafts/additions-draws/practices-testing/references/choosing-the-test.md"></ex-markdown>
+    <h3 id="draft-additions-state-machines">Proposed on the evening of 5 December: state-machine tests</h3>
+    <p>Not yet read by the review. The skill file itself gains one sentence in step 3, so only the new reference is shown.</p>
+    <ex-markdown id="draft-add-state-machines" label="proposed: practices-testing, state-machine tests" src="./drafts/additions-state-machines/practices-testing/references/state-machine-tests.md"></ex-markdown>
     <h3 id="draft-additions-mutation">Proposed on the evening of 5 December: mutation runs</h3>
     <p>Not yet accepted by the review, and held for your answer on when a mutation run is owed. Written whole or not at all.</p>
     <ex-markdown id="draft-add-testing-skill" label="proposed: practices-testing SKILL.md, with step 7's mutation branch" src="./drafts/additions-mutation/practices-testing/SKILL.md"></ex-markdown>
