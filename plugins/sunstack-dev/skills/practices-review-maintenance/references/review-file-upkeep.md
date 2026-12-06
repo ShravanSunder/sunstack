@@ -1,29 +1,31 @@
 # Review File Upkeep
 
-This reference owns how an existing rubric is kept true: the source pass, the upkeep table's rows, admitting a rule and retiring one. Expected inputs: the rubric at the commit you read, the adopted sources, the reason upkeep was asked for, and the replay cases chosen for any rule that will change. Return: the drift in each section with its anchors, the corrections made, and each rule admitted or retired with its basis.
+This reference owns how an existing rubric is kept true once the audit has said what is stale: turning its findings into corrections, the upkeep table's rows, admitting a rule and retiring one. Expected inputs: the rubric at the commit you read, the adopted sources, the reason upkeep was asked for, the audit's findings at that commit, any routed-test findings, and the replay cases chosen for any rule that will change. Return, in two parts: before any edit, the drift you will correct with its anchors, each candidate rule to admit, change or retire with its reason, and each open check with the prerequisite that stopped it; after the edit, the corrections made and each rule admitted, changed or retired with its basis.
 
 A rubric goes stale without anyone editing it. The code gains a job, a lane or an entry point, and the file still describes last month. A reviewer who trusts a stale file asks for proof that no longer exists and misses the proof that now matters.
 
-## The source pass
+## From the audit's findings to corrections
 
-Read the rubric beside the repository at the same commit, section by section.
+The audit compared the rubric with the repository at the target commit, and its findings are the list of what is stale. Don't walk the rubric again for the same comparisons; open the two anchors behind each finding before you act on it.
 
-- **Routing.** Does every path pattern still match files? Does every top-level area match some row? Do the documents a row says to read exist?
-- **Commands and jobs.** Does each command exist as written? Is each job the file calls a gate still one, by the shape reference's meaning?
-- **Stated facts.** A count, a list of lanes, a list of journeys: compare each with the code that defines it. Where the code can be pointed at, point at it and don't restate the number.
-- **Rules.** Does each trigger still name something that exists? Is each source still adopted? Has a job started rejecting the case a rule guards? That alone retires nothing; see below.
-- **Not findings.** Is each intended pattern still intended?
+Two outcomes look alike and aren't. A part the audit checked and found clean needs no second check. A part it did not examine, returned as not read, or returned as not checked or not checkable by reading, is not clean: its check stays open. Return it to the main path as an open check, with the prerequisite that stopped it and whether that prerequisite has since changed; the main path decides any second call to the audit. Don't fill it with a comparison of your own. A working-tree-only edit step 1 named is outside what the audit read, and so is every part of the rubric it bears on.
 
-Correct what the sources settle. Where the code and an adopted source disagree, the rubric follows the adopted source, and the disagreement goes back to whoever owns it.
+- **A finding whose correction the sources settle.** Correct it. For a restated count, list or path, point at the code that defines it rather than restating the new value. Where the code and an adopted source disagree, the rubric follows the adopted source, and the disagreement goes back to whoever owns it.
+- **A finding the audit sent to an owner to decide, or a conflict between two of the repository's files.** Return it to that owner; a correction doesn't settle it.
+- **A finding on a rule's basis, its trigger or a gate that may replace it.** It is a candidate rule change: admit, change or retire it below, with its own evidence. A job that now rejects a rule's case retires nothing by itself.
+- **A routed test that can't turn red for the claim its row names.** The row's owed proof doesn't decide the claim. A row an adopted source requires stays as it is, and the weak test goes to its owner with the finding. Otherwise changing what the row owes is a candidate change to what the rules require.
+- **A named test missing at the target commit.** If it was renamed or moved and the row still owes the same proof for the same claim on the same paths, correcting the name is a kept fact, whenever the rename happened; on a branch that also changes product code, whether it may ride there is the landing rule's question of cause, decided in the main path. If it is gone with no successor, or its successor covers different cases, changing what the row owes is a candidate change to what the rules require.
+- **A candidate.** It is the owner's to take or leave; record it and change nothing for it.
+
+Two things the audit can't do are yours. Check each pattern under "Not findings" is still intended, by its reason and the adopted sources. And name each audit finding you leave as it is, with the reason.
 
 ## The upkeep table
 
-The shape reference says what the upkeep table is and where it lives. On upkeep, add a row for each restated count, list or dependency the source pass found without one, and remove a row whose subject is gone. The table stays where it is: at the end of the review file when there is no review skill, and it moves into a review skill only if one is created because a route needs depth.
-
+The shape reference says what the upkeep table is and where it lives. On upkeep, add a row for each restated count, list or dependency the audit's findings show without one, and remove a row whose subject is gone. The table stays where it is: at the end of the review file when there is no review skill, and it moves into a review skill only if one is created because a route needs depth.
 
 ## Admitting a rule
 
-A new rule needs the same basis as the first ones: an adopted source that requires it, or two misses the same rule would have caught, as the past-misses reference defines that. Choose its replay cases before you write it, as the main path's step 2 says: the cases it should catch, and a few clean changes its trigger matches. When the source pass is what shows the need, go back for the cases first. Write its six parts, then replay it against them. A rule whose trigger fires on clean changes and finds nothing costs every review that meets it. Record the basis and the replay with the rule's admission. The same holds when you change an existing rule's trigger or check: cases first, then the edit, then the replay.
+A new rule needs the basis the shape reference's "One local rule" defines, the same as the first ones. Choose its replay cases before you write it, as the main path's step 2 says: the cases it should catch, and a few clean changes its trigger matches. When the audit's findings are what show the need, go back for the cases first. Write its six parts, then replay it against them. A rule whose trigger fires on clean changes and finds nothing costs every review that meets it. Record the basis and the replay with the rule's admission. The same holds when you change an existing rule's trigger or check: cases first, then the edit, then the replay.
 
 ## Retiring a rule
 
@@ -37,4 +39,4 @@ A rule that is merely old stays. A rule nobody remembers the reason for gets its
 
 ## When to stop
 
-Stop when every section was compared with the repository at one commit, each correction has its anchor, each admitted or changed rule has its basis and its replay or the reason none was possible, and each retired rule has the evidence its route needs.
+Stop when every finding of the audit is corrected with its anchor, returned to its owner, or left with a reason; every part the audit did not examine or could not settle is returned as an open check; each "Not findings" pattern was checked; each admitted or changed rule has its basis and its replay or the reason none was possible; and each retired rule has the evidence its route needs.

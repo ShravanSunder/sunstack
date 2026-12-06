@@ -18,7 +18,7 @@ Return: the canonical path, the Claude path's state, any other recipe for the sa
   one self-describing script per journey
 ```
 
-`<app>` is the project's own name for the app, in lowercase with hyphens. A project with several apps has one skill per app. The `.agents` directory holds the only authored copy, and the Claude path is a relative link to it. Global links, cache syncing, installs and home-level writes play no part here.
+`<app>` is the project's own name for the app, in lowercase with hyphens. A project with several apps has one skill per app. The `.agents` directory holds the only authored copy, and the Claude path, where the project keeps one, is a relative link to it. A project keeps no Claude path when its instructions say so, or a decision those instructions cite says so; it then has none, and that is its chosen state. This is the one test for that choice, and the writer's steps and the reader section below both use it. Global links, cache syncing, installs and home-level writes play no part here.
 
 ## Find what exists
 
@@ -26,7 +26,7 @@ Work from the project root and read what you find.
 
 - List `.agents/skills/verify-*/SKILL.md` and read each one's frontmatter and app scope. Match the named app and the behavior in scope; the first filename that looks close isn't a match.
 - List `.claude/skills/verify-*` and any other skill home the project uses, such as `.cursor/skills/verify-*`.
-- Read the project's instructions (`AGENTS.md`, `CLAUDE.md`, the README) for an explicit pointer to a verification skill or runbook. A pointer tells you where to look and grants nothing.
+- Read the project's instructions (`AGENTS.md`, `CLAUDE.md`, the README) for an explicit pointer to a verification skill or runbook, and for whether the project keeps no Claude path by the test in "The canonical home", opening any decision they cite on it. A pointer tells you where to look and grants nothing.
 - Find the scripts location: the path your assignment names, or else the one the project already uses for its own scripts. When it has none or several fit, return the question to your caller.
 
 A second recipe for the same app anywhere in the project is a competing owner. Report it with its path. Which one survives is the owner's decision.
@@ -39,11 +39,11 @@ Classify `.claude/skills/verify-<app>` in this order, because `test -e` follows 
 - `test -L` succeeds, `readlink` prints exactly `../../.agents/skills/verify-<app>`, and nothing exists at `.agents/skills/verify-<app>` yet (both `test -e` and `test -L` fail there): a pending link. On a create whose writable paths cover both paths, keep it and follow the create steps below. On upkeep the missing skill is the step 1 gap. In any other case it is a conflict.
 - `test -L` succeeds with any other target, including an absolute path or one that `realpath` resolves outside the project, or the resolution check fails on a link that isn't pending: a conflict.
 - `test -L` fails and `test -e` succeeds: a real file or directory sits there, a conflict.
-- Both fail: absent.
+- Both fail: absent. When the project keeps no Claude path by the test in "The canonical home", it is absent by choice: leave it, and run none of the commands below for it.
 
 ### Write check
 
-On a create or an upkeep, run this from the project root once for each path you will write, before the first write: every file and new directory under `.agents/skills/verify-<app>/`, each journey script and its test file, and `.claude/skills` before you create the Claude link in it. Run it again for any path you add later. It walks the path from the project root down. Every component that exists must resolve to its own location inside the project, so a symlinked directory anywhere on the way fails even when you never listed it. A path that doesn't exist yet passes only when its deepest existing ancestor passes.
+On a create or an upkeep, run this from the project root once for each path you will write, before the first write: every file and new directory under `.agents/skills/verify-<app>/`, each journey script and its test file, and `.claude/skills` only when you will create the Claude link in it. A Claude path absent by choice, or a link that already exists, gets no write check, since nothing is written there. Run it again for any path you add later. It walks the path from the project root down. Every component that exists must resolve to its own location inside the project, so a symlinked directory anywhere on the way fails even when you never listed it. A path that doesn't exist yet passes only when its deepest existing ancestor passes.
 
 ```bash
 check_write_path() {
@@ -63,22 +63,37 @@ check_write_path() {
   done
 }
 check_write_path .agents/skills/verify-<app>/SKILL.md
-check_write_path .claude/skills
+check_write_path .claude/skills   # only when you will create the Claude link
 ```
 
 The Claude link itself is meant to be a link, so check its parent here and let the classification above judge the link. Any `unsafe` line stops the work as a conflict before anything is written. Report each line with what sits at that path.
 
-### Create the skill and its link
+### Create the skill
 
-With the write check clean, create the canonical directory with `mkdir -p .agents/skills/verify-<app>` and write the skill there. Then handle the Claude path by its state. Leave a pending link untouched. When the Claude path is absent and your writable paths include it, create it from the project root. Finish with the resolution check in either case:
+With the write check clean, create the canonical directory with `mkdir -p .agents/skills/verify-<app>` and write the skill there.
+
+### The Claude link
+
+On a create and on an upkeep alike, handle the Claude path by its state, and run only the commands that state calls for:
+
+- **Absent by choice:** run nothing for it: no link write, no write check and no resolution check.
+- **Absent, not by choice, and your writable paths include it:** with `.claude/skills` passing the write check, create the link from the project root, then run the resolution check below.
+
+  ```bash
+  mkdir -p .claude/skills
+  ln -s ../../.agents/skills/verify-<app> .claude/skills/verify-<app>
+  ```
+
+- **Absent, not by choice, and outside your writable paths:** write nothing, and return it as a gap.
+- **An intended link, or a pending link once the canonical directory exists:** write nothing, and run only the resolution check.
+
+The resolution check, for a link that exists:
 
 ```bash
-mkdir -p .claude/skills
-ln -s ../../.agents/skills/verify-<app> .claude/skills/verify-<app>
 [ "$(realpath .claude/skills/verify-<app>)" = "$(realpath .)/.agents/skills/verify-<app>" ] && echo intended-link
 ```
 
-For a pending link, run only the last line. It prints `intended-link` only when the link resolves to the canonical directory inside the project, and the link counts as intended only then.
+It prints `intended-link` only when the link resolves to the canonical directory inside the project, and the link counts as intended only then.
 
 Report a conflict with its path, what sits there and what resolving it would need, and leave it in place. Replacing or deleting it takes an owner's decision.
 
@@ -114,7 +129,7 @@ Read with `git ls-tree` and `git show` at the pinned commit. Read a link's targe
   - mode `120000`, content exactly `../../.agents/skills/verify-<app>`, and that directory present in the same tree: the intended link, kept;
   - the same mode and content with that directory absent from the tree: a link to nothing, broken;
   - any other content, or a regular file or directory at that path: a conflict, broken;
-  - no entry: absent, broken, unless the project's instructions say it keeps no Claude path.
+  - no entry: absent, broken, unless the project keeps no Claude path by the test in "The canonical home", which makes it absent by choice, kept.
 - **Frontmatter and what goes where.** Read the files against those two sections. A property that asks for judgment, such as a main file short enough to scan, is decided with a reason.
 - **Scripts.** Each script the journey index names exists in the tree at the project's scripts location, and its header says what "What goes where" asks of it.
 
@@ -130,4 +145,4 @@ A request to maintain the API skill finds that `.claude/skills/verify-api` is a 
 
 ## When to stop
 
-Stop when the canonical path and the scripts location are named, or the scripts location is returned as a question; the Claude path is classified as the intended link, a pending link, absent, or a conflict with what sits there; every other recipe for the same app is listed, or the search that found none is named; and each part step 3 writes has its home.
+Stop when the canonical path and the scripts location are named, or the scripts location is returned as a question; the Claude path is classified as the intended link, a pending link, absent, absent by the project's choice, or a conflict with what sits there; every other recipe for the same app is listed, or the search that found none is named; and each part step 3 writes has its home.
