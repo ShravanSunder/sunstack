@@ -4,7 +4,7 @@ This reference owns choosing, for each obligation, the evidence that can tell a 
 
 Expected inputs: each `core` rule with its cases, references and target constraints; each rule's seam from the realization records and the page's how part; and the journeys and real-path tests step 2 read.
 
-Return: for each obligation, the evidence class, the boundary where its wrong behavior stays real, the target, the journey or test that will observe it (existing, needed with its entry and observation, or none), each needed journey's lifetime, and any `specification-gap` or `program-design-gap`.
+Return: for each obligation, the evidence class, the boundary where its wrong behavior stays real, the target, the journey or test that will observe it (existing, needed with its entry and observation, or none), each needed journey's lifetime, for a rule over inputs or a lifecycle the generated shape it proposes or the complete case set with its bound or pinned history, and any `specification-gap` or `program-design-gap`.
 
 ## Evidence classes
 
@@ -22,7 +22,15 @@ structural check: schema, type, lint, manifest or document
 
 ## Find the boundary, then the class
 
-Start from the wrong build, not from a test layer. MUST load `sunstack-dev:principle-write-tests-that-can-fail` and return the wrong behavior the obligation must rule out, and the smallest part of the system that has to run for that wrong behavior to show. That boundary picks the class.
+Start from the wrong build, not from a test layer. MUST load `sunstack-dev:principle-write-tests-that-can-fail` and return the wrong behavior the obligation must rule out and the smallest part of the system that has to run for that wrong behavior to show. That boundary picks the class.
+
+Where the rule under proof is a rule over inputs or a lifecycle, the check plans how its cases are drawn, a generated shape or a complete case set, and still names no test file, command or library. IF a check in the automated-behavior class decides a rule over inputs or a lifecycle, load `sunstack-dev:practices-testing/references/choosing-the-test.md` (its "Where its cases come from" section only: the two questions that choose between a property and a state-machine test, and the three answers complete without a generator) and return the kind it chooses for that rule, or which complete answer covers the whole rule. Then write the outcome it chose:
+
+- **A rule with generated cases:** the rule, on its accepting and refusing sides, what must be drawn for its hard cases to come up, and the pins the rule's cases require.
+- **A model driven through sequences:** the model taken from the Program Design's state table or an equivalent lifecycle model bound to the governing rules; the operations a caller can perform, the calls it refuses among them; the invariants taken from the rule's cases; the pinned histories the rule's cases name; and, where every state and operation pair fits the lane's time, the walk of them all. When the Program Design lacks the transitions needed to choose this proof, record a `program-design-gap`.
+- **A complete case set:** where the set already decides the whole rule, the cases themselves: every input, or every state and operation pair, walked, with the bound in numbers; or the one exact history the rule is about, pinned, with what makes it happen. A walk of pairs decides a rule about those pairs, not one about longer histories; one history decides a rule that is that history, not a lifecycle whose other orders the rule also covers. A wider rule or lifecycle that needs generated histories keeps one of the two shapes above, with any exact example pinned beside it.
+
+A check whose cases the rule itself fixes, such as a published example or an exact wire value, proposes no shape and owes no reason for being examples. When a rule's cases give no rule to state and no fixed value to check, that is a `specification-gap`, not a check of examples.
 
 | Obligation | Wrong build it must catch | Where the wrong behavior stays real | Class |
 | --- | --- | --- | --- |
@@ -31,7 +39,8 @@ Start from the wrong build, not from a test layer. MUST load `sunstack-dev:princ
 | a viewer can't delete a project | only the UI hides the button | the API's enforcement point, called by an allowed and a denied actor | API transcript for both actors |
 | search answers within 300 ms at p95 | the large index is slow | the named endpoint under the named workload | performance measurement against that threshold |
 | an outage pages on-call | the alert rule never fires | the page reaching its channel | metric and alert observation, not a log line |
-| line totals round half-up to the cent | 0.125 rounds to 0.12 | the pricing rule alone | focused automated test, no app launch |
+| line totals round half-up to the cent | 0.125 rounds to 0.12 | the pricing rule alone | focused automated test, no app launch: a rule with generated amounts, the half-cent pinned |
+| a session's operations follow its state table | an operation is accepted in a state the table forbids, such as a finished session started again | the component that owns the state | automated behavior: a state-machine check from the state table or its equivalent lifecycle model, the forbidden operation among its refused calls |
 | the plugin manifest declares the new skill | the entry is missing | the manifest file | structural check, naming "the skill loads in a session" as unevaluated |
 
 Bad choices:
@@ -109,15 +118,16 @@ journey     reused `pane-routing.e2e.ts`: drives the real CLI, router and panes 
 unverified  remote panes over SSH
 ```
 
-The check adds no manual journey, because the reused test already keeps the router real and fails for wrong routing. The router's `ok` reply is not the outcome. If the test had asserted only that reply, it would decide nothing here and the check would need a `needed:` `pane-send` journey.
+The check adds no manual journey, because the reused test already keeps the router real and fails for wrong routing. The router's `ok` reply is not the outcome. If the test had asserted only that reply, it would decide nothing here and the check would need a `needed:` `pane-send` journey. Had a lasting `pane-send` journey also been planned against the same build and schedule, the check would name one of the two as its owner and what the other alone adds, or plan only the one.
 
 ### A pure rule
 
 ```text
 rules       R15 line totals round half-up to the cent (serves U7 "totals match the invoice")
-statement   A focused test checks R15's rounding table against the pricing rule.
-cases       given 0.125, expect 0.13
-            given 0.124, expect 0.12
+statement   A focused test states R15 as a rule over generated amounts and checks it against the pricing rule.
+cases       shape: a rule with generated cases; amounts drawn across every cent and its half
+            given 0.125, expect 0.13 (pinned)
+            given 0.124, expect 0.12 (pinned)
             given a rule that rounds half to even, expect 0.125 -> 0.12: fails
 journey     none: the plan adds the focused test; no entry point, screen or configuration changes the rule
 unverified  none: the totals screen only shows the rule's output, and U8's check observes that screen
@@ -133,4 +143,4 @@ R8 (pressing Enter submits once) and R9 (results come from the real index) serve
 - **No reference to judge against.** R21 says search "feels fast", with no threshold or workload, so no passing condition can fail a slow build. Record a `specification-gap` for the missing threshold and workload.
 - **A harness that can't reach the boundary.** When the existing journey can't restart the app, "survives a restart" doesn't become "save returns 201". Keep the obligation, and write the journey as `needed:`.
 
-Complete when every obligation has a class whose observation sits where its wrong behavior is real, an existing, needed or no journey, with a lifetime for each needed journey; every end-to-end check names its ordinary entry; every pure rule and structural claim has proportional proof; and every check that can't be written carries its gap.
+Complete when every obligation has a class whose observation sits where its wrong behavior is real, an existing, needed or no journey, with a lifetime for each needed journey; every check of a rule over inputs or a lifecycle names the generated shape it proposes, or the complete case set that decides the whole rule with its bound or pinned history; every end-to-end check names its ordinary entry; every pure rule and structural claim has proportional proof; and every check that can't be written carries its gap.

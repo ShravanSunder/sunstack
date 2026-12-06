@@ -1,0 +1,4 @@
+interface:
+  display_name: "Practices: Review Maintenance"
+  short_description: "Create or maintain a repository's review rubric"
+  default_prompt: "Use practices-review-maintenance to create or update this repository's review file from its adopted sources and real past misses, replay it, and report what is still a draft."

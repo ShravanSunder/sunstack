@@ -1,0 +1,4 @@
+interface:
+  display_name: "Audit: Verification and Review"
+  short_description: "Assess a repository's review rubric and verification skill"
+  default_prompt: "Use audit-verification-and-review to assess whether this repository's review rubric and verification skill are still accurate, at one pinned commit, without changing or running anything."

@@ -23,7 +23,7 @@
       "name": "sunstack-dev",
       "source": "./plugins/sunstack-dev",
       "description": "Shared engineering practices, principles, language standards, research, debugging, docs, operations and presentation.",
-      "version": "3.14.4"
+      "version": "3.16.0"
     },
     {
       "name": "sunstack-workflow-v1",
@@ -35,7 +35,7 @@
       "name": "sunstack-workflow-v2",
       "source": "./plugins/sunstack-workflow-v2",
       "description": "Editable v2 workflow: four design skills, planning, six role skills, agent management, and bundled agent-collaboration. Requires sunstack-dev. Does not replace frozen v1.",
-      "version": "0.18.0"
+      "version": "0.19.0"
     },
     {
       "name": "skill-authoring",

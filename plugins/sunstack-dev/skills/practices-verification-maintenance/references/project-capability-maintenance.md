@@ -1,10 +1,10 @@
 # Project Capability Maintenance
 
-This reference owns upkeep of an existing project verification skill: reconciling it with source, planning the live coverage and sorting out what fails.
+This reference owns upkeep of an existing project verification skill once the audit has said what is stale: deciding which side moved, planning the live coverage and sorting out what fails.
 
-Expected inputs: the canonical skill path, the journeys in the assigned coverage, the source map from `practices-how`, the adopted sources and the paths you may write.
+Expected inputs: the canonical skill path, the journeys in the assigned coverage, the audit's findings for this skill at the commit you read, the source map from `practices-how`, the adopted sources and the paths you may write.
 
-Return: drift for each journey with its anchors, the corrections made, the journeys the live pass must drive and how, and at step 5 each failure's cause.
+Return: drift for each journey with the side that moved and its anchors, each open source check with the prerequisite that stopped it, the corrections made, the journeys the live pass must drive and how, and at step 5 each failure's cause.
 
 ## Edit scope
 
@@ -12,20 +12,22 @@ Edit only the skill's canonical directory (its `SKILL.md` and journey files), it
 
 ## Read the whole skill
 
-Read `SKILL.md`, the journey index, and every journey file in scope with the script it names. Fix index entries that are missing, extra, duplicated or dead. Keep this pass light, because the index is the only inventory.
+Read `SKILL.md`, the journey index, and every journey file in scope with the script it names, so you correct only what you have read. Correct the index entries the audit's findings name, and any duplicate entry you meet while reading. Keep this pass light, because the index is the only inventory.
 
-## Source pass for each journey
+## From the audit's findings to drift
 
-For each journey in coverage, use the `practices-how` map to say how the behavior works now, where the skill disagrees with the source (with anchors), and one recipe for driving it live. Keep this pass read-only, with no driving and no edits. When it is done, you carry on yourself into the corrections and the live pass.
+The audit compared the skill with the code at the target commit, for the journeys in scope, and its findings are the list of what is stale. Don't compare the skill with the code again; open the two anchors behind each finding before you act on it.
 
-Measure drift against the adopted source. When the source and the skill disagree, ask which one matches the adopted outcome. Source that carries out an adopted change means the skill went stale. Source that contradicts the adopted outcome is a candidate regression for the live pass to confirm.
+Two outcomes look alike and aren't. A journey the audit checked and found clean needs no second source check. A journey it did not examine, or whose deciding evidence it returned as not read or not checkable by reading, is not clean: its source check stays open. Return it to the main path as an open check, with the prerequisite that stopped it and whether that prerequisite has since changed; the main path decides any second call to the audit. Don't fill it with a comparison of your own. A working-tree-only edit step 1 named is outside what the audit read, and so is every journey it bears on.
+
+For each finding on a journey in coverage, measure it against the adopted source and ask which side matches the adopted outcome. Source that carries out an adopted change means the skill went stale. Source that contradicts the adopted outcome is a candidate regression for the live pass to confirm. A finding the audit sent to an owner to decide stays with that owner. An entry point the audit lists as uncovered gets a journey when the request covers it, and is otherwise reported as a candidate journey.
+
+Then, for each journey in coverage, use the `practices-how` map to write one recipe for driving it live. Keep this pass read-only, with no driving and no edits. When it is done, you carry on yourself into the corrections and the live pass.
 
 ## Reconcile
 
-- Check that every journey in coverage has its summary from the source pass.
+- Check that every journey in coverage has its drift decided, a checked-and-clean result from the audit, or an open source check returned as a gap; and its live recipe.
 - Where recipes overlap, combine them so several journeys run from one app state. Keep the number of states as small as practical, so the live pass doesn't relaunch for each journey.
-- Open the anchor behind each drift claim before acting on it. Claims the source pass found clean need no second proof.
-- Look for user-facing surfaces the skill doesn't cover among the changes since the skill last changed. `git log -1 --format=%H -- .agents/skills/verify-<app>` gives that commit, and `git log --oneline <commit>..HEAD -- <app source paths>` lists the app changes after it. Call a surface missing only with a concrete source path. Add it when the request covers it, and otherwise report it as a candidate journey.
 
 ## Live pass
 
@@ -52,7 +54,8 @@ A repaired script follows the script rules in the layout reference.
 
 ## Outcomes
 
-- `clean`: every journey in coverage has its source pass and a live observation or applicable reuse, and nothing needed changing. Nothing to commit.
+- `clean`: every journey in coverage was checked and found clean by the audit, or its drift was decided, and has a live observation or applicable reuse, and nothing needed changing. A journey with an open source check is not `clean`. `clean` covers the journeys in coverage and nothing wider: a skill-wide claim the audit returned as not checked because it needs a journey outside coverage is reported beside the outcome as outside this run's scope, and neither makes the run `clean` for that claim nor `blocked`. Nothing to commit.
+- An upkeep that ends with open checks on journeys in coverage and no correction is `blocked`, with each open check and its prerequisite.
 - `changed`: corrections were made, and each was driven again.
 - `blocked`: coverage stopped short, or a correction couldn't be proven. Name exactly what stopped it.
 
@@ -60,12 +63,12 @@ Write short run notes in scratch or the task's existing evidence home, outside t
 
 ## Example
 
-The case is fictional. The `search` journey says pressing Enter submits a query. The live pass shows Enter now inserts a newline and Ctrl+Enter submits. Two readings fit that observation.
+The case is fictional. The audit reports that the `search` journey says pressing Enter submits a query, while the editor's key map at the same commit binds submission to Ctrl+Enter. Two readings fit that finding.
 
 If release notes the owner adopted moved submission to Ctrl+Enter, the skill went stale. Correct the journey, cite those notes and drive it again.
 
-If the adopted spec still says Enter submits, the app regressed. Keep the journey as written, report the regression with the transcript and mark the journey failed. Editing the journey to Ctrl+Enter because that works today would hide the regression from every later run.
+If the adopted spec still says Enter submits, the app regressed. Keep the journey as written, drive it, report the regression with the transcript and mark the journey failed. Editing the journey to Ctrl+Enter because that works today would hide the regression from every later run.
 
 ## When to stop
 
-Stop when each journey in coverage has a source summary and either a live observation, an applicable reuse or a named gap; each failure has one cause from the triage table with its evidence, or is returned as unknown; each correction kept was driven again; the evidence is confirmed after the final teardown; and the outcome is `clean`, `changed` or `blocked`.
+Stop when each journey in coverage has its drift decided from the audit's findings, a checked-and-clean result, or an open source check returned as a gap, and either a live observation, an applicable reuse or a named gap; each failure has one cause from the triage table with its evidence, or is returned as unknown; each correction kept was driven again; the evidence is confirmed after the final teardown; and the outcome is `clean`, `changed` or `blocked`.
