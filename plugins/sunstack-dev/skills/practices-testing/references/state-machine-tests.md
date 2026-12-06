@@ -58,7 +58,7 @@ A session manager has create, start, finish and cancel; completed and cancelled 
 
 ## Hegel's calls
 
-Use the repository's property library, and its own documentation for the calls. Where that library is Hegel, these are the names, read in its Rust crate at 0.52.6 and its TypeScript package at 0.4.10. Check them against the version the repository pins.
+Use the library that `generated-tests.md` selects under "The library", and its own versioned documentation for its calls; this table chooses no library. Where that selection is Hegel, these are the names, read in its Rust crate at 0.52.6 and its TypeScript package at 0.4.10. Check them against the version the repository pins.
 
 | | Rust | TypeScript |
 | --- | --- | --- |

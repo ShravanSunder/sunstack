@@ -19,6 +19,7 @@ IF that library is Hegel, load `../../../vendored-skills/hegel/SKILL.md` (Hegel'
 - **What gets a property.** The behaviors you were sent here with, not the public interface. A sibling entry point gets its own property when it has code of its own to get wrong; siblings over one implementation are one behavior, tested by one property that draws which sibling it calls. Generate the settings and variants the claim covers, not every one the type has.
 - **What it costs.** Which files the test goes in, which lane runs it, how many cases run in each lane, whether a scale probe runs and where, and what you run before handing back all follow the steps that sent you here and the plan. The guide's case counts are for the lane that can afford them.
 - **What you may change.** Fix a failure only inside your assignment; return any other as a finding.
+- **One lifecycle, one property.** One generated lifecycle, with the transition and invariant checks that belong to it, is one property, so the guide's one property per test does not split a state machine into a test per transition. Unrelated contracts in one test are still separate properties.
 
 Where the guide names the `hegel-review` checklist, use "Reviewing a generated test" below.
 
@@ -72,6 +73,8 @@ MUST load `../../../vendored-skills/hegel-review/SKILL.md` (twelve ways a proper
 
 - a domain as narrow as the claim is not a narrowed generator; one narrowed after a failure there is;
 - a pinned case kept beside generated ones is not fixed inputs in disguise; a "property" that only ever sees hand-picked values is;
+- a generated sequence is the case input even when its operations take fixed arguments, so a state-machine test whose runner draws the sequence is not fixed inputs; a hand-picked script of operations is;
+- one generated lifecycle with its related transition and invariant checks is one property, not several in one test; a test that checks unrelated contracts is still sent back;
 - read its check on tests left out of the default run as a test that no lane runs. A long run on the repository's slow lane, with its short part on every change, passes;
 - settings and variants outside the claim need not be generated.
 
