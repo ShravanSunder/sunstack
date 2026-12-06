@@ -1,7 +1,7 @@
 # 2026-12-05 Add `practices-testing` and `audit-tests`; drop the unit-test ratio
 
 - **Plugins:** `sunstack-dev` `3.14.1` -> `3.15.0` (49 maintained skills); `sunstack-workflow-v2` `0.17.0` -> `0.18.0`, which now requires `sunstack-dev` 3.15.0 or later.
-- **Added:** `plugins/sunstack-dev/skills/practices-testing/` (`SKILL.md`, `references/choosing-the-test.md`, `references/generated-tests.md`, `agents/openai.yaml`); `plugins/sunstack-dev/skills/audit-tests/` (`SKILL.md`, `references/false-confidence.md`, `agents/openai.yaml`); `principle-write-tests-that-can-fail/references/oracles_and_generated_cases.md`.
+- **Added:** `plugins/sunstack-dev/skills/practices-testing/` (`SKILL.md`, `references/choosing-the-test.md`, `references/generated-tests.md`, `references/state-machine-tests.md`, `agents/openai.yaml`); `plugins/sunstack-dev/skills/audit-tests/` (`SKILL.md`, `references/false-confidence.md`, `agents/openai.yaml`); `principle-write-tests-that-can-fail/references/oracles_and_generated_cases.md`.
 - **Updated:** `principle-write-tests-that-can-fail` (`SKILL.md`, `references/example_scenarios.md`), `domain-code-standards`, `domain-swift`, `role-implementer`, `role-verifier`, the three contract tests that pin the v2 version, plugin READMEs, `docs/architecture/skill-system.md`, and Claude/Codex/Cursor plugin and marketplace manifests.
 - **Behavior change:**
   - No shared skill states a ratio between unit, integration and end-to-end tests. A test is chosen by the wrong behavior it must catch.
@@ -11,6 +11,7 @@
   - Under the owner's standards a test's lane follows what it keeps real (a process, a socket, real time or real storage); Swift's layer list becomes advice.
   - The Implementer loads `practices-testing` before changing tests; the Verifier returns a test that adds nothing to another, and checks a generated test's reach.
   - Added the same evening: `practices-testing` says how to shape what a generator draws so the hard case comes up, and, when a required generated count is zero, to find where the path broke before changing anything; and how to place a fault at one moment with a held step or a seeded simulation, keeping real whatever owns the failure.
+  - Added the same evening: `practices-testing/references/state-machine-tests.md`, loaded when generated cases are sequences of operations on something that keeps state. The model comes from the contract whether or not the code has a state machine; refused calls are rules that assert the refusal; each named transition is counted after its checks and fails the test at zero. Hegel's calls for Rust and TypeScript sit in one labelled table.
 - **Held, not in this release:** vendoring Hegel's published skills and the property-library standard, pending two owner decisions; mutation runs and the tools the language standards name, pending two more.
 - **Validation (static):** `sunstack lint` on the seven changed skills (0 errors, 0 warnings, 2 unsure pieces in unchanged lines, read and kept); `pnpm --dir tests/skills test` (44/44 files, 416 passed | 2 skipped) and `typecheck`; `claude plugin validate .` (passed).
 - **Proof posture:** drafted from user intent; behavior not yet evaluated. The planned agent tasks and trigger trials have not been run.
