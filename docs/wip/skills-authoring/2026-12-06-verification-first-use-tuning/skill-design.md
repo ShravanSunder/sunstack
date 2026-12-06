@@ -15,6 +15,10 @@ Part 3 of 4. Answers to [specification.md](specification.md).
 
 The selection reference is unchanged. The drafts end no larger than revision 4's measured 4,689 words.
 
+**Revision 6**, 6 December 2026, from the Lead's steer 6 after design review round 4 (`lead/verification-4.md`; three findings down to two). It makes two rulings:
+- **AA1** changes step 6's "outside your grant" to "outside the run's grant" in `SKILL.md`; nothing else in the drafts changes.
+- **AA2** states revision 5's measured sizes as the actual sizes.
+
 ## Target and run
 
 Owner plugin `sunstack-dev`; one run, one skill, `practices-verification`.
@@ -30,9 +34,9 @@ Owner plugin `sunstack-dev`; one run, one skill, `practices-verification`.
 
 **Lens, unchanged:** turn an adopted outcome into an observation on the real target that tells it apart from a named wrong behavior, and report exactly what the evidence establishes.
 
-This table shows the proposal as it stands at revision 5; rows revision 5 changed are marked. Earlier wording is in the decision rows and the frozen review copies.
+This table shows the proposal as it stands at revision 6. Rows that revision 5 or 6 changed are marked. Earlier wording is in the decision rows and the frozen review copies.
 
-| Step | Shipped | Revision 5 | Ruling |
+| Step | Shipped | Revision 6 | Ruling |
 | --- | --- | --- | --- |
 | Intro, fourth paragraph | "Make the observations yourself." | "The choice of probe and the judgment are yours, whoever makes the run." The delegation load is unchanged. Then: "Access the route needs and you don't hold is a setup gap: return the exact command and what must be kept. Judge what a helper, or a runner your caller authorizes, brings back, credited to that target, route and caller only, naming what it doesn't show." | W4 (replaces V9) |
 | 1 | "write the claim the way the user or caller would see it"; completion names "the wrong behavior and the allowed alternative" | "…part by part where it has several"; completion: "the wrong behavior and the allowed alternative for each part that needs its own" | R2, V3 |
@@ -44,7 +48,7 @@ This table shows the proposal as it stands at revision 5; rows revision 5 change
 | 2 | Completion: "…or the feasibility answer names what the route still needs" | "for each part, the route names what stays real…, or what it lacks and what would open it" | V1, V3 |
 | 4 | "When a run is needed, find the signal…, and isolate the state or instance the run uses." | "…isolate the state or instance the run starts." (Revision 5: the service sentence moves to the next row.) | R4, V2 |
 | 4 | `IF a run is needed and the declared target shows its readiness signal, MUST load ../principle-prove-it-works/SKILL.md and return the action…, or the exact gap that stopped it.` | "Drive a part only when it still needs a run, its route, exact invocation and what it starts are inside your grant, and its named target shows that signal; see its consequence…, or name the gap that stopped it." Revision 5: "A running service named as the target is read under that gate, starting no second instance and repointing no tool to another home; an unnamed one is a question for your caller. Otherwise reused or handed-back results still face step 5; only missing-route and setup results skip it." | W1, W6, Y1, D25, D26 |
-| 6 | (none) | Revision 5, after the first sentence: "Return an observed effect outside your grant with the limit it crossed, apart from the feature result, never calling that run in-grant." | Y2, D27 |
+| 6 | (none) | After the first sentence (revision 5, with revision 6's "the run's grant"): "Return an observed effect outside the run's grant with the limit it crossed, apart from the feature result, never calling that run in-grant." | Y2, D27, AA1 |
 | 4 | "Load the depth for the surface the route crosses" | "for each surface" | D9 |
 | 7 | "return, for each claim, whether the evidence supports it…" | "for each claim and part"; then: "Evidence credits only the part it decides (help text decides what the help says, not what the tool does); the whole is supported when every required part is, unsupported when any required part is, whether or not its cause is known; otherwise unknown." | V3, W2, D19 |
 | 7 | "A feasibility answer says whether the route is viable and what it still needs, and claims nothing about the feature." | "A route your grant doesn't allow claims nothing about the feature." | V1, D14, W7 |
@@ -62,7 +66,7 @@ This table shows the proposal as it stands at revision 5; rows revision 5 change
 | Step 4, proof principle | was `IF a run is needed and the declared target shows its readiness signal, MUST load` | same | — | removed; its driving obligation is step 4's drive gate (V4, W1) |
 | Step 2, experiment principle | `IF … , MUST load` | `../principle-experiment-before-proposing/SKILL.md` | unchanged | condition reworded (R7; "against a comparator", D20) |
 
-No call is added at revision 4, and revision 5 changes no call. The stance's handback (W4) is plain text, not a load: it names no skill and dispatches nothing.
+No call is added at revision 4, and revisions 5 and 6 change no call. The stance's handback (W4) is plain text, not a load: it names no skill and dispatches nothing.
 
 **Principle-load form (V4, W5).** Only some runs of step 2 reach a real-path judgment, so the load is `IF <observable moment>, MUST load`. The parenthetical makes the moment observable both ways: a library's public call is a real entry point; a focused internal rule or a structural check has none. The before-you-start sentence now names "the proof principle's return, if loaded", not "that return where it loaded", which could have pointed at the exploration return loaded later in the same step. **Read cost:** the condition keeps the principle's full read out of pure domain, skill-only and schema-only work. A prior full read in the session still satisfies the load.
 
@@ -83,18 +87,23 @@ No call is added at revision 4, and revision 5 changes no call. The stance's han
 | `calls-and-placement.md` | call table; conditional principle-load form |
 | `security.md` | four surfaces, below |
 
-**Size, against the shipped files.** Shipped, revision 3 and revision 4 counts are measured with `wc -w`. Revision 5 counts are my estimates, counted sentence by sentence against the measured revision 4 file; the Lead's `wc -w` decides.
+**Size, against the shipped files.** Every count in this table is the Lead's or a reviewer's `wc -w` (AA2).
 
-| File | Shipped | Revision 3 (measured) | Revision 4 (measured) | Revision 5 (estimate) |
+| File | Shipped | Revision 3 | Revision 4 | Revision 5 |
 | --- | --- | --- | --- | --- |
-| `SKILL.md` | 2,556 | 2,879 (+12.6%) | 2,809 (+9.9%) | about 2,830 (+10.7%) |
-| `project-verification-selection.md` | 957 | 993 (+3.8%) | 992 (+3.7%) | 992, unchanged |
-| `browser-observation.md` | 865 | 874 (+1.0%) | 888 (+2.7%) | about 865 (level with shipped) |
-| Together | 4,378 | 4,746 (+8.4%) | 4,689 (+7.1%) | about 4,687 (+7.1%) |
+| `SKILL.md` | 2,556 | 2,879 (+12.6%) | 2,809 (+9.9%) | 2,829 (+10.7%) |
+| `project-verification-selection.md` | 957 | 993 (+3.8%) | 992 (+3.7%) | 992 (+3.7%) |
+| `browser-observation.md` | 865 | 874 (+1.0%) | 888 (+2.7%) | 865 (level with shipped) |
+| Together | 4,378 | 4,746 (+8.4%) | 4,689 (+7.1%) | 4,686 (+7.0%) |
 
-What the bound is now. 4,684 words was the computed target in steer 4 (W7). The Lead's recorded decision, below, accepts revision 4's measured 4,689 as meeting W7. That is the current bound, and revision 5 is held to it (Y3). The Lead's measurement of revision 5 replaces the estimate here when made. W7 replaced S3-4's "about 6 to 7 percent" and, through it, steer 2's 4 percent target.
+The bound is set out below:
+- 4,684 words was the computed target in steer 4 (W7).
+- The Lead's recorded decision, below, accepts revision 4's measured 4,689 as meeting W7. That is the current bound.
+- Revision 5 measured 4,686, inside it.
+- Revision 6 changes "your" to "the run's" in `SKILL.md`, which is +1 by `wc -w` and gives an expected 4,687 (AA1). The Lead measures revision 6 and adds its line below.
+- W7 replaced S3-4's "about 6 to 7 percent" and, through it, steer 2's 4 percent target.
 
-Revision 5's word changes, by place:
+History: my revision 5 estimate was about 4,687 (`SKILL.md` about 2,830). The measured figures above replace it. Revision 5's word changes, by place, as I estimated them:
 - `SKILL.md` step 4's service sentence: 32 words, level with revision 4 (D25).
 - `SKILL.md` step 4's hand-forward: −1 (D26).
 - `SKILL.md` step 6: +22 (Y2, D27).
@@ -103,6 +112,8 @@ Revision 5's word changes, by place:
 Measured by the Lead with `wc -w` on 6 December 2026 after revision 4: 4,689 words together (`SKILL.md` 2,809, selection 992, browser 888), 7.1 percent over shipped and 57 under revision 3. The Lead accepts this as meeting W7. Five words over the computed bound is inside what "about 7 percent" meant, and no guard or ruling is cut to close it.
 
 Measured by the Lead with `wc -w` after revision 5: 4,686 words together (`SKILL.md` 2,829, selection 992, browser 865), 7.0 percent over shipped and 3 under revision 4.
+
+Measured by the Lead with `wc -w` after revision 6: 4,687 words together (`SKILL.md` 2,830, selection 992, browser 865), inside the accepted 4,689.
 
 Where revision 4 saved and spent, in `SKILL.md` (history):
 
@@ -127,7 +138,7 @@ privileged actions: none added
 third-party source: none
 license / permission state: not applicable
 copy-vs-adapt decision: not applicable
-decision (surfaces 1 to 3, V7): allowed only inside the assignment's grant; the skill text adds no permission; when a known effect of the command is outside the grant, the command is not run; an effect outside the grant that was not expected and is observed is returned with the limit it crossed, apart from the feature result (W3), in step 6 for any surface (Y2). No census of a command's dependencies and no monitoring duty is asked for.
+decision (surfaces 1 to 3, V7): allowed only inside the assignment's grant; the skill text adds no permission; when a known effect of the command is outside the grant, the command is not run; an effect outside the grant that was not expected and is observed is returned with the limit it crossed, apart from the feature result (W3), in step 6 for any surface (Y2). The grant that counts is the run's: for a run the caller had someone else make, that is the runner's grant, not the verifier's. A run's grant the packet doesn't show stays unknown (AA1). No census of a command's dependencies and no monitoring duty is asked for.
 decision (surface 4, W4): judging evidence from a run the caller authorized is allowed; prompting, arranging or requesting such a run is not the verifier's; no value from the runner's environment is asked for beyond what the claim needs. Credit goes to that target, route and caller only, and what the packet doesn't show is named.
 required proof: design review of the four sentences; later fresh runs with a help that would build, a named and an unnamed running service, a committed suite the grant covers and one with an out-of-grant effect, and a caller-authorized packet that is valid, mismatched or stripped
 public-safe constraints: no repository, product, path or credential enters the skill text
@@ -136,7 +147,7 @@ review route: skill-review design stage
 
 ## Decisions
 
-R1 to R8 are the Lead's rulings from the commission. D9 to D12 are the writer's defaults in revision 1. V1 to V8 are the Lead's steer-2 rulings, and V9 is its addendum. D13 to D16 are the writer's defaults in revision 2. S3-2 to S3-5 are the Lead's steer-3 rulings. W1 to W9 are the Lead's steer-4 rulings, and D17 to D24 are the writer's defaults in revision 4. Y1 to Y3 are the Lead's steer-5 rulings, and D25 to D28 are the writer's defaults in revision 5. Each later row names the rows it replaces. Rows are never rewritten. The Lead may strike any row.
+R1 to R8 are the Lead's rulings from the commission. D9 to D12 are the writer's defaults in revision 1. V1 to V8 are the Lead's steer-2 rulings, and V9 is its addendum. D13 to D16 are the writer's defaults in revision 2. S3-2 to S3-5 are the Lead's steer-3 rulings. W1 to W9 are the Lead's steer-4 rulings, and D17 to D24 are the writer's defaults in revision 4. Y1 to Y3 are the Lead's steer-5 rulings, and D25 to D28 are the writer's defaults in revision 5. AA1 and AA2 are the Lead's steer-6 rulings. Each later row names the rows it replaces. Rows are never rewritten. The Lead may strike any row.
 
 | # | Decision | Rationale |
 | --- | --- | --- |
@@ -192,6 +203,8 @@ R1 to R8 are the Lead's rulings from the commission. D9 to D12 are the writer's 
 | D25 | Y1's sentence sits right after the drive gate and is bound to it: "A running service named as the target is read under that gate, starting no second instance and repointing no tool to another home; an unnamed one is a question for your caller." "Under that gate" carries "still needs a run", the grant and readiness, so no predicate is restated. "The request" is dropped from "the request names as the target", because the target is the request's (step 3). "Repointing no tool to another home" stays from revision 4, where Y1 quoted "point no tool at another home". The unnamed-service question is shortened. | Y1 at no extra words (32, level with revision 4), so Y2 can fit under the bound. |
 | D26 | Step 4's hand-forward reads "Otherwise reused or handed-back results still face step 5; only missing-route and setup results skip it." | W6's meaning in one fewer word; "skip it" is step 5. |
 | D27 | Y2's step-6 line reads "Return an observed effect outside your grant with the limit it crossed, apart from the feature result, never calling that run in-grant." It is placed after step 6's first sentence on keeping evidence. | Y2's sentence in 22 words. |
+| AA1 (2026-12-06) | Step 6's sentence covers runs the verifier made, reused or was handed. "Outside your grant" becomes "outside the run's grant", and "never calling that run in-grant" stays about that run. For a run the caller had someone else make, the grant that counts is that run's: an effect the verifier could not have caused may be inside the runner's grant, and a real breach belongs to that runner, target and route. Where the packet doesn't show the run's grant, it is left unknown under the existing rule on naming what a packet doesn't show. The later behavior check's handed-back case gains two variants. Refines Y2. | Round-4 N04 and teaching Q1: after the move to step 6, "your grant" named the receiving verifier's grant and could label a legitimately authorized run out-of-grant. |
+| AA2 (2026-12-06) | The parts give revision 5's measured sizes as the actual ones: 4,686 together (`SKILL.md` 2,829, selection 992, browser 865). Earlier estimates stay only as history. 4,684 stays labelled as steer 4's computed target, and the accepted bound is 4,689. The Lead measures revision 6 and adds its line. Refines Y3. | Round-4 S06 and teaching Q2: the parts still called measured counts estimates or unverified. |
 | D28 | The browser rule keeps its revision 4 grant clause, "inside a grant covering what that command starts", rather than steer 5's quoted "inside your grant, which covers what the command starts". | Same meaning, two fewer words, and the wording round 3 called correct. |
 
 ## Friction points about `practices-verification`, with dispositions at revision 2
@@ -240,8 +253,8 @@ These are owed to the repositories' own verification skills and the manual, not 
 
 ## Coordination
 
-- Base: branch `skills/audit-first-use-tuning`; the round-3 review pinned `d76bb612` and saw no change to these skill paths since `23ad4205`. Not re-checked here.
-- The page (`index.source.html`, `index.html`) is the Lead's, and it embeds the four parts as of its latest build. Round 3 found revision 4's four parts embedded exactly (Y3).
+- Base: branch `skills/audit-first-use-tuning`; the round-4 review pinned `e1ae6ab3` and saw no change to these skill paths since `23ad4205`. Not re-checked here.
+- The page (`index.source.html`, `index.html`) is the Lead's, and it embeds the four parts as of its latest build. Round 4 found revision 5's four parts embedded exactly (Y3).
 - Before writing, `skill-creation` searches the repository for the shipped wording revision 4 removes: "feasibility answer", "scores a prompt, classifier or skill", "Before a build exists", "isolate the state or instance the run uses", "Make the observations yourself", "IF a run is needed and the declared target shows its readiness signal" and "runs with whatever it uses". The round-2 reviewer found the removed phrases only in the shipped practice files. `skill-creation` also diffs each draft against its shipped file; all three were written by hand from reads.
 - Version and changelog: `sunstack-dev` minor bump and one `docs/changelog/` entry at write time, after the audit-tuning change if it lands first.
 
@@ -258,4 +271,5 @@ These are owed to the repositories' own verification skills and the manual, not 
 | 1 | 1 | `targeted-revision` | `revise-first` | `tmp/skill-reviews/2026-12-06-verification-tuning-design-review-1/lead/verification-1.md` |
 | 2 | 3 | `targeted-revision` | `revise-first` | `…/lead/verification-2.md`; teaching `…/opus-teaching/candidates-2.md`; eight findings to nine |
 | 3 | 4 | `targeted-revision` | `revise-first` | `…/lead/verification-3.md`; nine findings to three, none new |
-| 4 | 5 | pending | pending | — |
+| 4 | 5 | `targeted-revision` | `revise-first` | `…/lead/verification-4.md`; three findings to two (N04 new, S06 minor) |
+| 5 | 6 | pending | pending | — |

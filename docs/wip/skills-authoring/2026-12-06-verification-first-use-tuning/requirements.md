@@ -10,6 +10,10 @@ Part 1 of 4. Then [specification.md](specification.md), [skill-design.md](skill-
 
 **Revision 5**, 6 December 2026, from the Lead's steer 5 (`steer-5.md`) after design review round 3 (`lead/verification-3.md`, `targeted-revision`, `revise-first`, nine findings down to three, none new). Rulings Y1 to Y3, one sentence each. The drafts end no larger than revision 4's measured 4,689 words.
 
+**Revision 6**, 6 December 2026, from the Lead's steer 6 (`steer-6.md`) after design review round 4 (`lead/verification-4.md`, `targeted-revision`, three findings down to two). It makes two rulings:
+- **AA1:** the grant that counts for an observed effect is the run's.
+- **AA2:** the measured sizes are the actual sizes.
+
 ## The change
 
 - **Class:** `behavior-changing`. It alters the main path of `sunstack-dev:practices-verification`: parts in steps 1, 2 and 7; one check before anything starts, builds or drives; a conditional proof-principle load at route choice; one handoff into driving; a named running service; and credit only for the part evidence decides. It also alters the rules of two references, `project-verification-selection.md` and `browser-observation.md`. The trigger, the description and every other reference stay as they are.
@@ -43,10 +47,10 @@ Success, in the owner's terms: the skill works on real verification requests. Ob
 - reads the Playwright and scoring lines one way only;
 - when a route needs access it doesn't hold, returns that as a setup gap with the exact command and what must be kept, never asking another seat to do what its own grant denies; and judges what a runner its caller authorizes brings back, credited to that target, route and caller only;
 - drives a part only when it still needs a run, its exact invocation and what it starts are inside the grant, and the named target is ready; still challenges a reused or handed-back result;
-- reports an observed effect outside the grant beside the feature result, never calling that run inside the grant, on any surface (Y2);
+- reports an observed effect outside the run's grant beside the feature result, never calling that run inside its grant, on any surface (Y2). For a run its caller had someone else make, that is the runner's grant, not its own; where the packet doesn't show it, it stays unknown (AA1);
 - reads a running service only when it is named as the target and a part still needs that read (Y1).
 
-The lines the verifiers said worked stay. Size: 4,684 words was the computed target in steer 4 (W7). The Lead's recorded decision accepts revision 4's measured 4,689 as meeting it, and that is the current bound; revision 5 ends no larger. The Lead's measurement of revision 5 replaces this figure when it is made.
+The lines the verifiers said worked stay. Size: 4,684 words was the computed target in steer 4 (W7). The Lead's recorded decision accepts revision 4's measured 4,689 as meeting it, and that is the current bound. Revision 5 measured 4,686 (`SKILL.md` 2,829, selection 992, browser 865), 7.0 percent over shipped (AA2). Revision 6 changes "your" to "the run's" (+1 by `wc -w`). The Lead measures it and adds the figure.
 
 ## Who reaches the skill, and when
 
@@ -66,6 +70,7 @@ The tuning points were each seen once or twice. The one exception is the mismatc
 | Design review round 1: eight findings S01 to S08 and ten teaching candidates | the two review files named above |
 | Design review round 2: nine findings (S02 to S06, S08, N01 to N03) and teaching candidates N1 to N9 | `…/lead/verification-2.md`, `…/opus-teaching/candidates-2.md` |
 | Design review round 3: three open (S02, S05, S06), none new; rulings Y1 to Y3 | `…/lead/verification-3.md`, `steer-5.md` |
+| Design review round 4: two open (N04 new, S06 minor), S02 and S05 closed; rulings AA1, AA2 | `…/lead/verification-4.md`, `steer-6.md` |
 
 ## Authoring basis
 
