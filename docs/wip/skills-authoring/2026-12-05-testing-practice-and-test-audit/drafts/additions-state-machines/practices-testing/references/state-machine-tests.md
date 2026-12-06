@@ -19,13 +19,13 @@ Count a transition only after the checks that judge it, the resulting state incl
 
 ## Which runner
 
-Use the library's own state-machine runner where it has one. It draws each step with the state in hand, drops a step whose precondition fails, checks invariants between steps, and shrinks a failure by removing whole steps.
+Use the library's own state-machine runner where it has one. Read what that runner does before relying on it: whether it draws each step with the state in hand or runs a list of commands generated up front, what it does with a step whose precondition fails, when it checks invariants, and how it shrinks. Hegel's draws each step with the state in hand, drops a step whose precondition fails, checks invariants between steps, and shrinks a failure by removing whole steps.
 
 Where the library has none, draw a list of operations and apply them in a loop. Most libraries shrink such a list too. What you give up is drawing a step from the state the earlier steps produced, so each operation's precondition is checked as the loop reaches it, and an operation that can't apply is skipped and not counted.
 
 Neither is the complete walk of every short sequence that the test principle asks for when the space is small; that walk stays. And neither replaces a pinned history. A history the claim depends on, such as a reply lost and then retried, runs every time as a written case. A rule that performs that whole history makes it likelier in generated runs and gets a generated count of its own; it is never the pin.
 
-A shrunk failure reads as a short list of steps. Write it down as a pinned case with a name: that is the replay that always works.
+A shrunk failure reads as a short list of steps. Write it down as a pinned case with a name, together with what made it happen: the fixture, the clock, and any step the test held. The list of operations alone may not bring back a schedule, so call the case a reproduction only once you have seen it fail the same way.
 
 ## How Hegel runs a machine
 
@@ -62,7 +62,7 @@ Use the repository's property library, and its own documentation for the calls. 
 | A value an earlier rule made | `hegel::stateful::pool(&tc)`, or a small range of identifiers | `new hegel.stateful.Pool(tc)`, or a small range of identifiers |
 | An invariant | `#[invariant]` is sampled; `#[invariant(always_run)]` runs after every step | a function is sampled; `{ check, alwaysCheck: true }` runs after every step |
 | Run | `hegel::stateful::machine(state).steps(n).run(tc)` inside `#[hegel::test]` | `hegel.stateful.run(tc, machine, state, { stepCount: n })` inside `hegel.test` |
-| Steps and cases | at most 50 steps in a case unless set; cases with `#[hegel::test(test_cases = n)]` | at most 50 steps in a case unless set; cases with `{ testCases: n }` in the test's settings |
+| Steps and cases | at most 50 completed rules in a case unless set, or 50 rounds for a concurrent machine; cases with `#[hegel::test(test_cases = n)]` | at most 50 steps in a case unless set; cases with `{ testCases: n }` in the test's settings |
 | A real asynchronous service | rules are synchronous. In a plain `#[hegel::test]` body the state owns one runtime for the case and blocks on it. Never do that inside a Tokio test: it nests runtimes | `await hegel.stateful.runAsync(...)` inside `hegel.testAsync`, which awaits each rule in turn |
 | Rules on several threads | `#[hegel::concurrent_state_machine]` with `.run_concurrent(tc)`. One worker unless `max_concurrency` is raised; only rules in one group overlap; invariants run between rounds, never between two workers' actions. Say whether an overlap happened; the setting alone is not that | its stateful module has none |
 | A failure, again | when the report prints a `#[hegel::reproduce_failure("...")]` line, paste it below `#[hegel::test]`. `HEGEL_SEED` reruns the campaign, not the shrunk case | the report lists each step and its draws. `seed` in the settings reruns the campaign, not the shrunk case |
