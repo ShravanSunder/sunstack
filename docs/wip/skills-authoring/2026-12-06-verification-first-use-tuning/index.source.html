@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Design set: tuning the verification skill after its first real uses</title>
+  <link rel="stylesheet" href="https://demistify.getagentstudio.dev/v1/theme.css">
+  <script type="module" src="https://demistify.getagentstudio.dev/v1/runtime.js"></script>
+</head>
+<body>
+  <ex-nav for="content"></ex-nav>
+  <ex-document id="content">
+    <h1>Design set: tuning the verification skill after its first real uses</h1>
+
+    <ex-callout title="Nothing here needs a decision from you" tone="note">
+      <p>You asked for the verification skill to be used for real on the Router, the <code>agent-collaboration</code> tool and the sign-in interface, with a report on how well it works. It kept every verifier honest. It was slow to say "this cannot be reached with what I am allowed". This change fixes that and four smaller lines that read two ways.</p>
+    </ex-callout>
+
+    <h2 id="what-happened">What happened in the three runs</h2>
+    <p>Three agents each loaded the installed <code>practices-verification</code> skill with the repository's own verification skill and tried to verify one behavior. None could reach the full outcome, and none claimed it had.</p>
+    <div class="ex-table-scroll" data-width="canvas">
+      <table>
+        <thead><tr><th>Target</th><th>What was observed</th><th>Why it stopped</th></tr></thead>
+        <tbody>
+          <tr><td>Debug Router start and stop</td><td>The built program was identified and its signature checked. It was not started.</td><td>The documented way to start it reads a saved profile and a credential store the run was not allowed to touch.</td></tr>
+          <tr><td><code>agent-collaboration</code> tool against its manual</td><td>Every command and flag in the manual exists in the installed tool: 34 options and 16 subcommands matched. Live reads from the verifier's own session were refused.</td><td>The verifier's session is not a member of the workspace it was asked to read.</td></tr>
+          <tr><td>Passkey sign-in on a local web target</td><td>The test fixtures built and the local server started. No sign-in case ran.</td><td>The sandbox would not let the headless browser start.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ex-mermaid id="closed-routes" label="Three ways a route to the outcome is closed, decided before anything runs" data-width="canvas"><script type="text/plain">
+flowchart TD
+  claim["A behavior to verify"] --> q{"Can a route I am allowed<br/>to use reach the outcome?"}
+  q -- "yes" --> run["Run it and observe"]
+  q -- "no" --> closed["The route is closed, in one of three ways:<br/>nothing is built yet;<br/>it is built, but the route needs a build, an install,<br/>a credential or a wider sandbox I was not given;<br/>the repository's verification skill has no route for this claim"]
+  closed --> out["Report which, and what would open it.<br/>Never a product failure, never a pass"]
+    </script></ex-mermaid>
+
+    <h2 id="what-changes">What changes, in plain words</h2>
+    <div class="ex-table-scroll" data-width="canvas">
+      <table>
+        <thead><tr><th>The verifier had to guess</th><th>What the skill now says</th></tr></thead>
+        <tbody>
+          <tr><td>What to do when the program exists but the way to run it is not allowed</td><td>That is one of three named results, decided before anything runs, with what would open the route.</td></tr>
+          <tr><td>How to report a behavior with two halves when only one could be observed</td><td>Each part gets its own result. The whole is supported only when every part is.</td></tr>
+          <tr><td>Whether to start a private copy of a service that is already running</td><td>No. When the claim is about a running service, that service is the target; read it within what is allowed.</td></tr>
+          <tr><td>Whether reading a script's help text counts when running it would build things</td><td>Yes, and the report says the help was read and not run.</td></tr>
+          <tr><td>Whether "never use Playwright" forbids the project's own browser suite</td><td>No. It forbids driving the page yourself with it; a suite the project already has runs with whatever it uses.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Three files change: the skill and two of its references. The skill grows by about 6 percent.</p>
+
+    <h2 id="unverified">What is not shown</h2>
+    <p>The evidence is three sessions on two repositories, each point seen once or twice. No agent has used the revised wording. Two of the three runs still have not observed their behavior at all: the Router needs your profile or a signed build, and the sign-in interface needs a browser route a Codex session does not have. Those are yours to grant, and they are not part of this change.</p>
+
+    <ex-markdown id="requirements" label="Requirements" src="./requirements.md"></ex-markdown>
+
+    <ex-markdown id="specification" label="Specification" src="./specification.md"></ex-markdown>
+
+    <ex-markdown id="skill-design" label="Skill design" src="./skill-design.md"></ex-markdown>
+
+    <ex-markdown id="skill-verification" label="Skill verification" src="./skill-verification.md"></ex-markdown>
+  </ex-document>
+</body>
+</html>
