@@ -35,7 +35,7 @@ A run, a replay and a shrink each take real actions on the target. Before any of
 
 When any of these is unknown or unsafe, run nothing and return it as a setup gap. A target that looks disposable and reaches a shared database is not disposable. Building isolation is setup too, and yours only where the assignment covers it.
 
-Decide, before the first run, where you will see what the run actually reached: the target's own request log, the log of the server or fixture behind it, or a network record your grant lets you keep. The tool's trace may not show it; Bombadil's browser trace holds the page's address and no list of the requests the page made. Read that record after the first run. Where nothing you may read shows reach, say so in your return: the list taken from the configuration is then all that stands behind the run.
+Decide, before the first run, where you will see what the run actually reached: the target's own request log, the log of the server or fixture behind it, or a network record your grant lets you keep. The tool's trace may not show it; Bombadil's browser trace holds the page's address and no list of the requests the page made. Read that record after every run, replay and shrink, before the next one: each takes new actions and can reach what the last did not. Where nothing you may read shows reach, or the record covers only part of it, say so in your return: the list taken from the configuration is then all that stands behind the runs.
 
 When that record, or anything else, shows the target reaching something that was not on your list, stop. Keep the evidence where it is, tell your caller which actions were taken and what they may have changed, and make no further run, replay or shrink until that reach is known and allowed.
 
