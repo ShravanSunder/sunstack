@@ -42,12 +42,14 @@ Return to your caller the claim and its expected-outcome source, the project ver
 
 For each failure you observed, whoever made the run and whether or not a pair exists, return one hand-back that carries:
 
-- the failure as seen, on its target;
-- the governing source that says it is wrong;
+- the failure as seen, on its target, and its kind: a product defect, a disputed expectation, a setup, driver or fixture failure, or an unknown cause;
+- the governing source that says it is wrong, or, where no product expectation decides it, exactly that: the expectation that is missing, or why none applies, as for a driver that crashed before reaching the product. Nothing is invented to fill this field;
 - the action or history that reached it;
 - its reproduction, or the reason there is none;
-- who should receive it: whoever owns the implementation for a product defect, with the lasting test named for whoever owns the product's tests; the owner of the expectation for a disputed one; or your caller when the cause or the owner is unknown.
+- who should receive it: for a product defect, whoever owns the implementation, with the lasting test named for whoever owns the product's tests and pinned at the cheapest boundary that owns the behavior; for a disputed expectation, its owner; for a setup, driver or fixture failure, its own known owner (you, where your assignment names that driver path) or your caller; for an unknown cause, your caller.
+
+A failure you induced on purpose to show a check's sensitivity, and a run whose only failed property was its witness, are not observed failures to hand back: they keep the dispositions step 5 and the exploration reference give them.
 
 ## Completion
 
-Not done while the observed target is unnamed, you haven't said whether a run happened, an observation you rely on names no wrong behavior it can catch, an unverified interaction or setup gap is missing from the report, an unknown failure was given a cause or repaired instead of returned, or an observed failure is returned without its source, the action or history that reached it, its reproduction or the reason there is none, or who should receive it.
+Not done while the observed target is unnamed, you haven't said whether a run happened, an observation you rely on names no wrong behavior it can catch, an unverified interaction or setup gap is missing from the report, an unknown failure was given a cause or repaired instead of returned, or an observed failure is returned without its kind, its source or the exact source gap, the action or history that reached it, its reproduction or the reason there is none, or who should receive it.

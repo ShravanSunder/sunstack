@@ -2,7 +2,7 @@
 
 This reference owns the depth for a claim about sequences, state, or two parts working together over time: what can serve as the expected answer, how to keep it apart from the code, which sequences to walk and which to generate, how to show the run reached the case, and how to test a history that crosses two parts. Where the test runs was settled by the second hard call; start from that boundary.
 
-Expected inputs: the claim, its governing source, and the boundary the test runs at. Return: the oracle and why it is independent; the pinned cases; the walked domain with its bound, or why nothing is walked; and the reach each named case must show.
+Expected inputs: the claim, its governing source, and the boundary the test runs at. Return: the oracle and why it is independent; the pinned cases; the walked domain with its bound, or why nothing is walked; and the reach each named case must show, with the source it is needed from or that any source will do.
 
 ## What can be the oracle
 

@@ -1,6 +1,6 @@
 # Specification
 
-One run, on `practices-verification`. Each line is one obligation of the changed skill. No revision renumbers anything. Revision 2 reworded R1, R4, R7, R9, R10, R11 and R13 and added R17 to R21. Revision 3 rewords R4, R10, R11, R13, R18 and R20 for what round 2 left open. Revision 10 rewords R5 for the owner's default (X12). Revision 11 rewords it again for the order of sources (X13). Revision 12 rewords it for review finding B01 (X14). Revision 13 (X15) adds R22 to R25 and rewords R13's "a product defect's included" to the hand-back R22 names; it renumbers nothing.
+One run, on `practices-verification`. Each line is one obligation of the changed skill. No revision renumbers anything. Revision 2 reworded R1, R4, R7, R9, R10, R11 and R13 and added R17 to R21. Revision 3 rewords R4, R10, R11, R13, R18 and R20 for what round 2 left open. Revision 10 rewords R5 for the owner's default (X12). Revision 11 rewords it again for the order of sources (X13). Revision 12 rewords it for review finding B01 (X14). Revision 13 (X15) adds R22 to R25 and rewords R13's "a product defect's included" to the hand-back R22 names; it renumbers nothing. Revision 14 (X16) adds R26 and narrows R22's source field and recipients as R26 says.
 
 ## What the skill must do
 
@@ -28,6 +28,7 @@ One run, on `practices-verification`. Each line is one obligation of the changed
 - R23 Step 6 says to send the behavior and its reproduction, and leave the lasting test of it, pinned at the cheapest boundary that owns the behavior, to whoever owns the product's tests; the observation found the defect and doesn't guard against it. The sentence leaves `role-verifier/references/working-with-implementer.md`, which keeps only that its Implementer is the recipient. (Revision 13, X15.)
 - R24 `interface-exploration.md` hands a reproduced product defect back as R22's hand-back, the failing walk described as its history and the replay with where its trace is kept as its reproduction, and sends the lasting test where step 6 does; it keeps its trace mechanics (keeping, replaying, shrinking, reading) and restates neither. (Revision 13, X15.)
 - R25 Step 4's principle load reads "IF a run is needed and the declared target shows its readiness signal, MUST load `../principle-prove-it-works/SKILL.md` …", one literal condition; its return adds "or the exact gap that stopped it", and the step says an exploration route makes that observation once, through the plan step 2 selected. (Revision 13; the testing set's D76 and D79, and the review's Addendum 1.)
+- R26 Each hand-back R22 names carries the failure's kind (a product defect, a disputed expectation, a setup, driver or fixture failure, or an unknown cause); its source field states the governing source or, where no product expectation decides the case, exactly that, with nothing invented; a setup, driver or fixture failure goes to its own known owner (the observer, where its assignment names that driver path) or the caller; the lasting test's referral carries the cheapest honest boundary; a failure induced on purpose for sensitivity, and a witness-only run, keep their existing dispositions and are not handed back as observed failures. `interface-exploration.md` hands back a reproduced violation with its kind: the product's, the property's as a disputed expectation with its source gap, or the fixture's. (Revision 14, X16, PR09.)
 - R21 Step 4 has an agent whose step 2 returned an exploration route run it as the reference has it, and take from the surface reference only what it has the agent pin, wait for and clean up; the same holds for a replay planned for a handed trace; and the step 2 return says, for a claim another observation decides, what the agent may run of it under its grant and what goes back to its caller.
 
 ## Rules the skill teaches, each tried on two unfamiliar cases
@@ -53,4 +54,4 @@ Bombadil appears in R14 and in one labelled section and table of the reference, 
 | 2 | R10, R20 |
 | 3 | R11, R12, R2, R17 |
 | 4 | R3, R4, R5, R19 |
-| 5 (revision 13) | R22, R23, R24 |
+| 5 (revision 13; revision 14) | R22, R23, R24, R26 |
