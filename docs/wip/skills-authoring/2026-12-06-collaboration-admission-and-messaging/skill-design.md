@@ -175,6 +175,7 @@ review route: Sol skill-review at design and implementation stages
 | D9 | The ai-tools PR pins run 1's branch head for review, then re-pins to the upstream merge commit before merge, setting the pin before each sync. | Squash merge changes the commit; sync reads the pin. |
 | D10 | Record `role-lead` as `sunstack-workflow-v2`'s cross-plugin anchor in that plugin's `AGENTS.md` (F10). | `platform.md` asks the target plugin to record its anchor and layout; the repository already records `sunstack-dev`'s anchor the same way in its root `AGENTS.md`. |
 | D11 | Teach UUIDv7 request ids with a labelled `python3` example and an omit-and-keep fallback (F13). | The CLI rejects other shapes as `invalidRequestId`; no single tool is on every host. |
+| D12 (2026-12-06, supersedes the trigger-trial gate's pre-merge install fallback) | Candidate behavior exercises and the trigger trial are a named pre-install proof gap, run at post-merge release readback (implementation review I1). | Initiative Lead ruling 12:51 EST, option (b); ai-tools `AGENTS.md:101` makes a cache refresh a post-push or release proof step; the commission forbids writing `~/.codex/plugins/cache/`. |
 
 ## Coordination
 
