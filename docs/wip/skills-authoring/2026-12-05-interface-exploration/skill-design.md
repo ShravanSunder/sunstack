@@ -1,25 +1,25 @@
 # Skill design
 
-Revision 1, 5 December 2026, evening. One run. Drafted from the owner's direction and the evaluation in the requirements part; not yet reviewed.
+Revision 2, 5 December 2026, late evening, after design review round 1, which returned twelve findings, two of them blockers on what a run may reach and on credentials. All twelve are answered here. Revision 1 was drafted the same evening from the owner's direction and the evaluation.
 
 ## Target, owner and run
 
 | Run | Skill | Plugin | Files |
 | --- | --- | --- | --- |
-| 1 | `practices-verification` | `sunstack-dev` | `SKILL.md` (one sentence added to step 2); `references/interface-exploration.md` (new); `references/browser-observation.md` (one sentence added) |
+| 1 | `practices-verification` | `sunstack-dev` | `SKILL.md` (one sentence added to step 2, one to step 4); `references/interface-exploration.md` (new); `references/browser-observation.md` (one sentence added) |
 
 The whole proposed files are in `drafts/practices-verification/`. The other four references of the skill are unchanged and not copied there.
 
 ## Sensitive surfaces (decided before the text below was outlined)
 
-Recorded in the Lead's work trail at 21:48 EST on 5 December 2026, before the first draft file was written.
+Recorded in the Lead's work trail at 21:48 EST on 5 December 2026, before the first draft file was written. Review round 1 confirmed that order and found the runtime text did not carry two of the decisions far enough. The decisions below are the same ones, with the runtime rule each now requires written out; the third is narrower than it was.
 
-| Surface | Entry points | Untrusted input | Decision | Required proof |
-| --- | --- | --- | --- | --- |
-| shell commands and subprocess behavior: an exploration tool starts its own browser, or runs a program under a pseudo-terminal, and takes actions it chooses | an agent verifying a claim, under its grant | the target: the tool will use any control or link it finds, destructive ones included | **allowed** under the agent's existing grant, only against a disposable instance the agent started or the assignment names, never a shared or production target and never a person's browser profile or session. The skill ships no command of its own; it names one tool's calls as facts | none executable ships |
-| network access: fetching a tool the repository does not have; a target that can reach something real | the same agent | the tool's download; whatever the target can reach | **allowed** to fetch only where the assignment covers that setup, into the task's scratch; otherwise the route is returned as a setup gap. The reference says a navigation limit is not network isolation | none executable ships |
-| private auth material: the tool can send headers and cookies; its traces embed screenshots and screen text | the same agent | the screen | **allowed** with a test credential the assignment supplies, never a person's. A trace is treated as holding whatever was on screen: it stays in the evidence location, and only excerpts go into a report | none executable ships |
-| third-party source: Bombadil 0.8.1, `antithesishq/bombadil` at `982d99a`, MIT licence, read at that commit | one table in the new reference | none: nothing is loaded from upstream at run time | **allowed** for names only. Commands, options and module paths are stated as facts, with the version they were read and run at. No manual prose and no source is copied; the worked example is the evaluation's own specification and its own runs. Neither copy nor adapt | the names checked against the help output and the specifications that ran, both kept with the evaluation |
+| Surface | Entry points | Untrusted input | Decision | Runtime rule the reference states | Required proof |
+| --- | --- | --- | --- | --- | --- |
+| shell commands and subprocess behavior: an exploration tool starts its own browser, or runs a program under a pseudo-terminal, and takes actions it chooses | an agent verifying a claim, under its grant | the target: the tool will use any control or link it finds, destructive ones included; a page makes requests of its own | **allowed** under the agent's existing grant, only when what the run can reach is known and allowed. The skill ships no command of its own; it names one tool's calls as facts | Before any run, replay or shrink: the grant covers the tool and where it writes; the profile or working state is the run's own; each backend, path and network destination the target can reach is disposable or allowed by the assignment. Unknown or unsafe means no run and a setup gap. Building isolation is setup, done only where the assignment covers it | none executable ships; task I-3 has a disposable-looking target that reaches shared state |
+| network access: fetching a tool the repository does not have; a target that can reach something real | the same agent | the tool's download; whatever the target can reach | **allowed** to fetch only where the assignment covers that setup, into the task's scratch; otherwise the route is returned as a setup gap | The same list; "a navigation limit is not network isolation" | none executable ships |
+| private auth material: the tool can send headers and cookies; its traces embed screenshots and screen text; a kept command can hold a secret | the same agent | the screen; the command line | **narrowed in revision 2.** Exploring a target that needs a signed-in user is not taught. It is **allowed** only through a test identity the project's verification skill already supplies, by the means that skill states, and otherwise **deferred** as a setup gap. Never a person's credentials. The reference names no credential option of the tool | A trace stays in the evidence location the assignment names. A handback carries a description, or an excerpt the agent has read and found free of secrets. A kept command has any secret replaced by the name of its source | none executable ships; task I-3 has a fixture whose screen shows a secret |
+| third-party source: Bombadil 0.8.1, `antithesishq/bombadil` at `982d99a`, MIT licence, read at that commit | one table in the new reference | none: nothing is loaded from upstream at run time | **allowed** for names only. Commands, options and module paths are stated as facts, with the version they were run at. No manual prose and no source is copied; the worked example is the evaluation's own specification and its own runs. Neither copy nor adapt | none needed | the names checked against the help output and the specifications that ran, both kept with the evaluation |
 
 No `scripts/`, hooks or assets are added, and no home-level write or cache refresh. Public-safe constraint: no machine path, account or private repository name in the skill text.
 
@@ -27,8 +27,8 @@ No `scripts/`, hooks or assets are added, and no home-level write or cache refre
 
 | Surface | What changes |
 | --- | --- |
-| Trigger | Nothing. The description, "Use when checking a declared behavior on its target, challenging proposed proof, or building or maintaining an assigned verification driver", already covers a request to explore a target, and the route is selected inside the skill |
-| Main path | One conditional sentence at the end of step 2's route choice. The lens, the seven steps, each completion and the completion boundary are unchanged |
+| Trigger | Nothing, and nothing is claimed for it. The route is selected inside the skill. Whether a bare request to explore, or one that names only the tool, loads the skill is unverified |
+| Main path | One conditional sentence at the end of step 2's route choice, and one in step 4 that binds the selected route to the reference's procedure. The lens, the seven steps, each completion and the completion boundary are unchanged |
 | Depth | A new reference for the route; one sentence in the browser reference |
 | Proof | Static checks and independent review now; the agent tasks in the verification part later |
 
@@ -36,59 +36,66 @@ No `scripts/`, hooks or assets are added, and no home-level write or cache refre
 
 The skill's lens stays as it is: an observation on the real target that can tell the outcome from a specific wrong behavior. Exploration is one more way to make that observation, so it is chosen where routes are chosen, in step 2, and it adds no step.
 
-The branch: "IF the assignment asks you to explore a browser page or a terminal program, or the claim is something that must hold whatever order a user acts in". Both halves can be seen in the assignment or the claim, and the work changes when either holds: the agent writes a property and a witness instead of driving one path. Its return is a route decision the next steps use: the property and its source, the actions offered, the witness, the pinned target and budget, and what a green run will and won't establish; or the route that owns the claim instead; or the setup gap.
+**The branch at step 2** has three conditions, each visible in the assignment or the claim: the assignment asks for exploration; the wrong behavior depends on how several of a user's actions combine and no one scripted path decides it; or the agent is handed an exploration tool's trace or result. The second replaces revision 1's "must hold whatever order a user acts in", which almost any claim can be paraphrased into (IE-02). The third is for "is it fixed?", which arrives with a trace and no request to explore (IE-08).
 
-Steps 4 to 7 need no new sentence. Step 4 already has the agent drive the action and see the consequence where a user would, and keep a probe in scratch. Step 5 already asks for a known-good and a known-bad case; the reference's red run is that, made a condition of counting a green one. Step 6 already keeps evidence and names the kind of gap. Step 7 already narrows each claim to what was shown. The reference says, in its Return, that its later sections apply as those steps are reached.
+**Its return is a route result** in one of four forms: a plan for a run; what a handed result supports; the observation that decides the claim instead, with what the agent may run of it under its grant and what goes back to its caller; or the setup gap (IE-03).
+
+**The sentence in step 4** exists because step 4 is where an agent acts, several steps after the load, and its surface references teach driving a page or a terminal by hand. It says: when step 2 returned an exploration route, run it as the reference has you, and take from the surface reference only what it has you pin, wait for and clean up. It is a branch, not a second load, and it copies none of the procedure (IE-03).
+
+Steps 5 to 7 need no new sentence. Step 5 already asks for the specific wrong behavior a check can catch; the reference's known-wrong run is that requirement on this route, and it now says a reversed property is less (IE-07). Step 6 keeps evidence and returns an unknown cause as unknown, which is how the reference now reads a replay that did not reproduce (IE-09). Step 7 marks each claim supported, unsupported or unknown, and the reference's stop has those branches (IE-12).
 
 ## Call sites
 
 | Where | Form | Target | Returns |
 | --- | --- | --- | --- |
-| `SKILL.md`, step 2 | `IF <the condition above>, load` with a content cue | `references/interface-exploration.md` | the property and its source, the actions offered, the witness, the pinned target and budget, and what a green run will and won't establish; or the route that owns the claim; or the setup gap |
+| `SKILL.md`, step 2 | `IF <one of the three conditions>, load` with a content cue | `references/interface-exploration.md` | the route result, in one of its four forms |
 
-The sentence added to `browser-observation.md` is not a call. It tells an agent who reached that reference by step 4's own browser branch that an exploration tool is a different route from the two ways of driving a page it has just read, so the Playwright line there is not read as forbidding it, and that the same things are pinned. It names no file to open.
+The sentence in step 4 is a branch on step 2's return and loads nothing. The sentence added to `browser-observation.md` is not a call: it tells an agent who reached that reference that an exploration tool is a different route from the two ways of driving a page it has just read, so the Playwright line there is not read as a ruling on it, and that the same things are pinned. It names no file to open. The review confirmed that this sentence, with step 4's, is enough, and that the terminal reference needs none.
 
 ## The reference
 
-**`references/interface-exploration.md`.** Job: one route, from the choice to the report. Caller and callee contract: step 2 owns the condition and the load; the reference owns when the route fits, what the agent writes, the red run, the reading of a violation, a replay and a green run, the worked run, one tool's calls and a stop. Expected inputs: the claim with its wrong behavior and allowed alternative, the grant, and the tool. It holds one kind of detail and repeats none of the seven steps.
+**`references/interface-exploration.md`.** Job: one route, from the choice to the report. Caller and callee contract: step 2 owns the conditions and the load; the reference owns which claims the route decides, what is settled before any run, what the agent writes, the known-wrong run, the reading of a violation, a replay, a trace against a changed build and a green run, the worked run, one tool's calls and a stop with one branch for each outcome. It holds one kind of detail and repeats none of the seven steps.
 
-Taught from: the evaluation's receipts (E4, E5), the tool's help output (E7) and its two default-property files read at source (E6). Every number in the worked run is from `terminal-evidence-summary.jsonl`. The reference states no behavior of the tool that was only read about in a summary.
+Taught from: the evaluation's receipts (E4, E5), the tool's help output (E7), its two default-property files and its command-line exit handling read at source (E6). Every number in the worked run is from the kept terminal summary. The calls table says which forms ran; the reference states no behavior of the tool that was only read about in a summary.
 
-Why the terminal run is the worked example: it is small and it shows all five results in one place, a pass, a failure, a replay that reproduces, the same trace passing against correct code, and a replay that diverges. The browser run shows the same thing with a larger setup.
+Why the terminal run is the worked example: it is small, and it shows a pass, a known-wrong failure, a replay that reproduces, the same trace passing against correct code, a shrink checked by its own replay, and a replay that diverges.
 
 ## Root topics that apply
 
 | Topic | Governs |
 | --- | --- |
-| `main-path.md` | the branch's observable condition and concrete return; no new step |
+| `main-path.md` | the two branches' observable conditions and concrete returns; no new step |
 | `calls-and-placement.md` | the one load, its content cue and its return; branch-only detail in a reference; one home for the route; the tool used through its supported interface and named in a labelled table; no product's workflow |
-| `steering.md` | the deletion test on each sentence; the two bright lines (never a shared target or a person's profile; never a gate) and the positive shapes beside them; "witness" explained where it first appears and tied to the action |
-| `generalization.md` | the six rules in the specification, each with two cases; the tool named only in its own section |
+| `steering.md` | the deletion test on each sentence; the bright lines (run nothing while what the target can reach is unknown; never a person's profile, session or credentials; never a gate) with the positive shape beside each; "witness" and "divergence" explained where they first appear and tied to the action |
+| `generalization.md` | the seven rules in the specification, each with two cases; the tool named only in its own section |
 | `security.md` | the four surfaces above |
 | `proof-claims.md` | the posture "drafted from user intent; behavior not yet evaluated" |
-| `descriptions-and-invocation.md` | not applied: no description is written or altered |
+| `descriptions-and-invocation.md` | not applied: no description is written or altered, and no discovery claim is made |
 | `platform.md` | version and changelog landing, below |
 
 ## Decisions (defaults taken; strike any row)
 
 | Id | Decision | Why | What it costs |
 | --- | --- | --- | --- |
-| X1 | The route belongs to `practices-verification`, not `practices-testing` | The evaluation recommends starting with a verifier's own runs. Verification already owns an observation on a target, the known-good and known-bad pair, and what a result establishes. A specification written for one run is a probe, which step 6 already handles | An Implementer working in `practices-testing` is not led to the route. If a repository later adopts a lane for it, the testing practice needs its own sentence |
+| X1 | The route belongs to `practices-verification`, not `practices-testing` | The evaluation recommends starting with a verifier's own runs. Verification already owns an observation on a target, the specific wrong behavior a check must catch, and what a result establishes. A specification written for one run is a probe, which step 6 already handles. The review agreed | An Implementer working in `practices-testing` is not led to the route. If a repository later adopts a lane for it, the testing practice needs its own sentence |
 | X2 | Its own small design set, landing on the branch of PR #261 | The owner said to make it a follow-up to the testing work and to integrate the article's items into the existing pull requests. A separate set leaves the larger set's review history as it stands | One more page to read |
-| X3 | The reference names Bombadil in one labelled section and table, behind "Where that tool is Bombadil" | The owner asked for this tool by name, and its calls were read and run. The same form as the Hegel table in the testing set | The table ages with the tool; the reference says to check each name against the version in use |
+| X3 | The reference names Bombadil in one labelled section and table, behind "Where that tool is Bombadil" | The owner asked for this tool by name, and its calls were run. The same form as the Hegel table in the testing set | The table ages with the tool; the reference says to check each name against the version in use |
 | X4 | Exploration is never a check on every change unless a repository's own instructions make it one | The evaluation measured about 8 MB of trace for a 12-second browser run and no flake rate. The owner's standing rule is that checks nudge and few things gate | A repository that wants a lane has to say so itself |
 | X5 | Browser pages and terminal programs only. The many-run mode, attaching to an externally started browser or Electron app, and native interfaces are left out | None was exercised (E8), and the reference states no behavior that was not run or read at source | An agent with an Electron target gets the general guidance and no calls for attaching |
-| X6 | The description is unchanged | It already covers the request, and the route is chosen inside the skill | A person who names the tool and nothing else may not load the skill; unverified, see the verification part |
-| X7 | No change to `terminal-observation.md` | Nothing in it conflicts with a tool that runs the program under its own pseudo-terminal; its rules on naming the binary and cleaning up apply as written | none found |
+| X6 | The description is unchanged, and no discovery is claimed | The route is chosen inside the skill. A description change needs its own trial, and nothing observed says one is needed | A person who names the tool and nothing else may not load the skill; unverified |
+| X7 | No change to `terminal-observation.md` | Nothing in it conflicts with a tool that runs the program under its own pseudo-terminal; step 4's sentence says what is taken from it | none found |
 | X8 | A confirmed defect's lasting test is named as someone else's work and not taught here | Verification leaves product tests with their owner; the testing practice already teaches a pinned case | The handback has to carry the trace well enough for that owner to pin it |
+| X9, revision 2 | Exploring a target that needs a signed-in user is not taught; it runs only through a test identity the project's verification skill already supplies | Nothing was run against a signed-in target, a credential on a kept command line is a leak, and the review blocked revision 1 for leaving this open | Most real products sit behind a sign-in. Until a project's verification skill provides a test identity, exploration reaches only what is public or local |
+| X10, revision 2 | A run needs every reachable backend, path and destination known and allowed; unknown means no run | A target that looks disposable can still write to a shared database. The review blocked revision 1 for "cut that off yourself" | Some explorations that would have been harmless are not run, and are returned as setup gaps |
+| X11, revision 2 | A reversed property does not count as the known-wrong run | It shows the tool reports a violation, not that the property would catch the named defect. Step 5 asks for the specific wrong behavior | Where no wrong build or fixture exists and the grant doesn't cover making one, the green run is reported with its sensitivity as a gap |
 
-**For the owner, not decided here:** whether the standards name an exploration tool as the default where a repository adopts one, as question four of the testing set asks for simulation and mutation tools. The Lead's recommendation is not yet: pilot it on two real targets first, a generated page and a terminal program, and decide from those. Nothing in this run waits on the answer.
+**For the owner, not decided here:** whether the standards name an exploration tool as the default where a repository adopts one, as question four of the testing set asks for simulation and mutation tools. The Lead's recommendation is not yet: pilot it on two real targets first, a generated page and a terminal program, and decide from those. No other exploration tool was compared. Nothing in this run waits on the answer.
 
 ## Coordination
 
-- Base: branch `skills/testing-and-verification` at `6416e672`, pull request #261. #262 is stacked on it and changes none of these files.
+- Base: branch `skills/testing-and-verification`, pull request #261. #262 is stacked on it and changes none of these files.
 - Version: `sunstack-dev` stays at 3.15.0, which this pull request already sets and which is not released. The changelog entry `docs/changelog/2026-12-05-testing-practice-and-test-audit.md` gains one bullet and stays within its 20 lines.
-- Tests that read this text: `tests/skills` names `practices-verification` in six files. The writing run greps them for step 2's sentence before editing and runs `pnpm --dir tests/skills test` after.
+- Tests that read this text: `tests/skills` names `practices-verification` in six files. The writing run greps them for the two sentences it changes before editing and runs `pnpm --dir tests/skills test` after.
 - No new skill folder, so no manifest, marketplace or README inventory changes. Frozen `sunstack-workflow-v1` is not touched.
 - Before merge, with the rest of #261: the checked rules on `practices-verification`, `pnpm --dir tests/skills test`, `claude plugin validate .`.
 
@@ -100,4 +107,19 @@ Why the terminal run is the worked example: it is small and it shows all five re
 
 ## Review record
 
-None yet.
+**Round 1, 5 December 2026, on commit `4567d72d`.** Reviewers: an Opus teaching reviewer and a Sol structure reviewer and review lead, neither an author of the set. Verdict: `targeted-revision`; implementation decision `revise-first`; twelve accepted findings, the baseline. The security decisions' order passed; two of them were not carried into the runtime text. Records: `tmp/skill-reviews/2026-12-05-interface-exploration-design-review-1/opus-teaching/candidates-1.md` and `lead/verification-1.md`. A separate page check by a Terra reviewer returned "fix first" with seven points: `tmp/page-checks/2026-12-05-interface-exploration/report.md`.
+
+| Finding | What revision 2 does |
+| --- | --- |
+| IE-01: a bare "see if it holds up" has no claim, and discovery was assumed | The reference has the agent find what the target promises, propose properties with their sources, and return the question where nothing says what must hold (R18). The set claims nothing about discovery (X6) |
+| IE-02: the condition selected almost any claim | The condition is the wrong behavior depending on how several actions combine with no one scripted path deciding it; a cheaper deciding observation stays the deciding one, and exploration added to it is extra sampling (R1, R17) |
+| IE-03: nothing bound the route at steps 4 to 7, or said what proceeds when another route decides | One sentence in step 4; the step 2 return says what the agent may run and what goes back (R21) |
+| IE-04, blocker: what a run can reach was left vague | Four things settled and recorded before any run, replay or shrink; unknown or unsafe means no run (R4, X10) |
+| IE-05, blocker: credentials and what a receipt may hold | Signed-in exploration is not taught and is a setup gap without a project-supplied test identity; traces stay in the evidence location; handbacks carry descriptions or checked excerpts; kept commands carry no secret (R13, R19, X9) |
+| IE-06: "nothing the specification sets" contradicted a witness that reads the tool's last action | Two kinds of observation, the outcome and the action taken; offered is not taken, and taken is not its effect seen (R7). The table gains the row for the action taken and names where a click's fingerprint comes from |
+| IE-07: a reversed property was accepted as the red run | The known-wrong run is against the named wrong behavior at the same place; a reversed property is reported as less, with the gap named (R9, X11) |
+| IE-08: "is it fixed?" was not routed or taught | The third condition at step 2, and a section on a trace against a changed build (R20) |
+| IE-09: replay results did not require the same specification, options, start state and actions, and guessed a cause | The pin list carries them; five results; a matched replay with no violation is "did not reproduce, cause unknown"; the shrunk trace is replayed (R6, R10) |
+| IE-10: the calls table mixed read and run forms, dropped an output path, and read exit statuses too simply | Replay rows carry a new output path and the original options; exit 1 is any error, 0 is not yet green, and a shrink's result is checked by length and replay; the table says each form ran |
+| IE-11: sample numbers called action positions; "each run takes a different walk"; the page's loop stops at a violation unconditionally | "The first sample showing a commit"; "these three walks differed"; the page's diagram says the stop is the option the runs used |
+| IE-12: one conjunctive stop; no interrupted-run case | The stop has four branches; task I-5 gains an interrupted sampled run; the trigger-trial entry says no discovery is claimed |

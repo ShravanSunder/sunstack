@@ -2,9 +2,9 @@
 
 ## The change
 
-**Class:** behavior-changing. **Claim:** `practices-verification` gains a branch at step 2 that selects a new observation route, exploring a running interface with a tool that chooses its own actions, and a new reference that teaches it; one sentence in `references/browser-observation.md` says the route is not the same thing as driving a page yourself. An agent asked to explore a page or a terminal program does different work after the change. **Run:** update, one run, on `practices-verification`.
+**Class:** behavior-changing. **Claim:** `practices-verification` gains a branch at step 2 that selects a new observation route, exploring a running interface with a tool that chooses its own actions, and a new reference that teaches it; one sentence in step 4 has an agent on that route run it as the reference says; one sentence in `references/browser-observation.md` says the route is not the same thing as driving a page yourself. An agent asked to explore a page or a terminal program does different work after the change. **Run:** update, one run, on `practices-verification`.
 
-**Reusable behavior:** this skill helps agents reliably explore a running browser page or terminal program with generated actions, and report only what such a run establishes, when an assignment asks for exploration or a claim must hold whatever order a user acts in.
+**Reusable behavior:** this skill helps agents reliably explore a running browser page or terminal program with generated actions, and report only what such a run establishes, when an assignment asks for exploration, when a wrong behavior depends on how several user actions combine, or when they are handed such a run's trace to judge.
 
 **Existing owner:** none. No skill or shared reference under `plugins/` teaches a tool that chooses its own actions on an interface (searched 5 December 2026 for the tool's name, "fuzz" and "exploration"; the hits are unrelated uses of the words).
 
@@ -18,18 +18,17 @@ On the evening of 5 December 2026 the owner pasted an article on testing in the 
 
 The evaluation was made that evening (E3 to E8). What success looks like, as the Lead reads that request against the evaluation; the owner's words above are the source, and these four are the Lead's reading of them:
 
-1. An agent asked to explore a page or a terminal program writes a property from the contract over what a user can see, adds a witness that the case came up, makes the property fail once on purpose, and keeps each run's trace and exact command.
-2. On a violation it replays the trace unchanged and tells three results apart: it reproduces, it does not, or the replay diverged. It names the violation as the product's, the property's or the fixture's before anything is repaired.
-3. On a green run it says what was sampled and what was not shown, and it does not offer the run in place of a generated test, a placed fault, a required journey or a look at the page.
-4. It explores only a disposable target, and it does not turn exploration into a check every change must pass.
+1. An agent asked to explore a page or a terminal program first finds what the target promises, writes a property from that over what a user can see, adds a witness that the action was taken, sees the property fail on the named wrong behavior or names that sensitivity as a gap, and keeps each run's trace and command.
+2. On a violation it replays the kept trace and tells the results apart: it reproduces, it does not and the cause is unknown, another violation appeared, the replay diverged, or it did not finish. It names a reproduced violation as the product's, the property's or the fixture's before anything is repaired. Asked "is it fixed?", it does not answer from a fresh green run.
+3. On a green run it says what was sampled and what was not shown, and it does not offer the run in place of a cheaper observation that decides the claim, a generated test, a placed fault, a required journey or a look at the page.
+4. It runs nothing until what the target can reach is known and allowed, and it does not turn exploration into a check every change must pass.
 
 ## Who reaches the skill, and when
 
-- The Verifier, through `role-verifier`, when its commission asks for exploration or names a claim that must hold whatever order a user acts in.
+- The Verifier, through `role-verifier`, when its commission asks for exploration, names a wrong behavior that depends on how actions combine, or hands over a trace.
 - Any agent already in `practices-verification` whose claim has that form.
-- A person who asks an agent to "see if this page holds up" or to run the tool on a target.
 
-The new reference is reached only through step 2's branch.
+The new reference is reached only through step 2's branch. This set claims nothing about discovery: the description is unchanged, and whether a person's bare "see if this page holds up" or "run Bombadil on this" loads `practices-verification` at all is unverified. Once an agent is in the skill with such a request, the reference has it find the target's promises before choosing what to check.
 
 ## Evidence
 
@@ -37,8 +36,8 @@ The new reference is reached only through step 2's branch.
 | --- | --- | --- |
 | E1 | The owner's direction quoted above | Lead session `206c69e5`, 5 December 2026, 21:13 EST |
 | E2 | The Lead had left the tool out on a summary that was months stale: release 0.8.1 was one day old, with a manual, a terminal driver, replay from a trace and shrinking | The same session; the tool's release list and manual, read 5 December 2026 |
-| E3 | Evaluation of Bombadil 0.8.1 (source commit `982d99a`) by a Sol helper, with the browser runs made by the Lead because the helper's sandbox could not start headless Chrome. Report and every receipt: `tmp/practices-research/2026-12-05-bombadil-evaluation/` in the main checkout | 5 December 2026 |
-| E4 | Terminal, run: a specification with two weighted actions, one property and a witness passed three times against a correct fixture, with the commit as the 21st, 16th and 41st action. Against a fixture that prints the wrong balance it failed in 1.37 s after seven pings and the commit. The trace replayed to the same violation; replayed against the correct fixture the same eight actions passed; shrinking took eight actions to one after reproducing 3 of 3; with one action removed from the specification the replay stopped with exit 1 | `work/logs/terminal-evidence-summary.jsonl`, `terminal-shrink.log`, `terminal-replay-divergence.log` in E3's folder |
+| E3 | Evaluation of Bombadil 0.8.1 (source commit `982d99a`) by a Sol helper, with the browser runs made by the Lead because the helper's sandbox could not start headless Chrome. The report, the two computed summaries and the tool's help output are kept beside this set in `evidence/`; the traces and logs they point at are in `tmp/practices-research/2026-12-05-bombadil-evaluation/` in the main checkout, which is not tracked | 5 December 2026 |
+| E4 | Terminal, run: a specification with two weighted actions, one property and a witness passed three times against a correct fixture, the first sample showing a commit being the 21st, 16th and 41st. Against a fixture that prints the wrong balance it failed in 1.37 s after seven pings and the commit. The trace replayed to the same violation; replayed against the correct fixture the same eight actions passed; shrinking took eight actions to one after reproducing 3 of 3; with one action removed from the specification the replay stopped with exit 1 | `work/logs/terminal-evidence-summary.jsonl`, `terminal-shrink.log`, `terminal-replay-divergence.log` in E3's folder |
 | E5 | Browser, run: on a frozen copy of a generated page, three 12-second runs of a property "a click on the theme control flips the theme" passed with 151 flips seen and no violation; a deliberately false property failed in 0.79 s, replayed, and shrank from two actions to one. Each 12-second trace was about 8 MB | `work/logs/browser-evidence-summary.jsonl` in E3's folder |
 | E6 | The tool's built-in checks are narrower than their names. The terminal check for a clean exit ignores a death by signal: a fixture that killed itself with SIGTERM passed, exit 0. The browser check for HTTP errors reads the navigation entry's status only: a run in which the page asked for a script its server did not have stayed green | Read by the Lead in the tool's source, `specification/terminal/defaults/properties.ts` and `specification/browser/defaults/properties.ts` at `982d99a`; run in `terminal-default-sigterm.log` and `lead-default.log` |
 | E7 | The released command line has no seed option (`--seed 42` was refused). A failure comes back from its trace. The tool's help marks the terminal driver, `shrink` and `fuzz` experimental; its changelog shows the trace format changed at 0.8.0 | `work/logs/cli-help.log`, `terminal-seed-cli.log`; the tool's changelog |
@@ -54,5 +53,6 @@ The new reference is reached only through step 2's branch.
 - Naming an exploration tool in the owner's standards as a default. That is the owner's choice to make and is raised on the page as a question; nothing here depends on it.
 - Any change to `practices-testing`, `role-verifier`, `practices-verification-maintenance` or `audit-tests`.
 - Installing the tool anywhere, or adding it to a repository's lanes.
-- The tool's many-run mode, its attachment to an externally started browser or Electron app, and native desktop interfaces. None was exercised (E8).
+- The tool's many-run mode, its attachment to an externally started browser or Electron app, native desktop interfaces, and any target that needs a signed-in user. None was exercised (E8), and the reference teaches no way to pass a credential to a tool.
+- A comparison of Bombadil with other exploration tools. None was made.
 - A lasting test of a defect an exploration finds. That is testing work; the reference says so and stops.
