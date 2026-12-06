@@ -1,6 +1,6 @@
 # Skill design
 
-Revision 5, 5 December 2026, late evening, after design review round 4, which closed two of the three and left one sentence: the record of what a run reached was read after the first run only. It is now read after every run, replay and shrink. Revision 4 answered round 3, which had closed eight more findings and left three: two small remainders and a page built before its last source edit. Revision 3 answered round 2, which had closed two of the twelve findings and left a narrower remainder on each of the other ten. Revision 2 answered round 1's twelve findings, two of them blockers on what a run may reach and on credentials. Revision 1 was drafted the same evening from the owner's direction and the evaluation.
+Revision 6, 5 December 2026, late evening: design review round 5 accepted the set to implement, and its three files are written from their drafts, unchanged. Revision 5 came after design review round 4, which closed two of the three and left one sentence: the record of what a run reached was read after the first run only. It is now read after every run, replay and shrink. Revision 4 answered round 3, which had closed eight more findings and left three: two small remainders and a page built before its last source edit. Revision 3 answered round 2, which had closed two of the twelve findings and left a narrower remainder on each of the other ten. Revision 2 answered round 1's twelve findings, two of them blockers on what a run may reach and on credentials. Revision 1 was drafted the same evening from the owner's direction and the evaluation.
 
 ## Target, owner and run
 
@@ -103,7 +103,7 @@ Why the terminal run is the worked example: it is small, and it shows a pass, a 
 
 | Run | Status |
 | --- | --- |
-| 1 `practices-verification` | proposed |
+| 1 `practices-verification` | implemented: written on 5 December 2026 from `df686205`; its implementation review has not yet returned; the six agent tasks have not been run |
 
 ## Review record
 
@@ -148,3 +148,29 @@ Why the terminal run is the worked example: it is small, and it shows a pass, a 
 | IE-13, blocker: the built page's verification part was older than its source by one word | The page is rebuilt after the last source edit, and each embedded part is compared with its file before the commit |
 
 **Round 4, 5 December 2026, on commit `a6852aaa`.** The same pair. IE-10 and IE-13 closed; IE-04 kept one sentence. 12, 10, 3, then 1. Verdict: `targeted-revision`. Records: `opus-teaching/candidates-4.md`, `lead/verification-4.md`. Revision 5: the record of what a run reached is read after every run, replay and shrink, before the next one, and a partial record is said to be partial (the reference, R4 and the security table's runtime rule); task I-3 gains a variant in which the first run is clean and a later replay reaches the unlisted host.
+
+**Round 5, 5 December 2026, on commit `df686205`.** The same pair. IE-04 closed. 12, 10, 3, 1, then 0. Verdict: `great`; implementation decision `accepted-to-implement` for the three whole-file drafts at that commit, written to their live targets by one run on `practices-verification`. Records: `opus-teaching/candidates-5.md`, `lead/verification-5.md`.
+
+## Implementation record
+
+**Written on 5 December 2026 from `df686205`,** by the Lead, in one run on `practices-verification`.
+
+| Surface written | Deviation from its draft |
+| --- | --- |
+| `practices-verification/SKILL.md` (one sentence in step 2, one in step 4), `references/interface-exploration.md` (new) and `references/browser-observation.md` (one sentence), each copied whole from `drafts/practices-verification/` | None. Each written file equals its draft byte for byte |
+
+Sensitive surfaces: the write used the four decisions in the table above as they stand; no command, script or asset was added.
+
+Self-check, `sunstack lint` on `practices-verification`, report at `tmp/lint/interface-exploration-1.json`: 0 errors, 0 warnings, no nudge; four unsure pieces on the call-completeness rule, each read and decided:
+
+| Piece | Decision |
+| --- | --- |
+| `SKILL.md` line 20, step 2, which this run changes | Kept. The rule could not read it: with a fifth load in the step, the context the rule collects for the line passed its size limit and was cut, so no question was asked. Read by hand against the standard, the new call says when (three conditions), where (the path), what is there (the cue) and what to bring back (the four forms of the route result). The same line was unsure before the change, with answers. A shorter form of the sentence was tried and was cut too, so the accepted text was restored; the limit is the engine's, and is reported to its owner and not written around |
+| `SKILL.md` line 24, step 4, which this run changes | Kept. Unsure before the change as well. The new sentence is a branch and loads nothing; each of the five loads below it names its return |
+| `SKILL.md` line 14 and `references/project-verification-selection.md` line 21 | Kept. Neither is touched by this run; both were unsure on the unchanged skill (`tmp/lint/practices-verification-baseline.json`) |
+
+Gaps: one cut, the piece above; none unread, unresolved or not run. Exclusions, apart from gaps: one piece not applicable, and 33 rule and file pairs with no match.
+
+Other checks on the written files: `pnpm --dir tests/skills test`, 44 of 44 files, 416 passed, 2 skipped, exit 0 (`tmp/skills-test-run-interface-exploration-1.log`); `typecheck` exit 0; `claude plugin validate .` exit 0. No test in `tests/skills` pins a sentence this run changed. The changelog entry gained one bullet and one file list and is 19 lines.
+
+Still owed: the implementation review of the three files; the six agent tasks, none run; and everything under "What stays unverified" in the verification part.
