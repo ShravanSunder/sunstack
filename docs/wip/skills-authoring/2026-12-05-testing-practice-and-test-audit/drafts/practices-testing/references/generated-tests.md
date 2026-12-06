@@ -1,8 +1,8 @@
 # Generated Tests
 
-This reference owns what the practice adds when a library draws a test's cases: which library and whose guide, the kinds of rule worth stating, counting what the run reached, case counts by lane, a component that doesn't repeat itself, and how such a test is reviewed. Where the expected answer comes from and which cases are pinned belong to the test principle, which the main path has already loaded.
+This reference owns what the practice adds when a library draws a test's cases: which library and whose guide, the kinds of rule worth stating, draws that meet the rule, counting what the run reached, case counts by lane, a component that doesn't repeat itself, and how such a test is reviewed. Where the expected answer comes from and which cases are pinned belong to the test principle, which the main path has already loaded.
 
-Expected inputs: the rule, its source, and the boundary the test runs at. Return: the rule as stated, the outcomes the test must reach and by which source, how a missing one fails the test, the lane each part runs in, and what a separate reader returned when one was asked for.
+Expected inputs: the rule, its source, and the boundary the test runs at. Return: the rule as stated, how its draws are shaped to meet it, the outcomes the test must reach and by which source, how a missing one fails the test, the lane each part runs in, and what a separate reader returned when one was asked for.
 
 ## The library
 
@@ -32,6 +32,19 @@ A rule that only says "it doesn't crash" or "the result is well formed" can fail
 
 State the accepting side and the refusing side. A validator tested only on valid input has half a test.
 
+## Draw inputs that meet the rule
+
+A sound rule passes forever over inputs that never meet it. Shape what the library draws so that the hard cases are likely; the counts in the next section then show whether they came up.
+
+- **Draw from a small pool when the rule is about things that coincide.** A rule about repeats, retries or two requests for one key needs the same key drawn twice. Identifiers drawn from a wide range almost never coincide, so a duplicate rule drawn that way runs without meeting a duplicate. Say beside the draw that it is narrow on purpose, and leave the wide range to a rule that is not about coincidence.
+- **Build a valid input instead of filtering for one.** Draw the parts and assemble what the code accepts. Drawing anything and discarding what fails a check spends the run on discards, and what survives is the simplest shape that passes.
+- **For the refusing side, break a valid input in one place.** Arbitrary bytes are refused at the first check. An input that is right except for one field, one length or one ordering reaches the check the rule names.
+- **Draw a later value from an earlier one.** An index into the list just drawn, an operation on an item the sequence already created, a second request that reuses the first one's key. Values drawn apart rarely refer to each other.
+- **Let sizes cross the limits the rule names.** Empty, one, the limit and one past it. Bound a size for what it costs to build, never below the capacity the rule is about.
+- **Draw the faults with the operations.** When the rule is about a partition, a crash or a lost reply, where the fault lands is an input like any other: draw it into the sequence, on a network and clock the test controls.
+
+When a needed generated count is zero, repair the draw. Lowering the requirement, or pinning the case and counting it as generated, leaves the rule untested where it was.
+
 ## Count what the run reached
 
 A generated run that never produced the hard case passes forever. Name the outcomes the test must reach and count each one right after the assertion that judges it. Keep two counts for each outcome: reached by a pinned case, and reached by generation. For each outcome say which it needs: reached at all, or reached by generation. The test fails when a needed count is zero at the end. A pinned case proves its own history and says nothing about what the generator explores, so it never fills in the generated count, and a test whose generated count is zero is not cited as generated coverage of that outcome. A count placed before an early return, or where a rule was selected and then rejected, credits runs that proved nothing.
@@ -55,8 +68,8 @@ MUST load `../../../vendored-skills/hegel-review/SKILL.md` (twelve ways a proper
 - read its check on tests left out of the default run as a test that no lane runs. A long run on the repository's slow lane, with its short part on every change, passes;
 - settings and variants outside the claim need not be generated.
 
-That list doesn't cover reach. Send a test back as well when it is cited for an outcome its generated run never reached, when a pinned case is counted as generated reach, or when a count sits before the assertion that judges it.
+That list doesn't cover reach. Send a test back as well when its draws can't meet its rule (identifiers that never repeat under a rule about duplicates, sizes that stop below a limit the rule names, or most draws discarded by a filter), when it is cited for an outcome its generated run never reached, when a pinned case is counted as generated reach, or when a count sits before the assertion that judges it.
 
 ## When to stop
 
-Stop when the rule is stated with both sides, each required outcome has its two counts and the one it needs fails the test at zero, and each part of the run has its lane. A review stops when each check the test fails is returned with its code.
+Stop when the rule is stated with both sides, its draws are shaped for each outcome it needs, each required outcome has its two counts and the one it needs fails the test at zero, and each part of the run has its lane. A review stops when each check the test fails is returned with its code.

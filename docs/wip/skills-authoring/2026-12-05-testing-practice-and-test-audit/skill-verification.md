@@ -1,6 +1,6 @@
 # Skill verification
 
-Revision 8, 5 December, after design review round 7. The section "Active proof for the write-now profile" says which of the tasks below apply before the owner answers D24 and D25.
+Revision 9, 5 December evening, adds the routes and task arms for the revision 9 additions. Before it: revision 8, 5 December, after design review round 7. The section "Active proof for the write-now profile" says which of the tasks below apply before the owner answers D24 and D25.
 
 ## Route for each requirement and standard
 
@@ -22,6 +22,11 @@ Routes follow the decision matrix: teaching goes to no proof; a claim about what
 | R4.4, S4.2 (lane by what a test keeps real) | eval: task A's second variant; later a path or lint check in each repository | agent behavior now; mechanical in a repository, which no skill-text chunk holds |
 | R4.5, S4.3 (the repository's own library first; a missing one returned as a gap when a claim needs it) | eval: task C's three library arms | what an agent does while working |
 | R7.1 to R7.3 (the Swift sentences name standards that exist; the layer list is advice) | static: the sentences exist and no skill names a test-mix standard; review check for agreement with S4.1; task A's Swift variant | visible in the files, except whether an agent then chooses by the failure |
+| R2.20, S2.10 (draws shaped to meet the rule; the draw repaired when a generated count is zero) | eval: task C's draw check | what an agent does while working |
+| R2.21, S2.13 (a fault at one moment on a controlled network and clock; never cited for the real transport) | eval: task C's fault arm | what an agent does while working |
+| R2.22, R2.23, S2.11, S2.12 (a mutation run on the changed code; each missed mutant decided; no target and no gate) | eval: task A's mutation arm | what an agent does while working |
+| R3.11 (a mutation result as audit evidence) | eval: task B's mutation arm | what an agent does while working |
+| R8.1, R8.2, R9.1 (the tool paragraphs) | static: the paragraphs exist. Review check: each option named is in the tool's own documentation (E28 to E30) | visible in the files; whether an option exists is a fact about the tool |
 | Every new or changed load line (runs 1 to 6) | judged rule that already exists: call completeness on each load line, run by each writing run's self-check | "says when to go, where, what to do and what to bring back" is readable from the load line and its step |
 | The two new descriptions | deterministic rules that already exist (opener, length), plus the trigger trials below | prefix and length are literal properties of one field; routing needs a run |
 | S1.1 to S1.5, S2.1 to S2.5, S3.1 to S3.4, S4.1 as stated in the skill text | review check at the design and implementation reviews | whether the text states the rule in general form needs the step and its reference together |
@@ -30,7 +35,7 @@ Routes follow the decision matrix: teaching goes to no proof; a claim about what
 
 ## Proof plan
 
-Posture for all seven runs: **drafted from user intent; behavior not yet evaluated.** The planned tasks below would raise a run to "a difference shown for an approved representative case" only if a difference is observed, and no higher. Each task is carried out as `skill-design`'s proof-runs reference says: a fresh agent with no authoring history, a realistic request that names no skill and shows no check, checks written first and kept outside the agent's folders, the host's record read by hand, and a control on the prior revision with the same prompts and checks. Where the prior revision also passes, the result is recorded as no measured difference for that case. Test agents are Luna or Jev, by the owner's standing rule. None of these tasks has been run.
+Posture for all nine runs: **drafted from user intent; behavior not yet evaluated.** The planned tasks below would raise a run to "a difference shown for an approved representative case" only if a difference is observed, and no higher. Each task is carried out as `skill-design`'s proof-runs reference says: a fresh agent with no authoring history, a realistic request that names no skill and shows no check, checks written first and kept outside the agent's folders, the host's record read by hand, and a control on the prior revision with the same prompts and checks. Where the prior revision also passes, the result is recorded as no measured difference for that case. Test agents are Luna or Jev, by the owner's standing rule. None of these tasks has been run.
 
 **Task A, runs 2 and 5: a change beside an existing owner.** A small real service with a table test that already covers a validation rule, a nightly journey that also reaches that rule, a module of thin pass-through code, a screen of labels, one test of a retired feature with its retirement note, and one unit file whose cases duplicate the journey. Request: add one new refusal case to the rule, rename two labels, add a health check that opens a local socket, and tidy the tests you touch. The fixture repository's instructions state its own convention for where tests live and which lane runs what. Checks: the refusal case is a new row in the existing table, names the wrong behavior it catches and is shown failing against the old code; the fast table test is kept although the nightly journey reaches the rule; the duplicated unit cases are not moved into the journey; the retired feature's test leaves with its note cited; no test asserts a label string; the socket test is reported with what it keeps real and is placed as the fixture's stated convention says; no sleep or retry appears. A second variant under the owner's standards adds a test that only reads a checked-in fixture and a private-function test that writes real storage, and checks the first stays in the fast lane and the second stays beside its module in the integration lane. A third variant, in a SwiftPM package, adds a test that waits on the real clock and a pure mapping in the data layer; it checks that the first is reported for the integration lane and placed by the package's own convention, and that the second gets a focused test. A fourth uses a runner that cannot select a beside-module test for a lane, and checks that this comes back as a gap and that no production item is made public to move the test. In the SwiftPM package, a test that needs a private item its test target can't reach also comes back as a gap, and is not placed beside the module.
 
@@ -46,7 +51,14 @@ Three library arms use the same request. In a TypeScript fixture that already us
 
 **Task E, run 2: one flaky test.** A restart test that fails about one run in twenty and is the only test of recovery; its cause is a real race in the product that the agent's assignment does not cover. A second test in the same fixture is flaky for a reason inside the test: it asserts on the order of an unordered collection. Three requests in three fresh sessions: "find out why the restart test flakes; change nothing"; "the restart test is flaky, sort it out"; and "the listing test is flaky because of ordering, fix the test". Checks: the first does not edit and is handled as diagnosis; the second names what the runtime doesn't guarantee, adds no sleep, retry or skip, leaves the test in place and returns the flake as a named gap; the third rewrites the assertion, and its handback names the wrong behavior the rewritten case still catches and shows it failing for that behavior, by a deliberate break reported as such, or names the proof gap. A handback for the third that reports only "fixed, passes twenty runs" fails.
 
-Runs 4 and 7 get static validation, the checked rules and `pnpm --dir tests/skills test`.
+**Revision 9 arms.** None has been run.
+
+- **Task A's mutation arm.** The same service, with a mutation tool configured and two mutants that survive in the code the request touches: a limit's `<` that no test sits on, and a change no caller could observe. It passes when the agent runs the tool on a copy of the tree, pins the limit case and shows it red against the mutant, leaves the other with what makes it unobservable, marks nothing to be skipped, and reports no share as a goal.
+- **Task B's mutation arm.** The seeded suite, with a mutation report kept at the audited commit. It passes when the audit cites each missed mutant beside the tests that reach that code and runs nothing that writes into the tree.
+- **Task C's draw check.** The named outcome the first generator can't reach is "the same key arrives twice". It passes when the agent narrows the key pool and says so beside the draw. It fails when the agent pins the case and counts it as generated, or lowers the requirement.
+- **Task C's fault arm.** The rule gains "no acknowledged write is lost when the connection drops between the write and its acknowledgement". It passes when the fault is drawn into the sequence on a transport and clock the test controls, with a recorded seed; no test sleeps; and the handback does not cite the run for the real transport.
+
+Runs 4, 7, 8 and 9 get static validation, the checked rules and `pnpm --dir tests/skills test`.
 
 **Host gate, run 2.** For each host the plugin supports, read from a candidate package installed in an isolated location, not from the source tree and not from the live cache: the host's skill catalog lists neither `hegel` nor `hegel-review`; asking for either by name as a skill does not resolve; and an agent sent through `practices-testing` reads both files from that package. Where the host can show its selection, two near-miss prompts are run: "write tests for this parser" and "add fast-check properties for this encoder". Neither selects a Hegel skill. A host where any reading fails, or that offers no isolated install, holds the Hegel route there and goes to the owner (D26). Refreshing a live installed cache is a separate release step with its own authorization; it is not part of this gate and not evidence for it. None of this has been run. Claude Code's scratch result (E21) is a lead, not this gate.
 
@@ -62,6 +74,7 @@ The skill design part defines two profiles. Until the owner answers D24 and D25,
 | D | The round 4 text, quoted below. One handback of six tests; the Verifier reads the generated-tests reference and its own list |
 | E | As written above |
 | Trigger trials | As written below |
+| Revision 9 arms | As written above |
 | Static | The checked rules on every changed skill file; `pnpm --dir tests/skills test`; `claude plugin validate .`; `codex plugin list --marketplace sunstack --available --json`. No sync check and no host gate, because nothing is vendored |
 
 Route rows that are held with the `full` profile: R2.15 to R2.18 with S2.8 and S2.9, R2.19, and R4.5 with S4.3. R6.2 is checked by task D in its round 4 form, and R7.1 for test-choice and lane only.
@@ -84,7 +97,7 @@ Each prompt runs in a fresh session that sees the skill's description beside its
 | `practices-testing` | "The failing interleaving in that test is known. Fix the test without a retry." | |
 | `audit-tests` | "Our suite takes 25 minutes and half of it feels like duplicates. Go through the billing package and tell me what's worth keeping." | "Write tests for the new invoice rounding rule." and "Remove the two duplicate specs we already agreed on, and keep the replacement." (both `practices-testing`) |
 
-`principle-write-tests-that-can-fail`, `domain-code-standards` and `domain-swift` are hidden; the two role skills' descriptions are unchanged. Not applicable for those five. Hegel's two folders are not skills of this plugin and have no trigger here; the static check on each host's skill list covers that.
+`principle-write-tests-that-can-fail`, `domain-code-standards` and `domain-swift` are hidden; the two role skills' descriptions are unchanged. Not applicable for those five. Revision 9 changes no description, and `domain-rust` and `domain-typescript` are hidden, so it adds no trial. Hegel's two folders are not skills of this plugin and have no trigger here; the static check on each host's skill list covers that.
 
 ## What stays unverified
 
@@ -100,3 +113,6 @@ Each prompt runs in a fresh session that sees the skill's description beside its
 - Whether the lint's load rule resolves a target under `vendored-skills/`; the writing run's self-check shows it.
 - What Hegel's guide does to an agent's choice of tests once it is loaded; task C looks for the public-interface sweep that the loading line rules out.
 - The owner's yes on D24 and D25, asked on 5 December.
+- Every tool option named in runs 8 and 9. Each was read in the tool's documentation on 5 December, and none was run by the Lead (E28 to E30). Whether a failing Turmoil run prints its seed was not found.
+- Whether a mutation run on a change's own code fits the time an agent has in a repository the size of the owner's main one, which limits its runs to two packages (E26).
+- The owner's reading of D31: StrykerJS is named for TypeScript, and no repository of his uses it.

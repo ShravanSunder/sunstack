@@ -1,6 +1,6 @@
 # Skill design
 
-Revision 8, 5 December 2026, after design review round 7, which closed five of the six open findings and accepted the held scope's design, conditional on the owner. The one finding left asked for the exact scope written before he answers; it is the "Write-now profile" section. Revision 4 stands accepted for its six runs. The review record at the end lists what changed and why.
+Revision 9, 5 December 2026, evening. The owner asked for three additions from an article he pasted (D28). They add to runs 2 and 3 and add runs 8 and 9. The section "Revision 9 additions" holds their design, and nothing in them rests on D24 or D25. The design review has not read this revision. Before it: revision 8, 5 December 2026, after design review round 7, which closed five of the six open findings and accepted the held scope's design, conditional on the owner. The one finding left asked for the exact scope written before he answers; it is the "Write-now profile" section. Revision 4 stands accepted for its six runs. The review record at the end lists what changed and why.
 
 The full proposed text of the two new skills and their three references is in `drafts/`, one file per target path. Sections below quote or point at that text; where they differ, the draft file is the proposal.
 
@@ -15,6 +15,8 @@ The full proposed text of the two new skills and their three references is in `d
 | 5 | `role-implementer` | `sunstack-workflow-v2` | after run 2 |
 | 6 | `role-verifier` | `sunstack-workflow-v2` | after run 2 |
 | 7 | `domain-swift` | `sunstack-dev` | with run 4, whose removed standard it names |
+| 8 | `domain-rust` | `sunstack-dev` | after run 2, whose references state the judgment its tools serve |
+| 9 | `domain-typescript` | `sunstack-dev` | with run 8 |
 
 Surface allocation:
 
@@ -27,6 +29,10 @@ Surface allocation:
 | 5 | unchanged | one load call replaced | none | skill contract tests; task A |
 | 6 | unchanged | one sentence and one conditional load added to the test check | none | skill contract tests; task D |
 | 7 | unchanged (hidden) | three sentences in "Tests" | none | static validation; skill contract tests |
+| 8 | unchanged (hidden) | two paragraphs in "Tests" | none | static validation; skill contract tests; each option checked in the tool's documentation |
+| 9 | unchanged (hidden) | one paragraph in "Tests" | none | the same |
+
+Rows 2 and 3 are as revision 8 has them. What revision 9 adds to them is in "Revision 9 additions".
 
 ## Sensitive surfaces (decided before the text below was outlined)
 
@@ -34,6 +40,8 @@ Surface allocation:
 | --- | --- | --- | --- | --- | --- |
 | 3 | shell commands: the audit runs the repository's own test commands and counts files | an agent running the audit | the repository under audit, whose test command may rewrite snapshots, write shared state or reach a live target | **allowed** for reading and counting. A baseline run is allowed only when the command leaves the tree unchanged; otherwise it is recorded as not run. The skill names no command of its own | none executable ships; task B includes a runner that rewrites a golden file |
 | 2 | shell commands: the practice runs the repository's own test commands | an agent changing tests | the repository | **allowed**: commands are the repository's own, under the agent's existing grant | none executable ships |
+| 2, 3, in revision 9 | shell commands: a mutation tool the repository already has | an agent changing tests, or auditing them | the repository, whose tool can edit the working files in one of its modes and writes a report | **allowed** only in a form that leaves the checkout as it was: on a copy of the tree, with the report outside the tree or where the repository already ignores it, under the repository's own instructions. Neither skill names a command | none executable ships; the mutation arms of tasks A and B |
+| 8, 9 | tool options named in a standard | an agent working under the owner's standards | none | **allowed**: each paragraph names the option that keeps the checkout unchanged and rules out the in-place mode in a checkout someone is working in | each option checked in the tool's documentation |
 | 1, 4, 5, 6, 7 | none | | | | |
 | 2 | third-party source: `hegeldev/hegel-skill` at `88dc42e0751539d8c68208a8210f70f34f3e275d`, its skills `hegel` and `hegel-review`; MIT license, read at that commit | two load lines in `references/generated-tests.md` | the upstream text, which an agent follows as instructions once it is loaded. It tells the agent to take expectations from the code itself, to start a separate agent, to fix what its tests catch, and to run thousands of cases and the full suite | **allowed**, by the owner's direction of 5 December (D20), for verbatim carriage only. Copy, not adapt: synced byte for byte by `scripts/sync-skills.ts`, with the upstream `LICENSE` preserved in each folder, and none of its prose quoted in a skill of this plugin. Both skills were read in full at this commit before this decision. A pin moves only after the new text is read in full. D20 gives the loaded text no authority beyond the agent's assignment: the expected behavior, product edits, scope and budget stay with the contract and the practice, and that is stated at the loading line. Starting the separate reader is a privileged action, taken only through `practices-delegation` under the grant the agent already has; a reading is credited as blind only when the reader could not open the tests | `--check` passes for both folders against a checkout at the pinned commit; each `LICENSE` equals the upstream root file; on each supported host, read from a candidate package installed in an isolated location, neither skill is in the catalog or can be invoked as a skill, and the directed read resolves. That readback is the observation. Refreshing a live installed cache is a different, home-level step: it needs its own authorization at release, is deferred and not run here, and is never the observation |
 
@@ -283,6 +291,51 @@ Revision 5 kept that item because it states no ratio. Round 5 found the problem 
 
 **Call sites.** None.
 
+## Revision 9 additions
+
+Three additions the owner asked for on the evening of 5 December (D28), after an article he pasted (E25). Each lifts into the shared skills a practice that his main repository already states, in its own review file only (E26, E27). Their full text is in the drafts. Both `drafts/written-now/practices-testing/` and `drafts/practices-testing/` carry them, with `references/mutation-runs.md` new in each, and so does `drafts/audit-tests/SKILL.md`.
+
+**Run 2, `references/generated-tests.md`: a new section, "Draw inputs that meet the rule",** between "State a rule worth breaking" and "Count what the run reached". It holds six shapes of draw and one closing rule. The reference already makes a test fail when a needed generated count is zero, and until now it did not say what to change when that happens. The section's last paragraph is that link: repair the draw, never the requirement. One check joins "Reviewing a generated test", for draws that can't meet the rule. The reference's opening and return name the new part, and so do step 3's content cue and return in `SKILL.md`. The section names no library (D29).
+
+**Run 2, `references/choosing-the-test.md`: one item under "Where it runs",** for a failure that needs a fault at one moment. The principle's reference already drives one history with controlled time and a seam that holds a message. This item makes that a choice of where the test runs, adds the seeded schedule that lets a failing run be repeated, and says what a simulated network does not show.
+
+**Run 2, a new reference, `references/mutation-runs.md`,** loaded from step 7 when the repository has a mutation tool. Job: what a mutation run is for and how to read one. Callers: step 7 of `practices-testing`, for the code a change touched, and step 4 of `audit-tests`, for a result that covers its scope. It is a reference and not main-path text because most changes happen in repositories with no such tool. It owns the form of run that leaves the checkout alone, which mutants matter, the four results, the three decisions for a missed mutant, and the rule that the share caught is never a target or a gate. It names no tool. Taught from E26, E27, E28 and E29. Its load sits in step 7 and not step 3 because step 5 merges and removes tests in between: a run after the subtraction also shows whether the subtraction lost anything.
+
+**Run 3, `audit-tests/SKILL.md`:** one sentence in step 2, and one conditional load in step 4 with one clause added to that step's completion. The sentence makes a mutation run a measurement on the baseline's condition, on a copy of the tree with its report outside it, and otherwise has the audit use a kept report, cited with its commit.
+
+**Run 8, `domain-rust/SKILL.md`, "Tests".** After the paragraph that loads the test principle for async behavior, add:
+
+> Where a test places a network fault, a crash or a restart between Tokio services, it runs on the repository's deterministic simulation; under the owner's set that is Turmoil. Register each service with `Sim::host`, which takes a factory, so `bounce` can start it again after `crash`. Place faults with `partition`, `repair`, `hold` and `release`. Set `Builder::rng_seed` from a value the test prints, because the default seed is random. Reach sockets through `turmoil::net`, which mirrors `tokio::net`. Code that can't take its sockets that way is returned as a gap, never tested with `sleep`. A Turmoil run shows nothing about the real transport.
+>
+> Where a mutation run is made, the tool is the repository's; under the owner's set that is `cargo-mutants`. It tests each mutant in a copy of the tree unless given `--in-place`, which is never used in a checkout someone is working in. Limit a run with `--in-diff`, `--file` or `--package`, and send its report outside the tree with `--output`. `missed.txt` and `timeout.txt` under `mutants.out` list what to read. Exit code 2 means a mutant was missed and 3 that one timed out; neither is a failed build. A `#[mutants::skip]` carries its reason beside it.
+
+**Run 9, `domain-typescript/SKILL.md`, "Tests".** After its one paragraph, add:
+
+> Where a mutation run is made, the tool is the repository's; under the owner's set that is StrykerJS with `@stryker-mutator/vitest-runner` (`"testRunner": "vitest"`). It mutates a sandbox copy unless `inPlace` is set, which is never set in a checkout someone is working in. Limit a run with `mutate`, and reuse earlier results with `--incremental`. Leave `thresholds.break` unset, so the score fails nothing. The Vitest runner does not support Browser Mode. A `// Stryker disable` comment carries its reason after the colon.
+
+**Call sites added.**
+
+| Where | Form | Target | Return |
+| --- | --- | --- | --- |
+| `practices-testing` step 7 | `IF the repository has a mutation tool, load`, with a content cue | `references/mutation-runs.md` | for the code this change touched, each mutant no test caught with its decision, or that no run was made and why |
+| `audit-tests` step 4 | `IF a mutation result covers the scope, load`, with a content cue | `../practices-testing/references/mutation-runs.md` | each missed mutant in scope beside the tests that reach that code, as a wrong behavior none of them catches or a change no caller could observe |
+
+The second load goes from one skill to another skill's reference inside one plugin, as `role-verifier` already does for `generated-tests.md`. Runs 8 and 9 add no load. A domain sits below a practice and never names one, so the language skills hold each tool's mechanics, the practice holds the judgment, and neither names the other.
+
+**Wording choices and the gap each answers.**
+
+| Wording | Gap it answers | Repair kind |
+| --- | --- | --- |
+| "Say beside the draw that it is narrow on purpose, and leave the wide range to a rule that is not about coincidence" | the review list already sends back a range narrowed after a failure, and without this a small pool reads as that defect (E12's full input domain) | a positive shape |
+| "When a needed generated count is zero, repair the draw" | success 10; E14, where a first generator could not reach three named outcomes and nothing said what to change; E26's "generators can starve rare transitions" | an observable condition and its action |
+| "What runs on a simulated network says nothing about the real transport or the operating system" | success 11; E26's "Local fixtures stay local" | a bright line |
+| "A mutant that changes only a stored literal ... its red shows nothing about behavior" | E26 and E27: both repositories separate stored-literal checks from behavioral mutants | a positive shape |
+| "'It looks equivalent' is not that" | the easiest way to close a missed mutant | a bright line with its rationalization |
+| "Never mark, exclude or narrow a run to make its report clean" | success 12; the mirror of narrowing a generator after a failure | a bright line |
+| "It is never a target and never a gate on a change" | E26's "No blanket score gate is imposed"; the owner's rule that checks nudge | a bright line with its reason |
+| "Where the repository has none, no run is owed" | the owner's "make verification help boost us, not weigh us down": a general practice does not require a tool | an observable condition and its action |
+| "never used in a checkout someone is working in" (runs 8 and 9) | S3.4 and the audit's first rule; an interrupted in-place run leaves mutants in the working files (E28) | a bright line |
+
 ## Write-now profile
 
 Two profiles, so that a writer is never asked to filter a draft by hand. `full` is every run as the sections above have it; it is held. `write-now` is what is written before the owner answers D24 and D25: the revision the design review accepted in round 4 (`13095edd`), plus the lane standard he agreed to (D22) and the Swift corrections (D27, review A12). Nothing in it rests on D24 or D25.
@@ -296,6 +349,8 @@ Two profiles, so that a writer is never asked to filter a draft by hand. `full` 
 | 5 | `role-implementer/SKILL.md` | "Run 5" above, unchanged since `13095edd` | none beyond run 2's | skill contract tests; task A |
 | 6 | `role-verifier/SKILL.md` | The round 4 sentence, quoted below with its one corrected cue | none beyond run 2's | skill contract tests; task D as bound in the verification part |
 | 7 | `domain-swift/SKILL.md` | "Run 7" above, with the first clause as quoted below | D27 | static validation; task A's third variant |
+
+**Revision 9 in this profile.** All of it is in `write-now`. Run 2 also writes `references/mutation-runs.md` and the revision 9 edits to its three files, from `drafts/written-now/practices-testing/`. Run 3 writes the two edits in `drafts/audit-tests/SKILL.md`. Run 8 writes `domain-rust/SKILL.md` and run 9 `domain-typescript/SKILL.md`, from the paragraphs quoted in "Revision 9 additions". D28 to D34 apply. Active proof: static validation, the skill contract tests, and each tool option checked in that tool's documentation. The new arms of tasks A, B and C are not run.
 
 **Run 6 in this profile.** After "a focused test of one valid path is fine when others cover the rest." add the round 4 sentence. Its cue said "its last section", and the list sits in the section before the last, so the cue names the section:
 
@@ -364,6 +419,13 @@ The layer item is replaced as "Run 7" above gives it.
 | D25, 5 Dec, revised after round 5 | **Awaiting the owner's yes; asked 14:52 EST.** "All repos use property-based testing" is written as: a claim that needs generated cases uses the repository's own property library, and Hegel by default where it has none and the language is supported; a missing library is returned as a gap when such a claim needs it and is added only under an assignment that covers it. Which claims get generated cases stays the test principle's call | This is the Lead's reading. It does not put a library in every repository today; enforcing that is a separate adoption task for each repository. Review A06 and A07: revision 5 ranked Hegel above a library already in use and gave the agent no moment to act. E18 still stands against "generated by default" |
 | D26, 5 Dec, replaces the fallback in D23 | A candidate package, installed in an isolated location on each supported host, is gated on two readings: Hegel's skills are absent from the catalog and can't be invoked as skills, and the directed read resolves. A host that fails, or offers no isolated install, holds the Hegel route there and comes back to the owner. The Codex hide file is dropped. A live cache refresh is a separate release step and is not this proof | Review A01 and N602: hiding implicit selection is not absence from the catalog, one Claude Code scratch run is not every host, and a cache refresh is a home-level change, not an observation |
 | D27, 5 Dec | Where a Swift test that isn't a unit test lives is left to the repository's convention; no placement rule is added | Review A11: the standards name a place only for Swift's unit tests, and a new placement rule for a language is the owner's to add |
+| D28, 5 Dec evening | The three additions go into the existing pull requests and not into a new layer: the testing skills' share into this set and #261, with #262 restacked on it | The owner: "OK, let's integrate them into the existing PRs." |
+| D29, 5 Dec evening | The section on shaping draws names no library and rests on neither D24 nor D25. Hegel's own guidance on generators stays with the held Hegel route | The advice holds for any property library, and the held route may not be reached through it |
+| D30, 5 Dec evening | A mutation run is owed only where the repository has a mutation tool. It follows that repository's instructions, and it never gates a change | E26: the main repository limits its runs to two packages and says "No blanket score gate is imposed". A general practice does not install a tool |
+| D31, 5 Dec evening | The language skills name the owner's tools: Turmoil and `cargo-mutants` for Rust, StrykerJS for TypeScript. **StrykerJS is the Lead's choice. The owner has not named it, and no repository of his uses it (E29). Strike this part of the row to leave TypeScript unnamed; run 9 then falls away** | Turmoil and cargo-mutants are in use in his main repository (E26). The article names Stryker (E25) |
+| D32, 5 Dec evening | Bombadil is not adopted | E31: experimental by its own README, and no replay of a failing run was found. "A component that doesn't repeat itself" already requires that a generated failure can run again |
+| D33, 5 Dec evening | The test principle is not changed. What a mutation result means is taught once, in `practices-testing/references/mutation-runs.md`, and `audit-tests` loads it | One home per meaning. The principle already requires the deliberate break that a mutation tool repeats mechanically |
+| D34, 5 Dec evening | The article is a lead and not a source. Every sentence written rests on a tool's own documentation or on the owner's repositories | It is an assistant's synthesis, and its author says its samples were not run (E25), as with E17 |
 
 ## Coordination
 
@@ -372,6 +434,7 @@ The layer item is replaced as "Run 7" above gives it.
 - Inventories to update with the new folders: `plugins/sunstack-dev/README.md` namespace map; the three marketplace and plugin manifests' versions, each read back on its own host surface; the admired-source indexes in the separate catalog.
 - Versions: `sunstack-dev` 3.14.1 to 3.15.0; `sunstack-workflow-v2` 0.17.0 to 0.18.0. One dated changelog entry under `docs/changelog/` with its row in the README.
 - Frozen `sunstack-workflow-v1` is not touched; its copies of the role skills keep loading the principle directly.
+- Revision 9: #262 (`skills/review-method`) is stacked on this branch. After the additions are pushed it is restacked with `gh stack`; none of its own files is changed by them. The versions above do not move again: 3.15.0 is not released, and its changelog entry gains the additions.
 - Before merge: `pnpm --dir tests/skills test`, the checked rules on every changed skill file, `claude plugin validate .`, and `codex plugin list --marketplace sunstack --available --json`.
 - Vendoring, in run 2, `full` profile only: add the two entries to `plugin-sources.json`; run `node scripts/sync-skills.ts --skill <name> --source-repo <a local checkout at the pinned commit>` for each; copy the upstream root `LICENSE` into each folder and compare it; then run each with `--check`. Record `vendored-skills/` beside `skills/` and `shared-references/` in `plugins/sunstack-dev/README.md`, the base plugin's layout record for cross-plugin callers. The two upstreams' rows in the admired-source catalog are already staged there. None of this is done for the `write-now` profile.
 
@@ -386,6 +449,10 @@ The layer item is replaced as "Run 7" above gives it.
 | 5 `role-implementer` | implemented (`write-now`) |
 | 6 `role-verifier` | implemented (`write-now`) |
 | 7 `domain-swift` | implemented in `write-now`; "property-library" is held for D25 |
+| 8 `domain-rust` | designed in revision 9; not written |
+| 9 `domain-typescript` | designed in revision 9; not written |
+
+Revision 9's additions to runs 2 and 3 are designed and not written.
 
 ## Review record
 
