@@ -33,7 +33,7 @@
         </tbody>
       </table>
     </div>
-    <p>This is revision 12. It changes seven skills in one pull request and proposes changes to two more, the Rust and TypeScript standards, which joined on the evening of 5 December with the additions below and are held. Automated testing gets a skill of its own, <code>practices-testing</code>. A second new skill, <code>audit-tests</code>, assesses an existing suite and changes nothing. The line that tells agents to keep many unit tests goes, and the Implementer and Verifier roles are pointed at the new skill. The full design also brings Hegel's two published skills into the plugin unchanged, called by <code>practices-testing</code> for how a property test is written; that part is held until you answer the first question.</p>
+    <p>This is revision 13. It changes seven skills in one pull request and proposes changes to two more, the Rust and TypeScript standards, which joined on the evening of 5 December with the additions below and are held. Automated testing gets a skill of its own, <code>practices-testing</code>. A second new skill, <code>audit-tests</code>, assesses an existing suite and changes nothing. The line that tells agents to keep many unit tests goes, and the Implementer and Verifier roles are pointed at the new skill. The full design also brings Hegel's two published skills into the plugin unchanged, called by <code>practices-testing</code> for how a property test is written; that part is held until you answer the first question.</p>
     <p>A <strong>behavior</strong> is something a user or caller can observe and depends on. Its <strong>owning test</strong> is the primary home of the evidence that it broke. A <strong>generated</strong> case is one a library draws, as Hegel does. A <strong>lane</strong> is a group of tests the repository runs together on one schedule. <strong>Verification</strong> judges an agreed outcome on its declared target; the <strong>suite</strong> is the tests kept in the repository.</p>
 
     <h2 id="additions">Added on the evening of 5 December: three things from the article</h2>
@@ -51,7 +51,7 @@
     <p><strong>Bombadil stays in, as a follow-up.</strong> You said not to drop it and to have it properly evaluated. My first reading of it was second-hand and stale. A Sol helper is evaluating release 0.8.1, which has a manual and a terminal driver beside the browser one. In the runs so far it caught a deliberate violation on one of your generated pages, replayed it from its trace and shrank it. What the skills should say about it is designed after that evaluation is read, and no skill text about it is in this revision.</p>
 
     <h2 id="state-machines">Added at your request: state-machine tests with Hegel</h2>
-    <p>You asked for a skill or reference file on using Hegel for implicit or explicit state machines. It is a new reference in <code>practices-testing</code>, loaded when a rule is about any sequence of operations on something that keeps state. The review has not read it yet.</p>
+    <p>You asked for a skill or reference file on using Hegel for implicit or explicit state machines. It is a new reference in <code>practices-testing</code>, loaded when a rule is about any sequence of operations on something that keeps state. The review read the first draft and returned nine findings; this is the corrected one.</p>
     <div class="ex-table-scroll" data-width="canvas">
       <table>
         <thead><tr><th>What it teaches</th><th>Why</th></tr></thead>
@@ -65,7 +65,7 @@
         </tbody>
       </table>
     </div>
-    <p>I ran one such test before writing it: on correct code it passed and reached all twenty pairs of operation and state, the rarest only 14 times in 6,000 steps. With a planted defect it failed and reported four steps: create, start, finish, start.</p>
+    <p>I ran one such test before writing it. On correct code it passed and counted all twenty pairs of operation and state, the rarest only 7 times in about 5,900 steps. With a completed session made startable it failed in four steps: create, start, finish, start. With a cancel that was accepted and left the session running it failed in three. With two cases instead of two hundred, the test failed because six pairs were never reached.</p>
 
     <h2 id="which-skills">Which skills change</h2>
     <p>The drawing shows the first seven runs. Runs 8 and 9 would add paragraphs to the Rust and TypeScript standards and load nothing; both are held.</p>
@@ -230,7 +230,7 @@ flowchart TD
     <ex-markdown id="draft-add-generated" label="written: generated tests, with the new section on draws" src="./drafts/additions-draws/practices-testing/references/generated-tests.md"></ex-markdown>
     <ex-markdown id="draft-add-choosing" label="written: choosing the test, with the fault item" src="./drafts/additions-draws/practices-testing/references/choosing-the-test.md"></ex-markdown>
     <h3 id="draft-additions-state-machines">Proposed on the evening of 5 December: state-machine tests</h3>
-    <p>Not yet read by the review. The skill file itself gains one sentence in step 3, so only the new reference is shown.</p>
+    <p>Not yet accepted by the review. The skill file itself gains one sentence in step 3, so only the new reference is shown.</p>
     <ex-markdown id="draft-add-state-machines" label="proposed: practices-testing, state-machine tests" src="./drafts/additions-state-machines/practices-testing/references/state-machine-tests.md"></ex-markdown>
     <h3 id="draft-additions-mutation">Proposed on the evening of 5 December: mutation runs</h3>
     <p>Not yet accepted by the review, and held for your answer on when a mutation run is owed. Written whole or not at all.</p>
