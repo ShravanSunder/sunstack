@@ -1,6 +1,6 @@
 # Changelog
 
-- [2026-12-05 Add practices-testing and audit-tests; drop the unit-test ratio](2026-12-05-testing-practice-and-test-audit.md)
+- [2026-12-06 Add practices-testing and audit-tests; tests start from a rule; drop the unit-test ratio](2026-12-05-testing-practice-and-test-audit.md)
 - [2026-12-06 Sync vendored agent-collaboration skill to codex-router v0.1.181+#527 and fix practices-collaboration DM addressing](2026-12-05-sync-agent-collaboration-v01181.md)
 - [2026-12-01 Remove README cruft, slim plugin READMEs, tighten changelog rules, and drop dead base return tokens](2026-12-01-cruft-removal-readmes-and-tokens.md)
 - [2026-11-30 Move research routing, monorepo root, and gh stack into sunstack-dev skills](2026-11-30-phase1-skill-owned-moves.md)
