@@ -479,7 +479,7 @@ The layer item is replaced as "Run 7" above gives it.
 | 8 `domain-rust` | proposed in the additions; held for D31; not written |
 | 9 `domain-typescript` | proposed in the additions; held for D31; the Lead recommends leaving it out; not written |
 
-The additions to runs 2 and 3, and the new shared reference, are proposed and not written. Round 9 returned `revise-first` on revision 9 and round 10 on revision 10; revision 11 has not been reviewed.
+Of the additions, the `additions-draws` projection is implemented in run 2: round 11 accepted it at `63d341a8` and it was written the same evening. The `additions-mutation` projection is proposed and not written: round 11 left four findings partly open on it, and it waits on D30.
 
 ## Review record
 
@@ -633,6 +633,10 @@ Accepted revision for `write-now`: `ac2bda13`. Still open, and the owner's: D24 
 | N10-01: an authorized run that is not owed skipped the checks before a run | Step 7's condition also covers a run the assignment asks for, and the reference says it is made the same way. Task A gains that session and its no-grant contrast |
 | N10-02: "a test shaped for one hard case sits beside the broad one" asked for a second test | "a draw ... never displaces the broad one. Both can feed one test" |
 
+**Round 11, 5 December 2026, on commit `63d341a8`.** The same pair. N10-01 and N10-02 closed; R9-04, R9-06, R9-08 and R9-11 are partly closed; of Opus's four new candidates one was folded into R9-06 and three were rejected. Open findings: 14, 6, 4. Verdict: `great` for the `additions-draws` projection and `targeted-revision` overall. Implementation decision: `accepted-to-implement` now for `additions-draws` only, as its three whole files, for R2.20, R2.21, S2.10 and S2.13; `revise-first` and held for `additions-mutation`, with no conditional acceptance; runs 8 and 9 still held on D31. The review lead agreed that the reading half waits with the execution half. Records: `opus-teaching/candidates-11.md`, `lead/verification-11.md`.
+
+What stays open on `additions-mutation`: the audit's run must be bound to its grant and allowed output places as well as to its request, and both held paragraphs must rule out the in-place mode in the assigned checkout (R9-04); "not reached" must not become "no owner" without positive evidence about every test that could own the behavior, and a run's receipt must carry its configuration (R9-06); the held Rust paragraph must say "may" where its requirement does (R9-08); and task C must be bound to the mutation projection too, or the draws projection made its prerequisite (R9-11).
+
 ## Implementation record
 
 Written on 5 December 2026 from the `write-now` profile at `ac2bda13`, one run per skill, by the Lead. Each run's diff was compared with its row of the profile.
@@ -689,3 +693,17 @@ Proof posture, unchanged: drafted from user intent; behavior not yet evaluated. 
 `pnpm --dir tests/skills test`: the first run on this head failed four tests in `sync-skills.test.ts`. Each makes a commit in a temporary repository, the machine's Git configuration signs commits through 1Password, and with the owner away the signing request failed ("failed to fill whole buffer"). Rerun with commit signing switched off for the test process only (`GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=commit.gpgsign GIT_CONFIG_VALUE_0=false`): 44 of 44 files, 416 passed, 2 skipped. `typecheck` and `claude plugin validate .` passed on this head. Two harness findings for their owner, outside this change: those tests depend on the machine's signing setup, and the integration tests can return an empty lint report under parallel load.
 
 **Implementation review, round 3, on commit `45fae149`.** F02 closed at source. Open findings: 14, 1, 0. Verdict: `great` for the reviewed source; ship decision `source-only`, which is not a verdict on readiness to merge. Record: `lead/verification-3.md`. Before merge the review lead still asks for tasks A to E and the trigger trials in their `write-now` form, the checks accounted for on the pull request's head, and the owner's reading of the wording.
+
+**The `additions-draws` projection, written on 5 December 2026 from `63d341a8`,** which design review round 11 accepted to implement for R2.20, R2.21, S2.10 and S2.13. One run, on `practices-testing`, by the Lead.
+
+| Written | Deviation from the projection |
+| --- | --- |
+| `practices-testing/SKILL.md`, `references/generated-tests.md` and `references/choosing-the-test.md`, each copied whole from `drafts/additions-draws/practices-testing/` | None. Each written file equals its draft byte for byte |
+
+With it: one line added to the changelog entry and its "held" line extended. No version moves: 3.15.0 is not released.
+
+Self-check on the changed skill folder after the last edit: `sunstack lint` with the repository's skill-rules config. Status `clean`; 0 errors, 0 warnings, no unsure piece, nothing incomplete and no rule skipped; 1 model request. Decided exclusions, apart from gaps: 1 piece not applicable and 10 rule and file pairs with no matching piece. Report kept in the worktree at `tmp/lint/additions-draws-1.json`.
+
+Static validation on the same tree: `pnpm --dir tests/skills test`, 44 of 44 files, 416 passed and 2 skipped, exit 0, on the first run; `typecheck` clean; `claude plugin validate .` passed.
+
+Still owed for this projection: task C's draw check and fault arm, which have not been run, so the posture stays "drafted from user intent; behavior not yet evaluated"; the implementation review; and the owner's read.

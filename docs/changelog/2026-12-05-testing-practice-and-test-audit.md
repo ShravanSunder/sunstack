@@ -10,7 +10,8 @@
   - The test principle gains a third decision, which cases a test runs: pin what the claim depends on, walk a space that fits, generate the rest and count what ran.
   - Under the owner's standards a test's lane follows what it keeps real (a process, a socket, real time or real storage); Swift's layer list becomes advice.
   - The Implementer loads `practices-testing` before changing tests; the Verifier returns a test that adds nothing to another, and checks a generated test's reach.
-- **Held, not in this release:** vendoring Hegel's published skills and the property-library standard, pending two owner decisions.
+  - Added the same evening: `practices-testing` says how to shape what a generator draws so the hard case comes up, and to repair the draw when a required generated count is zero; and how to place a fault at one moment with a held step or a seeded simulation, keeping real whatever owns the failure.
+- **Held, not in this release:** vendoring Hegel's published skills and the property-library standard, pending two owner decisions; mutation runs and the tools the language standards name, pending two more.
 - **Validation (static):** `sunstack lint` on the seven changed skills (0 errors, 0 warnings, 2 unsure pieces in unchanged lines, read and kept); `pnpm --dir tests/skills test` (44/44 files, 416 passed | 2 skipped) and `typecheck`; `claude plugin validate .` (passed).
 - **Proof posture:** drafted from user intent; behavior not yet evaluated. The planned agent tasks and trigger trials have not been run.
 - **Platform & refresh status:** `codex plugin list` reads the installed cache, not this branch; Cursor has no standalone validator CLI. Installed caches were not refreshed. A refresh is a separate release step that needs its own authorization and is not evidence for this change.
