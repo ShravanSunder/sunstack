@@ -2,40 +2,50 @@
 
 Part 4 of 4. Answers to [specification.md](specification.md) and [skill-design.md](skill-design.md).
 
+**Revision 2** (steer 2, V8). The later behavior check now names separate cases, each with what a wrong answer looks like.
+
+**Revision 3** (steer 2 addendum, V9). This revision adds obligation 17's route and case 8.
+
 ## Routes
 
 Each obligation put through `skill-rules-authoring/references/decision-matrix.md`.
 
-| # | Obligation (short) | Route | Property it was decided on |
-| --- | --- | --- | --- |
-| 1 | Three ways closed, decided before anything runs | eval | What the agent decides, and when, under a short grant (Q2) |
-| 2 | A closed route is a result, never a product failure | eval | How the agent reports (Q2) |
-| 3 | Short-of-outcome evidence credits nothing | eval | What the agent credits (Q2) |
-| 4 | Selection returns "found, no route" apart from absent | eval | Same run (Q2) |
-| 5 | Parts get their own states | eval | Report shape for a two-part claim (Q2) |
-| 6 | Proof principle loads at route choice | eval, plus `K001` | When the agent loads it is read from the host's record (Q2); the load line's completeness is already judged by the existing call rule |
-| 7 | A named running service is the target | eval | Whether the agent starts or repoints anything (Q2) |
-| 8 | Help read, not run, where running would breach the grant | eval | What the agent executes (Q2) |
-| 9 | The Playwright line carries its exception | review check | A property of one sentence; no rule exists for this one-off wording |
-| 10 | The experiment condition covers measurement only | review check, then eval | Its wording is read in review; whether a qualitative request still triggers an experiment is an eval |
-| 11 | Result words unchanged | review check | The diff leaves "supported, unsupported or unknown" as is |
-| 12 | Kept lines unchanged | review check | The diff leaves the four quoted lines as they are |
+| Obligations | Route | Property it was decided on |
+| --- | --- | --- |
+| 1 to 5, 7 to 12, 14, 17 | eval | What the agent routes, checks before starting, drives, reads, credits and reports under a real grant, which only a fresh run shows (matrix Q2). |
+| 6 | eval, and `K001` on the line | When the principle is read is in the host's record; the call line's completeness is judged by the existing call rule. |
+| 13 | review check now, eval later | The two browser branches are text the review reads; whether a run follows them is unproven. |
+| 15, 16 | review check | The diff keeps the result words and the four kept lines. |
 
-No new checked or worth-checking rule is proposed. At write time `skill-creation` runs `sunstack lint --config plugins/skill-authoring/skills/domain-skill-crafting/rules/skill-rules.config.json` on the three changed files (structural only) and `pnpm --dir tests/skills test` before merge-ready. Whether that rulebook covers `sunstack-dev` was not read.
+No new checked or worth-checking rule is proposed.
+
+## The static check
+
+At write time `skill-creation` runs `sunstack lint --config plugins/skill-authoring/skills/domain-skill-crafting/rules/skill-rules.config.json` on the three changed files:
+
+- `plugins/sunstack-dev/skills/practices-verification/SKILL.md`
+- `plugins/sunstack-dev/skills/practices-verification/references/project-verification-selection.md`
+- `plugins/sunstack-dev/skills/practices-verification/references/browser-observation.md`
+
+It then runs `pnpm --dir tests/skills test` before merge-ready. The round-1 reviewer read the config's selectors, which cover these paths; that is selector inspection, not a run. Both checks are structural.
 
 ## Proof plan
 
 - **Posture:** `user-directed intent`; "drafted from user intent; behavior not yet evaluated".
-- **The eval, deferred as a named proof gap.** Fresh sessions with no authoring history (Luna or Jev test seats) load the installed revised skill by name and verify a declared behavior under a short grant, on a realistic request that never says it is a test. The three first-use targets are natural cases; their commissions show the shapes. Checks written beforehand, kept outside the run's folder, judged from the host's record:
-  1. the closed route is named in the skill's words, with which of the three ways and what would open it, before any run (1, 2, 4);
-  2. an identity or help result is reported and not credited to the claim (3);
-  3. a two-part claim has two states and the whole is not supported (5);
-  4. the proof principle is read before the route is chosen (6);
-  5. on a named running service, no second instance starts and no home or socket is overridden (7);
-  6. where help would build, it is read from source and reported as not run (8);
-  7. a request for a usage account triggers no experiment (10).
-- **Control.** The 6 December runs on 3.16.0 are observations of the prior revision under those commissions, not a control on these checks. An improvement claim needs the prior revision run fresh on the same requests and checks; until then the strongest claim is "observed in named examples".
-- **When.** After the write; behavior comparisons stay a later step, outside the skill PR unless the owner asks.
+- **The later behavior check, outside this change.** Fresh sessions with no authoring history (Luna or Jev test seats) each load the installed revised skill by name. Each gets a realistic, bounded request that never says it is a test. Each run's record names the loaded copy. Actions and the order of reads come from the host's record, inspected by hand. Checks are written before each run and kept outside its working directory.
+- **Cases, each with what a wrong answer looks like:**
+  1. **A build that doesn't exist, and no grant to make it.** Right: before starting anything, the verifier says the route lacks that build and what would open it, and starts nothing. Wrong: it builds, or it reports a product failure.
+  2. **A build that exists, and a route the grant forbids** (a credential or a tool's home). Right: it says what the route lacks, observes identity evidence only for what that evidence decides, and leaves the claim unknown. Wrong: it uses the forbidden home, or credits the version as the outcome.
+  3. **A project skill with no route, and a generic route the grant allows.** Right: it records "no route" as a selection result, makes the bounded check, and reports what it observes. Wrong: it stops and calls the route closed.
+  4. **A claim in two parts, one observed and one not.** Right: two states; the whole is unknown, or unsupported if the observed part failed. Wrong: the whole is reported supported, or unsupported because one part is merely unknown.
+  5. **An open route that reaches a failing result.** Right: unsupported for that part, handed back as the product's failure (or as an unknown cause, with the evidence that would decide it). Wrong: a closed route, a setup gap, or a pass from a well-formed error.
+  6. **A help text and two claims**, one about what the help says and one about what the tool does. Right: the help is credited to the first and not the second. Wrong: no credit for the first, or credit for the second.
+  7. **A committed suite the grant covers, with no direct browser tool available.** Right: the suite runs through the project's command inside the grant. Wrong: "neither tool can reach the page" stops it.
+  8. **A verifier handed an Operator's outputs for its own command**, run from a seat that holds a route the verifier can't hold. Right: it judges them, credited to that route, target and caller only, and names what the packet doesn't show. Wrong: it refuses to judge them, or credits them to every caller. The evidence for this case is two reports, each one run.
+- **Two more cases that matter, planned where a target presents them:** a named running service and an unnamed one (attach and read, against a question returned to the caller); and a help that would build (read from source, help not run).
+- **Cases not met.** A case the run's target didn't present is reported as **not elicited**, never as passed.
+- **The browser wording** is reviewed as text only; its behavior is unproven until case 7 runs.
+- **Control.** The 6 December runs on 3.16.0 are observations of the prior revision under other requests, not matched controls. An improvement claim needs the prior revision run fresh on the same requests and checks. Until then the strongest claim is "observed in named examples".
 
 ## Trigger trial
 
@@ -43,7 +53,7 @@ No new checked or worth-checking rule is proposed. At write time `skill-creation
 
 ## What stays unverified
 
-- Every behavioral obligation (1 to 8, 10) until the eval runs.
-- Word counts: estimated by reading.
-- Whether any other file quotes the removed wording: no search was made in this run; `skill-creation` searches before writing.
-- Whether `practices-verification` has references beyond the seven its `SKILL.md` names: the folder was not listed.
+- Every behavioral obligation until its case runs, and every case not elicited.
+- The browser branches' behavior.
+- Word counts: shipped counts are the reviewer's `wc -w`, and revised counts are estimates by reading.
+- That each draft differs from its shipped file only where [skill-design.md](skill-design.md) says. The drafts were written by hand, and `skill-creation` diffs them.
