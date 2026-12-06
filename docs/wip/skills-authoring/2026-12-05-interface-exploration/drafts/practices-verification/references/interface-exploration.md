@@ -35,7 +35,9 @@ A run, a replay and a shrink each take real actions on the target. Before any of
 
 When any of these is unknown or unsafe, run nothing and return it as a setup gap. A target that looks disposable and reaches a shared database is not disposable. Building isolation is setup too, and yours only where the assignment covers it.
 
-When a run shows the target reaching something that was not on your list, stop. Keep the evidence where it is, tell your caller which actions were taken and what they may have changed, and make no further run until that reach is known and allowed.
+Decide, before the first run, where you will see what the run actually reached: the target's own request log, the log of the server or fixture behind it, or a network record your grant lets you keep. The tool's trace may not show it; Bombadil's browser trace holds the page's address and no list of the requests the page made. Read that record after the first run. Where nothing you may read shows reach, say so in your return: the list taken from the configuration is then all that stands behind the run.
+
+When that record, or anything else, shows the target reaching something that was not on your list, stop. Keep the evidence where it is, tell your caller which actions were taken and what they may have changed, and make no further run, replay or shrink until that reach is known and allowed.
 
 A target that needs a signed-in user is outside what this reference teaches: nothing here was run against one. Where the project's verification skill already supplies a test identity and says how a tool receives it, use that and nothing else. Otherwise return the gap. Never a person's credentials.
 
@@ -111,13 +113,13 @@ A scratch terminal program keeps a balance and prints it on commit. Its contract
 
 ## Bombadil's calls
 
-Use the exploration tool the repository has or the assignment names, and its own documentation for its calls. Where that tool is Bombadil, these are the names. The command and specification forms were run at 0.8.1. The exit statuses for a violation, a diverged replay and a clean run were seen; how a stall or an interruption ends was read in the tool's source and not run. The tool marks its terminal driver, its shrinking and its many-run mode experimental, and its trace format has changed between releases: check each name against the version in use, and keep that version with every trace.
+Use the exploration tool the repository has or the assignment names, and its own documentation for its calls. Where that tool is Bombadil, these are the names. The command and specification forms were run at 0.8.1. The exit statuses for a violation, a diverged replay and a clean run were seen; how a stall or an interruption ends, the lines that say why a run ended, and what a trace holds were read in the tool's source and not run. A replay's ending line says it finished; whether it took the same actions on the same controls is still yours to compare. The tool marks its terminal driver, its shrinking and its many-run mode experimental, and its trace format has changed between releases: check each name against the version in use, and keep that version with every trace.
 
 | | Browser page | Terminal program |
 | --- | --- | --- |
 | Explore | `bombadil browser test --headless --time-limit <t> --exit-on-violation --output-path <trace> <url> <spec>` | `bombadil terminal test --specification <spec> --time-limit <t> --exit-on-violation --output-path <trace> -- <program>` |
 | Replay | `bombadil browser test --headless --reproduce <trace> --output-path <new trace> <url> <spec>`, with the original's other options. It takes no time limit, so bound it yourself | `bombadil terminal test --specification <spec> --reproduce <trace> --output-path <new trace> -- <program>`, with the original's other options |
-| Shrink | `bombadil browser shrink --headless --trace <trace> --property <name> --output-path <smaller> <url> <spec>`. It replays the original three times first by default, and `--time-limit <t>` bounds it, keeping the smallest trace found by then | `bombadil terminal shrink --trace <trace> --property <name> --specification <spec> --output-path <smaller> -- <program>`, on the same terms |
+| Shrink | `bombadil browser shrink --headless --trace <trace> --property <name> --output-path <smaller> <url> <spec>`. It replays the original three times first by default, and `--time-limit <t>` bounds it, keeping the smallest trace found by then. A shrink stopped before those replays finish has no result | `bombadil terminal shrink --trace <trace> --property <name> --specification <spec> --output-path <smaller> -- <program>`, on the same terms |
 | Read a trace | `bombadil trace --json <trace>`; `--screenshots <dir>` writes the pictures into a directory you name | `bombadil trace --json --screen <trace>` |
 | Size | `--width`, `--height` | `--columns`, `--rows` |
 | The outcome | `extract((state) => ...)` from `@antithesishq/bombadil/browser`, over `state.document` and `state.window` | `extract((state) => ...)` from `@antithesishq/bombadil/terminal`, over `state.grid` |
@@ -126,7 +128,7 @@ Use the exploration tool the repository has or the assignment names, and its own
 | The property and the witness | `always(...)`, `next(...)` and `eventually(...).within(n, "seconds")` from `@antithesishq/bombadil`, each exported by name | `always(...)` and `eventually(...).within(n, "seconds")`, on the same terms |
 | Built-in checks | exported from `@antithesishq/bombadil/browser/defaults`. A specification of your own includes only the ones it exports again | exported from `@antithesishq/bombadil/terminal/defaults`, on the same terms |
 | Exit status | 2 when a property was violated. 1 for an error of any kind, a diverged replay and a stalled browser among them: read the message. 0 otherwise, an interrupted run included. From `shrink`, 0 means a trace was written | 2 when a property was violated. 1 for an error, a diverged replay among them. 0 otherwise, a stalled or interrupted run included. From `shrink`, 0 means a trace was written |
-| Why the run ended | the line that begins "Test finished", "Test stopped" or "Test was interrupted" | the line that begins "Exited" |
+| Why the run ended | the line that begins "Test finished", "Test stopped" or "Test was interrupted"; a replay that ran to its end prints "Reproduction finished" | the line that begins "Exited"; a replay that ran to its end prints "Exited after reproduction finished" |
 
 There is no seed to pass. A failure is brought back from its trace.
 
