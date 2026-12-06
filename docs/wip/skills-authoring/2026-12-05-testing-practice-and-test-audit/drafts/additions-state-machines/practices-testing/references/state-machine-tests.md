@@ -1,45 +1,54 @@
 # State-Machine Tests
 
-This reference owns how to build a test that drives something stateful through sequences of operations a library chooses: what goes in the model, what a rule, a precondition and an invariant are, what the library decides for you, and the calls for it in Hegel. Where the expected answer comes from, walking short sequences and counting reach belong to the test principle's reference, and shaping draws belongs to `generated-tests.md`; the main path has loaded both. Expected inputs: the claim, its contract, and the boundary the test runs at. Return: the model and the contract lines it is written from; the rules, with the refusals among them; the invariants, and which run after every step; each transition the run must reach; and the boundary or boundaries it runs at.
+This reference owns how to build a generated test that drives something stateful through sequences of operations: what goes in the model, what a rule, a precondition and an invariant are, which runner to use, and the calls for it in Hegel. Where the expected answer comes from, walking every short sequence and counting reach belong to the test principle's reference, and shaping draws belongs to `generated-tests.md`; the main path has loaded both, and nothing here replaces a walk or a pinned case they call for. Expected inputs: the claim, its contract, and the boundary the test runs at. Return: the model and the contract lines it is written from; the rules, with the refusals among them; the invariants, and which run after every step; each transition the run must reach and from which source; and the boundary or boundaries it runs at.
 
 ## The code needs no state machine
 
 A state-machine test models what a caller can observe. The code under test may be an explicit reducer. It may be four methods and a map, or a store behind a socket with no state type anywhere. The test is the same in each case: a small model of what the contract says a caller should see, with the real thing beside it. Don't copy the production structure into the model. A queue spread over three services is modeled as "requests pending, requests answered, requests cancelled".
 
-Write the contract as a table before the test: for each operation, the states it is accepted in and what follows, and that every other combination is refused and changes nothing. That table is where the model comes from.
+Write the contract down before the test: for each operation, when it is accepted and what follows, when it is refused, and what a refusal leaves behind. Write what the contract says and nothing tidier. A condition may be a predicate over the state, such as a balance below a limit, and not one of a few named states. A repeated cancel may be accepted and change nothing. A refusal may leave an audit record. Assert "nothing changed" only where the contract promises it. That written contract is where the model comes from.
 
 ## The four parts
 
 - **State.** One value for each case, built fresh in the test body: the real thing, or a handle to it, and the model. The library resets nothing it didn't build.
-- **Rules.** One for each operation a caller can perform, called through the public interface. A rule draws its arguments, applies the operation to the real thing, and checks what came back (the result, the refusal, the effect) against what the model says it should be. Then it updates the model.
-- **Preconditions.** A rule may say there is nothing to act on now: no session exists to read. The library drops that step and picks another. A precondition is never a filter for calls the product must refuse. Starting a session that has completed is a rule's business: make the call, and assert the refusal and that nothing changed. Those calls are where defects are usually found.
+- **Rules.** One for each operation a caller can perform, called through the public interface. A rule draws its arguments, applies the operation to the real thing, and checks what came back and what it left (the result, the refusal, the effect, the state a caller can read) against what the model says. Then it updates the model.
+- **Preconditions.** A rule may say there is nothing to act on now: no session exists to read. The step is dropped and another is picked. A precondition is never a filter for calls the product must refuse. Starting a session that has completed is a rule's business: make the call, and assert the refusal and what the contract says it leaves. Those calls are where defects are usually found.
 - **Invariants.** What must hold whatever happened: the real thing's observable state equals the model's; no cancelled session has work running.
 
-Three facts about how a library runs these change what you write:
+Count a transition only after the checks that judge it, the resulting state included. A count taken when the call was accepted credits a step whose effect was wrong.
 
-- **A dropped step is not undone.** Whatever a rule did before its precondition failed has happened. Check the precondition, and make every draw that can fail, before touching the model or the real thing.
-- **Invariants are sampled unless you say otherwise.** Hegel checks each one on the first and the last state, and between steps only now and then. Mark an invariant that must see every intermediate state to run after every step.
-- **A case may leave a rule out.** The library chooses which rules a case uses and how often, and a weight is a hint. A rare transition can go unvisited through a whole run that passes. Count each transition the claim names after its assertion, and fail the test at zero.
+## Which runner
 
-## What you no longer write
+Use the library's own state-machine runner where it has one. It draws each step with the state in hand, drops a step whose precondition fails, checks invariants between steps, and shrinks a failure by removing whole steps.
 
-The library chooses the rules, their order and their arguments. When a case fails it removes steps and simplifies arguments until a short sequence still fails. A loop that draws a list of operations and walks it rebuilds that by hand, without the shrinking.
+Where the library has none, draw a list of operations and apply them in a loop. Most libraries shrink such a list too. What you give up is drawing a step from the state the earlier steps produced, so each operation's precondition is checked as the loop reaches it, and an operation that can't apply is skipped and not counted.
 
-A history the claim depends on, such as a reply lost and then retried, is still pinned, or built as one rule that performs the whole history. No budget guarantees the library assembles it.
+Neither is the complete walk of every short sequence that the test principle asks for when the space is small; that walk stays. And neither replaces a pinned history. A history the claim depends on, such as a reply lost and then retried, runs every time as a written case. A rule that performs that whole history makes it likelier in generated runs and gets a generated count of its own; it is never the pin.
 
-A shrunk failure reads as a short list of steps. Keep it as a pinned case with a name.
+A shrunk failure reads as a short list of steps. Write it down as a pinned case with a name: that is the replay that always works.
+
+## How Hegel runs a machine
+
+Three facts change what you write. They are Hegel's; check each one in another library's documentation before relying on it.
+
+- **A dropped step is not undone.** Whatever a rule did before its `assume` failed has happened. Check the precondition, and make every draw that can fail, before touching the model or the real thing.
+- **Invariants are sampled unless you say otherwise.** Each one is checked on the first and the last state, and between steps only now and then. Mark an invariant that must see every intermediate state to run after every step.
+- **A case may leave a rule out.** Hegel chooses which rules a case uses and how often, and a weight is a hint. A rare transition can go unvisited through a whole run that passes. Count each transition the claim names, and fail the test at zero.
 
 ## One machine, several boundaries
 
-The model, the rules and the invariants describe the contract, and the contract is the same at every boundary. Put the real calls behind a small adapter. Then the same machine runs in process, where it is cheap and takes thousands of steps, and against the real service, with fewer steps in the slow lane. Each run shows its own boundary: a green in-process run says nothing about the socket. At a real boundary every case still starts fresh, with a new instance, a reset store, or a new namespace on a shared service.
+Where the same contract holds at two boundaries, write the model, the rules and the invariants once and put the real calls behind a small adapter. The machine then runs in process, where it is cheap and takes thousands of steps, and against the real service, with fewer steps in the slow lane. Each run shows its own boundary: a green in-process run says nothing about the socket. What one boundary adds to the contract, such as what a transport owes on a dropped connection, is asserted at that boundary and kept out of the shared machine. At a real boundary every case still starts fresh, with a new instance, a reset store, or a new namespace on a shared service.
 
-A machine is a poor tool for one exact interleaving. A library that runs rules on several threads does not control the scheduler. Place a decisive interleaving with a step the test holds.
+A machine is a poor tool for one exact interleaving. A runner that puts rules on several threads does not control the scheduler. Place a decisive interleaving with a step the test holds.
 
-## A machine that ran
+## A machine, and four runs of it
 
-A session manager has create, start, finish and cancel; completed and cancelled are final. The test draws from four identifiers, so that operations land on sessions that exist. Each rule compares "was it accepted" with the table and counts the outcome. One invariant, checked after every step, compares every session's status with the model.
+A session manager has create, start, finish and cancel; completed and cancelled are final, and its contract says a refused call leaves the session as it was. The test draws from four identifiers, so that operations land on sessions that exist. Each rule checks whether the call was accepted and what status it left, against the table, and only then counts that pair of operation and state. After the run, the test fails if any of the twenty pairs was never counted.
 
-On correct code, 200 cases of 30 steps passed and reached all twenty pairs of operation and state. Cancelling a completed session was reached 14 times, and creating a session that already exists 1,076 times. Without the counts nobody would know the rare pair was reached at all. With a defect planted, so that a completed session could be started again, the run failed and reported four steps: create, start, finish, start.
+- On correct code, with 200 cases of at most 30 steps, it passed. Every pair was counted; the rarest 7 times and the commonest 1,209.
+- With a completed session made startable again, it failed and reported four steps: create, start, finish, start.
+- With cancel accepted on a running session and the session left running, it failed and reported three steps: create, start, cancel. Checking only "was it accepted" would have passed this.
+- With 2 cases instead of 200, the property held and the test still failed, on reach: six pairs were never counted.
 
 ## Hegel's calls
 
@@ -48,16 +57,16 @@ Use the repository's property library, and its own documentation for the calls. 
 | | Rust | TypeScript |
 | --- | --- | --- |
 | Declare | `#[hegel::state_machine]` on the `impl` of the test's own state struct | a `hegel.stateful.StateMachine<State>` object: `{ rules, invariants }` |
-| A rule | `#[rule] fn name(&mut self, tc: TestCase)`, drawing with `tc.draw(...)` and returning nothing | `name: (tc, state) => { ... }`, drawing with `tc.draw(...)` |
+| A rule | `#[rule] fn name(&mut self, tc: TestCase)`, drawing with `tc.draw(...)` and returning nothing | `name: (tc, state) => { ... }`, drawing with `tc.draw(...)`, which takes the generator alone |
 | Nothing to act on | `tc.assume(condition)`, first in the rule | `tc.assume(condition)`, first in the rule |
 | A value an earlier rule made | `hegel::stateful::pool(&tc)`, or a small range of identifiers | `new hegel.stateful.Pool(tc)`, or a small range of identifiers |
 | An invariant | `#[invariant]` is sampled; `#[invariant(always_run)]` runs after every step | a function is sampled; `{ check, alwaysCheck: true }` runs after every step |
 | Run | `hegel::stateful::machine(state).steps(n).run(tc)` inside `#[hegel::test]` | `hegel.stateful.run(tc, machine, state, { stepCount: n })` inside `hegel.test` |
-| Steps and cases | 50 steps unless set; cases with `#[hegel::test(test_cases = n)]` | 50 steps unless set; cases with `{ testCases: n }` in the test's settings |
-| A real asynchronous service | rules are synchronous, so the state owns a runtime and blocks on it | `await hegel.stateful.runAsync(...)` inside `hegel.testAsync`, which awaits each rule |
-| Rules on several threads | `#[hegel::concurrent_state_machine]` with `.run_concurrent(tc)`; invariants run between rounds, never between two threads' actions | its stateful module has none |
-| Run a failure again | paste the printed `#[hegel::reproduce_failure("...")]` below `#[hegel::test]` | set `seed` in the test's settings; the report lists each step and its draws |
+| Steps and cases | at most 50 steps in a case unless set; cases with `#[hegel::test(test_cases = n)]` | at most 50 steps in a case unless set; cases with `{ testCases: n }` in the test's settings |
+| A real asynchronous service | rules are synchronous. In a plain `#[hegel::test]` body the state owns one runtime for the case and blocks on it. Never do that inside a Tokio test: it nests runtimes | `await hegel.stateful.runAsync(...)` inside `hegel.testAsync`, which awaits each rule in turn |
+| Rules on several threads | `#[hegel::concurrent_state_machine]` with `.run_concurrent(tc)`. One worker unless `max_concurrency` is raised; only rules in one group overlap; invariants run between rounds, never between two workers' actions. Say whether an overlap happened; the setting alone is not that | its stateful module has none |
+| A failure, again | when the report prints a `#[hegel::reproduce_failure("...")]` line, paste it below `#[hegel::test]`. `HEGEL_SEED` reruns the campaign, not the shrunk case | the report lists each step and its draws. `seed` in the settings reruns the campaign, not the shrunk case |
 
 ## When to stop
 
-Stop when the model is written from the contract's table; each operation a caller can perform is a rule, the refused calls included; each precondition comes before any change; the invariants that must see every step are marked; each transition the claim names is counted after its assertion and fails the test at zero; and each boundary the machine runs at is named with its lane.
+Stop when the model is written from the contract; each operation a caller can perform is a rule, the refused calls included; each precondition comes before any change; the invariants that must see every step are marked; each transition the claim names is counted after the checks that judge it and fails the test at zero; a history the claim depends on is pinned; and each boundary the machine runs at is named with its lane.
