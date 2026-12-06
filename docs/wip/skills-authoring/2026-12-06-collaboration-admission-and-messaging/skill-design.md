@@ -187,8 +187,8 @@ review route: Sol skill-review at design and implementation stages
 
 | Run | Status | Evidence |
 | --- | --- | --- |
-| 1 | implemented | upstream `docs/skill-agent-collaboration-authoring-pass` @ `d9fdcb39`; deviations: kept the existing `--endpoint` clause for cross-Mac create (not named in the design); line 57 "resolve or admit" → "resolve" (admission now owned by the refusal table) |
-| 2 | implemented | ai-tools `skills/collaboration-authoring-pass` (pin `d9fdcb39`, versions 3.14.4 / 0.17.2, changelog); no deviation |
+| 1 | reviewed | implementation review `great` (round 5, I1 closed as an authorized named proof gap) at upstream `ced4a36b`. Implemented at `d9fdcb39`; deviations: kept the existing `--endpoint` clause for cross-Mac create (not named in the design); line 57 "resolve or admit" → "resolve" (admission now owned by the refusal table) |
+| 2 | reviewed | implementation review `great` (round 5) at ai-tools `8b070586` (pin `ced4a36b`, versions 3.14.4 / 0.17.2, changelog); no deviation |
 
 ## Review record
 
@@ -201,4 +201,4 @@ review route: Sol skill-review at design and implementation stages
 | 5 | `33aaa955` | same review lead | targeted-revision; F13 closed; new F14 (same-id resend after terminal `notSent`); flat (1 → 1) | revise-first |
 | 6 | `e188b8ed` | same review lead | great; F14 closed; 0 open (12 → 7 → 4 → 1 → 1 → 0) | **accepted-to-implement** |
 
-Implementation review (same review lead; reviewers `codex-local/01a24c5d-d226…`, `01a24c5d-d225-…0c0c`, `01a24c5d-d225-…b15d`, all gpt-6.2-sol high): rounds at upstream `d9fdcb39` / `b9fcaee9` / `2ff1878a` / `ced4a36b` and ai-tools `5fdf64aa` / `6d73c492` / `33956c93` / `9405a2f2`; open findings 10 → 5 → 2 → 1. Text findings I2–I10 closed; **I1 (proof sequencing) open pending the owner's decision**; ship decision `blocked` by I1 only. Run status stays `implemented` until I1 is settled and the review returns `great`.
+Implementation review (same review lead; reviewers `codex-local/01a24c5d-d226…`, `01a24c5d-d225-…0c0c`, `01a24c5d-d225-…b15d`, all gpt-6.2-sol high): rounds at upstream `d9fdcb39` / `b9fcaee9` / `2ff1878a` / `ced4a36b` and ai-tools `5fdf64aa` / `6d73c492` / `33956c93` / `9405a2f2`; open findings 10 → 5 → 2 → 1 → 0. Text findings I2–I10 closed by round 4; I1 closed in round 5 as an authorized named proof gap (D12). Final verdict `great`; ship decision `PR-ready candidate` at upstream `ced4a36b` / ai-tools `8b070586`.
