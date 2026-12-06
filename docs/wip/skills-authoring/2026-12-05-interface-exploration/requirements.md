@@ -4,6 +4,8 @@
 
 **Class:** behavior-changing. **Claim:** `practices-verification` gains a branch at step 2 that selects a new observation route, exploring a running interface with a tool that chooses its own actions, and a new reference that teaches it; one sentence in step 4 has an agent on that route run it as the reference says; one sentence in `references/browser-observation.md` says the route is not the same thing as driving a page yourself. An agent asked to explore a page or a terminal program does different work after the change. **Run:** update, one run, on `practices-verification`.
 
+**Revision 10, 6 December 2026:** the owner chose Bombadil as the default exploration tool (E10). The reference gains one sentence saying so; the class, claim and run are unchanged. **Revision 11:** the Lead ruled the order in which the tool is chosen, with the default last (X13 in the skill design part); his diff of the revision 10 draft is E11.
+
 **Reusable behavior:** this skill helps agents reliably explore a running browser page or terminal program with generated actions, and report only what such a run establishes, when an assignment asks for exploration, when a wrong behavior depends on how several user actions combine, or when they are handed such a run's trace to judge.
 
 **Existing owner:** none. No skill or shared reference under `plugins/` teaches a tool that chooses its own actions on an interface (searched 5 December 2026 for the tool's name, "fuzz" and "exploration"; the hits are unrelated uses of the words).
@@ -43,6 +45,8 @@ The new reference is reached only through step 2's branch. This set claims nothi
 | E7 | The released command line has no seed option (`--seed 42` was refused). A failure comes back from its trace. The tool's help marks the terminal driver, `shrink` and `fuzz` experimental; its changelog shows the trace format changed at 0.8.0 | `work/logs/cli-help.log`, `terminal-seed-cli.log`; the tool's changelog |
 | E8 | Not exercised: a sign-in path, an Electron or externally started browser, the many-run mode, mouse and resize actions in a terminal, a full-screen terminal program, any hosted or CI run. No flake rate was measured | E3's report, "What I could not run or read" |
 | E9 | The evaluation's recommendation: teach it as optional, bounded exploration by a verifier; a violation is a lead for a deterministic regression; a green run replaces neither a generated test, a placed fault nor a required journey; not a check on every change | E3's report, "Recommendation and tradeoffs" |
+| E10 | The owner's answer on a default tool: he chose "B. Yes, name it as the default now." The Lead had told him before he chose that the default would rest on the evaluation of two small targets (E4, E5) and that no other exploration tool was compared | The Lead's relay of the owner's answer, 6 December 2026 (brief `tmp/skill-writing/2026-12-06-owner-answers/brief.md`) |
+| E11 | `git diff --no-index --numstat` of the revision 10 draft `drafts/bombadil-default/.../interface-exploration.md` against the live file: 1 line added, 1 removed, inside "The tool" item; the changed line was read and is the one named | checked by the Lead, 6 December |
 
 ## Authoring basis
 
@@ -50,7 +54,7 @@ The new reference is reached only through step 2's branch. This set claims nothi
 
 ## Non-goals
 
-- Naming an exploration tool in the owner's standards as a default. That is the owner's choice to make and is raised on the page as a question; nothing here depends on it.
+- Revision 10 strikes this non-goal, which read: "Naming an exploration tool in the owner's standards as a default. That is the owner's choice to make and is raised on the page as a question; nothing here depends on it." The owner made that choice on 6 December (E10, X12): the reference names Bombadil as his default where a repository's instructions and the assignment name none. No language or code-standards skill names it; the default lives in the reference that owns the route.
 - Any change to `practices-testing`, `role-verifier`, `practices-verification-maintenance` or `audit-tests`.
 - Installing the tool anywhere, or adding it to a repository's lanes.
 - The tool's many-run mode, its attachment to an externally started browser or Electron app, native desktop interfaces, and any target that needs a signed-in user. None was exercised (E8), and the reference teaches no way to pass a credential to a tool.
