@@ -10,6 +10,8 @@
 
 **Revision 14, 6 December 2026:** design review 3, round 1, finding PR09 (X16). Success 5 now names the failure's kind, the exact source gap where no product expectation decides it, and a recipient for a setup, driver or fixture failure. The need is unchanged.
 
+**Revision 15, 6 December 2026:** design review 3, round 2, PR09 (X17). Success 5's recipient falls back to the caller whenever it can't be resolved, for any kind. The need is unchanged.
+
 **Reusable behavior:** this skill helps agents reliably explore a running browser page or terminal program with generated actions, and report only what such a run establishes, when an assignment asks for exploration, when a wrong behavior depends on how several user actions combine, or when they are handed such a run's trace to judge.
 
 **Existing owner:** none. No skill or shared reference under `plugins/` teaches a tool that chooses its own actions on an interface (searched 5 December 2026 for the tool's name, "fuzz" and "exploration"; the hits are unrelated uses of the words).
@@ -36,7 +38,7 @@ Revision 13 adds a fifth, from the owner's answers of 6 December, as relayed by 
 
 (His first answer that day, "A. In practices-testing; the principle keeps the judgment", governs the testing set and not this one.)
 
-5. An agent that observes a failure while verifying, paired with an Implementer or working alone, hands it back from the practice itself: the failure as seen on its target with its kind, the governing source that says it is wrong or the exact source gap where no product expectation decides it, the action or history that reached it, its reproduction or the reason there is none, and who should receive it, a setup, driver or fixture failure included (revision 14, X16, PR09). It writes no test; the lasting test goes to whoever owns the product's tests. An exploration's violation is handed back the same way, with the failing walk as its history and the replay and its kept trace as its reproduction. A role adds only who its pair is.
+5. An agent that observes a failure while verifying, paired with an Implementer or working alone, hands it back from the practice itself: the failure as seen on its target with its kind, the governing source that says it is wrong or the exact source gap where no product expectation decides it, the action or history that reached it, its reproduction or the reason there is none, and who should receive it, a setup, driver or fixture failure included (revision 14, X16, PR09), with the caller receiving any failure whose recipient can't be resolved (revision 15, X17). It writes no test; the lasting test goes to whoever owns the product's tests. An exploration's violation is handed back the same way, with the failing walk as its history and the replay and its kept trace as its reproduction. A role adds only who its pair is.
 
 ## Who reaches the skill, and when
 

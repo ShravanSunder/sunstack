@@ -30,7 +30,7 @@ Three answers are complete without a generator, each in its own right and not as
 
 A case added to an existing complete walk, such as a new row in a table that already covers every input, stays part of that walk: name the walk and its bound, and it is walked, not a pin.
 
-A behavior where no rule can be stated because the contract gives none is none of these: it is the test principle's gap, with the missing expectation named and its owner.
+A behavior is the test principle's gap only when telling its named wrong behavior apart needs an expectation the contract doesn't give, such as a limit it never states: name that missing expectation and its owner. A value the contract fixes is not that gap; for a claim about that value it is the third complete answer above.
 
 These questions choose the test for a behavior that needs a new owner, or has a rule and no test that states it; a new operation, or a behavior the existing examples don't state, is one of those. A new operation inside a lifecycle that an existing state-machine test already owns at the same boundary is not: it is a new rule in that machine, with its refusals and transitions. They are no duty to convert an existing example test whenever you touch it: a named case added to an existing example owner of that behavior is a pin, and extending that owner is still step 2's rule. Existing examples leave only by step 5's redundant route, once a property or a model has been added and shown to catch what they caught.
 

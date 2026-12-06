@@ -46,7 +46,7 @@ For each failure you observed, whoever made the run and whether or not a pair ex
 - the governing source that says it is wrong, or, where no product expectation decides it, exactly that: the expectation that is missing, or why none applies, as for a driver that crashed before reaching the product. Nothing is invented to fill this field;
 - the action or history that reached it;
 - its reproduction, or the reason there is none;
-- who should receive it: for a product defect, whoever owns the implementation, with the lasting test named for whoever owns the product's tests and pinned at the cheapest boundary that owns the behavior; for a disputed expectation, its owner; for a setup, driver or fixture failure, its own known owner (you, where your assignment names that driver path) or your caller; for an unknown cause, your caller.
+- who should receive it: for a product defect, whoever owns the implementation, with the lasting test named for whoever owns the product's tests and pinned at the cheapest boundary that owns the behavior; for a disputed expectation, its owner; for a setup, driver or fixture failure, its own known owner (you, where your assignment names that driver path); for an unknown cause, your caller. Whenever the recipient can't be resolved, for any kind, including a known product defect whose implementation or test owner you can't name, it is your caller.
 
 A failure you induced on purpose to show a check's sensitivity, and a run whose only failed property was its witness, are not observed failures to hand back: they keep the dispositions step 5 and the exploration reference give them.
 
