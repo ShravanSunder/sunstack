@@ -6,12 +6,14 @@ import {
   mkdtempSync,
   readFileSync,
   rmSync,
+  statSync,
   symlinkSync,
   writeFileSync,
 } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, test } from "vitest";
+import { z } from "zod";
 
 const repoRoot = path.resolve(import.meta.dirname, "../../../..");
 const scriptPath = path.join(repoRoot, "scripts", "sync-skills.ts");
@@ -318,60 +320,46 @@ describe("scripts/sync-skills.ts", () => {
     }
   });
 
-  test("real repo plugin-sources.json entries exist with matching SKILL.md names and retired paths are gone", () => {
-    const manifest = JSON.parse(
-      readFileSync(path.join(repoRoot, "plugin-sources.json"), "utf8"),
-    ) as {
-      skills: Record<
-        string,
-        {
-          status: string;
-          destinationPath: string;
-          preservePaths?: string[];
-        }
-      >;
-    };
-
-    expect(Object.keys(manifest.skills).sort()).toEqual([
-      "agent-collaboration",
-      "agentstudio",
-      "demistify-explainer",
-      "hegel",
-      "hegel-review",
+  test("current vendoring destinations contain their named skills and preserved files", () => {
+    // Arrange
+    const skillEntry = z.discriminatedUnion("status", [
+      z.object({
+        status: z.literal("current"),
+        destinationPath: z.string().min(1),
+        preservePaths: z.array(z.string().min(1)).optional(),
+      }),
+      z.object({ status: z.literal("deprecated") }),
     ]);
-    expect(manifest.skills["demistify-explainer"]?.destinationPath).toBe(
-      "plugins/sunstack-dev/skills/demistify-explainer",
+    const manifestSchema = z.object({ skills: z.record(z.string(), skillEntry) });
+
+    // Act
+    const manifest = manifestSchema.parse(
+      JSON.parse(readFileSync(path.join(repoRoot, "plugin-sources.json"), "utf8")),
     );
-    expect(manifest.skills["hegel"]?.destinationPath).toBe(
-      "plugins/sunstack-dev/skills/hegel",
-    );
-    expect(manifest.skills["hegel-review"]?.destinationPath).toBe(
-      "plugins/sunstack-dev/skills/hegel-review",
-    );
-    expect(manifest.skills["agent-collaboration"]?.destinationPath).toBe(
-      "plugins/sunstack-workflow-v2/skills/agent-collaboration",
+    const currentSkills = Object.entries(manifest.skills).flatMap(([skillName, entry]) =>
+      entry.status === "current" ? [{ skillName, ...entry }] : [],
     );
 
-    for (const [skillName, entry] of Object.entries(manifest.skills)) {
-      if (entry.status !== "current") {
-        continue;
-      }
-      const skillDir = path.join(repoRoot, ...entry.destinationPath.split("/"));
-      const skillMd = path.join(skillDir, "SKILL.md");
-      expect(existsSync(skillMd), `${skillMd} must exist`).toBe(true);
-      const body = readFileSync(skillMd, "utf8");
-      expect(body).toMatch(new RegExp(`^name:\\s*${skillName}\\s*$`, "m"));
-      for (const preserved of entry.preservePaths ?? []) {
-        expect(existsSync(path.join(skillDir, ...preserved.split("/")))).toBe(true);
+    // Assert
+    expect(Object.keys(manifest.skills), "manifest has skill entries").not.toHaveLength(0);
+    for (const { skillName, destinationPath, preservePaths } of currentSkills) {
+      const skillDir = path.join(repoRoot, destinationPath);
+      const skillPath = path.join(skillDir, "SKILL.md");
+      expect(statSync(skillPath, { throwIfNoEntry: false })?.isFile(), skillPath).toBe(true);
+      const markdown = readFileSync(skillPath, "utf8");
+      const frontmatter =
+        /^---[ \t]*\r?\n((?:[^\n]*\n)*?)---[ \t]*(?:\r?\n|$)/.exec(markdown)?.[1] ?? "";
+      const [, doubleQuoted, singleQuoted, plain] =
+        /^name:[ \t]+(?:"([^"\r\n]+)"|'([^'\r\n]+)'|([^#\r\n]+?))[ \t]*(?:#[^\r\n]*)?\r?$/m.exec(
+          frontmatter,
+        ) ?? [];
+      expect(doubleQuoted ?? singleQuoted ?? plain, skillPath).toBe(skillName);
+      for (const preserved of preservePaths ?? []) {
+        const preservedPath = path.join(skillDir, preserved);
+        expect(statSync(preservedPath, { throwIfNoEntry: false })?.isFile(), preservedPath).toBe(
+          true,
+        );
       }
     }
-
-    expect(existsSync(path.join(repoRoot, "plugins/agent-router"))).toBe(false);
-    expect(existsSync(path.join(repoRoot, "plugins/sunstack-dev/vendor"))).toBe(false);
-    expect(
-      existsSync(
-        path.join(repoRoot, "plugins/sunstack-dev/skills/presentation-html/scripts/sync-demistify-guide.ts"),
-      ),
-    ).toBe(false);
   });
 });

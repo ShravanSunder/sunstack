@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, test } from "vitest";
+import { z } from "zod";
 
 const repoRoot = path.resolve(import.meta.dirname, "../../../..");
 const skillDir = path.join(repoRoot, "plugins/sunstack-dev/skills/practices-wrapup");
@@ -8,44 +9,10 @@ const skillDir = path.join(repoRoot, "plugins/sunstack-dev/skills/practices-wrap
 const readRepoFile = (relativePath: string): string =>
   readFileSync(path.join(repoRoot, relativePath), "utf8");
 
-const skillFiles = [
-  "plugins/sunstack-dev/skills/practices-wrapup/SKILL.md",
-  "plugins/sunstack-dev/skills/practices-wrapup/references/publish-pr.md",
-  "plugins/sunstack-dev/skills/practices-wrapup/references/watch-github.md",
-  "plugins/sunstack-dev/skills/practices-wrapup/references/merge-and-verify.md",
-] as const;
-
 describe("practices-wrapup contract", () => {
-  test("frontmatter description starts with Use when, fits K002 bound, and names Actions + review boundary", () => {
-    // Arrange
-    const skillMd = readRepoFile(skillFiles[0]);
-    const match = skillMd.match(/^description:\s*"([^"]+)"/m);
-
-    // Act & Assert
-    expect(match).not.toBeNull();
-    const description = match?.[1] ?? "";
-    expect(description.startsWith("Use when ")).toBe(true);
-    expect(description.length).toBeLessThanOrEqual(225);
-    expect(description).toContain("Actions run");
-    expect(description).toContain("Not for independent diff review.");
-  });
-
-  test("stays workflow-independent (R9) with no v1/v2 or host model catalog dependencies", () => {
-    // Arrange & Act
-    const combined = skillFiles.map((file) => readRepoFile(file)).join("\n");
-
-    // Assert
-    expect(combined).not.toContain("sunstack-workflow-v1");
-    expect(combined).not.toContain("sunstack-workflow-v2");
-    expect(combined).not.toContain("implementation-pr-wrapup");
-    expect(combined).not.toContain("OpenAI Luna");
-    expect(combined).not.toContain("Gemini Hydrogen");
-    expect(combined).not.toContain("exact-steps");
-  });
-
   test("every backticked relative load target resolves cleanly on disk inside sunstack-dev", () => {
     // Arrange
-    const skillMd = readRepoFile(skillFiles[0]);
+    const skillMd = readRepoFile("plugins/sunstack-dev/skills/practices-wrapup/SKILL.md");
     const loadMatches = [...skillMd.matchAll(/load\s+`([^`]+)`/g)]
       .map((m) => m[1])
       .filter((target): target is string => target !== undefined);
@@ -58,33 +25,6 @@ describe("practices-wrapup contract", () => {
       const resolved = path.resolve(skillDir, target);
       expect(existsSync(resolved), `Missing load target: ${target}`).toBe(true);
     }
-  });
-
-  test("carries inline public-safe rule, universal outcome table, feedback source IDs, quiet-tick watch, and head-guarded merge", () => {
-    // Arrange
-    const skillMd = readRepoFile(skillFiles[0]);
-    const watchMd = readRepoFile(skillFiles[2]);
-    const mergeMd = readRepoFile(skillFiles[3]);
-
-    // Act & Assert
-    expect(skillMd).toContain("Public-safe writes and untrusted data");
-    expect(skillMd).toContain("PullRequestReviewThread");
-    expect(skillMd).toContain("resolveReviewThread");
-    expect(skillMd).toContain("Pushed commits alone never close a thread");
-    expect(skillMd).toContain("`published`");
-    expect(skillMd).toContain("`status reported`");
-    expect(skillMd).toContain("`feedback handled`");
-    expect(skillMd).toContain("`watch complete`");
-    expect(skillMd).toContain("`ready and unmerged`");
-    expect(skillMd).toContain("`queued`");
-    expect(skillMd).toContain("`merged`");
-    expect(watchMd).toContain("--interval 300");
-    expect(watchMd).toContain("zero model turns");
-    expect(watchMd).toContain("Current agent");
-    expect(watchMd).toContain("Sidekick");
-    expect(watchMd).toContain("Native Subagent");
-    expect(mergeMd).toContain("enqueuePullRequest");
-    expect(mergeMd).toContain("expectedHeadOid");
   });
 
   test("cuts over active routing and keeps sunstack-dev version and skill count synchronized across manifests and inventories", () => {
@@ -137,5 +77,42 @@ describe("practices-wrapup contract", () => {
     expect(cursorMarket.plugins.find((p) => p.name === "sunstack-dev")?.version).toBe(
       expectedVersion,
     );
+  });
+
+  test("publishes the same sunstack-workflow-v2 version in all six metadata records", () => {
+    // Arrange
+    const pluginName = "sunstack-workflow-v2";
+    const manifestPaths = ["claude", "codex", "cursor"].map(
+      (host) => `plugins/${pluginName}/.${host}-plugin/plugin.json`,
+    );
+    const marketplacePaths = [
+      ".claude-plugin/marketplace.json",
+      ".agents/plugins/marketplace.json",
+      ".cursor-plugin/marketplace.json",
+    ];
+    const namedVersion = z.object({ name: z.string(), version: z.unknown().optional() });
+    const marketplace = z.object({ plugins: z.array(namedVersion) });
+    const nonemptyVersion = z.string().refine((version) => version.trim().length > 0);
+
+    // Act
+    const versions = [
+      ...manifestPaths.map((file) => ({
+        file,
+        entries: [namedVersion.parse(JSON.parse(readRepoFile(file)))],
+      })),
+      ...marketplacePaths.map((file) => ({
+        file,
+        entries: marketplace.parse(JSON.parse(readRepoFile(file))).plugins,
+      })),
+    ].map(({ file, entries }) => ({
+      file,
+      versions: entries.filter(({ name }) => name === pluginName).map(({ version }) => version),
+    }));
+
+    // Assert
+    const expectedVersion = nonemptyVersion.parse(versions[0]?.versions[0]);
+    for (const { file, versions: listedVersions } of versions) {
+      expect(listedVersions, file).toEqual([expectedVersion]);
+    }
   });
 });

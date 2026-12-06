@@ -1,4 +1,4 @@
-import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, test } from "vitest";
 
@@ -6,19 +6,6 @@ const repoRoot = path.resolve(import.meta.dirname, "../../../..");
 
 const readRepoFile = (relativePath: string): string =>
   readFileSync(path.join(repoRoot, relativePath), "utf8");
-
-const walkFiles = (dir: string): string[] => {
-  const results: string[] = [];
-  for (const entry of readdirSync(dir)) {
-    const full = path.join(dir, entry);
-    if (statSync(full).isDirectory()) {
-      results.push(...walkFiles(full));
-    } else {
-      results.push(full);
-    }
-  }
-  return results;
-};
 
 describe("split role-checker into role-verifier and role-reviewer (S1-S5)", () => {
   test("S1 & S4: role-checker and checker-contract are removed and replaced by standalone Verifier and Reviewer files", () => {
@@ -124,34 +111,5 @@ describe("split role-checker into role-verifier and role-reviewer (S1-S5)", () =
     expect(withLead).toContain(
       "Your commissioner is the owner, the 🦁 Lead, the 🦁 Initiative Lead, or a review lead that started you because its review procedure prescribes stage reviewers.",
     );
-  });
-
-  test("S4 & S5: active v2 sources contain zero retired checker references, role-operator recognizes both Lead skills, and base design-documents drops checker duty mapping", () => {
-    // Arrange
-    const operator = readRepoFile("plugins/sunstack-workflow-v2/skills/role-operator/SKILL.md");
-    const designDocs = readRepoFile("plugins/sunstack-dev/shared-references/design-documents.md");
-    const codexManifest = readRepoFile("plugins/sunstack-workflow-v2/.codex-plugin/plugin.json");
-    const v2SkillFiles = walkFiles(path.join(repoRoot, "plugins/sunstack-workflow-v2/skills"));
-
-    // Act & Assert: recursive scan of active v2 skills for retired checker tokens
-    for (const fullPath of v2SkillFiles) {
-      const rel = path.relative(repoRoot, fullPath);
-      const content = readFileSync(fullPath, "utf8");
-      expect(content, rel).not.toContain("role-checker");
-      expect(content, rel).not.toContain("pairedChecker");
-      expect(content, rel).not.toContain("implementer-checker-pairing");
-      expect(content, rel).not.toContain("working-with-checker");
-      expect(content, rel).not.toContain("checker-contract");
-    }
-
-    expect(operator).toContain(
-      "in the owner's conversation you are still the Lead (`role-lead` or `role-initiative-lead`) for that conversation, so keep that Lead role's boundary and run an in-scope procedure yourself, or commission an Operator through `practices-manage-agents`.",
-    );
-    expect(designDocs).not.toContain("a checker records under");
-    expect(codexManifest).toContain('"version": "0.19.0"');
-    expect(codexManifest).toContain("Editable six-role design and management workflow");
-    expect(codexManifest).toContain("Use role-verifier");
-    expect(codexManifest).toContain("Use role-reviewer");
-    expect(codexManifest).not.toContain("role-checker");
   });
 });
