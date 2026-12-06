@@ -643,7 +643,7 @@ Revision 20's open item, a TypeScript or Rust repository on the owner's standard
 | 6 `role-verifier` | implemented (`write-now`); no change in revision 20 |
 | 7 `domain-swift` | implemented in `write-now`; "property-library" is proposed in `additions-hegel` (D39), not written |
 | 8 `domain-rust` | Turmoil paragraph in `rust-turmoil` (D42): `accepted-to-implement` at design review round 1 of the 6 December pieces, verdict `great`; not yet written. Cargo-mutants paragraph held with `additions-mutation` (D41) |
-| 6 December pieces, other than `rust-turmoil` | `implementer-call`: `accepted-to-implement` at design review round 2, verdict `great`; the Lead is writing it from `110b680d`. `additions-hegel`, `rule-first` and `preflight-standards-needs`: `targeted-revision` at round 2, corrected in revision 26 and awaiting recheck; not written |
+| 6 December pieces | All six `accepted-to-implement` by design review round 4 (open findings 11, 6, 1, 0) and **implemented** from their accepted drafts: `rust-turmoil`, `implementer-call` and the interface set's `bombadil-default` in `1dfceb16` (from `110b680d`); `additions-hegel` with the vendoring step in `1dc833e9` and the manifest contract test in `1d47ca20`; `rule-first` in `29361545` (both from `21bc1469`); `preflight-standards-needs` from `33cc8ce7`. Implementation review owed. `additions-mutation` stays held |
 | 9 `domain-typescript` | not written (D42) |
 | 10 `practices-preflight` | proposed in `preflight-standards-needs` (revision 22), not written |
 | 11 `design-verification` | proposed in `rule-first` (revision 23), not written |
