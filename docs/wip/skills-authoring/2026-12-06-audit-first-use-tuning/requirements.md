@@ -10,6 +10,12 @@ Part 1 of 4. Then [specification.md](specification.md), [skill-design.md](skill-
 
 **Revision 6**, 6 December 2026, from the Lead's steer 6 (`steer-6.md`) after design review round 4 (`lead/verification-4.md`, `targeted-revision`, four findings down to two). One ruling, Z1: the maintenance practice asks for each kind's checked scope and decides "clean" from it.
 
+**Revision 7**, 6 December 2026, from the Lead's steer 7 (`steer-7.md`) after implementation review 1 (`tmp/skill-reviews/2026-12-06-tuning-implementation-review-1/lead/verification-1.md`, `targeted-revision`, ship `blocked`). It makes two rulings:
+- **AB1:** the maintenance practice's own body no longer says every journey runs from a script.
+- **AB2:** a file the clone can't open is listed without a size.
+
+Neither changes what the design means. The need and success definition are unchanged.
+
 ## The change
 
 - **Class:** `behavior-changing`. It alters the main path of `sunstack-dev:audit-verification-and-review` (a coverage list of files and journey entries, what is followed, one reading order with a stop, `complete` or `partial`, one rule for proof), its reference `references/stale-claims.md`, the reader section and two definitions of `practices-verification-maintenance`'s `references/project-skill-layout.md`, and the return of that practice's step 3 call into the audit. No trigger or ownership boundary changes.
@@ -51,6 +57,7 @@ Each signal is one observation from one session on one repository, or one review
 | Design review round 2 of revision 3: six open (S01, S02, S04 narrowed; N01, N02, N03), nine teaching candidates | 2026-12-06 | same folder, `lead/verification-2.md`, `opus-teaching/candidates-2.md` |
 | Design review round 3 of revision 4: four open (S01, S02, S04, N01, all narrowed), N02 and N03 closed, five teaching candidates F1 to F5 | 2026-12-06 | same folder, `lead/verification-3.md`, `opus-teaching/candidates-3.md` |
 | Design review round 4 of revision 5: two open (S02 at the maintenance consumer; N01, page copy), S01 and S04 closed; ruling Z1 | 2026-12-06 | same folder, `lead/verification-4.md`; `steer-6.md` |
+| Implementation review 1 of the written revision 6: I1 (maintenance script sentences), I2 (size for an unheld file), I3 (changelog, the Lead's); rulings AB1, AB2 | 2026-12-06 | `tmp/skill-reviews/2026-12-06-tuning-implementation-review-1/lead/verification-1.md`; `steer-7.md` |
 
 ## Authoring basis
 
@@ -62,6 +69,6 @@ Each signal is one observation from one session on one repository, or one review
 - `practices-review-maintenance/references/review-file-shape.md` and `practices-review-maintenance/SKILL.md` are not edited; first-use rows 9, 10, 11 and 13 and the review practice's consumer line are owed to the review-practice change.
 - No new mechanism: no script, schema, checked rule, tool or new reference.
 - The descriptions and triggers of both skills stay as they are.
-- In `practices-verification-maintenance/SKILL.md`, only step 3's first audit call and the sentence after it change (S2-7, U2, Z1). In `project-skill-layout.md`, only these change: in "The canonical home", one sentence and the diagram's script line (X3); in "What goes where", the label sentence, the sentence beside it, "working scripted journey" in two places, and the journey file's script clause (X3); and the reader section. `project-capability-generation.md` is not edited (U3; owed note in [skill-design.md](skill-design.md)).
+- In `practices-verification-maintenance/SKILL.md`, only step 3's first audit call and the sentence after it change (S2-7, U2, Z1). Revision 7 adds two retained sentences, which take the working-scripted predicate: the opening paragraph's script sentence and step 3's script sentence (AB1). In `project-skill-layout.md`, only these change: in "The canonical home", one sentence and the diagram's script line (X3); in "What goes where", the label sentence, the sentence beside it, "working scripted journey" in two places, and the journey file's script clause (X3); and the reader section. `project-capability-generation.md` is not edited (U3; owed note in [skill-design.md](skill-design.md)).
 - No behavior run in this change (see [skill-verification.md](skill-verification.md)).
 - The return's length is not bounded; its order keeps a long one usable (S2-6).
