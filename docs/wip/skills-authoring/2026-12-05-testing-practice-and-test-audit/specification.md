@@ -1,8 +1,8 @@
 # Specification
 
-Revision 8, 5 December, after design review round 7. Revision 4 was accepted by the design review for six runs. Rounds 5 to 7 changed R2.15 to R2.19, S2.8, R4.4, R4.5, S4.3 and run 7, and added S2.9. "Profiles" at the end says which requirements are active before the owner answers D24 and D25. The review record of the skill design part lists each change.
+Revision 9, 5 December evening. It adds R2.20 to R2.23, S2.10 to S2.13, R3.11 and runs 8 and 9, for the three additions the owner asked for; nothing in them rests on D24 or D25. Before that: revision 8, 5 December, after design review round 7. Revision 4 was accepted by the design review for six runs. Rounds 5 to 7 changed R2.15 to R2.19, S2.8, R4.4, R4.5, S4.3 and run 7, and added S2.9. "Profiles" at the end says which requirements are active before the owner answers D24 and D25. The review record of the skill design part lists each change.
 
-Terms used below. A **behavior** is something a user or caller of the code can observe and depends on, named at the size of one claim. Its **owning test** is the primary home of the failure evidence for that behavior: the test that fails when it breaks. A test is described by three separate choices: **where it runs** (the boundary), **where its cases come from** (pinned, walked or generated, in any combination) and **what it is compared with** (a value from the contract, a small model, a relation the contract states, or a previous implementation). A **generated** case is one a library draws. An **oracle** is the source of a test's expected answer. **Reach** is the number of times a named outcome ran all the way to its assertion, counted apart for pinned and for generated cases. A **lane** is a group of tests the repository runs together on one schedule. The **suite** is the tests kept in the repository and run on its lanes. **Verification** judges an agreed outcome on its declared target.
+Terms used below. A **behavior** is something a user or caller of the code can observe and depends on, named at the size of one claim. Its **owning test** is the primary home of the failure evidence for that behavior: the test that fails when it breaks. A test is described by three separate choices: **where it runs** (the boundary), **where its cases come from** (pinned, walked or generated, in any combination) and **what it is compared with** (a value from the contract, a small model, a relation the contract states, or a previous implementation). A **generated** case is one a library draws. An **oracle** is the source of a test's expected answer. **Reach** is the number of times a named outcome ran all the way to its assertion, counted apart for pinned and for generated cases. A **lane** is a group of tests the repository runs together on one schedule. The **suite** is the tests kept in the repository and run on its lanes. **Verification** judges an agreed outcome on its declared target. A **draw** is one value a generator produces. A **mutant** is one small change a mutation tool makes to the code before it runs the tests; it is **missed** when every test still passes.
 
 Requirements are numbered R, standards S, by run.
 
@@ -57,6 +57,10 @@ What the skill must do:
 - R2.17 It runs the guide's separate reader when the change adds a rule for generated cases or changes what an existing one means, through `practices-delegation`, briefed with only the behaviors the agent was sent with. It writes the properties returned for those behaviors and returns the rest as candidates. It credits the reading as blind only when the reader worked under a file grant that leaves the tests out, checked by a refused read. With no blind reading, whether no helper could be started or the one used could have opened the tests, it says the step did not run and does not claim the guide's closing steps.
 - R2.18 It has every generated test, in any property library, reviewed against Hegel's pinned review list once it is written, by its writer and again by a Verifier who is offered it, applied against the claim the test was approved for and the lane it actually runs in; and it checks reach with its own list.
 - R2.19 The plugin carries Hegel's two skills at one pinned commit, byte for byte, with their license, in a folder outside `skills/`. On each supported host the installed package is gated on two readings: neither appears in the host's skill catalog or can be invoked as a skill, and the directed read resolves from that same package. A host that fails either holds the Hegel route there and comes back to the owner.
+- R2.20 When cases are generated, it has the agent shape the draws so that the inputs meet the rule: a small pool where the rule is about things that coincide, valid inputs built and not filtered for, a valid input broken in one place for the refusing side, later values drawn from earlier ones, sizes that cross the limits the rule names, and faults drawn with the operations. When a needed generated count is zero, it has the agent repair the draw.
+- R2.21 It says that a failure which needs a fault at one moment runs on a network and clock the test controls, with the schedule fixed by a seed, and that such a run shows nothing about the real transport or the operating system.
+- R2.22 Where the repository has a mutation tool, it has the agent run it on the code the change touched before handing back, under the repository's own instructions and in a form that leaves the checkout as it was, and give each missed mutant one decision: strengthen the owning test, leave it as unobservable with what makes it so, or return it as a gap. Where the repository has none, it asks for no run.
+- R2.23 It teaches how a mutation result is read: which mutants are worth a test's attention, what missed, caught, unbuilt and not-run each show, and that the share caught is never a target or a gate.
 
 Standards:
 
@@ -69,6 +73,10 @@ Standards:
 - S2.7 Every new or changed case names the wrong behavior it catches and shows it can fail, or names the proof gap, whether it sits in a new test or an existing one.
 - S2.8 A library's own guide supplies how a property is stated, generated, shrunk and investigated; the expected behavior, which behaviors get a test, its files, its lane, its case budget and the runs before handback are decided by the governing contract and this skill's steps.
 - S2.9 A reading counts as independent of the tests only when the reader worked under a grant that could not open them, and that was checked.
+- S2.10 A generated test's draws are shaped so that each outcome its rule names is likely to come up; a draw is narrow only where the rule is about coincidence, and says so.
+- S2.11 A missed mutant is decided by reading it: the owning test is strengthened, the change is shown to be unobservable, or it is returned as a gap. A run's result is never changed by marking, excluding or narrowing.
+- S2.12 The share of mutants caught describes a run; it never sets a target and never gates a change.
+- S2.13 A fault that must land at one moment is placed by a network and clock the test controls, with a seeded schedule, never by a sleep; and a simulated run is never cited for the real transport.
 
 | Rule | Case one | Case two | Verdict |
 | --- | --- | --- | --- |
@@ -81,8 +89,14 @@ Standards:
 | S2.7 | A new refusal row is added to an existing table test in a C# service. The rule requires the wrong behavior it catches to be named and the row seen failing against the old code, or the gap named. | An agent strengthens an assertion from "is not null" to an exact value copied from the current output. The rule never names copying, and S1.1 with it rejects the change: nothing showed the assertion can fail for a wrong value. | passes |
 | S2.8 | A Rust store uses Hegel, and the change alters one retry rule that five sibling methods share. Hegel's guide asks for a property per sibling, thousands of cases each, and a fresh run of the full suite. The rule has the agent write one property for the retry rule that draws which sibling it calls, run a short part on every change and the long run on the slow lane, and run what the merge check runs. | An agent reads a snapshot library's guide, which says to snapshot every component, and adds forty snapshots beside a one-line change; when one fails, it updates the snapshot because the code "looks right". The rule never names snapshots, and rejects both: the guide chooses neither which behaviors get a test nor what the right answer is. | passes |
 | S2.9 | A helper is started in a sandbox whose file grant covers a copy of the codec's source and its contract and nothing else, and a read of the test directory from inside it is refused. The rule counts its reading as independent of the tests. | A helper is started in a second checkout with the test directory deleted, on the same machine and with the same file access as its parent. The rule never names checkouts, and refuses the credit: nothing stopped it opening the original tests, so the reading is reported as an ordinary review and the step as not run. | passes |
+| S2.10 | A Go store of idempotency keys is tested with random 128-bit keys, so no key ever arrives twice. The rule has the keys drawn from a pool of five, with a note beside the draw that it is narrow because the rule is about a repeated key. | An agent tests a rate limiter's burst rule with request times drawn evenly across a day, so no two requests fall in one window. The rule never names time, and rejects the draw: "refused inside the window" is not likely to come up. | passes |
+| S2.11 | A Python billing module's mutation run reports that `>=` changed to `>` on the free-tier limit and every test passed. The rule has the agent read it: a customer at exactly the limit can observe the difference, so that case is pinned in the owning test. | A team adds a skip mark to every line last night's report listed, and the next report is clean. The rule never names marks, and rejects it: nothing was read, and the result was changed by excluding. | passes |
+| S2.12 | A Java team is asked to "get to 90% mutation score". The rule has the report say which wrong behaviors still pass, and lets the share fall where it falls. | A check fails any change that lowers the share by a point, and agents answer by asserting on log text until it recovers. The rule never names logs, and rejects the check. | passes |
+| S2.13 | An Elixir cluster must lose no acknowledged write in a partition. The rule has the nodes run on a transport the test controls, with the partition placed between the write and its acknowledgement and the schedule seeded. | An agent cites a green suite on a simulated network as proof that the service reconnects through the production load balancer. The rule never names load balancers, and rejects the citation. | passes |
 
 The practice names one tool, in one branch: its generated-tests reference says to use the repository's library, and loads Hegel's own guide only when that library is Hegel. The review list it loads is Hegel's and is written for any property library.
+
+Revision 9 adds no tool to the practice. Its text on draws, mutation runs and a controlled network names none; the language skills name the owner's choices (runs 8 and 9).
 
 ## Run 3: `audit-tests`
 
@@ -98,6 +112,7 @@ What the skill must do:
 - R3.8 It reports failing and unrunnable tests and never recommends removing a failing test to make a run green.
 - R3.9 It names mechanical findings as candidates for a lint or path check.
 - R3.10 It claims no more scope than it examined.
+- R3.11 Where a mutation result covers the scope, from a run that works on a copy of the tree and writes its report outside it, or from a report the repository keeps, cited with its commit, it records each missed mutant beside the tests that reach that code, as a wrong behavior none of them catches or a change no caller could observe.
 
 Standards:
 
@@ -160,9 +175,22 @@ No new standard; R6.1 applies S2.1 and R6.2 applies S2.6.
 
 No new standard; R7.2 applies S4.1. Found on 5 December while closing D16: `domain-swift/SKILL.md:53` points at the ratio line that run 4 removes, and line 57 assigns tests by layer.
 
+## Run 8: `domain-rust`
+
+- R8.1 The owner's Rust test standards say that a test which places a network fault, a crash or a restart between Tokio services runs on the repository's deterministic simulation, name Turmoil as the owner's choice with the calls that place hosts, faults, restarts and the seed, and return code that can't run on it as a gap.
+- R8.2 The owner's Rust test standards name the mutation tool, the repository's or `cargo-mutants` as the owner's choice, with the options that keep the checkout unchanged and limit a run, where its results are, and what its exit codes mean.
+
+No new standard; R8.1 gives S2.13 its Rust mechanics, and R8.2 gives S2.11 and S3.4 theirs.
+
+## Run 9: `domain-typescript`
+
+- R9.1 The owner's TypeScript test standards name the mutation tool, the repository's or StrykerJS with its Vitest runner as the owner's choice, with the options that keep the checkout unchanged and limit a run, and say that its break threshold stays unset.
+
+No new standard; R9.1 gives S2.11, S2.12 and S3.4 their TypeScript mechanics.
+
 ## Coverage of the success definition
 
-Success 1 is carried by R1.1, R4.1 and R7.1. Success 2 by R2.2 to R2.6 and R5.1. Success 3 by R2.9 to R2.11 and R6.1. Success 4 by R1.2 to R1.6, R2.7 and R6.2. Success 5 by R2.12. Success 6 by R3.1 to R3.10. Success 7 by R2.1. Success 8 by R2.15 to R2.19. Success 9 by R4.4 and R4.5.
+Success 1 is carried by R1.1, R4.1 and R7.1. Success 2 by R2.2 to R2.6 and R5.1. Success 3 by R2.9 to R2.11 and R6.1. Success 4 by R1.2 to R1.6, R2.7 and R6.2. Success 5 by R2.12. Success 6 by R3.1 to R3.10. Success 7 by R2.1. Success 8 by R2.15 to R2.19. Success 9 by R4.4 and R4.5. Success 10 by R2.20 and S2.10. Success 11 by R2.21 and S2.13. Success 12 by R2.22, R2.23, S2.11, S2.12 and R3.11. Success 13 by R8.1, R8.2 and R9.1.
 
 ## Profiles
 
@@ -171,12 +199,14 @@ The skill design part defines two profiles. `full` is everything above. `write-n
 | | Active in `write-now` | Held with `full` |
 | --- | --- | --- |
 | Run 1 | R1.1 to R1.9, S1.1 to S1.5 | none |
-| Run 2 | R2.1 to R2.14, S2.1 to S2.7 | R2.15 to R2.19, S2.8, S2.9 |
-| Run 3 | R3.1 to R3.10, S3.1 to S3.4 | none |
+| Run 2 | R2.1 to R2.14, R2.20 to R2.23, S2.1 to S2.7, S2.10 to S2.13 | R2.15 to R2.19, S2.8, S2.9 |
+| Run 3 | R3.1 to R3.11, S3.1 to S3.4 | none |
 | Run 4 | R4.1 to R4.4, S4.1, S4.2 | R4.5, S4.3 |
 | Run 5 | R5.1 to R5.3 | none |
 | Run 6 | R6.1; R6.2 as far as the generated-tests reference and its own list | R6.2's "and the review list it loads" |
 | Run 7 | R7.1 for the test-choice and lane standards; R7.2; R7.3 | "property-library" in R7.1 |
-| Success | 1 to 7, and the lane half of 9 | 8, and the library half of 9 |
+| Run 8 | R8.1, R8.2 | none |
+| Run 9 | R9.1 | none |
+| Success | 1 to 7, the lane half of 9, and 10 to 13 | 8, and the library half of 9 |
 
 In `write-now`, the paragraph under run 2's transfer table reads as it did in round 4: the practice names no tool, and its generated-tests reference names Hegel once, as the toolkit owner's choice where a repository under his standards has none.

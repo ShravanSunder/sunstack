@@ -2,7 +2,7 @@
 
 ## The change
 
-Revision 4, 5 December, after design review round 5. Seven runs, each on one skill. They give automated testing a skill of its own, add a skill that audits a test suite, remove the wording that tells agents to write many unit tests, and bring Hegel's two published skills into the plugin as pinned reading that `practices-testing` loads for the mechanics of a property test.
+Revision 5, 5 December evening. The owner asked for three additions from an article he pasted: how to shape what a generator draws, mutation runs, and faults placed by a seeded simulation. Nine runs, each on one skill. Runs 8 and 9 and the additions to runs 2 and 3 are new in this revision; the rest is as revision 4, written after design review round 5, has it. Runs 1 to 7 give automated testing a skill of its own, add a skill that audits a test suite, remove the wording that tells agents to write many unit tests, and bring Hegel's two published skills into the plugin as pinned reading that `practices-testing` loads for the mechanics of a property test.
 
 | Run | Skill | Kind | Class and claim |
 | --- | --- | --- | --- |
@@ -13,6 +13,10 @@ Revision 4, 5 December, after design review round 5. Seven runs, each on one ski
 | 5 | `sunstack-workflow-v2:role-implementer` | update | Behavior-changing. Replaces the direct principle load with a load of `practices-testing`. Alters a call site. |
 | 6 | `sunstack-workflow-v2:role-verifier` | update | Behavior-changing. Extends the test check with one sentence and one conditional load. Alters the main path and a call site. |
 | 7 | `sunstack-dev:domain-swift` | update | Behavior-changing. Three sentences in "Tests": which base standards apply to Swift, the layer list made advisory, and where a Swift test that isn't a unit test lives. Alters stated standards. |
+| 8 | `sunstack-dev:domain-rust` | update | Behavior-changing. Two paragraphs in "Tests": the deterministic simulation and the mutation tool the owner's Rust standards name, with the options that keep a run repeatable and the checkout unchanged. Adds stated standards. |
+| 9 | `sunstack-dev:domain-typescript` | update | Behavior-changing. One paragraph in "Tests": the mutation tool the owner's TypeScript standards name. Adds a stated standard. |
+
+Revision 5 also adds to run 2 one section and one review check in its generated-tests reference, one item in its choosing-the-test reference, a new reference `mutation-runs.md` and one conditional load in step 7; and to run 3 one sentence in step 2 and one conditional load in step 4.
 
 Reusable behavior, one sentence each:
 
@@ -23,6 +27,8 @@ Reusable behavior, one sentence each:
 5. This skill helps an Implementer reliably treat tests as part of the design's proof and not as a count, when it builds an assigned slice.
 6. This skill helps a Verifier reliably send back a redundant or weak generated test, when it checks the tests offered as proof.
 7. This skill helps an agent reliably apply the owner's current test standards to Swift code, when it writes or reviews Swift tests under the owner's standards.
+8. This skill helps an agent reliably use the simulation and the mutation tool the owner's Rust standards name, with the options that keep a run repeatable and the checkout unchanged, when it writes or reviews Rust tests under the owner's standards.
+9. This skill helps an agent reliably use the mutation tool the owner's TypeScript standards name, without changing the checkout or gating on a score, when it writes or reviews TypeScript tests under the owner's standards.
 
 Existing owners of the behavior (searched in `plugins/sunstack-dev/skills`, `plugins/sunstack-workflow-v2/skills`, `plugins/skill-authoring/skills`):
 
@@ -34,6 +40,7 @@ Existing owners of the behavior (searched in `plugins/sunstack-dev/skills`, `plu
 - The Verifier's test check: `role-verifier/SKILL.md:28`.
 - Which base test standards apply to Swift: `domain-swift/SKILL.md:53`, which names a "test-mix" standard.
 - Third-party skills carried in the plugin: none. `plugin-sources.json` pins three skills, all from the owner's own repositories, each under a `skills/` folder.
+- Shaping what a generator draws, mutation runs and a seeded simulation: no teaching. Searched on 5 December for mutat, turmoil, simulat, collision, small pool and filter in the test principle, `practices-testing`, `audit-tests`, `practices-verification`, `practices-verification-maintenance`, `domain-code-standards`, `domain-typescript` and `domain-rust`. The principle's reference drives one history with controlled time and a seam that holds a message, and gives one bad example of a generator whose sizes stop below a queue's capacity. `domain-rust/SKILL.md` and `domain-typescript/SKILL.md` name no test tool beyond the runner.
 
 Baseline: `ai-tools` `main` at `2da8b50f`; `sunstack-dev` 3.14.1, `sunstack-workflow-v2` 0.17.0. Runs 1 and 4 start from the parked set `docs/wip/skills-authoring/2026-12-04-oracle-first-tests-and-trusted-rubric/` (its runs 3 and 2), which was never reviewed; that set's run 1 (`role-reviewer`) is not part of this one.
 
@@ -61,6 +68,7 @@ Owner statements, typed by him in this session (typos fixed, meaning kept).
 - On staging the audit of verification and review method as the next set: "Yes. You know the main repo is the agent-collaboration repo?"
 - On the lane rule: "Yes, but I need more explained; it seems to make sense. What is contentious to decide here?"
 - After round 5 of the review, before stepping away: "You can get this done, and follow the same process for a separate PR for reviews and a separate stacked worktree?" and "Keep wakes as long as you have work; I'll be back later."
+- On an article about testing with coding agents, pasted on the evening of 5 December: "Check and validate if we're following this for our guidance, or we can learn from it." After the Lead named four things to learn from it (how to build a generator that reaches the case, mutation testing as a tool, deterministic simulation for network and crash faults, and random exploration of a web interface): "OK, let's integrate them into the existing PRs."
 
 Success, as observable behavior:
 
@@ -73,8 +81,14 @@ Success, as observable behavior:
 7. A skill reader can say what the suite is for and what verification is for, and knows that a matching test from the suite can be the verification observation.
 8. An agent that writes a generated test in a repository whose property library is Hegel reads Hegel's own guide, unchanged, through `practices-testing`, and still takes the expected behavior, the scope, the lane and the budget from the contract and that skill; and on each supported host Hegel's two skills are not offered as skills of this plugin.
 9. Under the owner's standards a claim that needs generated cases uses the repository's own property library, or Hegel by default where it has none and the language is supported; a missing library comes back as a gap when such a claim needs it; and a test's lane follows what it keeps real.
+10. An agent that writes a generated test shapes what the library draws so that the rule's hard cases come up (the same key twice for a rule about duplicates, a valid input broken in one place for a refusal, sizes that cross the limit), and repairs the draw, not the requirement, when a needed generated count is zero.
+11. An agent that tests a fault at one moment, such as a partition during delivery or a crash between a write and its acknowledgement, runs the real parts on a network and clock the test controls, with a seeded schedule, and does not cite that run for the real transport.
+12. In a repository that has a mutation tool, an agent runs it on the code it changed in a form that leaves the checkout alone, gives each missed mutant one decision from reading it, and never treats the share caught as a target or a gate; an audit uses a mutation result as evidence of what the tests that reach that code don't catch.
+13. Under the owner's standards, Rust has a named simulation and a named mutation tool, and TypeScript a named mutation tool, each with the options that keep a run repeatable and the checkout unchanged.
 
 Success 8 and the library half of success 9 rest on D24 and D25, which the owner has not answered. They are held: the first pull request delivers 1 to 7 and the lane half of 9. The skill design part's "Write-now profile" binds that scope.
+
+Success 10 to 13 rest on neither decision and are in that scope.
 
 ## Who reaches each skill, and when
 
@@ -83,6 +97,7 @@ Success 8 and the library half of success 9 rest on D24 and D25, which the owner
 - `audit-tests`: a person who asks for a suite audit; an agent unprompted on such a request; `practices-testing` names it as the route for redundancy beyond one change.
 - `domain-code-standards`: any agent, loaded from a repository's instructions before code work under the owner's standards.
 - `role-implementer`, `role-verifier`: Sidekicks commissioned in those roles.
+- `domain-rust`, `domain-typescript`: hidden; loaded from a repository's instructions, with `domain-code-standards`, before work in that language.
 
 ## Evidence
 
@@ -114,12 +129,19 @@ Paths are under `/Users/shravansunder/dev/ai-tools/tmp/practices-research/2026-1
 | E22 | This repository's contract test treats any `SKILL.md` under a plugin's `skills/` folder, at any depth, as a runtime entry point; its skill rules read `skills/*/SKILL.md` and `skills/*/references/**/*.md`; retired skills are kept outside `skills/` | read 5 Dec | `tests/skills/lib/contracts/retired-skill-discovery-contract.test.ts`; `skill-rules.config.json` |
 | E23 | Hegel's writer skill names libraries for Rust, Go, C++, TypeScript, Java and OCaml, and none for Swift; the repository's license is MIT | read 5 Dec at `88dc42e` | `hegel-skill/skills/hegel/SKILL.md`, `LICENSE` |
 | E24 | `domain-swift/SKILL.md:53` says the base's "test-mix standards" apply to Swift | read 5 Dec | that file |
+| E25 | The owner's pasted article, "Testing software in the agentic AI era": properties from a contract; "testing message deduplication with randomly generated UUIDs is practically useless if every UUID is different"; mutation testing with Stryker and cargo-mutants; Turmoil for injected faults; Bombadil for unexpected interaction sequences. It is an assistant's synthesis, and its author says the samples were not run, so its claims are leads | pasted 5 Dec | the owner's message in this session |
+| E26 | The owner's main repository already adopts these, in its own files only. `AGENTS.md:52`: "Property-based testing is the norm. Use fuzz testing with Hegel and with Turmoil as well." Its review reference requires that generated campaigns reach each claimed rule, because "generators can starve rare transitions"; requires Turmoil and an injected clock with "zero wall-clock sleeps"; and separates "static / stored-literal checks" from "behavioral mutants". `docs/testing/rust-reliability-tools.md` runs cargo-mutants on "scratch copies rather than modifying the checkout", calls a timeout or surviving mutant "a finding to inspect, not proof that a test is missing", and says "No blanket score gate is imposed". `turmoil = "=0.7.2"` and `hegeltest = "=0.52.6"` are dev-dependencies | read 5 Dec at `4bada3459` | codex-router `origin/main`: those two files; `.agents/skills/review-codex-router/references/verification-and-hygiene.md:17-36`; `crates/acp-client-runtime/Cargo.toml:48-50` |
+| E27 | switchboard's review reference draws the same line between stored-literal checks and behavioral mutants, with worked mutants: removing an expiry check should turn a named test red; changing its `<` to `<=` moves only a boundary no test sits on, and "A green result there shows whether some suite covers the exact boundary; it is not proof that the window works" | read 5 Dec at `3600024a` | switchboard `origin/main`: `.agents/skills/review-switchboard/references/verification-and-hygiene.md:52-64` |
+| E28 | cargo-mutants tests each mutant in a copy of the tree unless given `--in-place`; its outcomes are caught, missed, unviable and timeout; a run is limited with `--in-diff`, `--file` or `--package` and its report moved with `--output`; `mutants.out` holds `missed.txt` and `timeout.txt`; it exits 2 when a mutant was missed and 3 on a timeout; `#[mutants::skip]` leaves a function out | read 5 Dec, not run by the Lead | DeepWiki's answer over `sourcefrog/cargo-mutants` |
+| E29 | StrykerJS mutates a sandbox copy unless `inPlace` is set; `mutate` limits the files; `--incremental` reuses earlier results; `thresholds.break` is null by default, and a number there fails the run below it; `// Stryker disable` takes a reason after a colon. Its Vitest runner is `@stryker-mutator/vitest-runner`, enabled with `"testRunner": "vitest"`, and "Browser Mode is not supported". No repository of the owner's uses it: searched the two above | read 5 Dec, not run | DeepWiki's answer over `stryker-mutator/stryker-js`; `https://stryker-mutator.io/docs/stryker-js/vitest-runner/` |
+| E30 | Turmoil 0.7.2: `Sim::host` takes a factory and `Sim::client` a future; `partition`, `repair`, `hold` and `release` act on links; `crash` stops a host and `bounce` restarts it; `Builder::rng_seed` seeds the run, and the seed is random by default; `turmoil::net` mirrors `tokio::net`; every host runs on one thread. Not found: whether a failing run prints its seed | read 5 Dec, not run | DeepWiki's answer over `tokio-rs/turmoil`; `https://docs.rs/turmoil/latest/turmoil/struct.Builder.html` |
+| E31 | Bombadil drives a web page in Chromium and checks temporal properties written in TypeScript. Its README calls it "new and experimental". No seed option and no replay of a failing run was found | read 5 Dec | DeepWiki's answer over `antithesishq/bombadil` |
 
 Hypotheses, not findings: that the wording in E6 caused the sizes in E1 to E4; and that the same shape holds in the owner's other repositories. Only codex-router was measured.
 
 ## Authoring basis
 
-`user-directed intent` for all seven runs. The measurements say why the intent is credible. None of them is a reproduced failure of an agent following the current skill text, and no reproduction was attempted. Proof posture: **drafted from user intent; behavior not yet evaluated**.
+`user-directed intent` for all nine runs. The measurements say why the intent is credible. None of them is a reproduced failure of an agent following the current skill text, and no reproduction was attempted. Proof posture: **drafted from user intent; behavior not yet evaluated**.
 
 ## Non-goals
 
@@ -132,4 +154,8 @@ Hypotheses, not findings: that the wording in E6 caused the sizes in E1 to E4; a
 - Any repository's five-tier text, its lanes, or its tests. Removing the per-change accounting of every tier and running the audit on codex-router are follow-up work in those repositories.
 - A script that counts tests. The first audit states its commands; a script is earned when a second audit repeats them.
 - Lint or sunstack rules for the new standards. A later phase.
+- Random exploration of a web interface with Bombadil, the fourth thing the Lead named from the article. Its README calls it experimental and no replay of a failing run was found (E31), and the practice requires that a generated failure can run again. It is revisited when it can.
+- Installing a mutation tool or a simulation in any repository, and a mutation score as a merge gate anywhere. A repository without the tool owes no run.
+- A simulation library for TypeScript. None is named; the practice's item about a controlled network and clock applies in any language.
+- Changing the test principle for these additions. What a mutation result means is taught once, in `practices-testing`, and `audit-tests` loads it.
 - Any change to frozen `sunstack-workflow-v1`.
