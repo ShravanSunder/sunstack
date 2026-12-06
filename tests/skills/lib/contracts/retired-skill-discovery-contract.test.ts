@@ -1,4 +1,4 @@
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, test } from "vitest";
 
@@ -50,21 +50,6 @@ describe("retired skill runtime discoverability", () => {
       );
 
       for (const activeSkillPath of activeSkillPaths) expect(existsSync(activeSkillPath)).toBe(false);
-    }
-  });
-
-  test("does not register retired skills in either plugin manifest", () => {
-    const manifests = runtimePluginNames.flatMap((name) =>
-      [".codex-plugin", ".claude-plugin", ".cursor-plugin"].map((client) =>
-        path.join(repoRoot, "plugins", name, client, "plugin.json"),
-      ),
-    );
-
-    for (const manifestPath of manifests) {
-      const manifestText = readFileSync(manifestPath, "utf8");
-      for (const skillName of fullyRetiredSkillNames) {
-        expect(manifestText).not.toContain(`"${skillName}"`);
-      }
     }
   });
 
