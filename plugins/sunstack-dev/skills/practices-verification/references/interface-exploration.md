@@ -83,7 +83,7 @@ The exploration found the defect and doesn't guard against it. A lasting test of
 
 "Is it fixed?" arrives with an old trace and often a fresh green run. Being handed them authorizes no run; whether you may replay is your grant's answer, and what follows applies to a replay you make or one already made.
 
-The trace must first have reproduced on the build it came from. Where it never did, or that build is gone, a replay can't decide the fix: report the fix as unknown from this trace, and name the check that would decide it. Otherwise replay it against the new build with the same specification, fixture and options, to a new file, and check that it finished:
+The trace must first have reproduced on the build it came from. Where it never did, or that build is gone, a replay can't decide the fix: report the fix as unknown from this trace, and name the check that would decide it. Otherwise replay it against the new build with the same specification and fixture, to a new file, under the same rule as a replay on the old build: keep every option that affects the target, its size or what is sampled, and change only the options that decide when a run stops. Check that it finished:
 
 - the same violation: not fixed;
 - the same actions, taken on the same controls, and no violation: this recorded walk no longer fails on this build. That supports the fix for this walk, and for no other;
@@ -118,7 +118,7 @@ Use the exploration tool the repository has or the assignment names, and its own
 | | Browser page | Terminal program |
 | --- | --- | --- |
 | Explore | `bombadil browser test --headless --time-limit <t> --exit-on-violation --output-path <trace> <url> <spec>` | `bombadil terminal test --specification <spec> --time-limit <t> --exit-on-violation --output-path <trace> -- <program>` |
-| Replay | `bombadil browser test --headless --reproduce <trace> --output-path <new trace> <url> <spec>`, with the original's size. It refuses `--time-limit` and `--exit-on-violation` beside `--reproduce`, so bound it yourself | `bombadil terminal test --specification <spec> --reproduce <trace> --output-path <new trace> -- <program>`, with the original's size and without `--exit-on-violation`, which would stop it before the recording ends; any time limit must leave room for the whole recording |
+| Replay | `bombadil browser test --headless --reproduce <trace> --output-path <new trace> <url> <spec>`, with the original's size. It refuses `--time-limit` and `--exit-on-violation` beside `--reproduce`, so bound it yourself | `bombadil terminal test --specification <spec> --reproduce <trace> --output-path <new trace> -- <program>`, with the original's size and without `--exit-on-violation`: with that option a violation ends the run as a violation stop, on the last recorded action too, and the replay never reports that it finished. Any time limit must leave room for the whole recording |
 | Shrink | `bombadil browser shrink --headless --trace <trace> --property <name> --output-path <smaller> <url> <spec>`. It replays the original three times first by default, and `--time-limit <t>` bounds it, keeping the smallest trace found by then. A shrink stopped before those replays finish has no result | `bombadil terminal shrink --trace <trace> --property <name> --specification <spec> --output-path <smaller> -- <program>`, on the same terms |
 | Read a trace | `bombadil trace --json <trace>`; `--screenshots <dir>` writes the pictures into a directory you name | `bombadil trace --json --screen <trace>` |
 | Size | `--width`, `--height` | `--columns`, `--rows` |
