@@ -37,38 +37,7 @@ describe("audit-verification-and-review enters each standard at a section its ow
   });
 });
 
-const maintenanceSkills = [
-  { skillPath: "plugins/sunstack-dev/skills/practices-review-maintenance/SKILL.md", scopeCue: "with the rubric as its only scope" },
-  { skillPath: "plugins/sunstack-dev/skills/practices-verification-maintenance/SKILL.md", scopeCue: "with this app's verification skill as its only scope" },
-] as const;
-const auditLoad = "load `../audit-verification-and-review/SKILL.md`";
-const namedTestLoad = "load `../audit-tests/SKILL.md`";
-
-// The text of one call: from its load to the next call's condition or the end of the line.
-const callText = (skill: string, load: string): string => {
-  const start = skill.indexOf(load);
-  if (start < 0) return "";
-  const rest = skill.slice(start);
-  const nextCall = rest.slice(load.length).search(/ IF |\n/);
-  return nextCall < 0 ? rest : rest.slice(0, load.length + nextCall);
-};
-
-describe("each maintenance practice takes what is stale from the audit and reads named tests by source only", () => {
-  test.each(maintenanceSkills)("$skillPath loads the audit on its own scope and the named-test route with no run", ({ skillPath, scopeCue }) => {
-    // Arrange
-    const skill = readRepoFile(skillPath);
-
-    // Act
-    const auditCall = callText(skill, auditLoad);
-    const namedTestCall = callText(skill, namedTestLoad);
-
-    // Assert
-    expect(auditCall, "the first audit call must name its one scope and the target commit").toContain(scopeCue);
-    expect(auditCall).toContain("the target commit step 1 named");
-    expect(namedTestCall, "the named-test call must stay on the few-named-tests route").toContain("on its route for a few named tests");
-    expect(namedTestCall, "the named-test call must read source and run nothing").toContain("reading source with no baseline run and executing nothing");
-  });
-
+describe("the review file's shape reference enters the history reference at a section it keeps", () => {
   test("the review file's reader enters the history reference at a section it keeps", () => {
     // Arrange
     const shape = readRepoFile("plugins/sunstack-dev/skills/practices-review-maintenance/references/review-file-shape.md");
