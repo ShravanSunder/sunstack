@@ -2,6 +2,7 @@
 
 This is the editable v2 source, separate from the frozen v1 archive. Skill sources belong directly under `skills/`.
 `sunstack-dev` owns the engineering base and its shared references; use the base dependency lookup in each skill instead of copying base files or assuming adjacent installed caches. Keep skill-specific references with their owning skill.
+`role-lead` is this plugin's designated host-advertised anchor for cross-plugin callers, which resolve `skills/<name>/SKILL.md` and `shared-references/<file>.md` beneath the plugin root two levels above it. Renaming or hiding `role-lead`, or moving `skills/` or `shared-references/`, is a compatibility change for those callers.
 Historical note: earlier v2 snapshots used fewer role skills; current management uses the six-role topology below.
 Preserve unselected v1 behavior; do not restore removed roles through examples, schemas or helper imports. Do not wake Claude agents while the owner's token restriction remains in force.
 Marketplace publication is authorized; design-layout changes are not.
