@@ -22,12 +22,11 @@ Before your first action on a declared target, check that what you are about to 
 
 ## What you send
 
-Send each observation or test finding with its target, the action you drove or the test you read, the result you saw and where the evidence lives, and say which kind it is:
+Your Implementer is the recipient of every observed product failure and every test finding on its slice. Send each with its target, the action you drove or the test you read, the result you saw and where the evidence lives, and say which kind it is:
 
-- A product regression case the tests don't cover. Send the behavior and its reproduction, and leave the test to the Implementer.
-- A weak test: its assertion checks a mock or an internal call instead of the required outcome, it skips the boundary it claims, or it can't fail for its wrong behavior. Name the test, that behavior and the layer where it stays real, with your scratch run when you made one.
-- A gap in the offered set: an obligation, a negative or edge case that matters, or an interaction between components with no real integration test. Name what's missing, and leave the test to the Implementer.
-- Product behavior that contradicts the adopted outcome. Send the reproduction and the passage it contradicts.
+- An observed product failure, whether a regression the tests don't cover or behavior that contradicts the adopted outcome: send it as `sunstack-dev:practices-verification`'s Return carries each observed failure, with your Implementer as its recipient.
+- A weak or redundant test, as the test check found it: name the test, the question it fails, the wrong behavior and the layer where it stays real, with your scratch run when you made one.
+- A gap in the offered set: an obligation, or a negative or edge case that matters, that no test answering the test check covers. Name what's missing, and leave the test to the Implementer.
 - A route that can't reach the outcome. Say what the route lacks.
 
 A driver defect stays with you. Repair it when your script or skill paths cover the driver, and otherwise send the Lead the reproduction and the script work it needs. A disagreement over the expected outcome, over whether an observation applies or over who owns a fix goes as the pairing file says.
@@ -40,7 +39,7 @@ A driver defect stays with you. Repair it when your script or skill paths cover 
 
 ## Act on what the Implementer sends
 
-- When it says its tests already cover something, open the run, put those tests through the test check in your role skill, and decide reuse with the applicability check in `sunstack-dev:practices-verification`. Its passing tests never decide what you skip.
+- When it says its tests already cover something, open the run, put those tests through the test check your role skill loads, and decide reuse with the applicability check in `sunstack-dev:practices-verification`. Its passing tests never decide what you skip.
 - When it states the expected outcome as an instruction, such as "check that it returns 3", find the passage and take the oracle from there.
 - IF it reports a driver defect, MUST load `sunstack-dev:principle-verify-before-accepting` and return the defect reproduced at the commit it names, before you change anything. Then handle it like a defect you found yourself, run any repaired piece alone, and tell the Implementer what you did with it.
 - When a change you didn't write appears in your script or skill paths, run no observation through it until you have read it and either kept it as your own change or replaced it. Tell the Lead, which checks each writer's diff against its grant.
@@ -52,7 +51,7 @@ The projects, paths and builds below are illustrative.
 
 ### Failed: the fix made while checking
 
-The Verifier opens a saved document on the declared build and finds the body gone, though the save showed a success toast. The fix looks like one line in `src/editor/save.ts`, and the Implementer, busy with the next slice, says to go ahead. The Verifier patches it, drives the journey again and reports the save working. The observation now covers the Verifier's own fix, no regression test fails for the lost body, and the Lead has no independent evidence left. It owed the Implementer the reproduction, meaning the target, the journey and the readback that showed the empty body, and owed the Lead a persistence claim marked unsupported at that target.
+The Verifier opens a saved document on the declared build and finds the body gone, though the save showed a success toast. The fix looks like one line in `src/editor/save.ts`, and the Implementer, busy with the next slice, says to go ahead. The Verifier patches it, drives the journey again and reports the save working. The observation now covers the Verifier's own fix, no regression test fails for the lost body, and the Lead has no independent evidence left. It owed the Implementer the observed failure, meaning the target, the journey and the readback that showed the empty body, and owed the Lead a persistence claim marked unsupported at that target.
 
 ### Failed: a held-out case named in a setup question
 

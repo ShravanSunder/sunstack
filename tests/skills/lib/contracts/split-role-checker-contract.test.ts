@@ -66,6 +66,9 @@ describe("split role-checker into role-verifier and role-reviewer (S1-S5)", () =
     const withImpl = readRepoFile(
       "plugins/sunstack-workflow-v2/skills/role-verifier/references/working-with-implementer.md",
     );
+    const offeredTests = readRepoFile(
+      "plugins/sunstack-dev/skills/practices-testing/references/offered-tests.md",
+    );
 
     // Act: inspect Verifier charter and reference wording.
 
@@ -73,7 +76,9 @@ describe("split role-checker into role-verifier and role-reviewer (S1-S5)", () =
     expect(skill).toContain("Base dependency: locate `sunstack-dev:presentation-html`");
     expect(skill).toContain("the owner's main conversation remains the Lead (`role-lead` or `role-initiative-lead`)");
     expect(skill).toContain("`role: verifier`");
-    expect(skill).toContain("`sunstack-dev:principle-write-tests-that-can-fail`");
+    // The role composes the offered-test check; the practice's reference carries the test principle.
+    expect(skill).toContain("load `sunstack-dev:practices-testing/references/offered-tests.md`");
+    expect(offeredTests).toContain("MUST load `../../principle-write-tests-that-can-fail/SKILL.md`");
     expect(skill).toContain("`sunstack-dev:principle-prove-it-works`");
     expect(skill).toContain("`references/working-with-lead.md`");
     expect(skill).toContain("`references/working-with-implementer.md`");

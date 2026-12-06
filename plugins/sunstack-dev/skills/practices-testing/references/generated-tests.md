@@ -1,8 +1,8 @@
 # Generated Tests
 
-This reference owns what the practice adds when a library draws a test's cases: which library and whose guide, the kinds of rule worth stating, draws that meet the rule, counting what the run reached, case counts by lane, a component that doesn't repeat itself, and how such a test is reviewed. Where the expected answer comes from and which cases are pinned belong to the test principle, which the main path has already loaded.
+This reference owns what the practice adds when a library draws a test's cases: which library and whose guide, the kinds of rule worth stating, draws that meet the rule, where the reach counters sit, case counts by lane, a component that doesn't repeat itself, and how such a test is reviewed. Where the expected answer comes from, which cases are pinned, and what reach each named case must show belong to the test principle and its oracles reference, which the main path loaded at step 3 for any walked or generated case.
 
-Expected inputs: the rule, its source, and the boundary the test runs at. Return: the rule as stated, how its draws are shaped to meet it, the outcomes the test must reach and by which source, how a missing one fails the test, the lane each part runs in, and, for a test written with Hegel, what the separate reader returned or why its reading did not run.
+Expected inputs: the rule, its source, the boundary the test runs at, and the reach each named case must show from the principle. Return: the rule as stated, how its draws are shaped to meet each outcome that reach requires, where each count sits and how a missing one fails the test, the lane each part runs in, and, for a test written with Hegel, what the separate reader returned or why its reading did not run.
 
 ## The library
 
@@ -23,7 +23,7 @@ IF that library is Hegel, load `../../../vendored-skills/hegel/SKILL.md` (Hegel'
 
 Where the guide names the `hegel-review` checklist, use "Reviewing a generated test" below.
 
-The guide's second closing step asks for a separate agent that sees the code and its contract and not your tests, and returns the properties you missed. It applies to every job in which you write or change a Hegel test, as the guide asks: a case added to a rule whose meaning is unchanged gets it as much as a new rule does. IF it applies, load `../../practices-delegation/SKILL.md` and return the helper's route, with the file grant it worked under and how you checked that your tests were out of its reach. Brief the reader with the contract and code of the behaviors you were sent here with, and nothing wider. Write the properties it returns for those behaviors, or drop one with its reason; return the rest as candidates for whoever owns the plan, not as tests. It counts as a blind reading only when the reader could not open your tests: it was started fresh under a file grant that leaves them out, and a read of a test path from inside it was refused. A second checkout it could leave, or an instruction not to look, is not that. When you have no blind reading, because no helper could be started or because the one you used could have opened your tests, say the step did not run and why, and don't report the guide's closing steps as complete. A reading that wasn't blind can still be used; report it as an ordinary review.
+The guide's second closing step asks for a separate agent that sees the code and its contract and not your tests, and returns the properties you missed. It applies to every job in which you write or change a Hegel test, as the guide asks: a case added to a rule whose meaning is unchanged gets it as much as a new rule does. IF you write or change a Hegel test, a pin added to an unchanged rule included, load `../../practices-delegation/SKILL.md` and return the separate reader's route, the file grant it worked under and the read of a test path it refused, or the exact gap when no route could keep your tests out of its reach. Brief the reader with the contract and code of the behaviors you were sent here with, and nothing wider. Write the properties it returns for those behaviors, or drop one with its reason; return the rest as candidates for whoever owns the plan, not as tests. It counts as a blind reading only when the reader could not open your tests: it was started fresh under a file grant that leaves them out, and a read of a test path from inside it was refused. A second checkout it could leave, or an instruction not to look, is not that. When you have no blind reading, because no helper could be started or because the one you used could have opened your tests, say the step did not run and why, and don't report the guide's closing steps as complete. A reading that wasn't blind can still be used; report it as an ordinary review. Whether a missing blind reading keeps a delivery open is decided by the agreed proof procedure, not here.
 
 ## State a rule worth breaking
 
@@ -40,7 +40,7 @@ State the accepting side and the refusing side. A validator tested only on valid
 
 ## Draw inputs that meet the rule
 
-A sound rule passes forever over inputs that never meet it. Shape what the library draws, before the run and for the claim, so that the hard cases are likely; the counts in the next section then show whether they came up.
+A sound rule passes forever over inputs that never meet it. Shape what the library draws, before the run and for the claim, so that the hard cases are likely; the counters in the next section then show whether they came up.
 
 - **Make coincidence likely when the rule is about it.** A rule about repeats, retries or two requests for one key needs the same key drawn twice. Identifiers drawn from a wide range almost never coincide, so a duplicate rule drawn that way runs without meeting a duplicate. Draw them from a handful of values, or let a later draw reuse an earlier one.
 - **Build a valid input instead of filtering for one.** Draw the parts and assemble what the contract allows, from its documented rules or a grammar written from them. Never take "valid" from what the code accepts today: a validator that wrongly refuses a legal value would remove that value from the test. Drawing anything and discarding what fails a check spends the run on discards, and what survives is the simplest shape that passes.
@@ -53,13 +53,13 @@ Say beside a shaped draw what it is shaped for. A claim about every input keeps 
 
 When a needed generated count is zero, find where the path broke before you change anything. Follow one case from its draw, to the history that draw produced, to the assertion that judges it. If the draws never produced the history, repair the draw. If they did and the harness never placed the fault, or the count sits in the wrong place, repair that. If the history ran and its assertion failed, judge that red as you would any other: the product may be wrong, or the assertion may ask for something the contract doesn't. Report which, with the contract line that decides it. In no case does lowering the requirement, or pinning the case and counting it as generated, test the rule.
 
-## Count what the run reached
+## Where the reach counters sit
 
-A generated run that never produced the hard case passes forever. Name the outcomes the test must reach and count each one right after the assertion that judges it. Keep each outcome's counts apart by source: reached by a pinned case, by a walk, and by generation. For each outcome say which source the claim needs it from, or that any will do. The test fails when a needed count is zero at the end. A pinned case proves its own history and says nothing about what the generator explores, so it never fills in the generated count, and a test whose generated count is zero is not cited as generated coverage of that outcome. A count placed before an early return, or where a rule was selected and then rejected, credits runs that proved nothing.
+Which outcomes a run must reach, from which source, and why a pinned case never fills a generated count are the principle's reach, already loaded. This section places the counters that show it. Put each outcome's counter right after the assertion that judges it, in the same run. Keep one counter per source, pinned, walked and generated, so the report can show each apart. At the end of the run, fail the test when a count the claim needs from a source is zero. A counter placed before an early return, or where a rule was selected and then rejected, credits runs that proved nothing.
 
 ## Case counts and lanes
 
-Default case counts are small. Run rules over pure code in the thousands, since they cost little. A run that drives real storage, processes or a browser keeps a short deterministic part in the fast lane and its long run in the slow one. When the suite gets slow, raise counts where the input space is richest; don't lower them everywhere.
+Default case counts are small. Run rules over pure code in the thousands, since they cost little. A run that drives real storage, processes or a browser runs where the repository's standards put a test that keeps those real; its short deterministic part runs there on every change where the repository routes it so, and its long run on the lane those standards give it. A fast-lane slot is for a cheaper test at a different boundary, not for a short slice of this run. When the suite gets slow, raise counts where the input space is richest; don't lower them everywhere.
 
 ## A component that doesn't repeat itself
 
@@ -67,7 +67,7 @@ Shrinking and replay need the same input to give the same result. When a model, 
 
 ## Reviewing a generated test
 
-This section is entered twice: by whoever wrote a generated test, once it is written, and by a Verifier who is offered one. A Verifier reads this section only, and writes no test and starts no helper from it.
+This section is entered twice: by whoever wrote a generated test, once it is written, and by whoever checks a generated test offered as proof, through `offered-tests.md`. The second reads this section only, and writes no test and starts no helper from it.
 
 MUST load `../../../vendored-skills/hegel-review/SKILL.md` (twelve ways a property test goes weak, written for any property library: narrowed generators, fixed inputs, a missing direction, weakened oracles, silenced failures) and return each check the test fails, with the offending code and the smallest change that fixes it, or that it fails none. Apply it against the claim the test was approved for and the lane it actually runs in:
 
@@ -75,11 +75,11 @@ MUST load `../../../vendored-skills/hegel-review/SKILL.md` (twelve ways a proper
 - a pinned case kept beside generated ones is not fixed inputs in disguise; a "property" that only ever sees hand-picked values is;
 - a generated sequence is the case input even when its operations take fixed arguments, so a state-machine test whose runner draws the sequence is not fixed inputs; a hand-picked script of operations is;
 - one generated lifecycle with its related transition and invariant checks is one property, not several in one test; a test that checks unrelated contracts is still sent back;
-- read its check on tests left out of the default run as a test that no lane runs. A long run on the repository's slow lane, with its short part on every change, passes;
+- read its check on tests left out of the default run as a test that no lane runs. A long run on the lane the repository's standards give it, with its short part on every change where the repository routes it so, passes;
 - settings and variants outside the claim need not be generated.
 
 That list doesn't cover draws or reach. Send a test back as well when its draws can't meet its rule: identifiers that never repeat under a rule about duplicates, or sizes that stop below a limit the rule names. A filter that discards most draws is a reason to look at what survives, at the counts and at the cost; it is not a defect by itself. Send it back too when it is cited for an outcome its generated run never reached, when a pinned case is counted as generated reach, or when a count sits before the assertion that judges it.
 
 ## When to stop
 
-Stop when the rule is stated with both sides, its draws are shaped for each outcome it needs, each required outcome is counted by source and a zero from the source the claim needs fails the test, each part of the run has its lane, and, for a test written with Hegel, the separate reading is returned or reported as not run with its reason. A review stops when each check the test fails is returned with its code, or the test fails none.
+Stop when the rule is stated with both sides, its draws are shaped for each outcome the principle's reach requires, each required outcome has its counter by source after its assertion and a zero from the source the claim needs fails the test, each part of the run has its lane, and, for a test written with Hegel, the separate reading is returned or reported as not run with its reason. A review stops when each check the test fails is returned with its code, or the test fails none.

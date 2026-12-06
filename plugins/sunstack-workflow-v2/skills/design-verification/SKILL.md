@@ -25,7 +25,7 @@ One check decides one or more `core` rules, and every `core` rule has a check. A
 | --- | --- | --- |
 | rules (`checks`) | every rule (`R`) the check decides | a rule left implicit, so a rule no observation decides hides under a covered need |
 | statement | the "proven by" sentence the owner can read: what will be done, and what will be seen | "covered by e2e tests" |
-| cases | three or more given/expect pairs: the reference from the rule's cases (its worked example, threshold, protocol version or checked known-good output) and what is seen where, plus at least one wrong build and what it must show. For a check in the automated-behavior class, the cases open with the check's shape: a rule with generated cases, a model driven through sequences, or fixed examples with why no rule fits; the named refusals, required pins and the walk where it fits stay among the cases | "works"; an exit code, a success toast or any other acknowledgement; what the app does today, or a model's opinion of the output |
+| cases | three or more given/expect pairs: the reference from the rule's cases (its worked example, threshold, protocol version or checked known-good output) and what is seen where, plus at least one wrong build and what it must show. Where the rule under proof is a rule over inputs or a lifecycle, the cases open with the outcome planned for it: a rule with generated cases, a model driven through sequences, or a complete case set that already decides the whole rule (a walk with its bound, or the one pinned history the rule is about); the named refusals, required pins and the walk where it fits stay among the cases. A wider rule or lifecycle whose histories need generating keeps a generated shape even when an exact example comes with it. A check whose cases the rule itself fixes owes no shape and no reason for being examples | "works"; an exit code, a success toast or any other acknowledgement; what the app does today, or a model's opinion of the output |
 | journey | the `verify-<app>` journey or the reused real-path test that observes it, or `needed:` with the entry it must drive and what it must read, marked `lasting` or `temporary` | a journey you didn't read; "the app"; a test that mocks the interaction the check claims |
 | unverified | what stays open: platforms not tried, stand-ins still in place, access nobody has granted, journeys still to build | blank |
 
@@ -62,15 +62,17 @@ Completion: each rule's entry has its journeys and real-path tests with what eac
 
 ### 3. Choose each observation
 
-MUST load `references/choosing-the-observation.md` and return, for each rule, the evidence class, the boundary where its wrong behavior stays real, the target, the journey or test that will observe it (existing, or needed with its entry and observation), each needed journey's lifetime, for an automated-behavior check its shape, and any gap.
+MUST load `references/choosing-the-observation.md` and return, for each rule, the evidence class, the boundary where its wrong behavior stays real, the target, the journey or test that will observe it (existing, or needed with its entry and observation), each needed journey's lifetime, for a rule over inputs or a lifecycle the generated shape it proposes or the complete case set with its bound or pinned history, and any gap.
 
 IF you are placing an observation for a rule, MUST load `sunstack-dev:principle-prove-it-works` and return each one placed where the user or calling program meets the outcome, through the real entry on the planned target. Scale the proof to the claim: a pure rule is proven by a focused test and launches no app, and a structural claim, such as a schema or a skill's text, gets structural evidence that names the behavior it leaves unevaluated.
 
 An existing journey or real-path test that already drives this entry and would fail for the wrong behavior is the proof; name it, and add no manual journey just so the check looks independent. IF you are about to count such a journey or test, MUST load `sunstack-dev:principle-verify-before-accepting` and return, checked from its source, that it keeps the check's interaction real rather than mocked, and the target, configuration and client it depends on. Reuse is planned here; the Verifier checks at delivery whether it still applies. Write each reused piece of evidence you trust without re-observing it, and each stand-in target, as an assumption record in the same edit as its check.
 
+IF a lasting journey and an end-to-end test would both drive the same rule's behavior on the same target and schedule, load `sunstack-dev:practices-testing` (its step 5, Subtract, only: when a second proof of one failure adds nothing) and return which of the two owns the check, and what the other alone adds (a release build, another client, a required schedule) or that the other is not planned. A journey that invokes an existing real-path test is planned as one run, and the check names the test it invokes.
+
 When no Program Design seam lets any observation see a rule's outcome, record a `program-design-gap` with the rule and what the observation would need to see. When a seam exists but the rule's lifecycle model lacks the transitions needed to choose its check, record a `program-design-gap` too, with the transitions that are missing as its evidence. When the rule's cases give no observable outcome, reference or threshold, record a `specification-gap`. Never weaken the rule to fit the current harness.
 
-Completion: every `core` rule is decided by a named observation at its boundary, or carries a recorded gap.
+Completion: every `core` rule is decided by a named observation at its boundary, or carries a recorded gap, and each planned journey and end-to-end test that drive one behavior on one target and schedule name their owner.
 
 ### 4. Write each passing condition and its limits
 
@@ -120,7 +122,7 @@ decision-needed
 evidence-blocked
 ```
 
-- `locally-ready`: no item in Not ready while holds. Return the project page, handed over as `design-documents.md` says, and its planned-check record ids, each `core` deliverable's checks, each rule's deciding check or named limit, the project's acceptance line and whether the owner has accepted it, the journeys still needed with their lifetimes, the tests reused, the design check and rendering results, and the statement that nothing has been observed or reviewed. Lead with the "proven by" lines.
+- `locally-ready`: no item in Not ready while holds. Return the project page, handed over as `design-documents.md` says, and its planned-check record ids, each `core` deliverable's checks, each rule's deciding check or named limit, the project's acceptance line and whether the owner has accepted it, the journeys still needed with their lifetimes, the tests reused, each journey and end-to-end test planned on one behavior with its owner and what the other adds, the design check and rendering results, and the statement that nothing has been observed or reviewed. Lead with the "proven by" lines.
 - `specification-gap`: a rule lacks the observable outcome, reference, threshold or target constraint its check needs. Return each rule, what it lacks and the evidence. Carry any Program Design gaps in the same payload, because a changed rule can change its seam.
 - `program-design-gap`: no seam lets an observation see a rule's outcome, or a seam exists but the rule's lifecycle model lacks the transitions needed to choose its check. Return each rule, the seam its realization names, what the observation would need to see or the transitions that are missing, and the evidence.
 - `decision-needed`: a limit would leave a required observation undone or weaken it, or the planned target needs access, a device or an account only the owner can grant.
@@ -150,6 +152,7 @@ A review handoff carries the page and record ids, this return and the review que
 - a journey is named as existing without its source read, or a needed journey is missing from the return;
 - a `needed:` journey has no `lasting` or `temporary`, or an existing journey or reused test carries one;
 - a reused test mocks the interaction its check claims;
+- a lasting journey and an end-to-end test are planned on the same behavior, target and schedule with neither named as owner;
 - a pure rule or structural claim is given an app launch, or an outcome the user meets in the app is given only a unit test;
 - a check says or implies that something was observed;
 - a limit leaves a required observation undone or weaker without the owner's decision;

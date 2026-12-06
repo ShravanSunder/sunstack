@@ -1,6 +1,6 @@
 # Choosing the Test
 
-This reference owns three choices that together make a test, and what a test is not for. Expected inputs: the behaviors that need a new or changed case, each with the wrong behavior, boundary and expected answer the test principle returned. Return: for each behavior, where its test runs, where its cases come from and what it is compared with, or "no test" with the reason.
+This reference owns three choices that together make a test, the choice between a state-machine test, a property and an example, and what a test is not for. Expected inputs: the behaviors that need a new or changed case, each with the wrong behavior, boundary and expected answer the test principle returned. Return: for each behavior, where its test runs, where its cases come from and what it is compared with, or "no test" with the reason.
 
 The three choices are separate. A test through the real entry point can draw its cases from a generator and compare an old implementation with a new one, all at once. Make each choice by what the claim needs, never by a share of the suite.
 
@@ -17,12 +17,20 @@ Thin code that only passes values along has no logic cases, and a unit test of i
 
 ## Where its cases come from
 
-Ask two questions, in this order:
+Start from the rule. Ask two questions, in this order:
 
-1. **Can earlier operations change what a caller observes from this behavior?** An explicit state machine, or methods over stored state: a session, a queue, a store, a cache whose freshness or eviction the contract promises. Then its owning test is a state-machine test: a model written from the contract, driven through sequences of operations a library draws. A memoized pure function, or a call that only passes values through, is not stateful in this sense, whatever it stores inside: test its rule.
-2. **Otherwise, is it a rule over inputs?** Then its owning test is a property: the rule, stated on its accepting and refusing sides, checked over drawn inputs.
+1. **Can earlier operations change what a caller observes from this behavior?** An explicit state machine, or methods over stored state: a session, a queue, a store, a cache whose freshness or eviction the contract promises. Then its owning test is a state-machine test, unless one of the complete answers below covers the whole claim: a model written from the contract, driven through sequences of operations a library draws. A memoized pure function, or a call that only passes values through, is not stateful in this sense, whatever it stores inside: test its rule.
+2. **Otherwise, is it a rule over inputs?** Then its owning test is a property, unless one of the complete answers below covers the whole claim: the rule, stated on its accepting and refusing sides, checked over drawn inputs.
 
-Otherwise it is an example test, with the reason: the behavior is one fixed fact the contract gives, such as a published example or an exact wire value. Where no rule can be stated because the contract doesn't give one, name the missing expectation and who owns it, keep any examples the contract does specify as evidence for those cases only, and leave the rule open as a gap.
+Three answers are complete without a generator, each in its own right and not as a fallback for a rule that could have been generated. Each is complete only when it covers the whole claim named for the behavior; what makes a case set complete is the claim, not the kind of case:
+
+- **A space small enough to walk in full.** Every input, or every state and operation pair, fits inside the lane's time; the walk is the test, and you say what the space is and its bound. A walk of every state and operation pair covers a claim about those pairs, each transition with its refusal and effect. It does not cover a claim about longer histories those pairs can't show, such as "drained after full" or a retry after a restart: name the bound, and keep generated sequences for what lies beyond it.
+- **One exact history the claim depends on.** A single required schedule or reproduction, pinned as a written case with what made it happen, when that one history is the whole claim. One refusal history doesn't stand for a lifecycle whose other orders the claim also covers.
+- **One fixed fact the contract gives.** A published example or an exact wire value, complete for a claim about that value. It doesn't stand for a wider rule the same contract states, such as every frame its parser must accept; that rule still gets its property, with the published value pinned beside it.
+
+A case added to an existing complete walk, such as a new row in a table that already covers every input, stays part of that walk: name the walk and its bound, and it is walked, not a pin.
+
+A behavior is the test principle's gap only when telling its named wrong behavior apart needs an expectation the contract doesn't give, such as a limit it never states: name that missing expectation and its owner. A value the contract fixes is not that gap; for a claim about that value it is the third complete answer above.
 
 These questions choose the test for a behavior that needs a new owner, or has a rule and no test that states it; a new operation, or a behavior the existing examples don't state, is one of those. A new operation inside a lifecycle that an existing state-machine test already owns at the same boundary is not: it is a new rule in that machine, with its refusals and transitions. They are no duty to convert an existing example test whenever you touch it: a named case added to an existing example owner of that behavior is a pin, and extending that owner is still step 2's rule. Existing examples leave only by step 5's redundant route, once a property or a model has been added and shown to catch what they caught.
 
@@ -62,4 +70,4 @@ An expected answer computed by the very code path whose defect the test must cat
 
 ## When to stop
 
-Stop when each behavior has its three choices with the claim behind each, or "no test" with one of the reasons above, and each behavior given only fixed examples says which of two it is: a pin added to an existing example owner, naming that owner, or a first owner written as examples, with why no rule or model fits. A behavior that fits nothing here goes back to the main path as a question about what it promises.
+Stop when each behavior has its three choices with the claim behind each, or "no test" with one of the reasons above, and each behavior tested without a generator says which it is: a pin added to an existing example owner, naming that owner; a case added to an existing complete walk, naming the walk and its bound; or a first owner that is one of the three complete answers, naming which and the whole claim it covers. A behavior that fits nothing here goes back to the main path as a question about what it promises.
