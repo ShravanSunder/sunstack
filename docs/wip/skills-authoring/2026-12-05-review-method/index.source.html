@@ -19,11 +19,37 @@
   <ex-document id="content">
     <h1>Design set: a review-file practice and an audit of review and verification</h1>
 
-    <ex-callout title="Two questions are yours; three skills are written and wait for your read" tone="question" icon="clock">
-      <p>Neither stops the three skills in this set. The design review accepted them in its ninth round, and they are written on the stacked branch. The first question could still shrink one of them. The second decides a change to the Reviewer role that I took out of this set and am holding.</p>
+    <ex-callout title="One thing is yours: may this ship before the review practice does?" tone="question" icon="user">
+      <p>You answered both questions that used to open this page. One limit remains, and accepting it is your call. Today's Reviewer role has no rule of its own for which commit to read a repository's review rules at. This set makes every review file carry your rule in one sentence, which covers the ordinary case. A change that edits that sentence itself is not caught by the file alone; the review practice in the next pull request closes that. I recommend shipping this one first: the gap exists today either way, and this set now states it.</p>
     </ex-callout>
 
-    <h2 id="question-one">1. Must the review method work outside the Reviewer role?</h2>
+    <h2 id="current">Current: what changed after the review of the whole program (revision 14)</h2>
+    <p>On 6 December one independent reviewer read this pull request against the testing one and against your decisions of that day, and would not land it as it stood. This section is the current state; the sections after it are kept as written and are history where they disagree.</p>
+    <ex-mermaid id="current-flow" label="How a review file is kept true now" data-width="canvas"><script type="text/plain">
+flowchart TD
+  audit["The audit<br/>reads at one commit, runs nothing"] -->|stale items| maint["Review-file maintenance"]
+  maint --> sort["Sort each edit<br/>before the first write"]
+  sort --> fact["Keeps a fact true:<br/>may ride with the change<br/>that caused it"]
+  sort --> req["Changes what is required:<br/>its own pull request"]
+    </script></ex-mermaid>
+    <div class="ex-table-scroll" data-width="canvas">
+      <table>
+        <thead><tr><th>Change</th><th>Why</th><th>Where</th></tr></thead>
+        <tbody>
+          <tr><td>A review file always says where its rules are read from, and carries your default: from the destination branch before the change, never from the change. A repository adds only what is local, such as a named branch.</td><td>Your answer: "A. Not from the change itself, and the source is named". Before, each repository chose, and the writer and the review practice disagreed.</td><td><code>references/review-file-shape.md</code>, section 2</td></tr>
+          <tr><td>An edit is sorted before anything is written. One that only keeps a restated fact true may ride with the change that made it untrue, when what is owed stays the same. A change to what the rules require is its own pull request. A baseline that only tightens may ride; any loosening is separate.</td><td>Your answers on rule changes, on a stale review file and on baselines.</td><td><code>practices-review-maintenance</code>; the shape reference</td></tr>
+          <tr><td>Both maintenance practices take their list of stale items from the audit, and read the test files a routing row names, by source only.</td><td>"The maintaining review instructions and maintaining verification need to audit and see if the skills and tests … make sense."</td><td><code>practices-review-maintenance</code>, <code>practices-verification-maintenance</code></td></tr>
+          <tr><td>A local rule rests on an adopted source or on two real misses. The audit says a basis it cannot read is not checked, which is different from unsupported.</td><td>The program review: the audit would have flagged rules the writer may write.</td><td>The shape reference; <code>references/stale-claims.md</code></td></tr>
+          <tr><td>The audit reads only what the clone already holds. It uses <code>git --no-lazy-fetch</code> on every read and reads nothing where Git refuses that option. "Not checked" is kept apart from "clean" everywhere.</td><td>Design review 2.</td><td><code>audit-verification-and-review</code></td></tr>
+          <tr><td>A repository that keeps no Claude link is left without one, by the writer and the reader alike.</td><td>The program review.</td><td><code>references/project-skill-layout.md</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>How it was reviewed: design review 2 went 11, 8, 5, 2, 0 open findings; the implementation review of the written files went 3, 1 and then a final recheck. The skills tests pass (421 passed, 2 skipped), three of them new contract tests that I showed failing on a deliberate break. The skill rules report 0 errors and 0 warnings; five pieces came back unsure, all on changed lines, each read and kept. I observed the no-fetch guard on one host with Git 2.54.0 against a small partial clone; a Git too old to know the option was not tried. No agent has been run with this wording.</p>
+    <p>Dropped or deferred, at your word: counting rejected findings is dropped; a standing set of past misses and "try a check before writing a rule" each wait for their own design.</p>
+
+    <h2 id="question-one">History, answered: 1. Must the review method work outside the Reviewer role?</h2>
+    <p><strong>You answered yes on 6 December, and that the role loads it.</strong> The review practice is the next pull request. The text below is the question as it was asked.</p>
     <p>For example an author checking their own change, or you using it at work. I asked on 4 December. This set writes no review method. It assumes only that a practice for setting up review files should exist, which is answers A and B below, and your words that day were that review "probably" needs "a practices-review skill or setup skills".</p>
     <div class="ex-table-scroll" data-width="canvas">
       <table>
@@ -36,7 +62,8 @@
       </table>
     </div>
 
-    <h2 id="question-two">2. Which commit may a Reviewer trust for a repository's rules?</h2>
+    <h2 id="question-two">History, answered: 2. Which commit may a Reviewer trust for a repository's rules?</h2>
+    <p><strong>You answered on 6 December:</strong> "Not from the change itself, and the source is named". The text below is the question as it was asked.</p>
     <p>This decides the held Reviewer change and nothing in this set. The design review found two ways my first draft let a change pick its own rules. A commission could name the change's own head. And in a stack, the "target branch" is the layer below, written by the same author and not yet merged, so a lower layer could weaken the rules for the layer above. This set is itself delivered as a stack.</p>
     <ex-mermaid id="trusted-commit" label="A stack of two changes, and which commits may supply the rules" data-width="canvas"><script type="text/plain">
 flowchart LR
@@ -125,7 +152,7 @@ flowchart TD
   a["1. Design review by Opus and Sol:<br/>accepted in round 9"] --> b["2. Three skills are written:<br/>the practice, the audit, the added section"]
   b --> c["3. Rules, tests and an implementation review"]
   c --> d["4. A second pull request, stacked on the first;<br/>you read the wording and merge"]
-  d --> e["5. After your two answers:<br/>the held Reviewer change, as its own design set"]
+  d --> e["5. The review practice,<br/>as the next pull request"]
     </script></ex-mermaid>
     <p>The design review ran nine times before it accepted the set. Open findings by round: 18, 20, 8, 6, 2, 3, 2, 2, 0. The worst along the way: the practice and the audit were quietly carrying the answer to question 2; a path check that would have refused to write a file it was allowed to; and a rule that let a slow optional CI lane become proof every author owes. The four findings on the Reviewer change went with the held proposal and are still open there. The lists are in the skill design&#39;s review record. Left out on purpose: writing or changing any repository's review file, running these skills on the agent-collaboration repository, and the ideas from 4 December that rest only on estimates (acting on findings as a set, an author's pass before handing over).</p>
 
@@ -139,6 +166,17 @@ flowchart TD
 
     <h2 id="drafts">The proposed text</h2>
     <h3 id="draft-review-maintenance">practices-review-maintenance</h3>
+    <p><strong>Current text, as written from revision 14.</strong></p>
+    <ex-markdown id="draft-pr-review-skill" label="current: practices-review-maintenance SKILL.md" src="./drafts/program-review/practices-review-maintenance/SKILL.md"></ex-markdown>
+    <ex-markdown id="draft-pr-shape" label="current: the shape of a review file" src="./drafts/program-review/practices-review-maintenance/references/review-file-shape.md"></ex-markdown>
+    <ex-markdown id="draft-pr-upkeep" label="current: upkeep" src="./drafts/program-review/practices-review-maintenance/references/review-file-upkeep.md"></ex-markdown>
+    <ex-markdown id="draft-pr-misses" label="current: past misses" src="./drafts/program-review/practices-review-maintenance/references/past-misses.md"></ex-markdown>
+    <ex-markdown id="draft-pr-audit" label="current: audit-verification-and-review SKILL.md" src="./drafts/program-review/audit-verification-and-review/SKILL.md"></ex-markdown>
+    <ex-markdown id="draft-pr-stale" label="current: stale claims" src="./drafts/program-review/audit-verification-and-review/references/stale-claims.md"></ex-markdown>
+    <ex-markdown id="draft-pr-vm" label="current: practices-verification-maintenance SKILL.md" src="./drafts/program-review/practices-verification-maintenance/SKILL.md"></ex-markdown>
+    <ex-markdown id="draft-pr-capability" label="current: project capability maintenance" src="./drafts/program-review/practices-verification-maintenance/references/project-capability-maintenance.md"></ex-markdown>
+    <ex-markdown id="draft-pr-layout" label="current: project skill layout" src="./drafts/program-review/practices-verification-maintenance/references/project-skill-layout.md"></ex-markdown>
+    <p><strong>As first written (revision 9).</strong></p>
     <ex-markdown id="draft-review-skill" label="practices-review-maintenance: SKILL.md" src="./drafts/practices-review-maintenance/SKILL.md"></ex-markdown>
     <ex-markdown id="draft-shape" label="practices-review-maintenance: the shape of a review file" src="./drafts/practices-review-maintenance/references/review-file-shape.md"></ex-markdown>
     <ex-markdown id="draft-misses" label="practices-review-maintenance: past misses" src="./drafts/practices-review-maintenance/references/past-misses.md"></ex-markdown>
