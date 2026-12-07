@@ -20,6 +20,59 @@ function readMarkdownLoadTargetLists(markdown: string): readonly (readonly strin
 }
 
 describe("sunstack-workflow-v2 design, planning, role and management audit invariants", () => {
+  const classificationTarget = "../../shared-references/review-rule-edit-classification.md";
+
+  test.each([
+    {
+      caller: "practices-review/SKILL.md",
+      requiredLoads: [
+        "references/naming-the-revisions.md",
+        "references/investigating-the-change.md",
+        "references/trusted-rubric.md",
+        "references/review-cases.md",
+        classificationTarget,
+        "../principle-verify-before-accepting/SKILL.md",
+        "../principle-write-tests-that-can-fail/SKILL.md",
+        "../practices-research/SKILL.md",
+      ],
+    },
+    {
+      caller: "practices-review/references/investigating-the-change.md",
+      requiredLoads: ["../../practices-testing/SKILL.md"],
+    },
+    {
+      caller: "practices-review-maintenance/SKILL.md",
+      requiredLoads: [classificationTarget],
+    },
+  ])("$caller loads its required references and skills from files", ({ caller, requiredLoads }) => {
+    // Arrange
+    const callerFile = path.join("plugins/sunstack-dev/skills", caller);
+
+    // Act
+    const loadTargets = readMarkdownLoadTargetLists(readRepoFile(callerFile)).flat();
+
+    // Assert
+    for (const target of requiredLoads) {
+      expect(loadTargets, `${caller} loads ${target}`).toContain(target);
+      const resolvedTarget = path.resolve(repoRoot, path.dirname(callerFile), target);
+      expect(statSync(resolvedTarget, { throwIfNoEntry: false })?.isFile(), resolvedTarget).toBe(true);
+    }
+  });
+
+  test("the review file shape reference does not load the shared rule-edit classification", () => {
+    // Arrange
+    const shapeFile =
+      "plugins/sunstack-dev/skills/practices-review-maintenance/references/review-file-shape.md";
+
+    // Act
+    const loadedFilenames = readMarkdownLoadTargetLists(readRepoFile(shapeFile))
+      .flat()
+      .map((target) => path.basename(target));
+
+    // Assert
+    expect(loadedFilenames).not.toContain(path.basename(classificationTarget));
+  });
+
   test("Lead loads the ordered design chain and the UI acceptance procedure", () => {
     // Arrange
     const skillsRoot = "plugins/sunstack-workflow-v2/skills";

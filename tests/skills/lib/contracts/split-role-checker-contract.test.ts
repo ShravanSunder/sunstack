@@ -91,7 +91,17 @@ describe("split role-checker into role-verifier and role-reviewer (S1-S5)", () =
       "plugins/sunstack-workflow-v2/skills/role-reviewer/references/working-with-lead.md",
     );
 
-    // Act: inspect Reviewer charter and reference wording.
+    // Act
+    const conditionalLoadCalls = [
+      ...skill.matchAll(
+        /^\s*(?:[-*][ \t]+)?IF[ \t]+(.+?),[ \t]+(?:MUST[ \t]+)?load[ \t]+`([^`\r\n]+)`/gim,
+      ),
+    ];
+    const codeReviewLoadTargets = conditionalLoadCalls.flatMap(([, condition = "", target]) =>
+      target !== undefined && /\bcode\b/i.test(condition) && /\bdiff\b/i.test(condition)
+        ? [target]
+        : [],
+    );
 
     // Assert
     expect(skill).toContain("Base dependency: locate `sunstack-dev:presentation-html`");
@@ -101,7 +111,7 @@ describe("split role-checker into role-verifier and role-reviewer (S1-S5)", () =
     );
     expect(skill).toContain("`authorHistory: \"none\"`");
     expect(skill).toContain("`references/working-with-lead.md`");
-    expect(skill).toContain("`REVIEW.md` and repo-local review skills");
+    expect(codeReviewLoadTargets).toContain("sunstack-dev:practices-review");
     expect(skill).toContain("`review-investigation`");
     expect(skill).toContain("reviewer-contract.ts");
     expect(yaml).toContain("allow_implicit_invocation: true");

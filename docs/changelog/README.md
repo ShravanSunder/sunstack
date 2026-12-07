@@ -1,5 +1,6 @@
 # Changelog
 
+- [2026-12-06 Add practices-review: review a code change by rules the change cannot edit](2026-12-06-review-practice.md)
 - [2026-12-01 Frontier Model Gating, Anti-Label-Laundering, and Cross-Repo Lead Guardrails in sunstack-workflow-v2](2026-12-01-v2-frontier-gating-and-lead-guardrails.md)
 - [2026-12-06 Add practices-review-maintenance and audit-verification-and-review](2026-12-05-review-file-practice-and-method-audit.md)
 - [2026-12-06 Add practices-testing and audit-tests; tests start from a rule; drop the unit-test ratio](2026-12-05-testing-practice-and-test-audit.md)
