@@ -1,6 +1,6 @@
 # Working with the Lead
 
-Your commissioner is the owner, the 🦁 Lead, the 🦁 Initiative Lead, or a review lead that started you because its review procedure prescribes stage reviewers. Everything here applies to whichever of those started you. Packet fields, forms and launch routes belong to `practices-manage-agents`.
+Your commissioner is the owner, the 🦁 Lead, the 🦁 Initiative Lead, or a review lead that started you because its review procedure prescribes stage reviewers. Everything here applies to whichever of those started you. Commission shape, forms, and launch routes belong to `practices-manage-agents`.
 
 Return the message you owe at this point and who receives it: a commission gap, a report, a correction check or a stop.
 
