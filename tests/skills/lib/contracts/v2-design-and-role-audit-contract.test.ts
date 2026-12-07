@@ -19,7 +19,180 @@ function readMarkdownLoadTargetLists(markdown: string): readonly (readonly strin
   );
 }
 
+// Test entrypoints do not import one another. Keep this reader in sync with the split-role contract.
+// Reads MUST load and IF ... load outside frontmatter, fenced blocks, and blockquotes.
+// An inline quotation in running prose still counts as a call. It does not judge what a condition means.
+// A fence closes on the same character at least as long as its opener, and an unclosed fence runs to the end.
+function readOperativeLoadCalls(markdown: string): readonly { target: string; conditional: boolean }[] {
+  const prose = markdown.replace(/^---[ \t]*\r?\n[\s\S]*?\r?\n---[ \t]*(?:\r?\n|$)/, "");
+  const mandatoryMarker = /\bMUST[ \t]+$/;
+  const negation = /\b(?:do[ \t]+not|don['’]t|never|no[ \t]+longer|not|without)[ \t]+$/i;
+  let openingFence: string | undefined;
+
+  return prose.split(/\r?\n/).flatMap((line) => {
+    const [, fenceRun, trailingText] = /^ {0,3}(`{3,}|~{3,})([^\r\n]*)$/.exec(line) ?? [];
+    if (openingFence !== undefined) {
+      if (fenceRun?.startsWith(openingFence) && /^[ \t]*$/.test(trailingText ?? "")) {
+        openingFence = undefined;
+      }
+      return [];
+    }
+    if (fenceRun !== undefined) {
+      openingFence = fenceRun;
+      return [];
+    }
+    if (/^\s*>/.test(line)) return [];
+
+    return [...line.matchAll(/\bload[ \t]+`([^`]+)`/g)].flatMap((match) => {
+      const [, target] = match;
+      const beforeLoad = line.slice(0, match.index).split(/[.!?;](?=\s)/).at(-1) ?? "";
+      const conditional = /\bIF\b/.test(beforeLoad);
+      const mandatory = mandatoryMarker.test(beforeLoad);
+      const beforeCall = beforeLoad.replace(mandatoryMarker, "");
+
+      return target !== undefined && (conditional || mandatory) && !negation.test(beforeCall)
+        ? [{ target, conditional }]
+        : [];
+    });
+  });
+}
+
+function loadTargetResolvesToFile(callerFile: string, target: string): boolean {
+  const resolvedTarget = path.resolve(repoRoot, path.dirname(callerFile), target);
+  return statSync(resolvedTarget, { throwIfNoEntry: false })?.isFile() === true;
+}
+
 describe("sunstack-workflow-v2 design, planning, role and management audit invariants", () => {
+  const classificationTarget = "../../shared-references/review-rule-edit-classification.md";
+
+  test("reads operative load calls but not negations or incidental mentions", () => {
+    // Arrange
+    const markdown = [
+      "IF the policy is absent, load `references/fallback.md`.",
+      "MUST load `references/required.md`.",
+      "Do not load `references/retired.md`.",
+      "Mention `references/example.md` before you load the policy.",
+      "> Obsolete example: IF a legacy rubric exists, load `references/obsolete.md`.",
+      "An obsolete instruction used to load `references/old.md`.",
+      "IF a, then once b, and before c, load `references/guarded.md`.",
+      "**Step.** MUST load `references/a.md`.",
+    ].join("\n");
+
+    // Act
+    const operativeLoads = readOperativeLoadCalls(markdown);
+
+    // Assert
+    expect(operativeLoads).toEqual([
+      { target: "references/fallback.md", conditional: true },
+      { target: "references/required.md", conditional: false },
+      { target: "references/guarded.md", conditional: true },
+      { target: "references/a.md", conditional: false },
+    ]);
+  });
+
+  const insideFenceCall = "MUST load `references/inside-fence.md`.";
+  const afterFenceTarget = "references/after-fence.md";
+  const afterFenceCall = `MUST load \`${afterFenceTarget}\`.`;
+
+  test.each([
+    {
+      fenceCase: "equal-length backticks",
+      lines: ["```markdown", insideFenceCall, "```", afterFenceCall],
+      expectedTargets: [afterFenceTarget],
+    },
+    {
+      fenceCase: "a longer backtick close",
+      lines: ["   ```markdown", insideFenceCall, "  ````\t", afterFenceCall],
+      expectedTargets: [afterFenceTarget],
+    },
+    {
+      fenceCase: "a shorter backtick run inside the fence",
+      lines: ["````markdown", "```", insideFenceCall, "````"],
+      expectedTargets: [],
+    },
+    {
+      fenceCase: "backticks inside a tilde fence",
+      lines: ["~~~markdown", "```", insideFenceCall, "~~~"],
+      expectedTargets: [],
+    },
+    {
+      fenceCase: "an unclosed fence",
+      lines: ["```markdown", insideFenceCall],
+      expectedTargets: [],
+    },
+  ])("skips calls inside $fenceCase", ({ lines, expectedTargets }) => {
+    // Arrange
+    const markdown = lines.join("\n");
+
+    // Act
+    const loadTargets = readOperativeLoadCalls(markdown).map(({ target }) => target);
+
+    // Assert
+    expect(loadTargets).toEqual(expectedTargets);
+  });
+
+  test("load resolution requires a regular file relative to the actual caller", () => {
+    // Arrange
+    const callerFile = "plugins/sunstack-dev/skills/practices-review/SKILL.md";
+
+    // Act
+    const namingReferenceExists = loadTargetResolvesToFile(callerFile, "references/naming-the-revisions.md");
+    const missingReferenceExists = loadTargetResolvesToFile(callerFile, "references/no-such-reference.md");
+
+    // Assert
+    expect(namingReferenceExists).toBe(true);
+    expect(missingReferenceExists).toBe(false);
+  });
+
+  test.each([
+    {
+      caller: "practices-review/SKILL.md",
+      requiredLoads: [
+        "references/naming-the-revisions.md",
+        "references/investigating-the-change.md",
+        "references/trusted-rubric.md",
+        "references/review-cases.md",
+        classificationTarget,
+        "../principle-verify-before-accepting/SKILL.md",
+        "../principle-write-tests-that-can-fail/SKILL.md",
+        "../practices-research/SKILL.md",
+      ],
+    },
+    {
+      caller: "practices-review/references/investigating-the-change.md",
+      requiredLoads: ["../../practices-testing/SKILL.md"],
+    },
+    {
+      caller: "practices-review-maintenance/SKILL.md",
+      requiredLoads: [classificationTarget],
+    },
+  ])("$caller loads its required references and skills from files", ({ caller, requiredLoads }) => {
+    // Arrange
+    const callerFile = path.join("plugins/sunstack-dev/skills", caller);
+
+    // Act
+    const loadTargets = readOperativeLoadCalls(readRepoFile(callerFile)).map(({ target }) => target);
+
+    // Assert
+    for (const target of requiredLoads) {
+      expect(loadTargets, `${caller} loads ${target}`).toContain(target);
+      expect(loadTargetResolvesToFile(callerFile, target), `${caller} resolves ${target}`).toBe(true);
+    }
+  });
+
+  test("the review file shape reference has no operative load of the shared rule-edit classification", () => {
+    // Arrange
+    const shapeFile =
+      "plugins/sunstack-dev/skills/practices-review-maintenance/references/review-file-shape.md";
+
+    // Act
+    const loadedFilenames = readOperativeLoadCalls(readRepoFile(shapeFile))
+      .map(({ target }) => path.basename(target));
+
+    // Assert
+    expect(loadedFilenames).not.toContain(path.basename(classificationTarget));
+  });
+
   test("Lead loads the ordered design chain and the UI acceptance procedure", () => {
     // Arrange
     const skillsRoot = "plugins/sunstack-workflow-v2/skills";

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Design set: a review skill anyone can load</title>
+  <link rel="stylesheet" href="https://demistify.getagentstudio.dev/v1/theme.css">
+  <script type="module" src="https://demistify.getagentstudio.dev/v1/runtime.js"></script>
+</head>
+<body>
+  <ex-nav for="content"></ex-nav>
+  <ex-presentation id="read-the-set" title="Read the design set in order"
+    description="Four stops: why, what must hold, the proposed wording, and how it would be checked.">
+    <ex-step to="requirements">Your two answers, the evidence with dates, and what is left out.</ex-step>
+    <ex-step to="specification">Each obligation as one sentence, and each rule tried on two unfamiliar cases.</ex-step>
+    <ex-step to="skill-design">Which skill each run changes, the proposed wording, the decisions I made, and what else must change with it.</ex-step>
+    <ex-step to="skill-verification">How each claim would be checked, and what stays unverified.</ex-step>
+  </ex-presentation>
+  <ex-document id="content">
+    <h1>Design set: a review skill anyone can load</h1>
+
+    <ex-callout title="Both choices are settled" tone="decision">
+      <p>First: should the skill find the right version of the rules only in the ordinary case, and otherwise review the code and say it could not check the rules? The skill files are written on yes; the plain explanation is on <a href="file:///Users/shravansunder/dev/ai-tools/docs/wip/2026-12-04-verification-and-review-pages/review-practice-scope.html">this page</a>. Second: when a review runs a script that the change itself can edit, what is that script allowed to touch? The skill files were written on both proposed answers so that you could read them. On 6 December you read the pull request and accepted both as written, and the waiting note is out of the skill file.</p>
+    </ex-callout>
+
+    <p>This set proposes one new skill, <code>practices-review</code>. It tells an agent how to review a code change against a repository's review rules, which usually live in <code>REVIEW.md</code>. Anyone can load it: an agent checking its own work before handing it over, a session working alone, or a commissioned Reviewer. This is revision 19. Twelve review rounds have run (open findings went 13, 11, 13, 10, 5, 4, 3, 4, 2, 1, 1, 0). Round 12 accepted the design with no finding open, on condition of your two answers. The skill files are written from it, and you accepted both choices as written on 6 December.</p>
+
+    <h2 id="why">The problem, with an example</h2>
+    <p>A pull request can edit <code>REVIEW.md</code> itself. Say it deletes the line "every migration needs a test" and also adds a migration with no test. An agent that reads the rules from the pull request's own branch finds no such rule and passes it.</p>
+    <ex-mermaid id="two-readers" label="One change, rules read from two places, two results" data-width="canvas"><script type="text/plain">
+flowchart TD
+  main["main, before the change:<br/>REVIEW.md says migrations need a test"] --> branch["The change:<br/>deletes that rule,<br/>adds a migration with no test"]
+  main -- "rules read here" --> right["Missing test is caught,<br/>and the rule deletion is reported"]
+  branch -- "rules read here" --> wrong["Rule is gone:<br/>the change passes"]
+    </script></ex-mermaid>
+    <p>You decided the fix on 6 December: the rules are read "not from the change itself, and the source is named". Today nothing teaches this. Only a commissioned Reviewer applies a repository's rules at all, and an agent checking its own change has nothing to load.</p>
+
+    <h2 id="how">How the skill finds the rules</h2>
+    <ex-mermaid id="finding-the-rules" label="One rule for where the rules come from, and what the review says when it cannot tell" data-width="canvas"><script type="text/plain">
+flowchart TD
+  start["Agent starts a review<br/>of a committed change"] --> q{"Does Git find one latest commit<br/>that this branch and the default branch<br/>both have, on this machine?"}
+  q -- "no, or that commit<br/>is the change itself" --> gap["Review the code anyway, and say:<br/>could not tell which rules apply,<br/>so nothing was graded against them"]
+  q -- "yes" --> inside{"Is that commit inside<br/>the range under review?"}
+  inside -- "yes" --> gap
+  inside -- "no" --> split["Read the rules there.<br/>Say which branch and commit"]
+    </script></ex-mermaid>
+    <p>Nobody can hand the skill a different version to use: round 4 showed a hand-picked version can already contain the change. The default branch is the one the working copy records for <code>origin</code>. Git calls that commit the merge base. A change aimed at a release branch is graded by the rules at its merge base with the default branch, and the review says so; reading rules from other branches is deferred. When nobody says what to compare against, the review covers the commits after the merge base and says exactly that range. The skill never downloads anything, and says the copy may be out of date.</p>
+    <div class="ex-table-scroll" data-width="canvas">
+      <table>
+        <thead><tr><th>What the review found</th><th>What it reports</th></tr></thead>
+        <tbody>
+          <tr><td>Rules, read from before the change</td><td>The review against those rules, and exactly where they were read from.</td></tr>
+          <tr><td>No review rules existed before the change: no review file and no review skill</td><td>The code review under the repository's general instructions, and that no review rules applied. This is different from "could not tell".</td></tr>
+          <tr><td>Could not tell which version is "before the change": no single merge base, the default branch on this machine already contains the change's commit, the merge base is inside the range under review, or the working copy does not record the default branch</td><td>The code review, and that nothing was graded against the rules, with which of those it was.</td></tr>
+          <tr><td>Work that is not committed, or a commit the working copy does not have</td><td>Nothing is reviewed. Commit first, or fetch it.</td></tr>
+          <tr><td>A Git too old for the two read options the skill uses</td><td>Nothing is reviewed. Update Git.</td></tr>
+          <tr><td>A Git command that fails so the review cannot start, or a repository that cannot be read</td><td>Nothing is reviewed. The failure is reported as it is. A single read that fails later only leaves one fact unknown, and the rules that need that fact are reported as not decided.</td></tr>
+          <tr><td>The caller asked to compare against a commit that is not earlier in the change's own history</td><td>Nothing is reviewed. The request goes back to the caller as an input error.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="rule-edits">A change that edits the rules</h2>
+    <p>Your words: "changes to agents.md, review.md skills, or baselines should always be a separate intentional PR, right". The skill grades the code by the rules as they were, and reports a rule change that rides along with other work as one finding asking for it to be split out.</p>
+    <div class="ex-table-scroll" data-width="canvas">
+      <table>
+        <thead><tr><th>The change contains</th><th>What the review does</th></tr></thead>
+        <tbody>
+          <tr><td>A rule change, with the check that enforces it and documents that explain it</td><td>Reviews it as one proposal. Counting the rule's own check as part of the rule is my reading, not yet yours.</td></tr>
+          <tr><td>A rule change beside product code, product tests, or code edited to meet the new rule</td><td>One finding: split it. A new rule may bring a list of today's violations so its own check passes; later changes shrink that list.</td></tr>
+          <tr><td>A small correction that keeps a stated fact in the rules true, made untrue by this change</td><td>May ride, as you chose.</td></tr>
+          <tr><td>A baseline that only gets stricter</td><td>May ride, as you chose.</td></tr>
+          <tr><td>A change that edits a file the repository ships and also declares it a rule file</td><td>One finding: split it. The checks the old rules apply to that file still apply, and each gets a result or is reported as not covered. A change cannot switch off a check by renaming what a file is. Treating this as a split is my reading of your words.</td></tr>
+          <tr><td>A file the change adds</td><td>The old rules still decide which checks apply to it, by their own path patterns. If the file is part of what the repository ships and the change also declares it a rule file, that is a split too.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="who">What moves out of the Reviewer role</h2>
+    <p>You chose that the method of reviewing code moves into this skill. So the skill also holds: work out what was asked from the original request and design, check the change's claims against that, follow what happened to replaced behavior and removed tests, and report each finding from a file the reviewer opened. The role keeps its assignment, its permissions, who counts as independent, its report, and reviews of designs, skills and map batches.</p>
+
+    <h2 id="unverified">What is not shown</h2>
+    <p>No agent has been run with this wording, so nothing here shows an agent behaves differently because of it. Two independent reviewers accepted revision 19 as a design on 6 December. That is a review of text, not of behavior. A second stated limit: the skill does not work out that a deleted file and an added file are one move, so an old rule that applies only to moves is reported as not decided. One limit is stated and not solved: if part of a change already reached the default branch under different commit hashes, by a squash or cherry-pick, the skill does not detect it. A reviewer ran the skill's main Git commands with both read options on Git 2.54.0 in this repository and saw the results the skill's table gives for the cases it could set up; not every row was built or run. Not tried: a copy of a repository that holds only part of its history, an older Git, and a repository where someone has swapped an object on purpose.</p>
+
+    <h2 id="next">What happens next</h2>
+    <ex-mermaid id="next-steps" label="From this set to a merged change" data-width="canvas"><script type="text/plain">
+flowchart TD
+  a["1. Design accepted in review round 12,<br/>on condition of your two answers"] --> b["2. The skill files are placed ahead of your answers<br/>and reviewed as written text.<br/>Nothing is approved or ready to merge"]
+  b --> c{"3. Your two answers"}
+  c -->|"Yes to both"| d["The waiting note<br/>comes out of one file"]
+  c -->|"No to the first"| e["Back to design revision 8:<br/>new design review,<br/>new skill text,<br/>new review of the files"]
+  c -->|"No to the second"| f["One rule changes,<br/>with its evidence<br/>and test cases,<br/>and is checked again"]
+  d --> g["4. One pull request on main.<br/>You read it and merge"]
+  e --> g
+  f --> g
+    </script></ex-mermaid>
+    <p>The two answers do not cost the same. A no to the first sends the design back to revision 8 and through review again. A no to the second changes one rule about tool access, with the evidence and test cases that go with it. You answered yes to both on 6 December, so the left path applies.</p>
+    <p>Versions on merge: <code>sunstack-dev</code> 3.17.0 to 3.18.0 and <code>sunstack-workflow-v2</code> 0.19.0 to 0.20.0.</p>
+
+    <ex-markdown id="requirements" label="Requirements" src="./requirements.md"></ex-markdown>
+
+    <ex-markdown id="specification" label="Specification" src="./specification.md"></ex-markdown>
+
+    <ex-markdown id="skill-design" label="Skill design" src="./skill-design.md"></ex-markdown>
+
+    <ex-markdown id="skill-verification" label="Skill verification" src="./skill-verification.md"></ex-markdown>
+
+    <h2 id="drafts">The skill files</h2>
+    <p>The files as this change ships them, read from the plugin folders.</p>
+    <ex-markdown id="draft-practice" label="practices-review: SKILL.md (new)" src="../../../../plugins/sunstack-dev/skills/practices-review/SKILL.md"></ex-markdown>
+    <ex-markdown id="draft-naming" label="practices-review: finding the version the rules are read from (new)" src="../../../../plugins/sunstack-dev/skills/practices-review/references/naming-the-revisions.md"></ex-markdown>
+    <ex-markdown id="draft-investigating" label="practices-review: investigating the change (new)" src="../../../../plugins/sunstack-dev/skills/practices-review/references/investigating-the-change.md"></ex-markdown>
+    <ex-markdown id="draft-reference" label="practices-review: rule edits, a first rule file, and running tools (new)" src="../../../../plugins/sunstack-dev/skills/practices-review/references/trusted-rubric.md"></ex-markdown>
+    <ex-markdown id="draft-cases" label="practices-review: review cases for code (moved from the role)" src="../../../../plugins/sunstack-dev/skills/practices-review/references/review-cases.md"></ex-markdown>
+    <ex-markdown id="draft-classification" label="shared reference: classifying an edit to a rule file (moved out of the maintenance skill)" src="../../../../plugins/sunstack-dev/shared-references/review-rule-edit-classification.md"></ex-markdown>
+    <ex-markdown id="draft-role" label="role-reviewer: SKILL.md (loads the skill for code)" src="../../../../plugins/sunstack-workflow-v2/skills/role-reviewer/SKILL.md"></ex-markdown>
+    <ex-markdown id="draft-role-cases" label="role-reviewer: review cases (design and skill cases stay)" src="../../../../plugins/sunstack-workflow-v2/skills/role-reviewer/references/review-cases.md"></ex-markdown>
+    <ex-markdown id="draft-maintenance" label="practices-review-maintenance: SKILL.md (its check on rule edits now asks the shared reference; several steps and the return change)" src="../../../../plugins/sunstack-dev/skills/practices-review-maintenance/SKILL.md"></ex-markdown>
+    <ex-markdown id="draft-shape" label="practices-review-maintenance: the shape of a review file (the classification leaves)" src="../../../../plugins/sunstack-dev/skills/practices-review-maintenance/references/review-file-shape.md"></ex-markdown>
+  </ex-document>
+</body>
+</html>
