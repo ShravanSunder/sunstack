@@ -4,7 +4,7 @@ This reference owns a Milestone Lead's upward responsibilities inside a mileston
 
 Expected inputs: your live `role: lead` commission (when commissioned as a Sidekick by the Initiative Lead) or owner-opened Milestone Lead context, plus the initiative's governing files (`initiative.ts`, active milestone map, affected project pages, `initiative-decisions.ts`, and prior milestone handoff receipts).
 
-Return: confirmed Milestone Lead scope and startup source pointers (or exact authority/input gaps), upward routing for any shared-surface or cross-milestone decision/edit, and the written milestone receipt handback upon ship.
+Return: confirmed Milestone Lead scope and startup source pointers (or exact authority/input gaps), upward routing for any shared-surface or cross-milestone decision/edit, and the pre-merge ready-PR handback (PR link, head SHA, and verification evidence) to the Initiative Lead.
 
 ## Entry and startup
 
@@ -17,7 +17,7 @@ Return: confirmed Milestone Lead scope and startup source pointers (or exact aut
 - **Shared entities, contracts, and rules:** Route any change to a shared entity, contract, or rule relied on by another milestone through the Initiative Lead (and the owner for a one-way door) before editing. Never edit `initiative.ts` or milestone order yourself.
 - **New `core` deliverables and milestone cuts:** Route any new `core` deliverable's milestone membership through the Initiative Lead for zero-orphan reconciliation before planning or commissioning. Route any proposed milestone recut, renumbering, or move between projects or milestones through the Initiative Lead and owner. (When no Initiative Lead is seated, route directly to the owner.)
 
-## Written receipt handback and retirement
+## Merges, releases, and retirement
 
-- Hand back written receipts to the Initiative Lead matching the canonical deliverable and milestone receipt fields owned by `../../role-initiative-lead/SKILL.md` (`Receipt-verified milestone status recording`), including verified `Sidekick provenance` per `../../practices-manage-agents/SKILL.md`.
-- Retire when your milestone ships and its written receipts are handed back.
+- **Bubble merges and releases up to the Initiative Lead:** Open and update your milestone's PRs to `ready and unmerged`, then hand the PR link, head SHA, and the verification evidence required by `../../role-initiative-lead/SKILL.md` up to the Initiative Lead. Do not merge, enqueue, deploy, or release directly unless the owner explicitly authorizes you to — the Initiative Lead owns sequencing and presenting merges, enqueues, deploys, and releases to the owner in one place under `../../role-initiative-lead/SKILL.md`.
+- **Retire on ship:** Once your milestone's PRs are merged and the Initiative Lead records the verified milestone complete (matching the canonical check fields owned by `../../role-initiative-lead/SKILL.md`), retire your Milestone Lead session.
