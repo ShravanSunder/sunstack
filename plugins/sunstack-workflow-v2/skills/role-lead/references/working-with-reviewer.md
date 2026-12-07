@@ -1,10 +1,10 @@
 # Working with the Reviewer
 
-This is your side of commissioning an independent review and disposing of what it finds. One Reviewer role (`role-reviewer`) serves design, spec, code, skill and map-batch review; the review procedure you name owns the method for that kind of target. `practices-manage-agents` owns the form, model, lineage policy and packet. Return the target, revision and procedure you gave the review lead, then a disposition for each finding at its anchor, or the owner decision a `not-converging` result requires.
+This is your side of commissioning an independent review and disposing of what it finds. One Reviewer role (`role-reviewer`) serves design, spec, code, skill and map-batch review; the review procedure you name owns the method for that kind of target. `practices-manage-agents` owns the form, model, lineage policy, and commission shape. Return the target, revision and procedure you gave the review lead, then a disposition for each finding at its anchor, or the owner decision a `not-converging` result requires.
 
 ## Commission
 
-Send only role/files as `practices-manage-agents` Formal role commissions says (same shape for continuations and corrections); the governing files you select must establish:
+Send only role/files as `practices-manage-agents` Formal role commissions says (same shape for continuations and corrections), selecting governing files that establish the review boundary below.
 
 Keep the Reviewer outside the implementation loop. For full delivery review, MUST load `accepting-work.md` and return your completed five-condition acceptance artifact after required proof, before commissioning full independent delivery review as the last quality check. If a required condition/HOLD is open, complete the missing implementation or proof and obtain the needed independent Verifier observation instead of asking the Reviewer to rescue the handoff. For an Initiative Lead map-batch or initiative-direction review (not a product delivery review), no five-condition acceptance artifact or Verifier report is required.
 
