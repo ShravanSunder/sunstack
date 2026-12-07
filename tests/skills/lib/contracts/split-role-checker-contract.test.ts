@@ -26,8 +26,6 @@ describe("split role-checker into role-verifier and role-reviewer (S1-S5)", () =
       "plugins/sunstack-workflow-v2/skills/role-reviewer/SKILL.md",
       "plugins/sunstack-workflow-v2/skills/role-reviewer/agents/openai.yaml",
       "plugins/sunstack-workflow-v2/skills/role-reviewer/references/working-with-lead.md",
-      "plugins/sunstack-workflow-v2/skills/practices-manage-agents/schemas/role-contracts/verifier-contract.ts",
-      "plugins/sunstack-workflow-v2/skills/practices-manage-agents/schemas/role-contracts/reviewer-contract.ts",
       "plugins/sunstack-workflow-v2/skills/practices-manage-agents/references/implementer-verifier-pairing.md",
       "plugins/sunstack-workflow-v2/skills/role-lead/references/working-with-verifier.md",
       "plugins/sunstack-workflow-v2/skills/role-lead/references/working-with-reviewer.md",
@@ -74,7 +72,6 @@ describe("split role-checker into role-verifier and role-reviewer (S1-S5)", () =
       "no mutation or property strategy, product-suite write grant or general verification framework follows from this role",
     );
     expect(skill).toContain("cannot independently review verification apparatus it authored");
-    expect(skill).toContain("verifier-contract.ts");
     expect(yaml).toContain("allow_implicit_invocation: true");
     const shortDesc = yaml.match(/short_description:\s*"([^"]+)"/)?.[1] ?? "";
     expect(shortDesc.length).toBeGreaterThanOrEqual(25);
@@ -99,11 +96,9 @@ describe("split role-checker into role-verifier and role-reviewer (S1-S5)", () =
     expect(skill).toContain(
       "The owner, the Lead, the Initiative Lead, or a review lead whose procedure prescribes stage reviewers commissions a Reviewer through `practices-manage-agents`.",
     );
-    expect(skill).toContain("`authorHistory: \"none\"`");
     expect(skill).toContain("`references/working-with-lead.md`");
     expect(skill).toContain("`REVIEW.md` and repo-local review skills");
     expect(skill).toContain("`review-investigation`");
-    expect(skill).toContain("reviewer-contract.ts");
     expect(yaml).toContain("allow_implicit_invocation: true");
     const shortDesc = yaml.match(/short_description:\s*"([^"]+)"/)?.[1] ?? "";
     expect(shortDesc.length).toBeGreaterThanOrEqual(25);

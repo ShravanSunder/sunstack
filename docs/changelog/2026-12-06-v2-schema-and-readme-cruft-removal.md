@@ -1,0 +1,6 @@
+# 2026-12-06 Remove Unused v2 Zod Schemas, Typed-Assignment Ceremony, and Slim README
+
+- **Plugin:** `sunstack-workflow-v2` `0.19.0 -> 0.20.0`
+- **Change:** Deleted the 9 unused Zod schema files under `practices-manage-agents/schemas/`, removed `## Typed assignment` and schema-field jargon across the 6 `role-*` charters, 3 role references, `practices-manage-agents`, `recipient-startup.md`, and `plugins/sunstack-workflow-v2/AGENTS.md` (preserving the strict plain-English `{ role, files }` handoff, Verifier mode requirements and dual apparatus write-scope limits, Reviewer `review-investigation` refusals, and Operator completed-vs-blocked fallback handbacks), slimmed `plugins/sunstack-workflow-v2/README.md` to two paragraphs, and replaced v2 Zod unit tests with structural checks.
+- **Validation:** `pnpm --dir tests/skills typecheck` (0 errors), 6 v2/v1 contract test suites (57/57 passed), `claude plugin validate .` (passed), `codex plugin list` (exit 0), `sunstack lint` on all 7 modified skills (0 errors, 0 warnings, 11 unsure), and unanimous Stage-2 independent review (`great`); live behavioral startup trials are deferred until post-merge plugin cache refresh (runtime startup behavior unverified).
+- **Platform / refresh:** Staged and ready for commit, PR, and post-merge Claude Code, Codex, and Antigravity plugin cache refresh.
