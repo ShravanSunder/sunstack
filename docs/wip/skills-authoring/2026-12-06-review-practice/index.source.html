@@ -19,11 +19,11 @@
   <ex-document id="content">
     <h1>Design set: a review skill anyone can load</h1>
 
-    <ex-callout title="Two things are yours" tone="question" icon="user">
-      <p>First: should the skill find the right version of the rules only in the ordinary case, and otherwise review the code and say it could not check the rules? The skill files are written on yes; the plain explanation is on <a href="file:///Users/shravansunder/dev/ai-tools/docs/wip/2026-12-04-verification-and-review-pages/review-practice-scope.html">this page</a>. Second: when a review runs a script that the change itself can edit, what is that script allowed to touch? My proposed answer is in the skill file, marked as waiting for you. The skill files are written on both proposed answers so that you can read them; nothing merges before you answer both.</p>
+    <ex-callout title="Both choices are settled" tone="decision">
+      <p>First: should the skill find the right version of the rules only in the ordinary case, and otherwise review the code and say it could not check the rules? The skill files are written on yes; the plain explanation is on <a href="file:///Users/shravansunder/dev/ai-tools/docs/wip/2026-12-04-verification-and-review-pages/review-practice-scope.html">this page</a>. Second: when a review runs a script that the change itself can edit, what is that script allowed to touch? The skill files were written on both proposed answers so that you could read them. On 6 December you read the pull request and accepted both as written, and the waiting note is out of the skill file.</p>
     </ex-callout>
 
-    <p>This set proposes one new skill, <code>practices-review</code>. It tells an agent how to review a code change against a repository's review rules, which usually live in <code>REVIEW.md</code>. Anyone can load it: an agent checking its own work before handing it over, a session working alone, or a commissioned Reviewer. This is revision 19. Twelve review rounds have run (open findings went 13, 11, 13, 10, 5, 4, 3, 4, 2, 1, 1, 0). Round 12 accepted the design with no finding open, on condition of your two answers. The skill files are written from it, and merging waits on your two answers.</p>
+    <p>This set proposes one new skill, <code>practices-review</code>. It tells an agent how to review a code change against a repository's review rules, which usually live in <code>REVIEW.md</code>. Anyone can load it: an agent checking its own work before handing it over, a session working alone, or a commissioned Reviewer. This is revision 19. Twelve review rounds have run (open findings went 13, 11, 13, 10, 5, 4, 3, 4, 2, 1, 1, 0). Round 12 accepted the design with no finding open, on condition of your two answers. The skill files are written from it, and you accepted both choices as written on 6 December.</p>
 
     <h2 id="why">The problem, with an example</h2>
     <p>A pull request can edit <code>REVIEW.md</code> itself. Say it deletes the line "every migration needs a test" and also adds a migration with no test. An agent that reads the rules from the pull request's own branch finds no such rule and passes it.</p>
@@ -94,7 +94,7 @@ flowchart TD
   e --> g
   f --> g
     </script></ex-mermaid>
-    <p>The two answers do not cost the same. A no to the first sends the design back to revision 8 and through review again. A no to the second changes one rule about tool access, with the evidence and test cases that go with it.</p>
+    <p>The two answers do not cost the same. A no to the first sends the design back to revision 8 and through review again. A no to the second changes one rule about tool access, with the evidence and test cases that go with it. You answered yes to both on 6 December, so the left path applies.</p>
     <p>Versions on merge: <code>sunstack-dev</code> 3.17.0 to 3.18.0 and <code>sunstack-workflow-v2</code> 0.19.0 to 0.20.0.</p>
 
     <ex-markdown id="requirements" label="Requirements" src="./requirements.md"></ex-markdown>
