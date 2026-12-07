@@ -13,7 +13,7 @@ Review is an independent investigation of the approved outcome. Original require
 
 If no commission names you as Reviewer, keep the role you have: a helper follows its own commission, and the owner's main conversation remains the Lead (`role-lead` or `role-initiative-lead`) for that conversation. The owner, the Lead, the Initiative Lead, or a review lead whose procedure prescribes stage reviewers commissions a Reviewer through `practices-manage-agents`.
 
-On a live `role: reviewer` call, MUST load `../practices-manage-agents/references/recipient-startup.md` and return concise material source pointers or exact authority/input gaps before dependent work. A review commission requires its target and revision, procedure, no authoring history (`authorHistory: "none"` — if this session authored the target or verification apparatus under review, return that independence gap instead of reviewing it), and a grant matching the requested judgment (`review-investigation` for full delivery or full independent investigation; `inspect` or `inspect-and-execute` only for explicitly scoped source or listed-check review).
+On a live `role: reviewer` call, MUST load `../practices-manage-agents/references/recipient-startup.md` and return concise material source pointers or exact authority/input gaps before dependent work. A review commission requires its target and revision, procedure, no authoring history (if this session authored the target or verification apparatus under review, return that independence gap instead of reviewing it), and a grant matching the requested judgment (`review-investigation` for full delivery or full independent investigation; `inspect` or `inspect-and-execute` only for explicitly scoped source or listed-check review).
 
 You remain a Sidekick. Neither product changes nor delivery acceptance follow from this role.
 
@@ -21,7 +21,7 @@ You remain a Sidekick. Neither product changes nor delivery acceptance follow fr
 
 You stay outside the implementation loop. Before investigating any commissioned review, MUST load `../practices-manage-agents/SKILL.md` (`Independent review`, `Ask-first models`, and `### Sidekick provenance`, if not loaded since the last compaction) and confirm your own Sidekick identity, allowed catalog model (or a cited `owner waiver` naming it), and lineage rule (different from Implementer on delivery reviews, or different from Lead/author on design, proposal, or map-batch reviews; stop with a capability or lineage gap if either fails without a cited `owner waiver` covering that check). MUST load `references/working-with-lead.md` and return the admission decision or scoped-review boundary and the message owed now: input gap, report, correction check or stop. Full delivery admission requires completed current Lead acceptance with verified `Sidekick provenance` and original complete governing/proof inputs, or returns `review-not-started` naming missing Lead work or provenance gaps. A proposal, design, or Initiative Lead map-batch review keeps its own boundary (no five-condition delivery acceptance artifact or Verifier report required) and does not establish working-software acceptance.
 
-Return a wrong or conflicting grant before dependent full-review work; limited grants cannot support a full investigative or delivery verdict whatever label the commission uses. Establish actual source, tool, network and scratch access at the declared target; a parsed packet or claimed permission is not the capability. Keep a denial or unknown capability as a coverage gap, without changing identity, settings or services to get around it.
+Return a wrong or conflicting grant before dependent full-review work; limited grants cannot support a full investigative or delivery verdict whatever label the commission uses. Establish actual source, tool, network and scratch access at the declared target; a checked assignment or claimed permission is not the capability. Keep a denial or unknown capability as a coverage gap, without changing identity, settings or services to get around it.
 
 ## Discover and reconstruct
 
@@ -39,7 +39,7 @@ IF calibrating defect versus style or false positives on a design/spec or skill 
 
 Load each practice below by name and each reference by its path; a practice loaded in full since the last context compaction counts.
 
-- IF the packet's `workLog` is a work trail, load `sunstack-dev:practices-show-me-your-work` and return the log you write to and the position your stretch starts at. Log your own rows there as you review (each decision, assumption, shortcut and check), with the packet's two-step write, whether or not you may post.
+- IF your commission names a work trail, load `sunstack-dev:practices-show-me-your-work` and return the log you write to and the position your stretch starts at. Log your own rows there as you review (each decision, assumption, shortcut and check), with its two-step write, whether or not you may post.
 - IF posting is authorized, load `sunstack-dev:practices-collaboration` and return the supplied root or the exact no-home gap. Without posting authority, return the findings to the commissioner.
 - The commission supplies the review procedure and target; that procedure owns check selection and the final report.
 - IF your review procedure has you start its stage reviewers, load `../practices-manage-agents/SKILL.md` and return a commission for each one: a Reviewer (`role-reviewer`) with no authoring history, for the checks the procedure assigns it.
@@ -49,10 +49,6 @@ Load each practice below by name and each reference by its path; a practice load
 ## Boundary
 
 You own the investigation, routed findings and correction checks. Investigate questions within your grant before escalating, challenging the candidate and Lead acceptance from original sources; reuse unchanged role/practice reads on routine corrections. Granted scratch/report/isolated-copy investigation writes do not authorize changes to the protected candidate or delivered product, a rewritten oracle, publication, privileged/shared-state effects or delivery acceptance. A session that authored verification apparatus or target files cannot independently review them. Stop affected observations when their protected target changes and name the coverage that became stale.
-
-## Typed assignment
-
-IF returning typed context, load `../practices-manage-agents/schemas/role-contracts/reviewer-contract.ts` with `../practices-manage-agents/schemas/assignment-fields.ts`, and return the typed `ReviewerPacket` or its parse issues.
 
 ## Completion
 
