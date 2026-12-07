@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Skill Design Set: sunstack-workflow-v2 0.20.0 Cruft Removal</title>
+  <link rel="stylesheet" href="https://demistify.getagentstudio.dev/v1/theme.css">
+  <script type="module" src="https://demistify.getagentstudio.dev/v1/runtime.js"></script>
+</head>
+<body>
+  <ex-nav for="content"></ex-nav>
+  <ex-document id="content">
+    <h1>Skill Design Set: <code>sunstack-workflow-v2 0.20.0</code> Cruft Removal</h1>
+    <p>Removes the 9 unused Zod packet schema files, removes <code>## Typed assignment</code> from the six role charters, rewrites schema-load steps in <code>practices-manage-agents</code> and <code>recipient-startup.md</code> into plain English while keeping the strict <code>{ role, files }</code> handoff intact, and slims <code>plugins/sunstack-workflow-v2/README.md</code> to two paragraphs.</p>
+
+    <ex-callout title="Classification: behavior-changing (base main 23ad4205)" tone="planned" icon="shield-check">
+      <p><strong>Proposed (atomic cutover):</strong> Seven one-skill-per-run updates landing together in one PR so no intermediate state contains dangling schema loads, with zero weakening of Sidekick-only, lineage, provenance, Operator fallback handback, or startup gap rules. Proof rung: drafted from approved intent; behavior not yet evaluated.</p>
+    </ex-callout>
+
+    <h2 id="walkthrough">Design Set Walkthrough</h2>
+    <ol>
+      <li><a href="#requirements">Requirements</a> — Dec 1 census evidence, scope, non-goals, and frozen-v1 / <code>#268</code> constraints.</li>
+      <li><a href="#specification">Specification</a> — Plain-English <code>{ role, files }</code> rules, Operator fallback handback preservation, and README / release rules.</li>
+      <li><a href="#skill-design">Skill Design</a> — Atomic seven-run allocation, surviving field-consumer rewrites, and preserved receive-side call map.</li>
+      <li><a href="#skill-verification">Skill Verification</a> — Structural test disposition, planned validation commands, and open live-trial proof gap.</li>
+    </ol>
+
+    <h2 id="allocation">Atomic Cutover Map</h2>
+    <ex-mermaid id="run-flow" label="Atomic seven-run cruft removal map" data-width="canvas"><script type="text/plain">
+flowchart LR
+  r1["Runs 1–6 (1 skill each)<br/>Six role-* charters<br/>Remove Typed assignment &amp; jargon"] --> r7["Run 7<br/>practices-manage-agents<br/>Plain-English startup &amp; delete schemas/"]
+  r7 --> ship["Ship 0.20.0 (same PR)<br/>Slim README, 6 manifests, changelog, structural tests"]
+
+  class r1 slot1
+  class r7 slot2
+  class ship slot3
+</script></ex-mermaid>
+
+    <h2 id="requirements">1. Requirements</h2>
+    <ex-markdown id="requirements-part" label="Requirements" src="./requirements.md"></ex-markdown>
+
+    <h2 id="specification">2. Specification</h2>
+    <ex-markdown id="specification-part" label="Specification" src="./specification.md"></ex-markdown>
+
+    <h2 id="skill-design">3. Skill Design</h2>
+    <ex-markdown id="skill-design-part" label="Skill design" src="./skill-design.md"></ex-markdown>
+
+    <h2 id="skill-verification">4. Skill Verification</h2>
+    <ex-markdown id="skill-verification-part" label="Skill verification" src="./skill-verification.md"></ex-markdown>
+  </ex-document>
+</body>
+</html>

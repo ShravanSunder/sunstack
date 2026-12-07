@@ -143,11 +143,11 @@ MUST load `sunstack-dev:practices-delegation` and return, through its execution-
 
 ### Formal role commissions
 
-1. MUST load `schemas/delegated-agent-call.ts` and return a valid `DelegatedAgentCall`: only `role` (`lead`, `implementer`, `verifier`, `reviewer` or `operator`; `role: lead` is restricted to the Initiative Lead commissioning a Milestone Lead on the owner-chosen Lead model, and helpers never commission a Lead) and nonempty `files`. Send this shape for initial work, continuations and corrections. Keep model, effort, identity, access and correlation in launch/tool metadata; append no preamble, task paraphrase or expected answer.
+1. Send a strict two-field `{ role, files }` work-direction call: `role` is one of `lead`, `implementer`, `verifier`, `reviewer` or `operator` (`role: lead` is restricted to the Initiative Lead commissioning a Milestone Lead Sidekick on the owner-chosen Lead model, and helpers never commission a Lead), and `files` is a nonempty list of nonempty string pointers to the current governing files. Reject empty strings, non-string entries, extra fields, or inline instructions. Send this shape for initial work, continuations and corrections. Keep model, effort, identity, access and correlation in launch/tool metadata; append no preamble, task paraphrase or expected answer.
 2. MUST load `sunstack-dev:practices-preflight` and return launch readiness or exact gaps before starting dependent work; an unchanged current preflight counts. Existing governing sources establish scope, actual grants, pair addresses, stop condition and ending checks. Record isolation or ordering when jobs share writes or service state; no new serialized full-packet file is required.
-3. Send role/files to the actual address. Each recipient reads its role and current files, then resolves/validates context through `references/recipient-startup.md` and its existing schema. Missing or conflicting authority is returned, not inferred. Correct the current governing files and continue the same session; do not replay completed effects merely because a call repeats.
+3. Send `{ role, files }` to the actual address. Each recipient reads its role charter and current files, then resolves and checks its assignment context through `references/recipient-startup.md`. Missing or conflicting authority is returned, not inferred. Correct the current governing files and continue the same session; do not replay completed effects merely because a call repeats.
 
-Reports and direct pair exchanges retain their contracts; they are not replacement work-direction calls. Schemas validate shape, not permissions or Router interception.
+Reports and direct pair exchanges retain their contracts; they are not replacement work-direction calls. Startup checks confirm assignment completeness, not OS permissions or Router interception.
 
 ### Review investigation access
 

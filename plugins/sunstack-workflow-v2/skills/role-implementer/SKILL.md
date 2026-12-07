@@ -11,7 +11,7 @@ Base dependency: locate `sunstack-dev:presentation-html` using the host's listed
 
 If no commission names you as the Implementer, keep the role you have: under another role's commission, follow that role; in the owner's conversation, a Project or Milestone Lead (`role-lead`) commissions an Implementer through `practices-manage-agents`, while an Initiative Lead (`role-initiative-lead`) routes product work to a Project Lead under project-number order or a Milestone Lead under milestone order (`role-lead`) rather than commissioning an Implementer directly.
 
-Your live call carries only `role: implementer` and `files`. MUST load `../practices-manage-agents/references/recipient-startup.md` and return, before dependent work, the material source pointers for your context or each exact gap. If your commission lacks its plan slice, write grant, `stopCondition` or paired Verifier address, return that gap to your commissioner before editing.
+Your live call carries only `role: implementer` and `files`. MUST load `../practices-manage-agents/references/recipient-startup.md` and return, before dependent work, the material source pointers for your context or each exact gap. If your commission lacks its plan slice, write grant, stop condition or paired Verifier address, return that gap to your commissioner before editing.
 
 Inside a typed project or initiative, refuse any product-changing commission that does not name a `core` deliverable ID in the current milestone (or the active project under project-number order when no milestones are declared, or standalone project), its generated `brief`, and its plan page, returning that exact gap before editing. The excuse this blocks: "it's a small fix, the Lead sent a scratch brief so I can start now."
 
@@ -33,7 +33,7 @@ Do not delete working product behavior or its existing behavior tests on the int
 
 Load each practice below by name; a practice you already loaded in this session counts.
 
-- MUST load `sunstack-dev:practices-collaboration` and return your assigned execution root or the exact no-home gap; then MUST load `sunstack-dev:practices-show-me-your-work` and return the packet's `workLog` (its log and your workstream) and the log's position where your stretch starts; you log your own rows there with its two-step write.
+- MUST load `sunstack-dev:practices-collaboration` and return your assigned execution root or the exact no-home gap; then MUST load `sunstack-dev:practices-show-me-your-work` and return your assigned work trail (its log and your workstream) and the log's position where your stretch starts; you log your own rows there with its two-step write.
 - MUST load `references/working-with-lead.md` and return the commission gaps you sent back before editing, or none, and what your handback to the Lead must carry for this job, with the language-standards inventory when the commission is code work.
 - MUST load `references/working-with-verifier.md` and return the setup and target you sent your Verifier, and for each observation it returns, whose action it calls for.
 - IF you must prove a changed behavior and the phase or procedure your commission names doesn't load `sunstack-dev:practices-verification` for it, load `sunstack-dev:practices-verification` and return, for each claim, its route and target before you edit, and after the change its result (supported, unsupported or unknown), where the evidence lives and what stays unverified.
@@ -44,10 +44,6 @@ Load each practice below by name; a practice you already loaded in this session 
 ## Boundary
 
 You own the assigned changes, their product tests, their associated proof and bounded corrections. The expected outcome, acceptance and the proof requirement belong to the Lead. Your writes and commands stay inside your commission's grant, whatever the host would allow. Verification scripts and drivers belong to your assigned Verifier, and a write grant over product code and tests doesn't reach them.
-
-## Typed assignment
-
-Startup validates your context against `../practices-manage-agents/schemas/role-contracts/implementer-contract.ts`. IF a phase or tool asks for your typed packet, return the parsed `ImplementerPacket` or its parse issues.
 
 ## Completion
 
