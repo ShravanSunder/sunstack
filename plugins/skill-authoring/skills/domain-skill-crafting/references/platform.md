@@ -22,6 +22,7 @@
 - When a host does not list a needed skill in its catalog, fallback resolution reads the active install through host-native install metadata or plugin CLI and reports the skill unavailable if none resolves.
 - A skill that reads a skill, hidden skill, or shared reference in another plugin resolves it from one host-advertised anchor skill in that target plugin (walking `../..` from the anchor skill's directory to the target plugin's installed root), never assuming adjacent plugin caches.
 - A `SKILL.md` that invokes or loads a qualified cross-plugin target (`<plugin>:<skill>`, `<plugin>:<skill>/<subpath>`, or `<plugin>/shared-references/<file>`) declares a base-root anchor lookup using `../..` to locate the target plugin root.<!-- K003 -->
+- An operative load call uses a portable target (a relative path, a local skill subpath, or a qualified `<plugin>:<skill>` or `<plugin>/shared-references/<file>` name), never a bare unqualified skill name, a wildcard target such as `ops-*` or `ops-?`, or an absolute path.<!-- K004 -->
 - A plugin relied on by cross-plugin callers records its designated host-advertised anchor skill and its `skills/` and `shared-references/` layout in its maintainer documentation so anchor renames are treated as breaking compatibility changes.
 
 ## Four-harness facts

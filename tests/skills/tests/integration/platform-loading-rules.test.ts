@@ -216,3 +216,102 @@ test("K003 passes with multi-line anchor declaration and late H2 through-call", 
     )?.outcome,
   ).toBe("pass");
 });
+
+test.each([
+  ["bare skill in MUST load", "- MUST load `practices-manage-agents` and return the selected model."],
+  ["bare skill in IF load", "- IF delegating work, load `practices-delegation` and return the route."],
+  ["bare skill after inline-code predicate", "- IF status is `blocked`, load `practices-wrapup` and return the state."],
+  ["bare skill after quoted-value predicate", '- IF status is "blocked", load `practices-wrapup` and return the state.'],
+  ["bare skill after straight single-quoted predicate", "- IF status is 'blocked', load `practices-wrapup` and return the state."],
+  ["bare skill after curly single-quoted predicate", "- IF status is \u2018blocked\u2019, load `practices-wrapup` and return the state."],
+  ["bare skill after possessive apostrophe", "- After the run's design, IF ready, load `practices-wrapup` and return the state."],
+  ["bare skill on second line of paragraph", "Read the checklist first.\nMUST load `practices-manage-agents` and return the route."],
+  ["bare second target", "- MUST load `references/guide.md` and `practices-wrapup` and return both."],
+  ["bare third target after Oxford comma", "- MUST load `references/a.md`, `references/b.md`, and `practices-wrapup` and return all three."],
+  ["bare wildcard target", "- IF managing ops, load `ops-*` and return the status."],
+  ["qualified wildcard target", "- IF managing ops, load `sunstack-dev:ops-*` and return the status."],
+  ["question-mark glob target", "- IF managing ops, load `ops-?` and return the status."],
+  ["absolute non-cache path", "- MUST load `/opt/skills/guide.md` and return its steps."],
+  ["Windows absolute path", "- MUST load `C:\\skills\\guide.md` and return its steps."],
+  ["UNC absolute path", "- MUST load `\\\\server\\share\\guide.md` and return its steps."],
+] satisfies [string, string][])(
+  "K004 flags non-portable load target: %s",
+  async (_label, line) => {
+    const report = await lintPlatformSkill({
+      file: "plugins/sample/skills/sample-skill/SKILL.md",
+      content: makeSkill(
+        [
+          "Base dependency: locate `sunstack-dev:presentation-html` using the host's listed skill path; walk `../..` to the base plugin root.",
+          "",
+          "## Methods",
+          "",
+          line,
+        ].join("\n"),
+      ),
+    });
+    expect(report.findings).toContainEqual(
+      expect.objectContaining({
+        rule: "platform.portable-load-target",
+        severity: "warn",
+      }),
+    );
+  },
+);
+
+test("K004 passes portable relative, qualified, template, and mixed valid+quoted-example load targets", async () => {
+  const report = await lintPlatformSkill({
+    file: "plugins/sample/skills/sample-skill/SKILL.md",
+    content: makeSkill(
+      [
+        "Base dependency: locate `sunstack-dev:presentation-html` using the host's listed skill path; walk `../..` to the base plugin root.",
+        "",
+        "## Methods",
+        "",
+        "- MUST load `references/guide.md` and return its steps.",
+        "- IF needed, load `../sibling/SKILL.md` and return its check.",
+        "- MUST load `../../shared-references/design-documents.md` and return the hierarchy.",
+        "- IF wrapping up, load `sunstack-dev:practices-wrapup` and return the verified state.",
+        "- IF writing code, load `sunstack-dev:domain-<lang>` and return the language standards.",
+        "- IF checking rules, load `rules/README.md` and return the rule index.",
+        "- MUST load `references/guide.md` and never write \"MUST load `practices-manage-agents`\" as a bare name.",
+        "- IF ready, load `references/guide.md`. Never write \"IF blocked, load `ops-*`\".",
+      ].join("\n"),
+    ),
+  });
+  expect(report.findings).toEqual([]);
+  const k004Results = report.results.filter(
+    (result) => result.name === "platform.portable-load-target",
+  );
+  expect(k004Results.length).toBeGreaterThanOrEqual(8);
+  expect(k004Results.every((result) => result.outcome === "pass")).toBe(true);
+});
+
+test.each([
+  ["straight double quotes", '- Never write "MUST load `practices-manage-agents`" as a bare name.'],
+  ["straight single quotes", "- Never write 'MUST load `practices-manage-agents`' as a bare name."],
+  ["curly double quotes", "- Never write \u201cMUST load `practices-manage-agents`\u201d as a bare name."],
+  ["curly single quotes", "- Never write \u2018MUST load `practices-manage-agents`\u2019 as a bare name."],
+  ["wrapped multi-line quoted example", '- Never write "bad example:\nMUST load `practices-manage-agents`" in a skill.'],
+  ["straight single quotes with internal apostrophe", "- Never write 'After the run's design, MUST load `ops-*`' as an instruction."],
+  ["curly single quotes with internal apostrophe", "- Never write \u2018After the run\u2019s design, MUST load `ops-*`\u2019 as an instruction."],
+] satisfies [string, string][])(
+  "K004 is not_applicable on standalone quoted negative example: %s",
+  async (_label, line) => {
+    const report = await lintPlatformSkill({
+      file: "plugins/sample/skills/sample-skill/SKILL.md",
+      content: makeSkill(
+        [
+          "## Methods",
+          "",
+          line,
+        ].join("\n"),
+      ),
+    });
+    expect(report.findings).toEqual([]);
+    const k004Results = report.results.filter(
+      (result) => result.name === "platform.portable-load-target",
+    );
+    expect(k004Results.length).toBeGreaterThan(0);
+    expect(k004Results.every((result) => result.outcome === "not_applicable")).toBe(true);
+  },
+);
