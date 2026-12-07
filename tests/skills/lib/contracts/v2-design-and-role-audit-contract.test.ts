@@ -22,14 +22,25 @@ function readMarkdownLoadTargetLists(markdown: string): readonly (readonly strin
 // Test entrypoints do not import one another. Keep this reader in sync with the split-role contract.
 // Reads MUST load and IF ... load outside frontmatter, fenced blocks, and blockquotes.
 // An inline quotation in running prose still counts as a call. It does not judge what a condition means.
+// A fence closes on the same character at least as long as its opener, and an unclosed fence runs to the end.
 function readOperativeLoadCalls(markdown: string): readonly { target: string; conditional: boolean }[] {
-  const prose = markdown
-    .replace(/^---[ \t]*\r?\n[\s\S]*?\r?\n---[ \t]*(?:\r?\n|$)/, "")
-    .replace(/^[ \t]*(`{3,}|~{3,})[^\r\n]*\r?\n[\s\S]*?^[ \t]*\1[ \t]*(?:\r?\n|$)/gm, "");
+  const prose = markdown.replace(/^---[ \t]*\r?\n[\s\S]*?\r?\n---[ \t]*(?:\r?\n|$)/, "");
   const mandatoryMarker = /\bMUST[ \t]+$/;
   const negation = /\b(?:do[ \t]+not|don['’]t|never|no[ \t]+longer|not|without)[ \t]+$/i;
+  let openingFence: string | undefined;
 
   return prose.split(/\r?\n/).flatMap((line) => {
+    const [, fenceRun, trailingText] = /^ {0,3}(`{3,}|~{3,})([^\r\n]*)$/.exec(line) ?? [];
+    if (openingFence !== undefined) {
+      if (fenceRun?.startsWith(openingFence) && /^[ \t]*$/.test(trailingText ?? "")) {
+        openingFence = undefined;
+      }
+      return [];
+    }
+    if (fenceRun !== undefined) {
+      openingFence = fenceRun;
+      return [];
+    }
     if (/^\s*>/.test(line)) return [];
 
     return [...line.matchAll(/\bload[ \t]+`([^`]+)`/g)].flatMap((match) => {
@@ -77,6 +88,47 @@ describe("sunstack-workflow-v2 design, planning, role and management audit invar
       { target: "references/guarded.md", conditional: true },
       { target: "references/a.md", conditional: false },
     ]);
+  });
+
+  const insideFenceCall = "MUST load `references/inside-fence.md`.";
+  const afterFenceTarget = "references/after-fence.md";
+  const afterFenceCall = `MUST load \`${afterFenceTarget}\`.`;
+
+  test.each([
+    {
+      fenceCase: "equal-length backticks",
+      lines: ["```markdown", insideFenceCall, "```", afterFenceCall],
+      expectedTargets: [afterFenceTarget],
+    },
+    {
+      fenceCase: "a longer backtick close",
+      lines: ["   ```markdown", insideFenceCall, "  ````\t", afterFenceCall],
+      expectedTargets: [afterFenceTarget],
+    },
+    {
+      fenceCase: "a shorter backtick run inside the fence",
+      lines: ["````markdown", "```", insideFenceCall, "````"],
+      expectedTargets: [],
+    },
+    {
+      fenceCase: "backticks inside a tilde fence",
+      lines: ["~~~markdown", "```", insideFenceCall, "~~~"],
+      expectedTargets: [],
+    },
+    {
+      fenceCase: "an unclosed fence",
+      lines: ["```markdown", insideFenceCall],
+      expectedTargets: [],
+    },
+  ])("skips calls inside $fenceCase", ({ lines, expectedTargets }) => {
+    // Arrange
+    const markdown = lines.join("\n");
+
+    // Act
+    const loadTargets = readOperativeLoadCalls(markdown).map(({ target }) => target);
+
+    // Assert
+    expect(loadTargets).toEqual(expectedTargets);
   });
 
   test("load resolution requires a regular file relative to the actual caller", () => {
