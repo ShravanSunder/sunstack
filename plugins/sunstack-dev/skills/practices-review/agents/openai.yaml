@@ -1,0 +1,4 @@
+interface:
+  display_name: "Practices: Review"
+  short_description: "Review a change against a repository's review rules"
+  default_prompt: "Use practices-review to review this change against the repository's review rules, letting the skill decide which commit the rules come from, and return what it returns: the source of the rules and the range reviewed, or the gap that stopped the rubric, and whether the result is a self-check."

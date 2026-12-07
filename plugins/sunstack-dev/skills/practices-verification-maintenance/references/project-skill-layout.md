@@ -15,10 +15,10 @@ Return: the canonical path, the Claude path's state, any other recipe for the sa
 <project>/.claude/skills/verify-<app>
   -> ../../.agents/skills/verify-<app>
 <project>/<the project's scripts location>/
-  one self-describing script per journey
+  one self-describing script per working scripted journey
 ```
 
-`<app>` is the project's own name for the app, in lowercase with hyphens. A project with several apps has one skill per app. The `.agents` directory holds the only authored copy, and the Claude path, where the project keeps one, is a relative link to it. A project keeps no Claude path when its instructions say so, or a decision those instructions cite says so; it then has none, and that is its chosen state. This is the one test for that choice, and the writer's steps and the reader section below both use it. Global links, cache syncing, installs and home-level writes play no part here.
+`<app>` is the project's own name for the app, in lowercase with hyphens. A project with several apps has one skill per app. The app is the one the skill names; a second process or host that its journeys drive, such as a server and the worker it starts, is a boundary inside that app, not a second app. The `.agents` directory holds the only authored copy, and the Claude path, where the project keeps one, is a relative link to it. A project keeps no Claude path when its instructions say so, or a decision those instructions cite says so; it then has none, and that is its chosen state. This is the one test for that choice, and the writer's steps and the reader section below both use it. Global links, cache syncing, installs and home-level writes play no part here.
 
 ## Find what exists
 
@@ -103,11 +103,11 @@ Give the skill valid portable frontmatter: `name: verify-<app>`, matching the fo
 
 ## What goes where
 
-`SKILL.md` carries what every run needs: which app this is and its surfaces, how to start it and the signal that it is ready to use, the read-only health check, the journey index naming each journey's script with when and why to run it, what evidence to keep and where, and owned cleanup. An agent will read it mid-task, so keep it short enough to scan.
+`SKILL.md` carries what every run needs: which app this is and its surfaces, how to start it and the signal that it is ready to use, the read-only health check, the journey index naming each working scripted journey's script with when and why to run it, what evidence to keep and where, and owned cleanup. An index entry that is not a working scripted journey, such as a manual route, a draft not yet usable or a retired route, says which it is. A label says what the entry is today: where an adopted source still requires that journey's proof, the missing apparatus stays an open finding whatever the label says, and retiring the obligation goes to whoever owns that expectation, as the maintenance reference's triage has it. An agent will read it mid-task, so keep it short enough to scan.
 
-`references/` holds one file per journey or small group of journeys, plus setup that only some runs need, such as seeding an account or a platform quirk. A journey file says, from the user's side, what the behavior is, its prerequisites, every entry point, the driving steps with the observable result of each, the expected result with its adopted source, the failures that matter, the gotchas and the script that runs it. Pick headings that fit the journey.
+`references/` holds one file per journey or small group of journeys, plus setup that only some runs need, such as seeding an account or a platform quirk. A journey file says, from the user's side, what the behavior is, its prerequisites, every entry point, the driving steps with the observable result of each, the expected result with its adopted source, the failures that matter, the gotchas and, for a working scripted journey, the script that runs it; a journey file for a manual route gives its steps and names no script. Pick headings that fit the journey.
 
-Each journey's script lives in the project's scripts location, and the skill keeps no copy. The script is self-describing: its header and `--help` say what it proves, its inputs and how to run it, so an agent can use it cold. It runs on its own and has been run against its real target. A script with logic worth testing gets tests where the project keeps its tests.
+Each working scripted journey's script lives in the project's scripts location, and the skill keeps no copy. The script is self-describing: its header and `--help` say what it proves, its inputs and how to run it, so an agent can use it cold. It runs on its own and has been run against its real target. A script with logic worth testing gets tests where the project keeps its tests.
 
 Keep these out of the skill:
 
@@ -130,8 +130,8 @@ Read with `git ls-tree` and `git show` at the pinned commit. Read a link's targe
   - the same mode and content with that directory absent from the tree: a link to nothing, broken;
   - any other content, or a regular file or directory at that path: a conflict, broken;
   - no entry: absent, broken, unless the project keeps no Claude path by the test in "The canonical home", which makes it absent by choice, kept.
-- **Frontmatter and what goes where.** Read the files against those two sections. A property that asks for judgment, such as a main file short enough to scan, is decided with a reason.
-- **Scripts.** Each script the journey index names exists in the tree at the project's scripts location, and its header says what "What goes where" asks of it.
+- **Frontmatter and what goes where.** Read the files against those two sections; their script and real-run requirements apply to working scripted journeys only. A property that asks for judgment, such as a main file short enough to scan, is decided with a reason.
+- **Journey entries.** Give one record per entry in the journey index, of one kind: a working scripted journey, a manual route, a draft not yet usable (whether or not it has some apparatus), or a retired route. An entry that names a reference or several backends is still one entry, and an entry that doesn't say which kind it is gets the working-journey test. A working scripted journey's script exists in the tree at the project's scripts location, and its header says what "What goes where" asks of it. The other three are recorded as that kind and earn no proof credit; lacking a script is a finding for them only where an adopted source still requires that proof, as "What goes where" says, and a command or path inside one that is written as current is still checked.
 
 What reading can't settle: that a script runs on its own, that its `--help` matches its header, and that the skill has driven its real target. Those rest on runs.
 
