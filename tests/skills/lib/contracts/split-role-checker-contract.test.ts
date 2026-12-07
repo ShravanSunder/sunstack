@@ -8,18 +8,30 @@ const readRepoFile = (relativePath: string): string =>
   readFileSync(path.join(repoRoot, relativePath), "utf8");
 
 // Test entrypoints do not import one another. Keep this reader in sync with the audit contract.
+// Reads MUST load and IF ... load outside frontmatter, fenced blocks, and blockquotes.
+// An inline quotation in running prose still counts as a call. It does not judge what a condition means.
 function readOperativeLoadCalls(markdown: string): readonly { target: string; conditional: boolean }[] {
   const prose = markdown
     .replace(/^---[ \t]*\r?\n[\s\S]*?\r?\n---[ \t]*(?:\r?\n|$)/, "")
     .replace(/^[ \t]*(`{3,}|~{3,})[^\r\n]*\r?\n[\s\S]*?^[ \t]*\1[ \t]*(?:\r?\n|$)/gm, "");
-  const loadCalls =
-    /(?:(?<guard>\bIF[ \t]+(?:`[^`\r\n]*`|[^`.!?;\r\n])+?),[ \t]+)?(?<negation>\b(?:do[ \t]+not|don['’]t|never|no[ \t]+longer|not|without)[ \t]+)?(?:\bMUST[ \t]+)?\bload[ \t]+`(?<target>[^`\r\n]+)`|`[^`\r\n]*`/gi;
+  const mandatoryMarker = /\bMUST[ \t]+$/;
+  const negation = /\b(?:do[ \t]+not|don['’]t|never|no[ \t]+longer|not|without)[ \t]+$/i;
 
-  return [...prose.matchAll(loadCalls)].flatMap(({ groups }) =>
-    groups?.target !== undefined && groups.negation === undefined
-      ? [{ target: groups.target, conditional: groups.guard !== undefined }]
-      : [],
-  );
+  return prose.split(/\r?\n/).flatMap((line) => {
+    if (/^\s*>/.test(line)) return [];
+
+    return [...line.matchAll(/\bload[ \t]+`([^`]+)`/g)].flatMap((match) => {
+      const [, target] = match;
+      const beforeLoad = line.slice(0, match.index).split(/[.!?;](?=\s)/).at(-1) ?? "";
+      const conditional = /\bIF\b/.test(beforeLoad);
+      const mandatory = mandatoryMarker.test(beforeLoad);
+      const beforeCall = beforeLoad.replace(mandatoryMarker, "");
+
+      return target !== undefined && (conditional || mandatory) && !negation.test(beforeCall)
+        ? [{ target, conditional }]
+        : [];
+    });
+  });
 }
 
 describe("split role-checker into role-verifier and role-reviewer (S1-S5)", () => {

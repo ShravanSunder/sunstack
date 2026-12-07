@@ -20,18 +20,35 @@ function readMarkdownLoadTargetLists(markdown: string): readonly (readonly strin
 }
 
 // Test entrypoints do not import one another. Keep this reader in sync with the split-role contract.
+// Reads MUST load and IF ... load outside frontmatter, fenced blocks, and blockquotes.
+// An inline quotation in running prose still counts as a call. It does not judge what a condition means.
 function readOperativeLoadCalls(markdown: string): readonly { target: string; conditional: boolean }[] {
   const prose = markdown
     .replace(/^---[ \t]*\r?\n[\s\S]*?\r?\n---[ \t]*(?:\r?\n|$)/, "")
     .replace(/^[ \t]*(`{3,}|~{3,})[^\r\n]*\r?\n[\s\S]*?^[ \t]*\1[ \t]*(?:\r?\n|$)/gm, "");
-  const loadCalls =
-    /(?:(?<guard>\bIF[ \t]+(?:`[^`\r\n]*`|[^`.!?;\r\n])+?),[ \t]+)?(?<negation>\b(?:do[ \t]+not|don['’]t|never|no[ \t]+longer|not|without)[ \t]+)?(?:\bMUST[ \t]+)?\bload[ \t]+`(?<target>[^`\r\n]+)`|`[^`\r\n]*`/gi;
+  const mandatoryMarker = /\bMUST[ \t]+$/;
+  const negation = /\b(?:do[ \t]+not|don['’]t|never|no[ \t]+longer|not|without)[ \t]+$/i;
 
-  return [...prose.matchAll(loadCalls)].flatMap(({ groups }) =>
-    groups?.target !== undefined && groups.negation === undefined
-      ? [{ target: groups.target, conditional: groups.guard !== undefined }]
-      : [],
-  );
+  return prose.split(/\r?\n/).flatMap((line) => {
+    if (/^\s*>/.test(line)) return [];
+
+    return [...line.matchAll(/\bload[ \t]+`([^`]+)`/g)].flatMap((match) => {
+      const [, target] = match;
+      const beforeLoad = line.slice(0, match.index).split(/[.!?;](?=\s)/).at(-1) ?? "";
+      const conditional = /\bIF\b/.test(beforeLoad);
+      const mandatory = mandatoryMarker.test(beforeLoad);
+      const beforeCall = beforeLoad.replace(mandatoryMarker, "");
+
+      return target !== undefined && (conditional || mandatory) && !negation.test(beforeCall)
+        ? [{ target, conditional }]
+        : [];
+    });
+  });
+}
+
+function loadTargetResolvesToFile(callerFile: string, target: string): boolean {
+  const resolvedTarget = path.resolve(repoRoot, path.dirname(callerFile), target);
+  return statSync(resolvedTarget, { throwIfNoEntry: false })?.isFile() === true;
 }
 
 describe("sunstack-workflow-v2 design, planning, role and management audit invariants", () => {
@@ -44,6 +61,10 @@ describe("sunstack-workflow-v2 design, planning, role and management audit invar
       "MUST load `references/required.md`.",
       "Do not load `references/retired.md`.",
       "Mention `references/example.md` before you load the policy.",
+      "> Obsolete example: IF a legacy rubric exists, load `references/obsolete.md`.",
+      "An obsolete instruction used to load `references/old.md`.",
+      "IF a, then once b, and before c, load `references/guarded.md`.",
+      "**Step.** MUST load `references/a.md`.",
     ].join("\n");
 
     // Act
@@ -53,7 +74,22 @@ describe("sunstack-workflow-v2 design, planning, role and management audit invar
     expect(operativeLoads).toEqual([
       { target: "references/fallback.md", conditional: true },
       { target: "references/required.md", conditional: false },
+      { target: "references/guarded.md", conditional: true },
+      { target: "references/a.md", conditional: false },
     ]);
+  });
+
+  test("load resolution requires a regular file relative to the actual caller", () => {
+    // Arrange
+    const callerFile = "plugins/sunstack-dev/skills/practices-review/SKILL.md";
+
+    // Act
+    const namingReferenceExists = loadTargetResolvesToFile(callerFile, "references/naming-the-revisions.md");
+    const missingReferenceExists = loadTargetResolvesToFile(callerFile, "references/no-such-reference.md");
+
+    // Assert
+    expect(namingReferenceExists).toBe(true);
+    expect(missingReferenceExists).toBe(false);
   });
 
   test.each([
@@ -88,8 +124,7 @@ describe("sunstack-workflow-v2 design, planning, role and management audit invar
     // Assert
     for (const target of requiredLoads) {
       expect(loadTargets, `${caller} loads ${target}`).toContain(target);
-      const resolvedTarget = path.resolve(repoRoot, path.dirname(callerFile), target);
-      expect(statSync(resolvedTarget, { throwIfNoEntry: false })?.isFile(), resolvedTarget).toBe(true);
+      expect(loadTargetResolvesToFile(callerFile, target), `${caller} resolves ${target}`).toBe(true);
     }
   });
 

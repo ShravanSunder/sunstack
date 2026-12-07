@@ -85,10 +85,16 @@ flowchart TD
     <h2 id="next">What happens next</h2>
     <ex-mermaid id="next-steps" label="From this set to a merged change" data-width="canvas"><script type="text/plain">
 flowchart TD
-  a["1. Design accepted in review round 12,<br/>on condition of your two answers"] --> b["2. The skill files are written and reviewed<br/>(done ahead of your answers)"]
-  b --> c["3. Your two answers.<br/>The text changes if you choose otherwise"]
-  c --> d["4. One pull request on main.<br/>You read it and merge"]
+  a["1. Design accepted in review round 12,<br/>on condition of your two answers"] --> b["2. The skill files are placed ahead of your answers<br/>and reviewed as written text.<br/>Nothing is approved or ready to merge"]
+  b --> c{"3. Your two answers"}
+  c -->|"Yes to both"| d["The waiting note<br/>comes out of one file"]
+  c -->|"No to the first"| e["Back to design revision 8:<br/>new design review,<br/>new skill text,<br/>new review of the files"]
+  c -->|"No to the second"| f["One rule changes,<br/>with its evidence<br/>and test cases,<br/>and is checked again"]
+  d --> g["4. One pull request on main.<br/>You read it and merge"]
+  e --> g
+  f --> g
     </script></ex-mermaid>
+    <p>The two answers do not cost the same. A no to the first sends the design back to revision 8 and through review again. A no to the second changes one rule about tool access, with the evidence and test cases that go with it.</p>
     <p>Versions on merge: <code>sunstack-dev</code> 3.16.0 to 3.18.0 (pull request 269 holds 3.17.0) and <code>sunstack-workflow-v2</code> 0.19.0 to 0.20.0.</p>
 
     <ex-markdown id="requirements" label="Requirements" src="./requirements.md"></ex-markdown>
