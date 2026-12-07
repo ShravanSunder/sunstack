@@ -2,7 +2,7 @@
 
 This reference owns the shape of one row in the work's log: its kind, its tags, its fixed parts, the two-step command that writes it, how a later row closes it, and how a write is retried. Every writer uses this shape; requested page composition reads the same recorded facts. (Older text calls a row an "entry"; they are the same thing.)
 
-Expected inputs: the fact you are logging; your packet's `workLog` (its project, work tag, workstream and `writeCommand`), or the entries file `no-board-trace.md` returned.
+Expected inputs: the fact you are logging; the work trail your governing files name (project id, work tag, and workstream — or a frozen v1 packet's supplied `workLog` including its `writeCommand` and prefilled subject), or the entries file `no-board-trace.md` returned.
 
 Return: the row filled in its shape, and the step-two command with this row's minted ids; after the write, the row's id.
 
@@ -43,7 +43,7 @@ Every row carries these tags:
 | --- | --- |
 | its kind | one of the ten below |
 | `who:<role>` | who decided, did or assumed it: `owner`, `lead`, `advisor`, `implementer`, `verifier`, `reviewer`, `researcher` or `operator`. An owner decision the Lead writes is `who:owner`; the writer stamp still shows the Lead. Older rows' `who:sidekick` reads as a helper |
-| `stream:<workstream>` | the workstream it belongs to: the plain label the Lead gave the part of the design or plan, such as `stream:page-experiments` (lower case, spaces as hyphens). Your packet's `workLog` names yours. Older rows carry `part:<id>` instead; read it as their workstream |
+| `stream:<workstream>` | the workstream it belongs to: the plain label the Lead gave the part of the design or plan, such as `stream:page-experiments` (lower case, spaces as hyphens). Your governing files (or a v1 packet's `workLog`) name yours. Older rows carry `part:<id>` instead; read it as their workstream |
 | the work's tag | the tag every row of this work carries, such as `design-documents` |
 
 Some kinds add `core`, `door:two-way`, `state:` or `next:`, as the table says.
@@ -146,7 +146,7 @@ Put a commit or a repository path in the text when the row needs it.
 
 ## Write it
 
-Your packet's `workLog.writeCommand` is the command, with the project, subject, work tag and workstream already filled in. You add only the minted ids, the kind and the tags its kind takes (`core`, `door:two-way`, `state:`, `next:`, `resolves` or `supersedes`), `who:`, the text and, when it closes a row, that row as its first link. Nothing is looked up. It has two steps, run as two separate commands:
+Fill in the step-2 template below using the project id, work tag, and workstream from your governing files (or, when running under a frozen v1 packet, use its supplied `workLog.writeCommand` with its prefilled subject). Add the minted ids, the kind and the tags its kind takes (`core`, `door:two-way`, `state:`, `next:`, `resolves` or `supersedes`), `who:`, the text and, when it closes a row, that row as its first link. It has two steps, run as two separate commands:
 
 ```text
 step 1 (once per row):  node -e 'const c=require("node:crypto");console.log("request", c.randomUUIDv7(), "row", c.randomUUIDv7())'

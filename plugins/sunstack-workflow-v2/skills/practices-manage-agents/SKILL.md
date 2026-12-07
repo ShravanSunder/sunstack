@@ -1,6 +1,6 @@
 ---
 name: practices-manage-agents
-description: "Use when delegating to or coordinating sidekicks or subagents (workers, helpers or implementers), including their role, form, model, handoff or return. Not for doing the assigned job."
+description: "Use when choosing a v2 role, form or model (native helpers too), commissioning or steering a Sidekick, or checking a role handback or Sidekick provenance. Not for generic handoffs (practices-delegation) or doing the job."
 ---
 
 # Practices: Manage Agents

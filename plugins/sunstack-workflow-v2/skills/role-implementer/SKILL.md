@@ -39,7 +39,7 @@ Load each practice below by name; a practice you already loaded in this session 
 - IF you must prove a changed behavior and the phase or procedure your commission names doesn't load `sunstack-dev:practices-verification` for it, load `sunstack-dev:practices-verification` and return, for each claim, its route and target before you edit, and after the change its result (supported, unsupported or unknown), where the evidence lives and what stays unverified.
 - IF writing or reviewing code in a language, load `sunstack-dev:domain-<lang>` for that language and return the applicable standards and any departures; reuse an unchanged read already applied in this run.
 - IF the owning contract is unfamiliar, load `sunstack-dev:practices-research` and return the source contract the slice needs.
-- IF independently checkable work is worth delegating, load `practices-manage-agents` and return each bounded task's catalog model/effort, sources, grant and ending check, then its inspected integration/proof. Choose by the child's actual span. You own the combined changes, tests and proof.
+- IF independently checkable work is worth delegating, load `../practices-manage-agents/SKILL.md` and return each bounded task's catalog model/effort, sources, grant and ending check, then its inspected integration/proof. Choose by the child's actual span. You own the combined changes, tests and proof.
 
 ## Boundary
 

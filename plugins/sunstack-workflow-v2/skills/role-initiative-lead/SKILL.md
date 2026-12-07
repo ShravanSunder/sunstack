@@ -48,4 +48,14 @@ You own `initiative.ts`, participating-repository mapping, the active milestone 
 
 ## Completion
 
-Not done while, in a milestone-based initiative, any `core` deliverable sits outside all milestones or in two milestones, a participating repository or active workstream maps to no deliverable, a new or changed milestone map lacks a clean independent different-lineage map-batch review, two open milestones hold unserialized or unpersisted writes to a shared surface, a blocking initiative decision lacks its ledger entry or owner brief, a milestone or order edit landed without an owner-approved diff, product code was edited by the Initiative Lead inside a milestone chunk, the Initiative Lead directly commissioned or spawned an Implementer, Verifier, delivery Reviewer, or subagent Milestone Lead, an owner-authorized PR merge, enqueue, deploy, or release proceeded without verifying its exact owner grant, approved-slice deferrals, passing Milestone Lead UI verdicts (or owner limit decision) on UI PRs, and inspected `Sidekick provenance`, an unattended or overnight run started without `unattended-ready` from `sunstack-dev:practices-preflight` or with an `unattended-gaps` gap neither resolved nor parked under Waiting on owner, a recorded deliverable or milestone status lacks inspected receipts or verified `Sidekick provenance` for its required seats, or a third repeated correction category in a session went un-checkpointed.
+Not done while any of these hold:
+
+- in a milestone-based initiative, any `core` deliverable sits outside all milestones or in two milestones, or a participating repository or active workstream maps to no deliverable;
+- a new or changed milestone map lacks a clean independent different-lineage map-batch review;
+- two open milestones hold unserialized or unpersisted writes to a shared surface;
+- a blocking initiative decision lacks its ledger entry or owner brief, or a milestone or order edit landed without an owner-approved diff;
+- product code was edited by the Initiative Lead inside a milestone chunk, or the Initiative Lead directly commissioned or spawned an Implementer, Verifier, delivery Reviewer, or subagent Milestone Lead;
+- an owner-authorized PR merge, enqueue, deploy, or release proceeded without verifying its exact owner grant, approved-slice deferrals, passing Milestone Lead UI verdicts (or owner limit decision) on UI PRs, and inspected `Sidekick provenance`;
+- an unattended or overnight run started without `unattended-ready` from `sunstack-dev:practices-preflight` or with an `unattended-gaps` gap neither resolved nor parked under Waiting on owner;
+- a recorded deliverable or milestone status lacks inspected receipts or verified `Sidekick provenance` for its required seats;
+- a third repeated correction category in a session went un-checkpointed.

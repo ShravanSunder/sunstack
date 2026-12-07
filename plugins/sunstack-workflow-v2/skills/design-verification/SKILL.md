@@ -15,7 +15,7 @@ Four readers depend on it. The owner reads each check's "proven by" line. Review
 
 Writing it observes nothing. Running journeys, checking offered tests and the prebuild challenge are the Verifier's work with `sunstack-dev:practices-verification`. Building or repairing a journey belongs to `sunstack-dev:practices-verification-maintenance`, and product tests stay with the plan and the Implementer. Don't launch the app or run a journey to fill in a check; a check records what will be observed.
 
-The Lead writes every check. IF you choose to delegate a bounded multi-file or log-heavy repository/proof lookup that needs no verification-design judgment (such as which journeys exist or what a test actually drives), MUST load `practices-manage-agents` and return an evidence-only commission naming the question, sources, authority and receipt; open each source a check relies on yourself.
+The Lead writes every check. IF you choose to delegate a bounded multi-file or log-heavy repository/proof lookup that needs no verification-design judgment (such as which journeys exist or what a test actually drives), MUST load `../practices-manage-agents/SKILL.md` and return an evidence-only commission naming the question, sources, authority and receipt; open each source a check relies on yourself.
 
 ## The planned check
 
