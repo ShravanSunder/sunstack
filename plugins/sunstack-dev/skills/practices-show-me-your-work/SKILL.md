@@ -5,13 +5,13 @@ description: "Use when tracking work in logs or handling a request to show a wor
 
 # Practices: Show Me Your Work
 
-Show me your work keeps the owner's picture of a running piece of work current. Every agent records material changes in the log its packet names: decisions, assumptions, departures, evidence, blockers and outcomes that change the work or what someone should do next. The log is the work's Router work trail, its single source of truth. This skill records and reads work; it never creates or refreshes HTML. Ordinary logging does not create or refresh Story summaries. An existing page, a checkpoint or a stop does not authorize rendering.
+Show me your work keeps the owner's picture of a running piece of work current. Every agent records material changes in the work trail its governing files (or a v1 packet's `workLog`) name: decisions, assumptions, departures, evidence, blockers and outcomes that change the work or what someone should do next. The log is the work's Router work trail, its single source of truth. This skill records and reads work; it never creates or refreshes HTML. Ordinary logging does not create or refresh Story summaries. An existing page, a checkpoint or a stop does not authorize rendering.
 
 A task qualifies when it spans sessions, commissions another agent, crosses components, or makes a decision someone will later inspect, or when the owner asks for a trail; the log works the same way during design from start to ready, during planning and during implementation. A routine small edit gets no log; if it changes the state of a work thread already in context, post the outcome there. The log never lives in a product repository. Durable work state lives in the work trail (with durable project artifacts in their repository homes), never in a growing local scratch or compaction diary re-read after every compaction. Thread posts carry conversation and checkpoint notices that point at the log; the log holds the substance.
 
 ## 1. Open or resume
 
-IF this qualifying task has no established work home in context, load `../practices-collaboration/SKILL.md` and return the exact work thread and Router project, or `no-home: <gap>`. Otherwise reuse that established home. The log is that project's work trail filtered by the work's tag; a helper's packet names it in `workLog`.
+IF this qualifying task has no established work home in context, load `../practices-collaboration/SKILL.md` and return the exact work thread and Router project, or `no-home: <gap>`. Otherwise reuse that established home. The log is that project's work trail filtered by the work's tag; governing files (or a v1 packet's `workLog`) name the project id, work tag, and workstream.
 
 Choose the reading path from the context actually retained:
 
@@ -40,7 +40,7 @@ Lead with the changed fact. Add only the context, reason, consequence and eviden
 - Every row is one kind: action, decision, assumption, shortcut, proof, Lead acceptance, owner ask, story, missed or audit. A change from the design or plan is a shortcut.
 - A decision carries Choice and Authority; an assumption, Assumed and What depends on it; a shortcut, Planned, Did instead, Why and Authority (`none` when nothing covered it); a proof, Claim, Check, Result and Not covered. Every decision's authority is named from its source: the owner's words quoted with where they were said (obvious typos fixed, meaning kept; profanity dropped), an existing contract, or the agent's own call, never inferred from a plan, a review or a page you wrote.
 - A check you did not run names its runner in `Ran by:` and cites its receipt. Record a shared inability to write once for the affected stretch; a genuinely omitted material obligation still needs a Missed row.
-- Every row carries the workstream its packet names (`stream:`).
+- Every row carries the workstream your governing files (or a v1 packet's `workLog`) name (`stream:`).
 - Write each row in two steps: step one mints a request id and a row id for it; step two writes with them. When the outcome is unknown (no readable Router answer), rerun step two with the same ids, never new ones; when Router answers without accepting, check the trail before writing anything new, then fix what it names; an access denial goes in your handback. A new row mints new ids.
 - A row is never edited. A correction, resolution or replacement is a new row whose first link is the row it closes, tagged `resolves` or `supersedes`; no other link closes, accepts or confirms anything.
 - Silence, "not marked wrong", a review verdict or a selection made while the owner asks what it means never becomes the owner's decision.

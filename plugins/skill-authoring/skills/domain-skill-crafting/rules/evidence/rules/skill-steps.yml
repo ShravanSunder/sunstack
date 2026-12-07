@@ -6,7 +6,7 @@
     {
       "all":
         [
-          { "kind": "paragraph", "regex": "\\b(?:load|dispatch)\\s+`[^`]+`" },
+          { "kind": "paragraph", "regex": "\\b(?:load|dispatch)\\s+(?:the\\s+)?`[^`]+`" },
           { "not": { "inside": { "kind": "block_quote", "stopBy": "end" } } },
         ],
     },

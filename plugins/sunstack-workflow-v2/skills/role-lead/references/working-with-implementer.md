@@ -1,6 +1,6 @@
 # Working with the Implementer
 
-This is your side of commissioning, correcting and closing out an Implementer. `practices-manage-agents` owns its form, model, route and packet. Return the write scope, stop condition and paired Verifier you gave it, then your disposition of its handback.
+This is your side of commissioning, correcting and closing out an Implementer. `practices-manage-agents` owns its form, model, route and assignment. Return the write scope, stop condition and paired Verifier you gave it, then your disposition of its handback.
 
 ## Commission
 
@@ -10,7 +10,7 @@ The Implementer is always a Sidekick, paired with the workstream's Verifier Side
 
 Every Lead-issued `complete-design` commission (standalone or typed initiative) must state the verified existing owners (`file:line`) — or explicitly state that none exists (`greenfield`) — reused components, allowed new files, surface routing, contracts, proof conditions, and, when UI is touched, UI anatomy and edge states (empty, disabled, long-content) already settled by the Lead. Never commission with vague guidance such as `"match styling"` or `"follow existing patterns"`.
 
-The Implementer investigates and repairs ordinary defects within that boundary. A changed governing contract, expected outcome, ownership, proof obligation or unavailable authority comes back with evidence; a missing cosmetic packet detail does not stop unrelated authorized work.
+The Implementer investigates and repairs ordinary defects within that boundary. A changed governing contract, expected outcome, ownership, proof obligation or unavailable authority comes back with evidence; a missing cosmetic assignment detail does not stop unrelated authorized work.
 
 Its own product tests and proof stay visible to it, because it builds against them. The cases and checks of a held-out evaluation stay out of everything it reads, the plan included. `working-with-verifier.md` owns that rule.
 

@@ -229,6 +229,7 @@ test.each([
   ["bare second target", "- MUST load `references/guide.md` and `practices-wrapup` and return both."],
   ["bare third target after Oxford comma", "- MUST load `references/a.md`, `references/b.md`, and `practices-wrapup` and return all three."],
   ["bare wildcard target", "- IF managing ops, load `ops-*` and return the status."],
+  ["wildcard target after 'load the'", "- IF drawing a picture, load the `presentation-*` skill and return the view."],
   ["qualified wildcard target", "- IF managing ops, load `sunstack-dev:ops-*` and return the status."],
   ["question-mark glob target", "- IF managing ops, load `ops-?` and return the status."],
   ["absolute non-cache path", "- MUST load `/opt/skills/guide.md` and return its steps."],
@@ -273,6 +274,7 @@ test("K004 passes portable relative, qualified, template, and mixed valid+quoted
         "- IF wrapping up, load `sunstack-dev:practices-wrapup` and return the verified state.",
         "- IF writing code, load `sunstack-dev:domain-<lang>` and return the language standards.",
         "- IF checking rules, load `rules/README.md` and return the rule index.",
+        "- IF reading a guide, load the `references/guide.md` file and return its steps.",
         "- MUST load `references/guide.md` and never write \"MUST load `practices-manage-agents`\" as a bare name.",
         "- IF ready, load `references/guide.md`. Never write \"IF blocked, load `ops-*`\".",
       ].join("\n"),
@@ -282,7 +284,7 @@ test("K004 passes portable relative, qualified, template, and mixed valid+quoted
   const k004Results = report.results.filter(
     (result) => result.name === "platform.portable-load-target",
   );
-  expect(k004Results.length).toBeGreaterThanOrEqual(8);
+  expect(k004Results.length).toBeGreaterThanOrEqual(9);
   expect(k004Results.every((result) => result.outcome === "pass")).toBe(true);
 });
 
@@ -294,6 +296,7 @@ test.each([
   ["wrapped multi-line quoted example", '- Never write "bad example:\nMUST load `practices-manage-agents`" in a skill.'],
   ["straight single quotes with internal apostrophe", "- Never write 'After the run's design, MUST load `ops-*`' as an instruction."],
   ["curly single quotes with internal apostrophe", "- Never write \u2018After the run\u2019s design, MUST load `ops-*`\u2019 as an instruction."],
+  ["quoted 'load the' wildcard example", '- Never write "IF drawing, load the `presentation-*` skill" as a wildcard.'],
 ] satisfies [string, string][])(
   "K004 is not_applicable on standalone quoted negative example: %s",
   async (_label, line) => {

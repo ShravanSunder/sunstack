@@ -31,7 +31,7 @@ Completion: the brief and status are in hand, or one exact non-ready result.
 
 Read the project page sections the scoped records sit in, then the current branch and HEAD, and the owners, interfaces, tests and commands the scope touches. IF you are about to claim how any of it works, MUST load `sunstack-dev:principle-read-ground-truth-first` and return each claim traced to the decisive source you opened, its conditions and unresolved edges.
 
-IF you choose to delegate a bounded multi-file or log-heavy repository/proof lookup that needs no planning judgment, MUST load `practices-manage-agents` and return an evidence-only commission naming the question, sources, authority and receipt; open its anchors yourself before you rely on them.
+IF you choose to delegate a bounded multi-file or log-heavy repository/proof lookup that needs no planning judgment, MUST load `../practices-manage-agents/SKILL.md` and return an evidence-only commission naming the question, sources, authority and receipt; open its anchors yourself before you rely on them.
 
 Completion: each scoped realization has its current owner and path, or a gap; a missing seam returns `program-design-gap`.
 

@@ -25,7 +25,7 @@ The 🦁 Lead moves the record:
 1. Read the work trail for the work's tag, including any entry whose write outcome is uncertain.
 2. Read the Lead's and each pre-project contributor's entries file for this work.
 3. Write each entry not yet in the trail with `agent-collaboration work-trail add --row-id <its id>`, in recorded order, so every link between entries still resolves. Don't replay an entry whose earlier write may have landed until the trail shows it absent; keep an unresolved outcome visible as an assumption.
-4. IF a pre-project Sidekick is still live, load `practices-collaboration` and return the execution root to give it.
+4. IF a pre-project Sidekick is still live, load `../../practices-collaboration/SKILL.md` and return the execution root to give it.
 5. Continue recording in the work trail. Each entries file stays its writer's history; don't move, delete or rewrite it.
 
 Inspect the links before you write: every link between entries names an entry id, and the move must keep each id the same.

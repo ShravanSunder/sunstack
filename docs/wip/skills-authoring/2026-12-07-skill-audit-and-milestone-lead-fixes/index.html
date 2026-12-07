@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Skill Design Set: Audit Fixes, Milestone Lead Reference, Unattended Commits, and As-Built Structure</title>
+  <link rel="stylesheet" href="https://demistify.getagentstudio.dev/v1/theme.css">
+  <script type="module" src="https://demistify.getagentstudio.dev/v1/runtime.js"></script>
+</head>
+<body>
+  <ex-nav for="content"></ex-nav>
+  <ex-document id="content">
+    <h1>Skill Design Set: Audit Fixes &amp; Milestone Lead Reference</h1>
+    <p>Extracts <code>role-lead/references/working-with-initiative-lead.md</code>, fixes unattended commit signing in <code>practices-preflight</code>, adds <code>practices-how/references/as-built-structure.md</code> with a <code>presentation-show-worklog</code> hook, removes stale <code>packet</code>/<code>workLog</code> wording in <code>sunstack-dev</code>, clears remaining bare <code>load</code> targets, and tightens <code>K004</code>.</p>
+    <ol>
+      <li><a href="#requirements">Requirements</a> — Owner intent, Opus audit evidence, and scope boundaries.</li>
+      <li><a href="#specification">Specification</a> — Contracts S1–S5 across <code>sunstack-workflow-v2</code>, <code>sunstack-dev</code>, and <code>skill-authoring</code>.</li>
+      <li><a href="#skill-design">Skill Design</a> — Per-skill run allocation and release version bumps.</li>
+      <li><a href="#skill-verification">Skill Verification</a> — Static checks, Claude Opus + OpenAI Sol Stage-2 review, and honest proof gap.</li>
+    </ol>
+    <h2 id="requirements">1. Requirements</h2>
+    <ex-markdown id="requirements-part" label="Requirements" src="./requirements.md"></ex-markdown>
+    <h2 id="specification">2. Specification</h2>
+    <ex-markdown id="specification-part" label="Specification" src="./specification.md"></ex-markdown>
+    <h2 id="skill-design">3. Skill Design</h2>
+    <ex-markdown id="skill-design-part" label="Skill design" src="./skill-design.md"></ex-markdown>
+    <h2 id="skill-verification">4. Skill Verification</h2>
+    <ex-markdown id="skill-verification-part" label="Skill verification" src="./skill-verification.md"></ex-markdown>
+  </ex-document>
+</body>
+</html>

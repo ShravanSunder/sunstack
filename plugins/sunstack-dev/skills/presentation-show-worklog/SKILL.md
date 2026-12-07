@@ -23,7 +23,7 @@ A page request authorizes reading its source and writing the view and permitted 
 
 ## 2. Read and account for the evidence
 
-Take the source and the requested page scope, including any already inspected capture, cutoff and open state. The source is the work's Router project and tag, permitted entries files, or an explicitly supplied dated report or full account.
+Take the source and the requested page scope, including any already inspected capture, cutoff and open state. The source is the work's Router project and tag, permitted entries files, or an explicitly supplied dated report or full account. IF the owner's page request explicitly asks for package, component, or architecture structure, current repository source and git diff at a pinned revision/diff base are also permitted read-only sources for that structural item only: load `../practices-how/SKILL.md` (with `../practices-how/references/as-built-structure.md`) and return the pinned revision/diff base, component tree, responsibilities, owned state, public contracts, directed dependency edges, and principle-tagged signals (or an exact source-unavailable gap).
 
 MUST load `references/read-and-summarize.md` and return:
 
@@ -61,7 +61,7 @@ Each topic is one section item under the section whose question it answers. Its 
 1. an `h4` title;
 2. a badge row (`small-parts.md#short-status-labels`), only for a status or consequence chip the source supports;
 3. one or two sentences of outcome and next work;
-4. its backing-evidence links into the full account, a decision page or a receipt.
+4. its backing-evidence links into the full account, a decision page, a receipt, or — for an explicit structural item — pinned repository source anchors.
 
 Detail lives once, in the full account, and the item links to it rather than repeating it. A decisive excerpt beside its claim is evidence, not repeated detail; everything else links. A separately labelled related link may point to another item or row on the view. After the face, an item may carry explanatory paragraphs, a Trace or a native disclosure.
 
@@ -83,7 +83,7 @@ Whether one also appears under For you to decide follows the membership rule in 
 Work in this order:
 
 1. **Assign sections.** Assign each topic from step 2 to its section, using the table above.
-2. **Bind.** MUST load `presentation-html` once each topic has its section, before writing either page. Return:
+2. **Bind.** MUST load `../presentation-html/SKILL.md` once each topic has its section, before writing either page. Return:
    - the binding, with its trust choice;
    - the guide references this step cites (`stories.md`, `small-parts.md`, `maps.md`, `tables.md`, `traces.md`, `cards-and-callouts.md`) and any the remaining forms need;
    - its composition and check route.
@@ -92,8 +92,9 @@ Work in this order:
 3. **Choose each item's view.** MUST load `references/section-views.md` and return, for each item:
    - its section;
    - its face: the title and its link, each badge with the source fact behind it, the outcome sentence, and its backing-evidence and related links;
-   - its view: plain prose, a Flow, before and after cards, or verification rows, with the source fact that earns it;
-   - for each verification row, its planned links, and each ordered sequence that needs a Trace in the full account.
+   - its view: plain prose, a Flow, before and after cards, verification rows, or (for an explicit structural item) a `component tree` (`ex-tree`, optionally paired with a `data/event flow`), with the source fact that earns it;
+   - for each verification row, its planned links, and each ordered sequence that needs a Trace in the full account;
+   - when step 2 ran the explicit structural branch, place the as-built structure as an item inside "What's done / what's next" using `../presentation-html/references/views.md`'s `component tree` (`ex-tree`, carrying directed dependency edges in each node's label or paired with a `data/event flow` view when edges are complex), citing its pinned revision and file anchors rather than inventing trail row IDs.
 4. **Write the companion, if planned.** IF step 2 planned a companion, load `references/full-account.md`, write the companion with the Traces step 3 planned, and return:
    - its path, its section groups and the topics in each;
    - the `entry-<row-id>` anchor of every row it carries, and each Trace's anchor;
@@ -122,7 +123,7 @@ Before returning, check each of these:
 - for each claim in the inventory, its row (or permitted group) is named, and its status, target, exact result and limit match the source;
 - the verification table carries its layout marker and three columns, with no authored CSS;
 - every backing-evidence link resolves;
-- when the companion was written, its anchor count equals the snapshot's row count;
+- when the companion was written, its anchor count equals the trail snapshot's row count (code-derived structural items cite pinned revision and file anchors instead of trail row IDs);
 - each material decision shows its actor, reason, cost and authority;
 - each relied-on assumption shows its dependent work and what would settle it, or the named source gap;
 - the owner can inspect the decisive evidence without reading the archive.
