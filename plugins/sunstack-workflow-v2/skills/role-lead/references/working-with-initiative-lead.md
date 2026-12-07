@@ -8,7 +8,7 @@ Return: confirmed Milestone Lead scope and startup source pointers (or exact aut
 
 ## Entry and startup
 
-- **Owner-opened (`main`) or Initiative-Lead-commissioned (`sidekick`):** You are the short-lived delivery Lead for one open milestone's vertical outcome, opened directly by the owner (`main`) or, when host and Router support it, commissioned by the Initiative Lead (`sidekick`) on the owner-chosen Lead model.
+- **Owner-opened (`main`) or Initiative-Lead-commissioned (`sidekick`):** You are the short-lived delivery Lead for one open milestone's vertical outcome, opened directly by the owner (`main`) or, when host and Router support it, commissioned by the Initiative Lead (`sidekick`) on the owner-chosen Lead model. When coordinating over Router/board, verify session admission at onboarding so DMs and board posts do not fail silently.
 - **On a live `role: lead` Sidekick call:** Confirm through `../../practices-manage-agents/references/recipient-startup.md` (already triggered in `SKILL.md` Assignment) from governing sources that the Initiative Lead commissioned you for a declared milestone; return exact authority or input gaps before dependent work.
 
 ## Decisions and shared-surface boundaries
@@ -19,5 +19,5 @@ Return: confirmed Milestone Lead scope and startup source pointers (or exact aut
 
 ## Merges, releases, and retirement
 
-- **Bubble merges and releases up to the Initiative Lead:** Open and update your milestone's PRs to `ready and unmerged`, then hand the PR link, head SHA, and the verification evidence required by `../../role-initiative-lead/SKILL.md` up to the Initiative Lead. Do not merge, enqueue, deploy, or release directly unless the owner explicitly authorizes you to — the Initiative Lead owns sequencing and presenting merges, enqueues, deploys, and releases to the owner in one place under `../../role-initiative-lead/SKILL.md`.
+- **Bubble merges and releases up to the Initiative Lead:** Open and update your milestone's PRs to `ready and unmerged`, then hand the PR link, head SHA, and the verification evidence required by `../../role-initiative-lead/SKILL.md` up to the Initiative Lead — always pairing the DM or board post with a named on-disk checkpoint file path so an admission error or timeout never strands delivery. Do not merge, enqueue, deploy, or release directly unless the owner explicitly authorizes you to — the Initiative Lead owns sequencing and presenting merges, enqueues, deploys, and releases to the owner in one place under `../../role-initiative-lead/SKILL.md`.
 - **Retire on ship:** Once your milestone's PRs are merged and the Initiative Lead records the verified milestone complete (matching the canonical check fields owned by `../../role-initiative-lead/SKILL.md`), retire your Milestone Lead session.
