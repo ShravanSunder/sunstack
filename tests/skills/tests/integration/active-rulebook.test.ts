@@ -187,7 +187,7 @@ test("active R02 retains the frozen rule bytes and full caller evidence", () => 
   expect(config["decision_model"]).toEqual({ model: "typesafe/jev-1.14-20261014" });
 });
 
-test("active native lint prepares six mechanical rules and R02 without model dispatch", async () => {
+test("active native lint prepares seven mechanical rules and R02 without model dispatch", async () => {
   // Arrange: real historical checked text with the actual shipped config.
   const root = createRulebookFixture();
   const file = "plugins/sunstack-dev/skills/role-operator/SKILL.md";
@@ -218,6 +218,7 @@ test("active native lint prepares six mechanical rules and R02 without model dis
       "platform.no-hardcoded-host-cache-path",
       "platform.no-cross-plugin-relative-traversal",
       "platform.cross-plugin-load-declares-base-root-anchor",
+      "platform.portable-load-target",
     ]),
   );
 });

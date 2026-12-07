@@ -73,5 +73,36 @@
       }
     },
     "severity": "warn"
+  },
+  "K004": {
+    "name": "platform.portable-load-target",
+    "evidence": "load",
+    "decision": {
+      "start": "is_operative_load",
+      "steps": {
+        "is_operative_load": {
+          "mechanical_check": {
+            "tool": "regex",
+            "field": "line",
+            "pattern": "^(?:[^\"'“‘\\w]|\\w+(?:['’]\\w+)*|\"[^\"]*\"|“[^”]*”|'(?:[^'\\w]|\\w+(?:'\\w+)*)*'\\B|‘(?:[^’\\w]|\\w+(?:’\\w+)*)*’\\B)*?\\b(?:MUST\\s+load|IF\\b(?:[^\"'“‘\\w\\r\\n]|\\w+(?:['’]\\w+)*|\"[^\"\\r\\n]*\"|“[^”\\r\\n]*”|'(?:[^'\\w\\r\\n]|\\w+(?:'\\w+)*)*'\\B|‘(?:[^’\\w\\r\\n]|\\w+(?:’\\w+)*)*’\\B)*?,\\s*(?:MUST\\s+)?load)\\s+`"
+          },
+          "yes": "has_non_portable_target",
+          "no": "not_applicable"
+        },
+        "has_non_portable_target": {
+          "mechanical_check": {
+            "tool": "regex",
+            "field": "line",
+            "pattern": "^(?:[^\"'“‘\\w]|\\w+(?:['’]\\w+)*|\"[^\"]*\"|“[^”]*”|'(?:[^'\\w]|\\w+(?:'\\w+)*)*'\\B|‘(?:[^’\\w]|\\w+(?:’\\w+)*)*’\\B)*?\\b(?:MUST\\s+load|IF\\b(?:[^\"'“‘\\w\\r\\n]|\\w+(?:['’]\\w+)*|\"[^\"\\r\\n]*\"|“[^”\\r\\n]*”|'(?:[^'\\w\\r\\n]|\\w+(?:'\\w+)*)*'\\B|‘(?:[^’\\w\\r\\n]|\\w+(?:’\\w+)*)*’\\B)*?,\\s*(?:MUST\\s+)?load)\\s+(?:`[^`\\r\\n]+`(?:,\\s*and\\s+|,\\s*|\\s+and\\s+))*`(?:[^`\\r\\n]*[*?][^`\\r\\n]*|/[^`\\r\\n]+|[A-Za-z]:[/\\\\][^`\\r\\n]+|\\\\\\\\[^`\\r\\n]+|[a-z0-9][a-z0-9-]*)`"
+          },
+          "yes": {
+            "finding": "Operative load call uses a bare unqualified skill name, wildcard, or absolute path; use a relative path inside the same plugin or a qualified <plugin>:<skill> name resolved through the base-root anchor.",
+            "at": "line"
+          },
+          "no": "pass"
+        }
+      }
+    },
+    "severity": "warn"
   }
 }

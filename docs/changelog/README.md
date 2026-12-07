@@ -1,5 +1,6 @@
 # Changelog
 
+- [2026-12-06 Add mechanical K004 (`platform.portable-load-target`) to `skill-authoring`](2026-12-06-platform-portable-load-target-rule.md)
 - [2026-12-06 Remove Unused v2 Zod Schemas, Typed-Assignment Ceremony, and Slim README](2026-12-06-v2-schema-and-readme-cruft-removal.md)
 - [2026-12-06 Add practices-review: review a code change by rules the change cannot edit](2026-12-06-review-practice.md)
 - [2026-12-06 Tune audit-verification-and-review and practices-verification after their first real uses](2026-12-06-audit-and-verification-first-use-tuning.md)
