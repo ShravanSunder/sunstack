@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Design set: tuning the verification skill after its first real uses</title>
+  <link rel="stylesheet" href="https://demistify.getagentstudio.dev/v1/theme.css">
+  <script type="module" src="https://demistify.getagentstudio.dev/v1/runtime.js"></script>
+</head>
+<body>
+  <ex-nav for="content"></ex-nav>
+  <ex-document id="content">
+    <h1>Design set: tuning the verification skill after its first real uses</h1>
+
+    <ex-callout title="Nothing here needs a decision from you" tone="note">
+      <p>You asked for the verification skill to be used for real on the Router, the <code>agent-collaboration</code> tool and the sign-in page, with a report on how well it works. It kept every agent honest. It was slow to say "what I am allowed to do cannot reach this check", and a few of its lines read two ways. This change proposes wording for those. No agent has used the new wording yet.</p>
+    </ex-callout>
+
+    <h2 id="what-happened">What happened in the runs</h2>
+    <p>Three agents each loaded the installed <code>practices-verification</code> skill with the repository's own verification skill and tried to check one behavior. Later the same day I ran two of the agents' commands myself, from my own agent environment, and each agent judged what the run left behind.</p>
+    <div class="ex-table-scroll" data-width="canvas">
+      <table>
+        <thead><tr><th>Target</th><th>What was seen</th><th>Where it stopped</th></tr></thead>
+        <tbody>
+          <tr><td>Debug Router start and stop</td><td>The built program was identified and its signature checked. It was not started.</td><td>The normal way to start it reads a saved profile, its configuration and a credential store the run was not allowed to touch. The other way needs a signed test program that was not at the path the agent checked, and even if it were there it would not start the Router's normal helper process, which is part of what was asked.</td></tr>
+          <tr><td><code>agent-collaboration</code> tool against its manual</td><td>The help text matches the manual: 34 options and 16 subcommands. The check of asking the board failed overall. From the agent's session all nine tries were refused within milliseconds. From mine, later, five of nine got no answer in 30 seconds, two were refused, and two reported success with contents nobody kept.</td><td>Nothing blocked this check: it ran, and the result is a failure. Its cause is not known. The two sessions got different results, but the caller and the time both differed, so the difference does not point to a cause.</td></tr>
+          <tr><td>Passkey sign-in on a local web target</td><td>From the agent's session the test browser could not start. From mine, the same three tests passed, on a newer commit, against a test server on this Mac with a simulated passkey. The agent judged those three cases as holding.</td><td>Cancelling the passkey prompt has no test case. The run was not fully offline: the files it left show a tool looked up its own version on the internet. Nobody recorded the traffic.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ex-mermaid id="route-check" label="Before starting anything: is the route one I am allowed to use?" data-width="canvas"><script type="text/plain">
+flowchart TD
+  claim["A behavior to check,<br/>part by part"] --> q{"Is there a route to the result<br/>that I am allowed to use<br/>on the target I was given?"}
+  q -- "yes" --> run["Run it when it is ready and still needed.<br/>Report pass, fail,<br/>or that setup stopped it"]
+  q -- "no" --> lacks["Say what is missing:<br/>access, a build, or a named target,<br/>and what would open it"]
+  lacks --> out["That is a result about the setup.<br/>It says nothing about the product"]
+    </script></ex-mermaid>
+
+    <h2 id="what-changes">What changes, in plain words</h2>
+    <div class="ex-table-scroll" data-width="canvas">
+      <table>
+        <thead><tr><th>The agent had to guess</th><th>What the skill would now say</th></tr></thead>
+        <tbody>
+          <tr><td>What to do when the program exists but running it is not allowed</td><td>Check that before starting anything. Say what the route lacks and what would open it.</td></tr>
+          <tr><td>What to do when the repository's own verification skill has nothing for this check</td><td>Carry on with the general method, inside what is allowed. A missing recipe is not a reason to stop.</td></tr>
+          <tr><td>How to report a check with two parts when one passed</td><td>Each part gets its own result. The whole holds only when every required part does, fails when any required part fails, and is otherwise unknown.</td></tr>
+          <tr><td>Whether to start a private copy of a service that is already running</td><td>No, when the request names that service as the target. If it only describes one, ask which.</td></tr>
+          <tr><td>Whether reading a script's help counts when running it would build things</td><td>Read it from the source, and say the help was read and not run.</td></tr>
+          <tr><td>Whether "never use Playwright" forbids the project's own browser suite</td><td>No. It forbids driving the page yourself with it. A suite the project already has runs through the project's own command, when that command and everything it starts are inside what is allowed.</td></tr>
+          <tr><td>Whether a run someone else made can be judged</td><td>Yes. The agent owns the choice of check and the verdict. When it does not have the access, it reports that, with the exact command. If whoever asked has someone they authorize run it, the agent judges what comes back, for that target, route and caller only. It never asks someone else to do what it was not allowed to do.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Three files change: the skill and two of its references. Measured in words they grow by about 7 percent together (4,378 to 4,687).</p>
+
+    <h2 id="withdrawn">What the first review took out</h2>
+    <p>My first version named three ways a route could be "closed". Two reviewers showed that one of them was not a closed route at all, and that the real runs did not fit the other two cleanly. The list is gone; the one question in the picture above replaces it.</p>
+
+    <h2 id="unverified">What is not shown</h2>
+    <p>The evidence is three agents on two repositories, plus two runs I made for them. Most points were seen once or twice. No agent has used the revised wording. The Router check has still not run; it needs access that is yours to give, and setup beyond that, and is not part of this change.</p>
+
+    <h2 id="parts">The four parts below</h2>
+    <p>Requirements: what is asked and why. Specification: the rules, each with a case it must pass. Skill design: where each rule lives in the files, and every decision with its reason. Skill verification: how the change is checked and what stays unproven.</p>
+
+    <ex-markdown id="requirements" label="Requirements" src="./requirements.md"></ex-markdown>
+
+    <ex-markdown id="specification" label="Specification" src="./specification.md"></ex-markdown>
+
+    <ex-markdown id="skill-design" label="Skill design" src="./skill-design.md"></ex-markdown>
+
+    <ex-markdown id="skill-verification" label="Skill verification" src="./skill-verification.md"></ex-markdown>
+  </ex-document>
+</body>
+</html>
