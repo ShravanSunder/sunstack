@@ -19,8 +19,42 @@ function readMarkdownLoadTargetLists(markdown: string): readonly (readonly strin
   );
 }
 
+// Test entrypoints do not import one another. Keep this reader in sync with the split-role contract.
+function readOperativeLoadCalls(markdown: string): readonly { target: string; conditional: boolean }[] {
+  const prose = markdown
+    .replace(/^---[ \t]*\r?\n[\s\S]*?\r?\n---[ \t]*(?:\r?\n|$)/, "")
+    .replace(/^[ \t]*(`{3,}|~{3,})[^\r\n]*\r?\n[\s\S]*?^[ \t]*\1[ \t]*(?:\r?\n|$)/gm, "");
+  const loadCalls =
+    /(?:(?<guard>\bIF[ \t]+(?:`[^`\r\n]*`|[^`.!?;\r\n])+?),[ \t]+)?(?<negation>\b(?:do[ \t]+not|don['’]t|never|no[ \t]+longer|not|without)[ \t]+)?(?:\bMUST[ \t]+)?\bload[ \t]+`(?<target>[^`\r\n]+)`|`[^`\r\n]*`/gi;
+
+  return [...prose.matchAll(loadCalls)].flatMap(({ groups }) =>
+    groups?.target !== undefined && groups.negation === undefined
+      ? [{ target: groups.target, conditional: groups.guard !== undefined }]
+      : [],
+  );
+}
+
 describe("sunstack-workflow-v2 design, planning, role and management audit invariants", () => {
   const classificationTarget = "../../shared-references/review-rule-edit-classification.md";
+
+  test("reads operative load calls but not negations or incidental mentions", () => {
+    // Arrange
+    const markdown = [
+      "IF the policy is absent, load `references/fallback.md`.",
+      "MUST load `references/required.md`.",
+      "Do not load `references/retired.md`.",
+      "Mention `references/example.md` before you load the policy.",
+    ].join("\n");
+
+    // Act
+    const operativeLoads = readOperativeLoadCalls(markdown);
+
+    // Assert
+    expect(operativeLoads).toEqual([
+      { target: "references/fallback.md", conditional: true },
+      { target: "references/required.md", conditional: false },
+    ]);
+  });
 
   test.each([
     {
@@ -49,7 +83,7 @@ describe("sunstack-workflow-v2 design, planning, role and management audit invar
     const callerFile = path.join("plugins/sunstack-dev/skills", caller);
 
     // Act
-    const loadTargets = readMarkdownLoadTargetLists(readRepoFile(callerFile)).flat();
+    const loadTargets = readOperativeLoadCalls(readRepoFile(callerFile)).map(({ target }) => target);
 
     // Assert
     for (const target of requiredLoads) {
@@ -59,15 +93,14 @@ describe("sunstack-workflow-v2 design, planning, role and management audit invar
     }
   });
 
-  test("the review file shape reference does not load the shared rule-edit classification", () => {
+  test("the review file shape reference has no operative load of the shared rule-edit classification", () => {
     // Arrange
     const shapeFile =
       "plugins/sunstack-dev/skills/practices-review-maintenance/references/review-file-shape.md";
 
     // Act
-    const loadedFilenames = readMarkdownLoadTargetLists(readRepoFile(shapeFile))
-      .flat()
-      .map((target) => path.basename(target));
+    const loadedFilenames = readOperativeLoadCalls(readRepoFile(shapeFile))
+      .map(({ target }) => path.basename(target));
 
     // Assert
     expect(loadedFilenames).not.toContain(path.basename(classificationTarget));

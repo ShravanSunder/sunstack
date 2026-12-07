@@ -23,7 +23,7 @@
       <p>First: should the skill find the right version of the rules only in the ordinary case, and otherwise review the code and say it could not check the rules? The skill files are written on yes; the plain explanation is on <a href="file:///Users/shravansunder/dev/ai-tools/docs/wip/2026-12-04-verification-and-review-pages/review-practice-scope.html">this page</a>. Second: when a review runs a script that the change itself can edit, what is that script allowed to touch? My proposed answer is in the skill file, marked as waiting for you. The skill files are written on both proposed answers so that you can read them; nothing merges before you answer both.</p>
     </ex-callout>
 
-    <p>This set proposes one new skill, <code>practices-review</code>. It tells an agent how to review a code change against a repository's review rules, which usually live in <code>REVIEW.md</code>. Anyone can load it: an agent checking its own work before handing it over, a session working alone, or a commissioned Reviewer. This is revision 19. Twelve review rounds have run (open findings went 13, 11, 13, 10, 5, 4, 3, 4, 2, 1, 1, 0). Round 12 accepted the design with nothing open. The skill files are written from it, and merging waits on your two answers.</p>
+    <p>This set proposes one new skill, <code>practices-review</code>. It tells an agent how to review a code change against a repository's review rules, which usually live in <code>REVIEW.md</code>. Anyone can load it: an agent checking its own work before handing it over, a session working alone, or a commissioned Reviewer. This is revision 19. Twelve review rounds have run (open findings went 13, 11, 13, 10, 5, 4, 3, 4, 2, 1, 1, 0). Round 12 accepted the design with no finding open, on condition of your two answers. The skill files are written from it, and merging waits on your two answers.</p>
 
     <h2 id="why">The problem, with an example</h2>
     <p>A pull request can edit <code>REVIEW.md</code> itself. Say it deletes the line "every migration needs a test" and also adds a migration with no test. An agent that reads the rules from the pull request's own branch finds no such rule and passes it.</p>
@@ -85,11 +85,11 @@ flowchart TD
     <h2 id="next">What happens next</h2>
     <ex-mermaid id="next-steps" label="From this set to a merged change" data-width="canvas"><script type="text/plain">
 flowchart TD
-  a["1. Design accepted<br/>in review round 12"] --> b["2. Your two answers"]
-  b --> c["3. The skill files are written,<br/>then checked and reviewed"]
+  a["1. Design accepted in review round 12,<br/>on condition of your two answers"] --> b["2. The skill files are written and reviewed<br/>(done ahead of your answers)"]
+  b --> c["3. Your two answers.<br/>The text changes if you choose otherwise"]
   c --> d["4. One pull request on main.<br/>You read it and merge"]
     </script></ex-mermaid>
-    <p>Versions on merge: <code>sunstack-dev</code> 3.16.0 to 3.17.0 and <code>sunstack-workflow-v2</code> 0.19.0 to 0.20.0.</p>
+    <p>Versions on merge: <code>sunstack-dev</code> 3.16.0 to 3.18.0 (pull request 269 holds 3.17.0) and <code>sunstack-workflow-v2</code> 0.19.0 to 0.20.0.</p>
 
     <ex-markdown id="requirements" label="Requirements" src="./requirements.md"></ex-markdown>
 

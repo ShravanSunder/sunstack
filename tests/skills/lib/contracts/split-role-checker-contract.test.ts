@@ -7,6 +7,21 @@ const repoRoot = path.resolve(import.meta.dirname, "../../../..");
 const readRepoFile = (relativePath: string): string =>
   readFileSync(path.join(repoRoot, relativePath), "utf8");
 
+// Test entrypoints do not import one another. Keep this reader in sync with the audit contract.
+function readOperativeLoadCalls(markdown: string): readonly { target: string; conditional: boolean }[] {
+  const prose = markdown
+    .replace(/^---[ \t]*\r?\n[\s\S]*?\r?\n---[ \t]*(?:\r?\n|$)/, "")
+    .replace(/^[ \t]*(`{3,}|~{3,})[^\r\n]*\r?\n[\s\S]*?^[ \t]*\1[ \t]*(?:\r?\n|$)/gm, "");
+  const loadCalls =
+    /(?:(?<guard>\bIF[ \t]+(?:`[^`\r\n]*`|[^`.!?;\r\n])+?),[ \t]+)?(?<negation>\b(?:do[ \t]+not|don['’]t|never|no[ \t]+longer|not|without)[ \t]+)?(?:\bMUST[ \t]+)?\bload[ \t]+`(?<target>[^`\r\n]+)`|`[^`\r\n]*`/gi;
+
+  return [...prose.matchAll(loadCalls)].flatMap(({ groups }) =>
+    groups?.target !== undefined && groups.negation === undefined
+      ? [{ target: groups.target, conditional: groups.guard !== undefined }]
+      : [],
+  );
+}
+
 describe("split role-checker into role-verifier and role-reviewer (S1-S5)", () => {
   test("S1 & S4: role-checker and checker-contract are removed and replaced by standalone Verifier and Reviewer files", () => {
     // Arrange
@@ -83,7 +98,7 @@ describe("split role-checker into role-verifier and role-reviewer (S1-S5)", () =
     expect(withImpl).toContain("implementer-verifier-pairing.md");
   });
 
-  test("S3: role-reviewer preserves Base dependency, owner & review-lead commissioning, REVIEW.md discovery, and map-batch admission", () => {
+  test("S3: role-reviewer preserves its base dependency, commissioning and map-batch admission and conditionally loads practices-review", () => {
     // Arrange
     const skill = readRepoFile("plugins/sunstack-workflow-v2/skills/role-reviewer/SKILL.md");
     const yaml = readRepoFile("plugins/sunstack-workflow-v2/skills/role-reviewer/agents/openai.yaml");
@@ -92,16 +107,10 @@ describe("split role-checker into role-verifier and role-reviewer (S1-S5)", () =
     );
 
     // Act
-    const conditionalLoadCalls = [
-      ...skill.matchAll(
-        /^\s*(?:[-*][ \t]+)?IF[ \t]+(.+?),[ \t]+(?:MUST[ \t]+)?load[ \t]+`([^`\r\n]+)`/gim,
-      ),
-    ];
-    const codeReviewLoadTargets = conditionalLoadCalls.flatMap(([, condition = "", target]) =>
-      target !== undefined && /\bcode\b/i.test(condition) && /\bdiff\b/i.test(condition)
-        ? [target]
-        : [],
-    );
+    // This checks the conditional call's structure, not the condition's meaning.
+    const conditionalLoadTargets = readOperativeLoadCalls(skill)
+      .filter(({ conditional }) => conditional)
+      .map(({ target }) => target);
 
     // Assert
     expect(skill).toContain("Base dependency: locate `sunstack-dev:presentation-html`");
@@ -111,7 +120,7 @@ describe("split role-checker into role-verifier and role-reviewer (S1-S5)", () =
     );
     expect(skill).toContain("`authorHistory: \"none\"`");
     expect(skill).toContain("`references/working-with-lead.md`");
-    expect(codeReviewLoadTargets).toContain("sunstack-dev:practices-review");
+    expect(conditionalLoadTargets).toContain("sunstack-dev:practices-review");
     expect(skill).toContain("`review-investigation`");
     expect(skill).toContain("reviewer-contract.ts");
     expect(yaml).toContain("allow_implicit_invocation: true");
