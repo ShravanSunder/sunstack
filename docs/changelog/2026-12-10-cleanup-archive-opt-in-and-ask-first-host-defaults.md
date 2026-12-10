@@ -1,0 +1,7 @@
+# 2026-12-10 Discard worktree tmp by default; ask-first host models
+
+- **Plugins:** `sunstack-dev` `3.20.0 -> 3.21.0`, `sunstack-workflow-v2` `0.24.0 -> 0.25.0`, `agentstudio` `0.3.0 -> 0.3.1`
+- **Skills:** `sunstack-dev:practices-cleanup` (`SKILL.md`, `references/merged-worktree-removal.md`), `sunstack-dev:practices-delegation` (`SKILL.md`, `references/native-providers-{cursor,codex,claude}.md`), `sunstack-workflow-v2:practices-manage-agents`, `agentstudio` (`references/worktrees.md`). Frozen `sunstack-workflow-v1` not edited.
+- **Change:** Merged-worktree cleanup no longer defaults to `--archive-to-main`. That flag copies the whole worktree `tmp/` unfiltered (`target/`, `node_modules/`, `pnpm-home/`, `.pnpm-store/`, WASM) into the main checkout. Default: copy classified kept receipts (`.md`, `.json`, `.log`, screenshots) to their durable home, then discard remaining `tmp/` (`--discard-tmp` when the helper requires it). `--archive-to-main` and `--archive-to FOLDER` are owner opt-in. Delegation never falls back to an untitled host default (Cursor Composer, Grok); v2 lists those models as ask-first.
+- **Validation:** `pnpm --dir tests/skills typecheck` (0 errors), `claude plugin validate .` (passed), `sunstack lint --check` with CLI 0.25.0 (exit 0), `sunstack lint` on the eight changed skill files (status `uncertain`, exit 5: 0 errors, 0 warnings, 1 unsure `load-call.names-when-where-and-result`), `git diff --check` (clean).
+- **Platform / refresh:** Refresh Claude Code, Codex, and Cursor plugin caches after merge.

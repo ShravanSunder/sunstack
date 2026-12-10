@@ -127,9 +127,11 @@ These models, plus any other model a provider advertises outside the default rol
 
 | Model         | Thinking effort | Authorization                 |
 | ------------- | --------------- | ----------------------------- |
-| OpenAI Astra  | high, xhigh     | Owner must authorize by name  |
-| Claude Fable  | high            | Owner must authorize by name  |
-| Gemini Carbon | high            | Owner must authorize by name  |
+| OpenAI Astra     | high, xhigh     | Owner must authorize by name  |
+| Claude Fable     | high            | Owner must authorize by name  |
+| Gemini Carbon    | high            | Owner must authorize by name  |
+| Cursor Composer  | none            | Owner must authorize by name  |
+| xAI Grok         | high            | Owner must authorize by name  |
 
 ## Launch and hand off
 

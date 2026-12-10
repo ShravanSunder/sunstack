@@ -1,5 +1,6 @@
 # Changelog
 
+- [2026-12-10 Discard worktree tmp by default; ask-first host models](2026-12-10-cleanup-archive-opt-in-and-ask-first-host-defaults.md)
 - [2026-12-07 Roles → Practices → Principles Consistency Fixes](2026-12-07-roles-practices-principles-consistency.md)
 - [2026-12-07 Initiative Lead Liveness Check and Handoff Admission Checkpoints](2026-12-07-initiative-lead-liveness-and-handoff-checkpoints.md)
 - [2026-12-07 Skill Audit Fixes: Milestone Lead Reference, Unattended Commits, As-Built Structure, and K004 Hardening](2026-12-07-skill-audit-milestone-lead-preflight-and-as-built-structure.md)

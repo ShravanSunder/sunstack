@@ -12,7 +12,7 @@ Task / Agent may omit plan-mode or readonly flags. Do not hop to `claude -p --pe
 
 ## Models
 
-Use the selected model, or the host default when no agent-management practice applies. Resolve the exact id under `../SKILL.md`. If Task / Agent cannot run that model, return the capability gap under the form-selection rule in `execution-forms.md`.
+Use the selected catalog model. Never fall back to the host default. Resolve the exact id under `../SKILL.md`. If Task / Agent cannot run that model, return the capability gap under the form-selection rule in `execution-forms.md`.
 
 ## Workspace Access
 
