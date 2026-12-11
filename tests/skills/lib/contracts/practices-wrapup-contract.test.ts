@@ -27,7 +27,7 @@ describe("practices-wrapup contract", () => {
     }
   });
 
-  test("cuts over active routing and keeps sunstack-dev version and skill count synchronized across manifests and inventories", () => {
+  test("cuts over active routing and keeps sunstack-dev version synchronized across manifests", () => {
     // Arrange
     const agents = readRepoFile("AGENTS.md");
     const rootReadme = readRepoFile("README.md");
@@ -62,8 +62,10 @@ describe("practices-wrapup contract", () => {
     expect(agents).not.toContain("sunstack-workflow-v1:implementation-pr-wrapup");
     expect(rootReadme).toContain(`${actualSkillCount} maintained engineering practices`);
     expect(rootReadme).toContain("practices-wrapup");
-    expect(baseReadme).toContain(`\`sunstack-dev\` (\`${expectedVersion}\`)`);
-    expect(baseReadme).toContain(`${actualSkillCount} skills`);
+    expect(baseReadme).toContain("`sunstack-dev`");
+    expect(baseReadme).toMatch(/## Install/);
+    expect(baseReadme).not.toMatch(/`\d+\.\d+\.\d+`/);
+    expect(baseReadme).not.toMatch(/\d+ skills/);
     expect(skillSystem).toContain(`maintained \`sunstack-dev\` base (${actualSkillCount} skills)`);
 
     expect(codexPlugin.version).toBe(expectedVersion);

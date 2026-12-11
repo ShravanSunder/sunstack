@@ -12,7 +12,7 @@ Task may omit a sandbox or `workspace_readonly` flag. Do not hop to Cursor CLI t
 
 ## Models
 
-Use the selected catalog model. Never fall back to the host default (Cursor Composer, Grok, or any other untitled default). If Task cannot run that model, return the capability gap under the form-selection rule in `execution-forms.md`. A model outside the catalog needs the owner's explicit, named override.
+Use the selected catalog model. Never fall back to the untitled host default. If Task cannot run that model, return the capability gap under the form-selection rule in `execution-forms.md`. A model outside the catalog needs the owner's explicit, named override.
 
 Resolve the exact id with the exact-id rule in `../SKILL.md`. Treat `agent --list-models` short names as CLI labels, not native Task ids, unless the host requires them.
 

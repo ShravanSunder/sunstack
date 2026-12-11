@@ -6,11 +6,11 @@ This reference applies after `execution-forms.md` selects the Subagent form on t
 
 ## Models
 
-Use the model and effort the delegating skill chose from the host's agent-management practice. Do not fall back to the host default. Resolve the exact id with the exact-id rule in `../SKILL.md`. If the host requires a provider prefix, it takes the form `openai.<resolved id>` (example format only). If no catalog model applies, return the capability gap.
+Use the model and effort the delegating skill chose from the host's agent-management practice. Do not fall back to the untitled host default. Resolve the exact id with the exact-id rule in `../SKILL.md`. If the host requires a provider prefix, it takes the form `openai.<resolved id>` (example format only). If no catalog model applies, return the capability gap.
 
 ## Effort
 
-`none` | `minimal` | `low` | `medium` (default) | `high` | `xhigh` | `max` | `ultra` | custom string. A model-and-effort pair the host's practice prescribes still applies.
+`none` | `minimal` | `low` | `medium` (default) | `high` | `xhigh` | `max` | `ultra` | custom string. A model-and-effort pair the agent-management practice prescribes still applies.
 
 ## Conversation History
 

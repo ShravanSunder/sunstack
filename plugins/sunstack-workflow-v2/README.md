@@ -1,6 +1,6 @@
 # Sunstack Workflow v2
 
-Editable v2 workflow plugin providing the four design skills (`design-specification`, `design-program`, `design-verification`, `design-review`), `plan-implementation`, six role charters (`role-initiative-lead`, `role-lead`, `role-implementer`, `role-verifier`, `role-reviewer`, `role-operator`), `practices-manage-agents`, and the bundled `agent-collaboration` manual. Version **0.25.0**; requires `sunstack-dev` 3.21.0 or later.
+`sunstack-workflow-v2` is the editable design and delivery workflow. It sits on `sunstack-dev`. It does not replace frozen v1.
 
 ## Install
 

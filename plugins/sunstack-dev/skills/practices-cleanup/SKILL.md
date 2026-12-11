@@ -59,8 +59,8 @@ Ask the owner first unless they gave an equally explicit grant for that exact ac
 - `rm -rf /private/tmp`, `rm -rf "$TMPDIR"`, or deleting by age (`find ... -mtime ...`);
 - shared caches: `rm -rf "$HOME/.cargo"`, broad `DerivedData` deletion, `pnpm store prune`;
 - repository-wide sweeps: pruning every worktree, `git clean -fdx`, blanket force removal, force-deleting a branch that still has contribution;
-- removing a worktree while its `tmp/` still holds unclassified kept evidence (receipts, reports, screenshots) that has not been copied to its durable home;
-- `--archive-to-main`, or copying a worktree's `tmp/` into the main checkout, unless the owner explicitly granted that archive for this removal;
+- removing a worktree while its `tmp/` still holds unclassified kept evidence that has not been moved to its durable home;
+- `--archive-to-main`, or copying a worktree's `tmp/` into the main checkout, unless the owner granted that archive for this removal;
 - killing unrelated builds or shared services, ending processes as part of a worktree removal, cancelling owner-requested standing reminders, or deleting a stale lock to force progress;
 - runtime databases, accounts, credentials, source experiments, unmerged or unpushed work, another agent's checkout, or the only copy of proof.
 

@@ -9,7 +9,7 @@ One accountable parent owns each result. Delegating hands a helper a bounded pie
 
 ## Take the role, form and model from the host
 
-Use the role, form and model already selected for this assignment. IF the selection is still needed and the host provides an agent-management practice, load it and return its selection or capability gap. It owns the selection. Without a host practice, do not use the host's default model (Cursor Composer, Grok, or any other untitled default). Report that no catalog applied, and report a capability gap if the host cannot meet those needs with a named catalog model.
+Use the role, form and model already selected for this assignment. IF the selection is still needed and the host provides an agent-management practice, load it and return its selection or capability gap. It owns the selection. Without an agent-management practice, do not use the untitled host default. Report that no catalog applied, and report a capability gap if the host cannot meet those needs with a named catalog model.
 
 Resolve an exact model id through the host's model map when the session instructions name one; otherwise use the id the host advertises for the current generation. Never pick an older generation or a `-fast` variant without the owner's say. Report an unavailable model or effort instead of substituting one.
 
