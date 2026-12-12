@@ -1,5 +1,6 @@
 # Changelog
 
+- [2026-12-11 Allow OpenAI Astra 6.3 at high for Implementation on owner request](2026-12-11-v2-astra-6-3-implementer.md)
 - [2026-12-10 Discard worktree tmp by default; no untitled host default](2026-12-10-cleanup-archive-opt-in-and-ask-first-host-defaults.md)
 - [2026-12-07 Roles → Practices → Principles Consistency Fixes](2026-12-07-roles-practices-principles-consistency.md)
 - [2026-12-07 Initiative Lead Liveness Check and Handoff Admission Checkpoints](2026-12-07-initiative-lead-liveness-and-handoff-checkpoints.md)
