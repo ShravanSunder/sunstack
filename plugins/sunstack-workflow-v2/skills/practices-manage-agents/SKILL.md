@@ -125,11 +125,11 @@ Review standalone project deliveries, vertical Milestone deliveries, Initiative 
 
 These models, plus any other model a provider advertises outside the default role tables above, are off-limits unless the owner explicitly names that exact model for that task. This rule applies to both Sidekicks (cited in `Sidekick provenance`) and native tasks (recorded in the parent's trace). A broad instruction like "use an AGY reviewer" or "don't use Neon" never authorizes an ask-first or unlisted model. When an owner restriction removes your default model on a provider, either use a separate fresh Sidekick from another allowed catalog provider that meets the lineage rule, or stop and ask the owner. The excuse this blocks: `"The owner paused Neon and said use an AGY reviewer, so I picked another advertised model on that endpoint."`
 
-| Model         | Thinking effort | Authorization                 |
-| ------------- | --------------- | ----------------------------- |
-| OpenAI Astra  | high, xhigh     | Owner must authorize by name  |
-| Claude Fable  | high            | Owner must authorize by name  |
-| Gemini Carbon | high            | Owner must authorize by name  |
+| Model         | Thinking effort | Authorization                |
+| ------------- | --------------- | ---------------------------- |
+| OpenAI Astra  | medium, high    | Owner must authorize by name |
+| Claude Fable  | medium, high    | Owner must authorize by name |
+| Gemini Carbon | medium, high    | Owner must authorize by name |
 
 ## Launch and hand off
 
