@@ -49,7 +49,7 @@ A gap you know about and call "later" comes back as a block in the middle of the
 
    Completion: each merged worktree of this work that the trace names is removed or held with its reason; free disk covers the work's needs, or the shortfall left after cleanup is a gap in the list; when neither condition holds, nothing was loaded.
 
-5. Run the unattended gate when the owner is stepping away. IF the owner is stepping away or starting an overnight or AFK run, load `references/unattended-readiness.md` and return `unattended-ready` (with the read-back, collision pushback, prompt-risk audit, wake expiry, and helper finish-message check) or `unattended-gaps` (with each gap and parked lane).
+5. Run the unattended gate when the owner is stepping away. IF the owner is stepping away or starting an overnight or AFK run, load `references/unattended-readiness.md` and return `unattended-ready` (with the read-back, collision pushback, prompt-risk audit, wake expiry, helper finish-message check, and merge-trigger table) or `unattended-gaps` (with each gap and parked lane).
 
    Completion: when unattended, `unattended-ready` or `unattended-gaps` is returned with every gap resolved or parked under Waiting on owner; when not unattended, nothing was loaded.
 
@@ -65,4 +65,4 @@ Preflight lists what the hosted-proof gate needs, so the key goes on the list by
 
 ## Completion
 
-Not ready while a required gate has an unlisted need, a need counts as met from memory or another agent's word, a credential a required gate needs is deferred to later, a timed-out check counts as met, a stand-in counts toward a gate, a missing separate reader is left off the list or out of the commission, or an unattended run started without `unattended-ready` (read-back, collision check, prompt-risk audit, wake expiry, and helper finish-message check) or with an `unattended-gaps` gap that is neither resolved nor parked under Waiting on owner.
+Not ready while a required gate has an unlisted need, a need counts as met from memory or another agent's word, a credential a required gate needs is deferred to later, a timed-out check counts as met, a stand-in counts toward a gate, a missing separate reader is left off the list or out of the commission, or an unattended run started without `unattended-ready` (read-back, collision check, prompt-risk audit, wake expiry, helper finish-message check, and merge-trigger table) or with an `unattended-gaps` gap that is neither resolved nor parked under Waiting on owner.
