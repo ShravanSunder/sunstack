@@ -1,5 +1,6 @@
 # Changelog
 
+- [2026-12-12 Initiative Code-Unblock, P0/P1 Dispatch, Staging Ownership, Unattended Triggers, and Machine-Link Admission](2026-12-12-initiative-sequencing-p0-unattended-admit.md)
 - [2026-12-11 Allow medium and high thinking effort for v2 Ask-first frontier models](2026-12-11-v2-frontier-medium-high.md)
 - [2026-12-10 Discard worktree tmp by default; no untitled host default](2026-12-10-cleanup-archive-opt-in-and-ask-first-host-defaults.md)
 - [2026-12-07 Roles → Practices → Principles Consistency Fixes](2026-12-07-roles-practices-principles-consistency.md)

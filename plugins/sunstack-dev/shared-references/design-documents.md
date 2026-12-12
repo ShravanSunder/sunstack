@@ -88,7 +88,7 @@ A typed initiative organizes work across three distinct concepts:
 - **Milestone:** an ordered vertical chunk of `core` deliverables across projects achieving one specific runnable outcome, never a 1:1 rename of a project bucket. Every `core` deliverable in a milestone-based initiative belongs to exactly one Milestone (zero orphans); `later` and owner-retired deliverables are accounted for separately.
 
 **Active scope (current milestone or active project):**
-- When an initiative declares milestones: **current milestone** means the open milestone assigned to the commissioning Milestone Lead whose prerequisite milestones are complete or owner-authorized (supporting parallel open milestones).
+- When an initiative declares milestones: **current milestone** means the open milestone assigned to the commissioning Milestone Lead whose prerequisite milestones are code-unblocked (upstream `core` code and contracts merged on the integration branch, or an owner-authorized PR stack), complete, or explicitly owner-authorized (supporting parallel open milestones; live, manual, staging, or multi-machine sign-offs gate milestone closure and release, never starting downstream implementation).
 - When an initiative declares no milestones: **active project** means any open project at the lowest open number (or an owner-authorized project) under `initiative.ts`.
 - When no initiative applies: the standalone project.
 
