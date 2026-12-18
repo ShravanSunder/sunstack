@@ -12,8 +12,8 @@
     },
     "agent-collaboration": {
       "status": "current",
-      "repository": "https://github.com/ShravanSunder/codex-router",
-      "commit": "103dd250683ac803307c7f5434aa2da151fa67a1",
+      "repository": "https://github.com/agentswitchboard/agent-collaboration",
+      "commit": "1e5e1c4c69d5f53b28b96858a4f4ba698202e41b",
       "sourcePath": "agent-skills/agent-collaboration",
       "destinationPath": "plugins/sunstack-workflow-v2/skills/agent-collaboration",
       "preservePaths": [

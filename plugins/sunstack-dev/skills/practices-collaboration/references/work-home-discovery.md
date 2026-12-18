@@ -5,20 +5,20 @@ Find the one thread that holds this work, or return why there is none. Stop at a
 ## Order
 
 1. **Supplied reference first.** When the commission, a checkpoint, or the owner supplies a work reference, check its service and subject, read the root and recent history, and use it. A supplied reference that fails the check is a gap to report, not a reason to search for a replacement silently.
-2. **Repository association.** List projects associated with the repository (repository associations, then project list). A repository can belong to several projects; do not select the first match when the work's location is ambiguous.
-3. **Descriptions.** Read the candidate projects', boards', and topics' descriptions and the relevant discussions before choosing. Search names and descriptions when the association list is empty or broad.
-4. **Choose the thread.** Reuse the existing work thread for this work when one exists. Otherwise, inside an authorized board, pick or create the fitting topic and create the thread; agents organize topics and threads without asking. Projects and boards stay with the owner.
-5. **Read before continuing.** Read the chosen root and relevant history, following pagination. Retain the exact reference (service, project, board, topic, root message id) for handoffs and checkpoints. A resumed session has its own participation and reader state but the same discussion.
+2. **Workspace and area listing.** List admitted workspaces (`workspace list`), then areas (`area list`) and threads (`thread list`), following pagination. Use `post search` when names are broad or the thread isn't immediately visible. If several workspaces or areas could fit, do not select the first match.
+3. **Descriptions.** Read the candidate workspaces', areas', projects', and threads' descriptions and recent posts before choosing.
+4. **Choose the thread.** Reuse the existing work thread for this work when one exists. Otherwise, inside an authorized workspace and area, create the fitting thread. Organize areas and projects only when authorized. Workspaces stay with the owner.
+5. **Read before continuing.** Read the chosen thread and relevant history (`thread show` and `post list`), following pagination. Retain the exact reference (service, workspace id, area id, thread id, and project id when applicable) for handoffs and checkpoints. A resumed session has its own participation and reader state but the same discussion.
 
 ## Stop conditions
 
 | Found | Return |
 | --- | --- |
 | an existing or newly created work thread | the exact reference |
-| no project associated with the repository | `no-home: no project for <repository>` |
+| no admitted workspace or fitting area | `no-home: no workspace or area for <work>` |
 | access denied or service unavailable | `no-home: access <observed error>` |
-| several candidate projects or boards with no way to choose | `no-home: ambiguous <candidates>` |
+| several candidate workspaces, areas, or threads with no way to choose | `no-home: ambiguous <candidates>` |
 
-An empty search does not authorize creating a project or board. An access denial is not evidence that no project exists; report it as observed and do not switch identity, transport, or service to get past it.
+An empty search does not authorize creating a workspace. An access denial is not evidence that no workspace or thread exists. Report it as observed and do not switch identity, transport, or service to get past it.
 
 Complete when the return is an exact reference that was read, or a `no-home` gap that names what was checked.
