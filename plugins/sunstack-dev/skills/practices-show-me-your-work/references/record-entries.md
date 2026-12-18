@@ -1,10 +1,10 @@
 # Record entries
 
-This reference owns the shape of one row in the work's log: its kind, its tags, its fixed parts, the two-step command that writes it, how a later row closes it, and how a write is retried. Every writer uses this shape; requested page composition reads the same recorded facts. (Older text calls a row an "entry"; they are the same thing.)
+This reference owns the shape of one row in the work's log: its kind, its tags, its fixed parts, the two-step write in its workspace and project, how a later row closes it, and how a write is retried. Every writer uses this shape; requested page composition reads the same recorded facts. (Older text calls a row an "entry"; they are the same thing.)
 
-Expected inputs: the fact you are logging; the work trail your governing files name (project id, work tag, and workstream — or a frozen v1 packet's supplied `workLog` including its `writeCommand` and prefilled subject), or the entries file `no-board-trace.md` returned.
+Expected inputs: the fact you are logging; the work trail your governing files name (workspace id, project id, work tag, and workstream — or a frozen v1 packet's supplied `workLog` including its `writeCommand` and prefilled subject), or the entries file `no-board-trace.md` returned.
 
-Return: the row filled in its shape, and the step-two command with this row's minted ids; after the write, the row's id.
+Return the completed row and the step-two command with this row's minted request id. After the write, return the entry id Central assigned.
 
 ## One row
 
@@ -123,58 +123,62 @@ Couldn't see: nothing of my own session; I can't see whether the Lead's parallel
 Found: 3 (01a1b3fe-32d8 keyed rules for run 1, 01a1b404-cb80 keyed rules for runs 2-9, 01a1b404-ca13 three unlogged choices).
 ```
 
-Written today, `Found:` gives each Missed row's id in full. `Couldn't see:` names what you couldn't read, such as a transcript you have no access to. `Found:` names every Missed row, linked or not: an Audit's links stay within 16 in total, and a rewritten Audit is tagged `supersedes` with the Audit it replaces as its first link.
+Written today, `Found:` gives each Missed row's id in full. `Couldn't see:` names what you couldn't read, such as a transcript you have no access to. `Found:` names every Missed row, linked or not: an Audit's links stay within 16 in total, and a rewritten Audit passes the replaced Audit's id to `--supersedes` (recorded as its first link in local files and historical rows) and is tagged `supersedes`.
 
 ## Closing a row
 
-A row is never edited. A correction, a resolution, an answer, a new state of an owner ask, or a replacement is a new row:
+A row is never edited. Write a new row for a correction, resolution, answer, change of state of an owner ask or replacement.
 
-- It carries `resolves` (it answers, confirms or corrects the row) or `supersedes` (it replaces the row), beside its own kind when it has one: the owner's answer to an assumption is `decision` and `resolves`.
-- Its **first** link is the row it closes.
-- Its other links are authority or context. No other link closes, accepts or confirms anything: a row that only links to an assumption leaves it open.
+- Tag it `resolves` when it answers, confirms or corrects the row, or `supersedes` when it replaces the row. Keep its own kind too. For example, the owner's answer to an assumption carries `decision` and `resolves`.
+- On `work-trail add`, pass `--supersedes <entry-id>` with the earlier entry's Central id in the same project. This is the closure target, recorded as the **first** link in local files and historical rows.
+- Other links supply authority or context. No other link closes, accepts or confirms anything. A mention alone leaves an assumption open.
 
-Reopening accepted work is a new row whose first link is the Lead acceptance, tagged `supersedes`. Historical Story replacements are `story` rows tagged `supersedes`, with the replaced Story as their first link and at most 16 links. Interpret this relation without creating a replacement while rendering.
+To reopen accepted work, pass the 🦁 Lead acceptance entry's id to `--supersedes` and tag the new row `supersedes`. Historical Story replacements are `story` rows tagged `supersedes`, with the replaced Story as their first link and at most 16 links. Interpret this relation without creating a replacement while rendering.
 
 ## Links
 
-A link is a JSON evidence pointer:
+Attach supporting cross-record or URL evidence in Central with `agent-collaboration reference add` or `agent-collaboration reference link-add`. Pre-project JSONL files and historical entries use these JSON evidence pointers:
 
-- another row: `{"kind":"record","record":{"kind":"workTrailRow","id":"<row id>"}}`
+- another row: `{"kind":"record","record":{"kind":"workTrailRow","id":"<localId or row id>"}}`
 - a page or document, such as a decision brief's own page: `{"kind":"url","url":"https://…"}` or `{"kind":"url","url":"file:///…"}`
 
 Put a commit or a repository path in the text when the row needs it.
 
 ## Write it
 
-Fill in the step-2 template below using the project id, work tag, and workstream from your governing files (or, when running under a frozen v1 packet, use its supplied `workLog.writeCommand` with its prefilled subject). Add the minted ids, the kind and the tags its kind takes (`core`, `door:two-way`, `state:`, `next:`, `resolves` or `supersedes`), `who:`, the text and, when it closes a row, that row as its first link. It has two steps, run as two separate commands:
+Use the workspace id, project id, work tag and workstream from your governing files. For a frozen v1 packet, retain its supplied `workLog.writeCommand` and prefilled subject. Include the kind, `who:` and any tags the kind takes (`core`, `door:two-way`, `state:`, `next:`, `resolves` or `supersedes`).
+
+Choose the Central write from the kind and `who:` tag.
+
+- For an agent-made `decision` (any `who:` other than `who:owner`), use `--category decision-agent`.
+- When the 🦁 Lead records or relays a decision the owner already made, use `--category log --tag decision --tag who:owner`. The tag includes it in the `work-trail show --tag decision` view.
+- If the owner has yet to decide and must review or confirm in Central, replace step two with `agent-collaboration work-trail propose-owner-decision --workspace-id <workspace-id> <project-id> --body "<text>" --request-id <request-id> ... --json`. Only a signed-in person can use `--category decision-owner`.
+- For every other writable kind (`action`, `assumption`, `shortcut`, `proof`, `lead-acceptance`, `owner-ask`, `missed`, `audit`), use `--category log` with the row's own tags.
+
+Run two separate commands. Step one mints a UUIDv7 request id once per row. Use it in step two.
 
 ```text
-step 1 (once per row):  node -e 'const c=require("node:crypto");console.log("request", c.randomUUIDv7(), "row", c.randomUUIDv7())'
-step 2 (and any retry): agent-collaboration work-trail add --project-id <project> --actor self --subject '{"kind":"project"}' --request-id <request> --row-id <row> --tag <work tag> --tag stream:<workstream> --tag <kind> --tag who:<who> [--tag <tag its kind takes> ...] [--link '<the row it closes>'] --json "<text>"
+step 1 (once per row):  node -e 'const c=require("node:crypto");console.log("request", c.randomUUIDv7())'
+step 2 (and any retry): agent-collaboration work-trail add --workspace-id <workspace-id> <project-id> --category <log|decision-agent> --body "<text>" --request-id <request-id> --tag <work tag> --tag stream:<workstream> --tag <kind> --tag who:<who> [--tag <tag its kind takes> ...] [--supersedes <entry-id>] [--deliverable-id <deliverable-id>] --json
 ```
 
-Step one prints a request id and a row id; step two writes the row with them.
+Attach supporting evidence with `agent-collaboration reference add` or `reference link-add`.
 
-Step two ends one of three ways, and each needs a different move:
+To reconcile, check `agent-collaboration request status <request-id> --workspace-id <workspace-id> --json` and read the relevant pages of `agent-collaboration work-trail show --workspace-id <workspace-id> <project-id> --tag <work tag> --order oldest-first --limit 100 --json`, continuing with `--position <next cursor>`.
 
-- **Accepted:** a readable answer whose decision is `accepted`. Keep the row id.
-- **Unknown outcome:** no readable Router answer, because the command timed out, the connection dropped after sending, or its output can't be read. Run step two again with the same request id and row id, and read its answer:
-  - `accepted` carries the row id, whether the first send landed or not.
-  - A readable answer that isn't `accepted` follows the next ending, because a first send Router rejected replays that rejection.
-  - No readable answer again leaves it unknown: read the trail for the row id, and keep the same ids for any later resend.
-
-  Never mint new ids for this retry: "it failed, so this is a new write" is the mistake, because a new pair writes a second copy of the same fact. Reading the trail only reconciles; the same ids are what keep the row from landing twice.
-- **Router answers but doesn't accept:** a readable answer that isn't `accepted`, such as a rejection like `conflictingRequest`, a writer, lease or schema gate, or an access denial. A refusal never proves the row is missing, so don't take the fact as missing, and write nothing new until the trail shows it is:
-  1. Look in the trail for this row id. After `conflictingRequest`, look for the row whose request is this request id, because that request already wrote one.
-  2. Found: the fact is logged, so stop. A correction is a new row that closes it.
-  3. Not found: fix what the answer names. When the words and tags stay the same (a lease or writer gate, say), resend them with the same ids once it's fixed: Router doesn't record a gate result, and checks it again. When the words or tags must change, start again at step one with new ids: a recorded rejection replays, so the same words get the same answer.
+- **Accepted:** keep the entry id Central returns for this `--request-id`. For a proposal, keep the proposal receipt and await the person's decision.
+- **Unknown outcome:** if the command times out, the connection drops or the answer is unreadable, repeat step two unchanged with the same `--request-id`. Never mint a new id for this retry. If the retry returns a readable answer, follow the matching outcome here. If the answer is still unreadable, reconcile before any further resend. Keep the outcome unknown and the same request id until resolved.
+- **Router answers but doesn't accept:** a refusal alone cannot establish that the entry is missing. Reconcile before writing anything new.
+  1. Check that the request and the recorded fact match, especially after `conflictingRequest`. If the outcome remains uncertain, keep it open.
+  2. If the entry landed, keep its Central id and stop. A correction is a new entry that closes it.
+  3. Only after confirming the entry did not land, fix what the answer names. Retry unchanged content with the same `--request-id` once the gate clears. For changed text or tags, mint a new request id at step one.
   4. An access denial: keep the row for your handback with the exact answer, as for an unreachable write below, and never switch identity or transport to get past it.
 
 A new row, even with the same words, always starts again at step one.
 
 **When the write can't reach Router** (the command fails to connect, as a sandboxed Worker's can), keep each row's text and kind and list them in your handback with the exact error. Your commissioner preserves `Ran by:` and each receipt, recording one action for the shared access gap in the affected stretch. A distinct omitted material obligation still gets Missed; the same known transport limitation is not a new omission for each fact. Don't stop work for this.
 
-**Before the work has a Router project**, write to the entries file `no-board-trace.md` names: append one line holding `{"rowId":"<row id>","recordedAt":"<ISO-8601 time>","text":"…","tags":[…],"links":[…]}`, with the row id from step one, so it moves to the work trail unchanged with `--row-id` and every link still holds. Make each line with a JSON serializer such as `JSON.stringify`, never by hand: a line that isn't one JSON entry can't be read back, by you or by the next agent.
+**Before the work has a Router project**, append one line to the entries file `no-board-trace.md` names. Use the single UUIDv7 from step one for both `requestId` and `localId` so local links need no second id, as in `{"requestId":"<request-id>","localId":"<request-id>","recordedAt":"<ISO-8601 time>","text":"…","tags":[…],"links":[…]}`. Serialize each line with a JSON serializer such as `JSON.stringify` so it reads back as one entry. For a legacy entry with only `rowId`, treat it as `localId` and mint a UUIDv7 request id once before replay. When moving to Central, reuse each `requestId` as `--request-id` and map each `localId` to the returned entry id. Pass the mapped id of the row being closed to `--supersedes`.
 
 ## Good and bad rows
 

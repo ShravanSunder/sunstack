@@ -11,11 +11,11 @@ A task qualifies when it spans sessions, commissions another agent, crosses comp
 
 ## 1. Open or resume
 
-IF this qualifying task has no established work home in context, load `../practices-collaboration/SKILL.md` and return the exact work thread and Router project, or `no-home: <gap>`. Otherwise reuse that established home. The log is that project's work trail filtered by the work's tag; governing files (or a v1 packet's `workLog`) name the project id, work tag, and workstream.
+IF this qualifying task has no established work home in context, load `../practices-collaboration/SKILL.md` and return the exact work thread and Router project, or `no-home: <gap>`. Otherwise reuse that established home. The log is that project's work trail filtered by the work's tag; governing files (or a v1 packet's `workLog`) name the workspace id, project id, work tag, and workstream. If the governing files supply no project id, check the checkpoint and thread references. If none supplies one, `../practices-collaboration/SKILL.md` returns `no-home: no project id for <work>`. Never invent a project id.
 
 Choose the reading path from the context actually retained:
 
-- **Cold reconstruction:** when the inspected source capture, its project/tag/epoch/scope, cutoff or open state is missing or no longer matches, read forward from the start with `agent-collaboration work-trail show --project-id <id> --tag <work tag> --after '{"epoch":1,"position":0}' --limit 100 --json`, continuing from each `coveredThrough` through the declared cutoff. Rebuild the open assumptions, stand-ins, asks and unaccepted work from the source.
+- **Cold reconstruction:** when the inspected source capture, its workspace/project/tag/scope, cutoff or open state is missing or no longer matches, read forward from the start with `agent-collaboration work-trail show --workspace-id <workspace-id> <project-id> --tag <work tag> --order oldest-first --limit 100 --json`, continuing with `--position <next cursor>` from each page through the declared cutoff. Rebuild the open assumptions, stand-ins, asks and unaccepted work from the source.
 - **Continuation:** reuse the inspected capture, cutoff and open state. Before treating its conclusions as current, read the full new interval in this scope after that cutoff through the newly declared cutoff, then decide what changes. A shared trail can change without a new owner message. Do not replay the inspected prefix or repeat successful reference reads still available in context. A fixed historical snapshot keeps its requested cutoff.
 
 For local entries, retain the file and inspected last-line position and read new lines when refreshing; a changed source or missing prefix requires reconstruction. Retain the inspected records themselves, not only an unsupported summary. Report unread or truncated intervals and recover the missing content before claiming coverage.
@@ -41,13 +41,13 @@ Lead with the changed fact. Add only the context, reason, consequence and eviden
 - A decision carries Choice and Authority; an assumption, Assumed and What depends on it; a shortcut, Planned, Did instead, Why and Authority (`none` when nothing covered it); a proof, Claim, Check, Result and Not covered. Every decision's authority is named from its source: the owner's words quoted with where they were said (obvious typos fixed, meaning kept; profanity dropped), an existing contract, or the agent's own call, never inferred from a plan, a review or a page you wrote.
 - A check you did not run names its runner in `Ran by:` and cites its receipt. Record a shared inability to write once for the affected stretch; a genuinely omitted material obligation still needs a Missed row.
 - Every row carries the workstream your governing files (or a v1 packet's `workLog`) name (`stream:`).
-- Write each row in two steps: step one mints a request id and a row id for it; step two writes with them. When the outcome is unknown (no readable Router answer), rerun step two with the same ids, never new ones; when Router answers without accepting, check the trail before writing anything new, then fix what it names; an access denial goes in your handback. A new row mints new ids.
-- A row is never edited. A correction, resolution or replacement is a new row whose first link is the row it closes, tagged `resolves` or `supersedes`; no other link closes, accepts or confirms anything.
+- Write each row in two steps. First mint a UUIDv7 request id, then write with `--request-id <uuid>`. Central assigns the entry id. If the outcome is unknown (no readable Router answer), repeat step two unchanged with the same `--request-id`. If Router answers without accepting, reconcile with `request status` and `work-trail show` before writing anything new. Fix what the answer names and report an access denial in your handback. Mint a new request id for each new entry.
+- A row is never edited. A correction, resolution or replacement is a new row that passes `--supersedes <entry-id>` for the row it closes and carries the tag `resolves` or `supersedes`. Attach supporting evidence with `reference add` or `reference link-add` when needed. No other link closes, accepts or confirms anything.
 - Silence, "not marked wrong", a review verdict or a selection made while the owner asks what it means never becomes the owner's decision.
 
 **Before a choice about stored data, ownership, a public contract, new technology or scope goes ahead, find the authority that covers it:** the owner's words, the governing design or an existing contract. A covered choice (an index inside a store the design binds, the repository's established technology, the log's own fallback file) is a decision citing that authority, and the work continues. A commitment no authority covers is an assumption waiting for the owner, and the work that depends on it stops. The excuse to catch: "it's unreleased, so the storage layout is reversible." Other work builds on it before anyone could back out, and reversibility is not authority.
 
-MUST load `references/record-entries.md` and return the row you are about to write, filled in its shape, and the step-two command with this row's minted ids.
+MUST load `references/record-entries.md` and return the row you are about to write, filled in its shape, and the step-two command with this row's minted request id.
 
 IF the write fails to connect to Router, keep each material row's text and kind, list them in your handback with the exact error, and keep working. The commissioner preserves runner attribution and records the shared access gap once, without a second Missed row for every relayed fact.
 
@@ -85,7 +85,7 @@ Completion: material omissions or new visibility limits are recorded, or the exi
 
 ## 6. Accept work (the Lead)
 
-The 🦁 Lead accepts finished work with a Lead acceptance row that names the commit, each check the Lead read with its result, and what stays unverified. A helper's success report, a green check or a review verdict alone is not acceptance. Later work that touches accepted work is logged as reopening it: a new row whose first link is the acceptance.
+The 🦁 Lead accepts finished work with a Lead acceptance row that names the commit, each check the Lead read with its result, and what stays unverified. A helper's success report, a green check or a review verdict alone is not acceptance. Later work that touches accepted work is logged as reopening it: a new row tagged `supersedes` that passes the Lead acceptance entry's id to `--supersedes` (recorded as its first link in local files and historical rows).
 
 Completion: the acceptance row's id, and in its text the commit, each check you read with its result, and what stays unverified.
 

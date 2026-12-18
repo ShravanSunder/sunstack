@@ -2,18 +2,18 @@
 
 Wait only on a real dependency, through the path that delivers it. While independent useful work remains, do that work instead.
 
-A board post alone does not wake an assignee; send the assignment directly. An armed listener still delivers board activity.
+A thread post alone does not wake an assignee; send the assignment directly. An armed listener still delivers thread or inbox activity.
 
 ## Choose the waiting path
 
 | Dependency | Path |
 | --- | --- |
 | A pending direct-message reply, in an owner-opened chat (one the owner opened directly, not one Router created; Router sends it no notice) | Make a boundary inbox read: once before you stop and once when you resume, load `sunstack-workflow-v2:agent-collaboration` and return the read's outcome: the reply, matched to the message it answers; no reply yet; or the refusal. The inbox lists recent messages, not only new ones. A reply that arrived is no longer pending: act on it when it unblocks work. Otherwise stop with the pending reply named in the stop text. |
-| Board activity, or a reply in a separate conversation Router notifies | Arm the supported listener for the exact thread once, retain its identity, report it active, and yield. Session-delivered notifications need no additional wait call. When session delivery is unavailable, use a bounded process or call wait on that listener. |
+| Thread or inbox activity, or a reply in a separate conversation Router notifies | Arm the supported listener for the exact thread once, retain its identity, report it active, and yield. Session-delivered notifications need no additional wait call. When session delivery is unavailable, use a bounded process or call wait on that listener. |
 | A future event, deadline, or follow-up | Save an authorized wake to the existing recipient, retaining the recipient, explicit expiry, and saved wake id. Cancel session-owned obsolete wakes on session retirement (preserving any owner-requested standing reminder). A wake schedules a later turn; it is not a passive wait. |
 | An owner decision | Load `../../practices-show-me-your-work/SKILL.md` and return the recorded checkpoint in the work's record, post its notice on the work thread, and yield. |
 
-For a pending direct-message reply in an owner-opened chat, make the boundary inbox reads; a wake may be added but never replaces them. For any other separate conversation without a board listener, use its supported reply or event notification or an authorized wake, or report the capability gap. A Claude background command counts only when the host also delivers a native completion notification; `&` alone does not wake anyone. When a supported listener exists, do not substitute periodic wakes or list polls.
+For a pending direct-message reply in an owner-opened chat, make the boundary inbox reads; a wake may be added but never replaces them. For any other separate conversation without a thread listener, use its supported reply or event notification or an authorized wake, or report the capability gap. A Claude background command counts only when the host also delivers a native completion notification; `&` alone does not wake anyone. When a supported listener exists, do not substitute periodic wakes or list polls.
 
 When a collaborator still owns remaining work and you have nothing independent left, make the boundary inbox read for a pending direct-message reply in an owner-opened chat; otherwise keep the armed listener or save one authorized wake. Then say in the stop text which one is done, active or saved. A stop-review hook cannot see the tool call, so the stop text is the evidence.
 

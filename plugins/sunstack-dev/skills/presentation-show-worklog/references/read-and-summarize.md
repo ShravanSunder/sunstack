@@ -4,11 +4,11 @@ This reference owns source reading, freshness, backing and coverage for one expl
 
 ## Establish the snapshot
 
-Reuse a complete inspected capture when its source identity, project/tag/epoch and requested scope match and its underlying records remain available. For an explicitly fixed historical snapshot, keep its requested cutoff. To call a retained account current, first read every new row in this scope after the retained cutoff through the newly declared cutoff, then judge what changes; a correction can matter outside the subjects previously summarized.
+Reuse a complete inspected capture when its source identity, workspace/project/tag and requested scope match and its underlying records remain available. For an explicitly fixed historical snapshot, keep its requested cutoff. To call a retained account current, first read every new row in this scope after the retained cutoff through the newly declared cutoff, then judge what changes; a correction can matter outside the subjects previously summarized.
 
 An explicitly supplied dated report or full account is a source: take its scope and cutoff, inspect the content the page relies on, reuse its stable anchors as destinations, and state its provenance at report level. It establishes what it reports, not complete Router coverage.
 
-When capture, provenance, relevant history or open state is missing, reconstruct the requested scope. Read Router with `agent-collaboration work-trail show --project-id <id> --tag <work tag> --after '{"epoch":1,"position":0}' --limit 100 --json`, continuing from each `coveredThrough` to the declared cutoff. For entries files, retain the file and inspected last-line position; reuse that prefix and read new lines when refreshing. A changed source or wider unread scope requires reconstruction. Keep inspected records, not only a summary asserting they were read.
+When capture, provenance, relevant history or open state is missing, reconstruct the requested scope. Read Router with `agent-collaboration work-trail show --workspace-id <workspace-id> <project-id> --tag <work tag> --order oldest-first --limit 100 --json`, continuing with `--position <next cursor>` from each page through the declared cutoff. For entries files, retain the file and inspected last-line position; reuse that prefix and read new lines when refreshing. A changed source or wider unread scope requires reconstruction. Keep inspected records, not only a summary asserting they were read.
 
 Read in bounded outputs and recover unread, truncated or wrong-path portions before claiming their coverage. Reuse successful reads still present in context. Preserve original IDs, authors, times, tags, links and text; a missing interval is an explicit gap, never guessed content.
 
