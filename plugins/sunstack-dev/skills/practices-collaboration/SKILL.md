@@ -1,6 +1,6 @@
 ---
 name: practices-collaboration
-description: "Use when starting a qualifying task, to find its workspace area, project and work thread, or when agents coordinate: messaging or commissioning a session, seats, posts, waiting on another agent, or no home. Not for tool syntax."
+description: "Use when starting a qualifying task, to find its workspace, area and work thread, or when agents coordinate: messaging or commissioning a session, seats, posts, waiting on another agent, or no home. Not for tool syntax."
 ---
 
 # Practices: Collaboration
