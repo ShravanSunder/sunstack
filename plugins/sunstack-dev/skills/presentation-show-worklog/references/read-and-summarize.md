@@ -4,7 +4,7 @@ This reference owns source reading, freshness, backing and coverage for one expl
 
 ## Establish the snapshot
 
-Reuse a complete inspected capture when its source identity, project/tag/epoch and requested scope match and its underlying records remain available. For an explicitly fixed historical snapshot, keep its requested cutoff. To call a retained account current, first read every new row in this scope after the retained cutoff through the newly declared cutoff, then judge what changes; a correction can matter outside the subjects previously summarized.
+Reuse a complete inspected capture when its source identity, workspace/project/tag and requested scope match and its underlying records remain available. For an explicitly fixed historical snapshot, keep its requested cutoff. To call a retained account current, first read every new row in this scope after the retained cutoff through the newly declared cutoff, then judge what changes; a correction can matter outside the subjects previously summarized.
 
 An explicitly supplied dated report or full account is a source: take its scope and cutoff, inspect the content the page relies on, reuse its stable anchors as destinations, and state its provenance at report level. It establishes what it reports, not complete Router coverage.
 

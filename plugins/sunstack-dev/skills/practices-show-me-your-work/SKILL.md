@@ -11,11 +11,11 @@ A task qualifies when it spans sessions, commissions another agent, crosses comp
 
 ## 1. Open or resume
 
-IF this qualifying task has no established work home in context, load `../practices-collaboration/SKILL.md` and return the exact work thread and Router project, or `no-home: <gap>`. Otherwise reuse that established home. The log is that project's work trail filtered by the work's tag; governing files (or a v1 packet's `workLog`) name the workspace id, project id, work tag, and workstream.
+IF this qualifying task has no established work home in context, load `../practices-collaboration/SKILL.md` and return the exact work thread and Router project, or `no-home: <gap>`. Otherwise reuse that established home. The log is that project's work trail filtered by the work's tag; governing files (or a v1 packet's `workLog`) name the workspace id, project id, work tag, and workstream. If the governing files supply no project id, check the checkpoint and thread references. If none supplies one, `../practices-collaboration/SKILL.md` returns `no-home: no project id for <work>`. Never invent a project id.
 
 Choose the reading path from the context actually retained:
 
-- **Cold reconstruction:** when the inspected source capture, its project/tag/epoch/scope, cutoff or open state is missing or no longer matches, read forward from the start with `agent-collaboration work-trail show --workspace-id <workspace-id> <project-id> --tag <work tag> --order oldest-first --limit 100 --json`, continuing with `--position <next cursor>` from each page through the declared cutoff. Rebuild the open assumptions, stand-ins, asks and unaccepted work from the source.
+- **Cold reconstruction:** when the inspected source capture, its workspace/project/tag/scope, cutoff or open state is missing or no longer matches, read forward from the start with `agent-collaboration work-trail show --workspace-id <workspace-id> <project-id> --tag <work tag> --order oldest-first --limit 100 --json`, continuing with `--position <next cursor>` from each page through the declared cutoff. Rebuild the open assumptions, stand-ins, asks and unaccepted work from the source.
 - **Continuation:** reuse the inspected capture, cutoff and open state. Before treating its conclusions as current, read the full new interval in this scope after that cutoff through the newly declared cutoff, then decide what changes. A shared trail can change without a new owner message. Do not replay the inspected prefix or repeat successful reference reads still available in context. A fixed historical snapshot keeps its requested cutoff.
 
 For local entries, retain the file and inspected last-line position and read new lines when refreshing; a changed source or missing prefix requires reconstruction. Retain the inspected records themselves, not only an unsupported summary. Report unread or truncated intervals and recover the missing content before claiming coverage.
@@ -85,7 +85,7 @@ Completion: material omissions or new visibility limits are recorded, or the exi
 
 ## 6. Accept work (the Lead)
 
-The 🦁 Lead accepts finished work with a Lead acceptance row that names the commit, each check the Lead read with its result, and what stays unverified. A helper's success report, a green check or a review verdict alone is not acceptance. Later work that touches accepted work is logged as reopening it: a new row whose first link is the acceptance.
+The 🦁 Lead accepts finished work with a Lead acceptance row that names the commit, each check the Lead read with its result, and what stays unverified. A helper's success report, a green check or a review verdict alone is not acceptance. Later work that touches accepted work is logged as reopening it: a new row tagged `supersedes` that passes the Lead acceptance entry's id to `--supersedes` (recorded as its first link in local files and historical rows).
 
 Completion: the acceptance row's id, and in its text the commit, each check you read with its result, and what stays unverified.
 

@@ -123,7 +123,7 @@ Couldn't see: nothing of my own session; I can't see whether the Lead's parallel
 Found: 3 (01a1b3fe-32d8 keyed rules for run 1, 01a1b404-cb80 keyed rules for runs 2-9, 01a1b404-ca13 three unlogged choices).
 ```
 
-Written today, `Found:` gives each Missed row's id in full. `Couldn't see:` names what you couldn't read, such as a transcript you have no access to. `Found:` names every Missed row, linked or not: an Audit's links stay within 16 in total, and a rewritten Audit is tagged `supersedes` with the Audit it replaces as its first link.
+Written today, `Found:` gives each Missed row's id in full. `Couldn't see:` names what you couldn't read, such as a transcript you have no access to. `Found:` names every Missed row, linked or not: an Audit's links stay within 16 in total, and a rewritten Audit passes the replaced Audit's id to `--supersedes` (recorded as its first link in local files and historical rows) and is tagged `supersedes`.
 
 ## Closing a row
 
@@ -139,21 +139,30 @@ To reopen accepted work, pass the 🦁 Lead acceptance entry's id to `--supersed
 
 Attach supporting cross-record or URL evidence in Central with `agent-collaboration reference add` or `agent-collaboration reference link-add`. Pre-project JSONL files and historical entries use these JSON evidence pointers:
 
-- another row: `{"kind":"record","record":{"kind":"workTrailRow","id":"<row id>"}}`
+- another row: `{"kind":"record","record":{"kind":"workTrailRow","id":"<localId or row id>"}}`
 - a page or document, such as a decision brief's own page: `{"kind":"url","url":"https://…"}` or `{"kind":"url","url":"file:///…"}`
 
 Put a commit or a repository path in the text when the row needs it.
 
 ## Write it
 
-Use the workspace id, project id, work tag and workstream from your governing files. For a frozen v1 packet, retain its supplied `workLog.writeCommand` and prefilled subject. Choose `log` for a log entry or `decision-agent` for a decision you made. Include the kind, `who:` and any tags the kind takes (`core`, `door:two-way`, `state:`, `next:`, `resolves` or `supersedes`). Run two separate commands. Step one mints a UUIDv7 request id once per row. Use it in step two.
+Use the workspace id, project id, work tag and workstream from your governing files. For a frozen v1 packet, retain its supplied `workLog.writeCommand` and prefilled subject. Include the kind, `who:` and any tags the kind takes (`core`, `door:two-way`, `state:`, `next:`, `resolves` or `supersedes`).
+
+Choose the Central write from the kind and `who:` tag.
+
+- For an agent-made `decision` (any `who:` other than `who:owner`), use `--category decision-agent`.
+- When the 🦁 Lead records or relays a decision the owner already made, use `--category log --tag decision --tag who:owner`. The tag includes it in the `work-trail show --tag decision` view.
+- If the owner has yet to decide and must review or confirm in Central, replace step two with `agent-collaboration work-trail propose-owner-decision --workspace-id <workspace-id> <project-id> --body "<text>" --request-id <request-id> ... --json`. Only a signed-in person can use `--category decision-owner`.
+- For every other writable kind (`action`, `assumption`, `shortcut`, `proof`, `lead-acceptance`, `owner-ask`, `missed`, `audit`), use `--category log` with the row's own tags.
+
+Run two separate commands. Step one mints a UUIDv7 request id once per row. Use it in step two.
 
 ```text
 step 1 (once per row):  node -e 'const c=require("node:crypto");console.log("request", c.randomUUIDv7())'
 step 2 (and any retry): agent-collaboration work-trail add --workspace-id <workspace-id> <project-id> --category <log|decision-agent> --body "<text>" --request-id <request-id> --tag <work tag> --tag stream:<workstream> --tag <kind> --tag who:<who> [--tag <tag its kind takes> ...] [--supersedes <entry-id>] [--deliverable-id <deliverable-id>] --json
 ```
 
-Only a signed-in person can use `--category decision-owner`. Agents propose an owner decision with `agent-collaboration work-trail propose-owner-decision --workspace-id <workspace-id> <project-id> --body "<text>" --request-id <request-id> ... --json`. Attach supporting evidence with `agent-collaboration reference add` or `reference link-add`.
+Attach supporting evidence with `agent-collaboration reference add` or `reference link-add`.
 
 To reconcile, check `agent-collaboration request status <request-id> --workspace-id <workspace-id> --json` and read the relevant pages of `agent-collaboration work-trail show --workspace-id <workspace-id> <project-id> --tag <work tag> --order oldest-first --limit 100 --json`, continuing with `--position <next cursor>`.
 
@@ -169,7 +178,7 @@ A new row, even with the same words, always starts again at step one.
 
 **When the write can't reach Router** (the command fails to connect, as a sandboxed Worker's can), keep each row's text and kind and list them in your handback with the exact error. Your commissioner preserves `Ran by:` and each receipt, recording one action for the shared access gap in the affected stretch. A distinct omitted material obligation still gets Missed; the same known transport limitation is not a new omission for each fact. Don't stop work for this.
 
-**Before the work has a Router project**, append one line to the entries file `no-board-trace.md` names. Use the request id from step one and a unique local id for links between entries, as in `{"requestId":"<request-id>","localId":"<local-id>","recordedAt":"<ISO-8601 time>","text":"…","tags":[…],"links":[…]}`. Serialize each line with a JSON serializer such as `JSON.stringify` so it reads back as one entry. When moving to Central, reuse each `requestId` as `--request-id` and map each `localId` to the returned entry id. Pass the mapped id of the row being closed to `--supersedes`.
+**Before the work has a Router project**, append one line to the entries file `no-board-trace.md` names. Use the single UUIDv7 from step one for both `requestId` and `localId` so local links need no second id, as in `{"requestId":"<request-id>","localId":"<request-id>","recordedAt":"<ISO-8601 time>","text":"…","tags":[…],"links":[…]}`. Serialize each line with a JSON serializer such as `JSON.stringify` so it reads back as one entry. For a legacy entry with only `rowId`, treat it as `localId` and mint a UUIDv7 request id once before replay. When moving to Central, reuse each `requestId` as `--request-id` and map each `localId` to the returned entry id. Pass the mapped id of the row being closed to `--supersedes`.
 
 ## Good and bad rows
 
