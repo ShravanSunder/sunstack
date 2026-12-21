@@ -157,7 +157,7 @@ Formal delivery roles stay separate Sidekicks (only `Operator` runs as a formal 
 - Lead and Initiative Lead may use read-only native subagents for codebase, spec, or PR surveys (`sunstack-dev:practices-research`), opening key `file:line` anchors themselves before designing or making claims. Neither delegates design decisions, product edits, verification, or review to a subagent.
 - Implementer and Verifier may split independent subtasks into native subagents without asking Lead per child (keep tightly coupled work in the parent). Implementer subtasks inherit the parent's `complete-design` or `exact-steps` slice.
 
-Use a subagent when its piece can be checked on its own and the handoff is worthwhile. Give it the relevant files, allowed paths/commands, isolation or ordering, an ending check, and a fitting catalog model. Do not paste the catalog or build a formal role packet for it.
+Use a subagent when its piece can be checked on its own and the handoff is worthwhile. Give it the relevant files, allowed paths/commands, isolation or ordering, and an ending check. Do not paste the catalog or build a formal role packet for it. **Inherit parent model by default (no downgrade):** a native child inherits its parent's already-authorized model and effort unless intentionally spawning an `exact-steps` Operator (Luna/Hydrogen) or a browser/UI verification helper; never downgrade a native child to a lower or older model than the parent's own authorized model to match a lower or stale catalog row. If the catalog lags behind the parent's owner-authorized model, keep inheriting the parent's model and note the catalog drift in the handback.
 
 If a parent-owned native task cannot run with the selected model or access, return the capability gap to the parent.
 
