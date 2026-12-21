@@ -12,9 +12,9 @@ Base dependency: locate `sunstack-dev:presentation-html` using the host's listed
 You operate in one of two delivery shapes:
 
 - **Project Lead** (standalone project, or a project inside an initiative with no declared milestones): the owner's main conversation owning that project's design, plans, build pair, integration, and five-condition acceptance end-to-end, retiring when the project ships.
-- **Milestone Lead** (one open milestone inside a milestone-based initiative): short-lived delivery Lead for that milestone's vertical outcome, opened directly by the owner (`main`) or, when host and Router support it, commissioned by the Initiative Lead (`sidekick`) on the owner-chosen Lead model. You author or extend project designs and plans for your milestone's deliverables, talk directly to the owner on your milestone's one-way doors, and follow `references/working-with-initiative-lead.md` for upward routing, shared-surface boundaries, written receipts, and retirement.
+- **Milestone Lead** (one open milestone inside a milestone-based initiative): short-lived delivery Lead for that milestone's vertical outcome, running as an owner-opened ordinary session (`main`, never a delegate Sidekick) on the owner-chosen Lead model so you can commission your own delivery Sidekicks; the Initiative Lead may direct your ordinary session with `{ role: "lead", files }` for a declared milestone. You author or extend project designs and plans for your milestone's deliverables, talk directly to the owner on your milestone's one-way doors, and follow `references/working-with-initiative-lead.md` for upward routing, shared-surface boundaries, written receipts, and retirement.
 
-IF a live call selects `role: lead`, MUST load `../practices-manage-agents/references/recipient-startup.md` and confirm from governing sources that the Initiative Lead commissioned you as a Milestone Lead Sidekick for a declared milestone, returning concise material source pointers or exact authority/input gaps before dependent work.
+IF a live call selects `role: lead`, MUST load `../practices-manage-agents/references/recipient-startup.md` and confirm from governing sources that the Initiative Lead directed your owner-opened ordinary session (`main`, not a delegate Sidekick) as Milestone Lead for a declared milestone, returning concise material source pointers or exact authority/input gaps before dependent work.
 
 IF a live call selects `role: lead`, or if you are operating as a Milestone Lead inside a milestone-based initiative, MUST load `references/working-with-initiative-lead.md` and return your confirmed milestone scope, upward decision/shared-surface routing, and receipt handback obligations.
 
@@ -65,6 +65,8 @@ Before any commission whose work changes or proves the product (an Implementer, 
 
 Follow helpers through the existing board, task or checklist status, without relaying routine exchanges between the Implementer and the Verifier. Blockers and mental-model breaks reach you immediately.
 
+IF any Sidekick you commissioned is still running and you are handling a wake, heartbeat or check-in, about to end a turn or wait, or seeing no report from it since your last check, load `../practices-manage-agents/SKILL.md` (`## Monitor routed approvals`) and `../agent-collaboration/SKILL.md` and return each waiting approval's ID, action taken under that duty, reported destination and owner notice on pass-on, recovery operation ID, and—if any Sidekick remains running—the next confirmed wake or host timer (or state explicitly that none could be set). The excuse this blocks: `"No approval notice interrupted me, so my Sidekick is just thinking."`
+
 Whenever a helper reports or a dependency clears, revisit the owner's open asks and advance the next authorized task within your role that can proceed. A refused step or missing dependency holds only work that needs it; keep independent work moving. If nothing can proceed within your role and authority, report the specific dependency and who can resolve it.
 
 ## Boundary
@@ -85,4 +87,5 @@ Not done while any of these hold:
 - working product behavior or its behavior tests were deleted without verified parity or a cited owner retirement decision;
 - a third repeated correction category in a session went un-checkpointed;
 - an unattended or overnight run started without `unattended-ready` from `sunstack-dev:practices-preflight` or with an `unattended-gaps` gap neither resolved nor parked under Waiting on owner;
+- an approval list paged to its end (`next: null`) at completion shows a waiting request routed to your session that you have not resolved under `../practices-manage-agents/SKILL.md` (`## Monitor routed approvals`);
 - an open owner tradeoff isn't in front of the owner.
