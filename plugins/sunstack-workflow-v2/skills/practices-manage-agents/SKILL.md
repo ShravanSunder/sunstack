@@ -67,7 +67,7 @@ Resolve the exact id with the exact-id rule in `sunstack-dev:practices-delegatio
 
 ### 🦁 Lead
 
-Owner-chosen default for Milestones and Projects; also governs Initiative Lead commissioning a Milestone Lead (`role: lead`).
+Owner-chosen default for Milestones and Projects; also governs Initiative Lead commissioning a Milestone Lead (`role: lead`). The owner may pick other models for Lead.
 
 | Model       | Thinking effort |
 | ----------- | --------------- |
