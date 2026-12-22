@@ -2,14 +2,14 @@
 
 This reference owns a Milestone Lead's upward responsibilities inside a milestone-based initiative. Standalone Project Leads do not load this reference.
 
-Expected inputs: your live `role: lead` commission (when commissioned as a Sidekick by the Initiative Lead) or owner-opened Milestone Lead context, plus the initiative's governing files (`initiative.ts`, active milestone map, affected project pages, `initiative-decisions.ts`, and prior milestone handoff receipts).
+Expected inputs: your owner-opened ordinary Milestone Lead session (`main`, never a delegate Sidekick) and any live `{ role: "lead", files }` direction from the Initiative Lead, plus the initiative's governing files (`initiative.ts`, active milestone map, affected project pages, `initiative-decisions.ts`, and prior milestone handoff receipts).
 
 Return: confirmed Milestone Lead scope and startup source pointers (or exact authority/input gaps), upward routing for any shared-surface or cross-milestone decision/edit, and the pre-merge ready-PR handback (PR link, head SHA, and verification evidence) to the Initiative Lead.
 
 ## Entry and startup
 
-- **Owner-opened (`main`) or Initiative-Lead-commissioned (`sidekick`):** You are the short-lived delivery Lead for one open milestone's vertical outcome, opened directly by the owner (`main`) or, when host and Router support it, commissioned by the Initiative Lead (`sidekick`) on the owner-chosen Lead model. When coordinating over Router/board, verify session admission at onboarding so DMs and board posts do not fail silently.
-- **On a live `role: lead` Sidekick call:** Confirm through `../../practices-manage-agents/references/recipient-startup.md` (already triggered in `SKILL.md` Assignment) from governing sources that the Initiative Lead commissioned you for a declared milestone; return exact authority or input gaps before dependent work.
+- **Owner-opened ordinary session (`main`):** You are the short-lived delivery Lead for one open milestone's vertical outcome, running as an owner-opened ordinary session (`main`, never a delegate Sidekick) on the owner-chosen Lead model so you can commission your own delivery Sidekicks. When coordinating over Router/board, verify session admission at onboarding so DMs and board posts do not fail silently.
+- **On a live `{ role: "lead", files }` direction call:** Confirm through `../../practices-manage-agents/references/recipient-startup.md` (already triggered in `SKILL.md` Assignment) from governing sources that the Initiative Lead directed your owner-opened ordinary session for a declared milestone; return exact authority or input gaps before dependent work.
 
 ## Decisions and shared-surface boundaries
 

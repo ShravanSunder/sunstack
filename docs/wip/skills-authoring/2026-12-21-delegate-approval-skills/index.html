@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Skill Design Set: Delegate Approval Duties &amp; One-Level Delegate Limit (Rev 3)</title>
+  <link rel="stylesheet" href="https://demistify.getagentstudio.dev/v1/theme.css">
+  <script type="module" src="https://demistify.getagentstudio.dev/v1/runtime.js"></script>
+</head>
+<body>
+  <ex-nav for="content"></ex-nav>
+  <ex-document id="content">
+    <h1>Skill Design Set: Delegate Approval Duties &amp; One-Level Delegate Limit (Rev 3)</h1>
+    <p>This change adds a single-home <code>Monitor routed approvals</code> duty (with a dormant-parent wake guard well inside the 1-hour approval deadline) and aligns the one-level delegate seating boundary (every session that commissions Sidekicks runs as an owner-opened ordinary session) across <code>role-lead</code>, <code>role-initiative-lead</code>, and <code>practices-manage-agents</code> in <code>sunstack-workflow-v2</code> (<code>0.26.1 -&gt; 0.27.0</code>), and updates upstream <code>agent-collaboration</code> in <code>agentswitchboard/agent-collaboration</code> with approval pagination, terminal outcomes, <code>personRequired</code> pass-on, idempotent <code>operationId</code> recovery on <code>AnswerLost</code>, exact registration/refusal rules, and cross-Mac remote create caveats. Still open: Stage-1 Rev 3 closure and Stage-2 Implementation Review, PR A merge + vendor sync ahead of PR B merge, dated follow-ups for <code>sunstack-dev:practices-collaboration:27,33</code> and owner <code>devfiles</code>, and live behavioral pressure evals (drafted from approved intent).</p>
+    <ol>
+      <li><a href="#requirements">Requirements</a> — Classification, Commissioner G2 intent, verified code and live-telemetry anchors, authoring basis, and non-goals.</li>
+      <li><a href="#specification">Specification</a> — Settled Sidekick vs ordinary Milestone Lead definitions, one-sentence obligations (O1.1–O4.4), standards (S1–S5), and Rev 3 two-way transfer tests.</li>
+      <li><a href="#skill-design">Skill Design</a> — Upfront security gate, four one-skill runs, complete consumer cutover inventory, single-home placement, decisions table (D1–D6), and PR merge ordering.</li>
+      <li><a href="#skill-verification">Skill Verification</a> — Decision-matrix routes, two-agent review and static proof plan, recorded <code>demistify check</code> pass, and explicit unverified boundaries.</li>
+    </ol>
+    <h2 id="requirements">1. Requirements</h2>
+    <ex-markdown id="requirements-part" label="Requirements" src="./requirements.md"></ex-markdown>
+    <h2 id="specification">2. Specification</h2>
+    <ex-markdown id="specification-part" label="Specification" src="./specification.md"></ex-markdown>
+    <h2 id="skill-design">3. Skill Design</h2>
+    <ex-markdown id="skill-design-part" label="Skill design" src="./skill-design.md"></ex-markdown>
+    <h2 id="skill-verification">4. Skill Verification</h2>
+    <ex-markdown id="skill-verification-part" label="Skill verification" src="./skill-verification.md"></ex-markdown>
+  </ex-document>
+</body>
+</html>
