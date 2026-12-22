@@ -6,7 +6,7 @@ Inputs: the task, governing design/proof sources, actual grant and supported hos
 
 Lead needs owner decisions about review rounds from old session notes. “Tell me what the owner decided” requires interpreting authorship and adoption: pasted agent proposals are not owner decisions.
 
-Give an Operator (Luna high or Hydrogen high) `exact-steps`: run the named extraction procedure, return matching excerpts with file/line/context and candidate labels under supplied criteria, and mark ambiguous material. Lead opens decisive originals and determines adoption. A zero-exit scraper returning a login page reports missing content, not successful extraction. On a host without a native Operator model, use the supported Operator Sidekick route; do not substitute a coding model for the procedure or invent a continuing-research role.
+Give an Operator (from the Operator catalog table in `SKILL.md`) `exact-steps`: run the named extraction procedure, return matching excerpts with file/line/context and candidate labels under supplied criteria, and mark ambiguous material. Lead opens decisive originals and determines adoption. A zero-exit scraper returning a login page reports missing content, not successful extraction. On a host without a native Operator model, use the supported Operator Sidekick route; do not substitute a coding model for the procedure or invent a continuing-research role.
 
 For repeated questions about storage ownership, Lead keeps the investigation and design judgment. A Lead may use a bounded read-only native survey subagent (using `sunstack-dev:practices-research`, with no formal role seat) for open-ended code/spec discovery or an `exact-steps` Operator for prescribed source excerpts, opening decisive `file:line` anchors itself before designing; neither redesigns storage.
 
@@ -14,11 +14,11 @@ For repeated questions about storage ownership, Lead keeps the investigation and
 
 The design defines a search API and settings behavior. Lead supplies workstreams, the shared contract, dependencies, sequencing and completion proof. The owning Implementer reads those docs as a `complete-design`, chooses internal code layout, private helpers and product tests, and works directly with its Verifier.
 
-Use the whole assignment's real span to choose the owning Sidekicks. For a Cross-domain workstream, the current catalog allows Sol high or Opus medium implementation paired with Neon medium verification (different lineage); when no eligible different-lineage Verifier Sidekick is available, stop dependent work and return the exact capability gap unless the owner cites an explicit `owner waiver`. Helpers below use their own task's span:
+Use the whole assignment's real span to choose the owning Sidekicks. For a Cross-domain workstream, choose an Implementation catalog row paired with a different-lineage Verification catalog row from `SKILL.md`; when no eligible different-lineage Verifier Sidekick is available, stop dependent work and return the exact capability gap unless the owner cites an explicit `owner waiver`. Helpers below use their own task's span:
 
-- A Local component inside the settled interface can go to Terra high as a native child inheriting the parent's settled `complete-design`. Give its relevant design section, write paths and ending check; inspect its changes and tests before integration.
-- A separable Cross-domain change can use its corresponding implementation row. Disjoint writes may run concurrently; coupled interfaces remain with the parent or run in order.
-- Prescribed log extraction or a CI watch can go to a Luna high or Hydrogen high Operator as `exact-steps`. Even as a native Subagent, it uses formal role/files and current recipient startup. Its observations support the parent's proof.
+- A Local component inside the settled interface can run as a native child inheriting the parent's authorized model/effort and settled `complete-design`. Give its relevant design section, write paths and ending check; inspect its changes and tests before integration.
+- A separable Cross-domain change can use its corresponding implementation row (never downgrading below the parent's authorized model). Disjoint writes may run concurrently; coupled interfaces remain with the parent or run in order.
+- Prescribed log extraction or a CI watch can go to an Operator from the catalog as `exact-steps`. Even as a native Subagent, it uses formal role/files and current recipient startup. Its observations support the parent's proof.
 
 The implementation jobs are native tasks, not extra Implementer Sidekicks or role packets. A completed helper does not prove the settings screen uses the real search API; Implementer integrates it and the workstream Verifier observes that interaction.
 
@@ -36,13 +36,13 @@ An ordinary implementation defect inside the existing contract stays with Implem
 
 ## Cross-system work stays integrated
 
-Server and mobile app must change a shared price representation together. Lead settles the wire contract and release dependency. The owning implementation/verification assignment is Cross-system even when its code can be split into Local pieces. Choose the current Cross-system parent rows; Terra high may implement a bounded Local piece against the settled contract. Parent proof must exercise the actual server/app exchange and release prerequisite, not just isolated component greens.
+Server and mobile app must change a shared price representation together. Lead settles the wire contract and release dependency. The owning implementation/verification assignment is Cross-system even when its code can be split into Local pieces. Choose the current Cross-system parent rows; a bounded Local piece against the settled contract may still run as a native child inheriting the parent's authorized model. Parent proof must exercise the actual server/app exchange and release prerequisite, not just isolated component greens.
 
 A written contract enables decomposition; it does not erase the combined system boundary or authorize shipping one incompatible side first.
 
 ## Browser and computer-control verification
 
-Verifier has a declared build, expected behavior and a Local or Cross-domain UI journey. Terra high is a preferred native helper when the browser/computer tools and grant exist; Sol is also preferred for control work when its listed scope/effort fits. The helper observes the real entry point and visible outcome, returning target, steps, observations, evidence and gaps. It may repair only granted verification apparatus, not product code/tests or the oracle. Use a context without authorship of that implementation.
+Verifier has a declared build, expected behavior and a Local or Cross-domain UI journey. Use a browser/UI verification catalog row from `SKILL.md` when the browser/computer tools and grant exist. The helper observes the real entry point and visible outcome, returning target, steps, observations, evidence and gaps. It may repair only granted verification apparatus, not product code/tests or the oracle. Use a context without authorship of that implementation.
 
 Verifier checks the evidence, resolves reproductions/rechecks directly with Implementer, and sends its original full actionable report to Lead. Native helper completion does not replace that report.
 
@@ -62,4 +62,4 @@ The same shape carries continuations and corrections (`role: verifier`, `role: r
 
 ## Acceptance before outside review
 
-After required proof, Lead inspects changes and original verification evidence and authors five-condition acceptance before outside review (choosing a Reviewer from Sol, Opus, or Neon high from a different lineage than Implementer under the catalog's Independent review rules). If the owner paused Gemini Neon to conserve tokens while Claude Opus implemented and OpenAI Sol verified, commission a separate fresh OpenAI Sol Sidekick for review (`OpenAI != Claude`, zero authoring history) instead of falling back to an ask-first model such as Gemini Carbon or any unlisted model. A prescribed push/watch/publish procedure after clean review may go to a Luna high or Hydrogen high Operator; readiness judgment stays with Lead and merge authority with the owner.
+After required proof, Lead inspects changes and original verification evidence and authors five-condition acceptance before outside review (choosing a Reviewer from a different lineage than Implementer under the catalog's Independent review rules). If the owner paused one provider to conserve tokens while a second provider implemented and a third verified, commission a separate fresh Sidekick from that third provider for review (different lineage from Implementer, zero authoring history) instead of falling back to an ask-first or unlisted model. A prescribed push/watch/publish procedure after clean review may go to an Operator; readiness judgment stays with Lead and merge authority with the owner.

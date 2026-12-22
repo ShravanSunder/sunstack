@@ -1,6 +1,7 @@
 # Changelog
 
 - [2026-12-21 Delegate approval duty and one-level ordinary Lead seating in sunstack-workflow-v2](2026-12-21-delegate-approval-duty-and-one-level-seating.md)
+- [2026-12-20 Replace Terra and Sol with OpenAI Astra (6.3+) in practices-manage-agents (v2 0.26.2)](2026-12-20-manage-agents-astra-catalog.md)
 - [2026-12-18 Sync agent-collaboration (1e5e1c4c69d5) and align Central CLI & vocabulary](2026-12-18-sync-agent-collaboration-and-central-cli-alignment.md)
 - [2026-12-11 Allow medium and high thinking effort for v2 Ask-first frontier models](2026-12-11-v2-frontier-medium-high.md)
 - [2026-12-10 Discard worktree tmp by default; no untitled host default](2026-12-10-cleanup-archive-opt-in-and-ask-first-host-defaults.md)
