@@ -103,13 +103,13 @@ Route by system span, without task-guidance classification.
 | OpenAI Astra | medium          | Browser / UI verification         |
 | OpenAI Terra | high            | Browser / UI verification         |
 
-Require a different lineage from Builder (`Verifier lineage != Builder lineage`). If no eligible Verifier Sidekick is available, stop dependent work and report the capability gap (an explicit `owner waiver` relaxes only lineage, never the Sidekick rule). The owner currently selects no Opus verification row.
+Require a different lineage from Builder (`Verifier lineage != Builder lineage`). If no eligible Verifier Sidekick is available, stop dependent work and report the capability gap (the owner can waive the lineage, but the Verifier stays a separate Sidekick session). The owner currently selects no Opus verification row.
 
 **Browser and computer control:** when the Builder is not OpenAI, OpenAI Astra `medium` or OpenAI Terra `high` is preferred for browser and UI verification work when the listed scope, effort and actual tools fit; otherwise use Gemini Neon `high` (use Neon `high` or Astra `high` for non-browser verification; Terra is browser/UI verification only, never implementation). This routing preference grants no browser, desktop or write access.
 
 ### 🔎 Independent review
 
-Review standalone project deliveries, vertical Milestone deliveries, Initiative Lead map/milestone batches, and affected corrections, not every private implementation task. Design/proposal review follows its owning procedure. Every delivery review needs a reviewer from a family other than the Builder's lineage (`Reviewer lineage != Builder lineage`), and every design, proposal, or map-batch review needs at least one different-lineage reviewer from Lead/author. If no eligible Reviewer Sidekick is available, stop dependent review and report the capability gap (an explicit `owner waiver` relaxes only lineage, never the Sidekick rule).
+Review standalone project deliveries, vertical Milestone deliveries, Initiative Lead map/milestone batches, and affected corrections, not every private implementation task. Design/proposal review follows its owning procedure. Every delivery review needs a reviewer from a family other than the Builder's lineage (`Reviewer lineage != Builder lineage`), and every design, proposal, or map-batch review needs at least one different-lineage reviewer from Lead/author. If no eligible Reviewer Sidekick is available, stop dependent review and report the capability gap (the owner can waive the lineage, but the Reviewer stays a separate Sidekick session).
 
 | Model        | Thinking effort |
 | ------------ | --------------- |
