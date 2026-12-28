@@ -30,7 +30,7 @@ docs request
    - `README.md` is the human-facing advertisement and quick orientation.
    - architecture docs, runbooks, and changelogs carry durable working context.
    - specs, plans, debug notes, research packets, and handoffs are stage artifacts until this skill classifies them as durable, archived, or disposable.
-- A free-form HTML design set's pages own its complete text: upkeep edits the owning section and preserves real links and views, without copying facts into navigation or another document. For a shared-navigation collection, also keep the one descriptor's actual page and target identities aligned with existing pages/IDs; it holds navigation metadata only. A v1 Markdown-source set keeps its Markdown authoritative and its human HTML view derived, including newly authored v1 sets. Follow the selected source mode; upkeep does not silently migrate either representation.
+- A free-form HTML design set's pages own its complete text: upkeep edits the owning section and preserves real links and views, without copying facts into navigation or another document. For a shared-navigation collection, also keep the one descriptor's actual page and target identities aligned with existing pages/IDs; it holds navigation metadata only. An older set written in Markdown keeps its Markdown authoritative and its HTML view derived; upkeep does not migrate it.
 - Keep `AGENTS.md` short. Move runbook detail to docs and link it.
 - Do not let old plans/specs/debug notes displace current source-of-truth docs by inertia.
 - Design, design review, implementation review, PR wrap-up, and `debug-investigation` own their active work. Return the action and affected artifact to the caller so the Lead routes it.

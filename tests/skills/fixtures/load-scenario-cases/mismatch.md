@@ -1,5 +1,5 @@
 scenario_id: mismatch-scenario
-skill_under_test: sunstack-dev:program-design
+skill_under_test: sunstack-workflow-v2:design-program
 mode: fast
 
 ## Prompt

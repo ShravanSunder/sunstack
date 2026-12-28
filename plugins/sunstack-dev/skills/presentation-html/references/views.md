@@ -8,7 +8,7 @@ Return, for each view: its form, and the good and bad signals to guide compositi
 
 ## Design views
 
-Keep the source mode selected by `SKILL.md` step 1. For engineering designs, apply `engineering-documents.md` before choosing a form below. A v1 Markdown-source human view uses the generic forms with its authoritative Markdown; the views a v1 design names are in `v1-markdown-source.md`. Reuse a view in its owning section; a navigation or derived view reaches facts through record ids, section IDs, links or islands and preserves every caller-required field. Coverage is built from the records' links, never written by hand. If a supported form cannot expose required meaning, return the exact composition gap rather than improvising a renderer or copying a record's text.
+Keep the source mode selected by `SKILL.md` step 1. For engineering designs, apply `engineering-documents.md` before choosing a form below. Reuse a view in its owning section; a navigation or derived view reaches facts through record ids, section IDs, links or islands and preserves every caller-required field. Coverage is built from the records' links, never written by hand. If a supported form cannot expose required meaning, return the exact composition gap rather than improvising a renderer or copying a record's text.
 
 The `capability map` below is the caller's explanatory view, distinct from the collection's shared navigation Map. Preserve its requested capability fields and home rows; navigation controls alone do not establish that a required explanatory view exists.
 

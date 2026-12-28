@@ -3,7 +3,7 @@ import path from "node:path";
 import { describe, expect, test } from "vitest";
 
 const repoRoot = path.resolve(import.meta.dirname, "../../../..");
-const runtimePluginNames = ["sunstack-dev", "sunstack-workflow-v1", "sunstack-workflow-v2"] as const;
+const runtimePluginNames = ["sunstack-dev", "sunstack-workflow-v2"] as const;
 const activeSkillRoots = runtimePluginNames.map((name) => path.join(repoRoot, "plugins", name, "skills"));
 const discoverRuntimeEntrypoints = (repositoryRoot: string): readonly string[] =>
   runtimePluginNames.flatMap((name) => {
@@ -32,13 +32,6 @@ const fullyRetiredSkillNames = [
   "implementation-review-swarm",
 ] as const;
 
-const activeReplacementSkillNames = [
-  "orchestrator-implementation-goal",
-  "plan-implementation",
-  "implement-plan",
-  "implementation-review",
-] as const;
-
 describe("retired skill runtime discoverability", () => {
   test("keeps complete provenance outside the active skill root", () => {
     for (const skillName of provenanceSkillNames) {
@@ -60,23 +53,6 @@ describe("retired skill runtime discoverability", () => {
       for (const skillName of fullyRetiredSkillNames) {
         expect(entrypoint).not.toContain(`${path.sep}${skillName}${path.sep}`);
       }
-    }
-  });
-
-  test("detects retired entrypoints in the archive runtime root", () => {
-    // Arrange: a permanent fixture puts a retired skill only in the second runtime root.
-    const fixtureRoot = path.join(repoRoot, "tests/skills/fixtures/retired-skill-discovery");
-    // Act: use the same discovery path as the real negative gate.
-    const entries = discoverRuntimeEntrypoints(fixtureRoot);
-    // Assert: a base-only scan must fail this counterexample.
-    expect(entries).toContain(path.join(fixtureRoot, "plugins/sunstack-workflow-v1/skills/plan-creation-swarm/SKILL.md"));
-  });
-
-  test("discovers new minimal owners while preserving retired provenance", () => {
-    for (const skillName of activeReplacementSkillNames) {
-      expect(existsSync(path.join(repoRoot, "plugins/sunstack-workflow-v1/skills", skillName, "SKILL.md"))).toBe(
-        true,
-      );
     }
   });
 });

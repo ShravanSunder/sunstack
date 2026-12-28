@@ -39,11 +39,16 @@ describe("loadSkillPressureCase", () => {
     expect(pressureCase.semanticEvaluator).toBeDefined();
   });
 
-  test("requires registries for the four in-scope skills", async () => {
+  test.each([
+    "sunstack-dev:discuss-pathfinding",
+    "sunstack-workflow-v2:design-specification",
+    "sunstack-workflow-v2:design-program",
+    "sunstack-workflow-v2:design-review",
+  ])("requires a registry for %s", async (skillUnderTest) => {
     const scenario = parseScenarioMarkdown({
-      filePath: "/missing/discuss-pathfinding/missing.md",
+      filePath: "/missing/skill/missing.md",
       markdown: `scenario_id: missing
-skill_under_test: sunstack-dev:discuss-pathfinding
+skill_under_test: ${skillUnderTest}
 
 ## Prompt
 

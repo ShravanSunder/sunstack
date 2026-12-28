@@ -34,7 +34,7 @@ When a project's records cover more than one subject (a capability, a component,
 
 The page fills its record placements from files the design check writes with `--write`; git ignores them. Before handing a page to a reader, run the check with `--write` and give the page's link and its opening method: a static server, or from disk, where records show but shared navigation and delivery tables do not. Say in the hand-over that the reader runs that command after a fresh checkout and after pulling record changes; otherwise the page shows missing record text, or old text with no warning.
 
-Reuse an admitted authoritative Requirements identity rather than copying it. Pre-existing sources remain where they are unless migration is commissioned. Chat-only work keeps the four kinds as separately labelled parts of the response. The frozen v1 workflow retains its own Markdown-source contract and local shared references; its HTML human view does not replace that source.
+Reuse an admitted authoritative Requirements identity rather than copying it. Pre-existing sources remain where they are unless migration is commissioned. Chat-only work keeps the four kinds as separately labelled parts of the response.
 
 ## Group needs by the capabilities readers recognize
 
@@ -98,7 +98,7 @@ A typed initiative organizes work across three distinct concepts:
 
 **Single order rule:** when milestones are declared, milestone order governs planning, commissioning, design depth, and review — same-milestone cross-project dependencies are permitted while unmet dependencies on a deliverable in a milestone that is neither this one nor one of its prerequisites are blocked. When no milestones are declared, project-number order from `initiative.ts` applies. The guide's `typed-design-initiative.md` owns the initiative files, qualified references, and commands.
 
-The actual caller owns delivery sequencing; this reference adds no orchestration stage. `canonical-implementation-plan.md` owns the plan's shape and home. V1's historical planner keeps its archive-owned contract.
+The actual caller owns delivery sequencing; this reference adds no orchestration stage. `canonical-implementation-plan.md` owns the plan's shape and home.
 
 ## Handoffs and completion
 

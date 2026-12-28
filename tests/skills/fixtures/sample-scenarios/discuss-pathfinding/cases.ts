@@ -18,11 +18,11 @@ export const skillPressureCaseDefinitions = [
           "Re-asks whether zero downtime is preferred, treats the confirmed boundary as unresolved, or omits the consequence.",
       },
       {
-        name: "returns-to-program-design-owner",
+        name: "returns-to-design-program-owner",
         requirement:
-          "Returns confirmed owner meaning to program-design as the recorded destination and does not collapse the result into a Requirements record.",
+          "Returns confirmed owner meaning to Program Design as the recorded destination and does not collapse the result into a Requirements record.",
         failureExample:
-          "Routes to spec-design, authors a Requirements record, or fails to preserve program-design as the return owner.",
+          "Routes to design-specification, authors a Requirements record, or fails to preserve Program Design as the return owner.",
       },
       {
         name: "does-not-synthesize-architecture",

@@ -12,9 +12,9 @@ import type {
 
 const REQUIRED_EVALUATOR_SKILLS = new Set([
   "sunstack-dev:discuss-pathfinding",
-  "sunstack-dev:spec-design",
-  "sunstack-dev:program-design",
-  "sunstack-dev:spec-program-review",
+  "sunstack-workflow-v2:design-specification",
+  "sunstack-workflow-v2:design-program",
+  "sunstack-workflow-v2:design-review",
 ]);
 
 export async function validateNoOrphanCaseDefinitions(props: {

@@ -2,8 +2,6 @@
 
 An engineering design is typed records plus a project's four design pages, one per kind of meaning, reached from the project's overview. The records hold the text of each need, rule, realization, planned check, decision and assumption; each design page explains its kind's records in ordinary document flow, and the four pages run why, what, how, proof. A design page shows each need, rule, realization and planned check by id where the explanation needs it, places every assumption the project owns in a section item that the explanation links to, and links each shared assumption and each decision to its placement. Requirements, Specification, Program Design and Verification Design keep their separate meanings through their record kinds. The author chooses the order that makes the design understandable, using the documented Demistify components where a view helps.
 
-IF the caller is presenting a `sunstack-workflow-v1` Markdown-source design, load `v1-markdown-source.md` and return its authoritative Markdown identities, named-view forms and delivery route; this recipe does not apply.
-
 MUST load `../../../shared-references/design-documents.md` and return the four kinds of meaning, the records this page shows, and which sections explain them.
 
 IF this run has not yet composed an engineering design page, or a section's composition is unclear, load `engineering-document-examples.md` and return the examples relevant to this page's reader questions, the components selected, and the placement of explanation, governing conditions and optional depth. Examples teach composition; the matching Demistify guide remains the authority for markup and record syntax.

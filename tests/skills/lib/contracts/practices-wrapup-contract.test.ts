@@ -59,7 +59,6 @@ describe("practices-wrapup contract", () => {
 
     // Act & Assert
     expect(agents).toContain("sunstack-dev:practices-wrapup");
-    expect(agents).not.toContain("sunstack-workflow-v1:implementation-pr-wrapup");
     expect(rootReadme).toContain(`${actualSkillCount} maintained engineering practices`);
     expect(rootReadme).toContain("practices-wrapup");
     expect(baseReadme).toContain("`sunstack-dev`");

@@ -15,11 +15,8 @@ function readMarkdownLoads(markdown: string): readonly { target: string; offset:
 test("resolves shared rendering loads before local artifact consumers", () => {
   // Arrange
   const maintainedPlugin = "plugins/sunstack-dev";
-  const frozenPlugin = "plugins/sunstack-workflow-v1";
   const callers = [
     [maintainedPlugin, "discuss-pathfinding", "decisions-and-docs.md"],
-    [frozenPlugin, "spec-design", "artifact-and-self-review.md"],
-    [frozenPlugin, "program-design", "artifact-and-self-review.md"],
   ] as const;
 
   for (const [plugin, skill, consumerFilename] of callers) {
@@ -27,7 +24,7 @@ test("resolves shared rendering loads before local artifact consumers", () => {
     const callerText = readFileSync(path.join(callerDir, "SKILL.md"), "utf8");
     const renderingPath = path.join(repoRoot, plugin, "shared-references", renderingFilename);
 
-    // Act: the Requirements-only branch in spec-design is outside the artifact workflow.
+    // Act
     const sections = callerText.split(/^##[ \t]+/m).map(readMarkdownLoads);
     const renderingTargets = sections
       .flat()
@@ -57,7 +54,7 @@ test("resolves shared rendering loads before local artifact consumers", () => {
     expect(statSync(renderingPath, { throwIfNoEntry: false })?.isFile(), renderingPath).toBe(true);
   }
 
-  for (const plugin of [maintainedPlugin, frozenPlugin]) {
+  for (const plugin of [maintainedPlugin]) {
     const renderingDir = path.join(repoRoot, plugin, "shared-references");
     const renderingText = readFileSync(path.join(renderingDir, renderingFilename), "utf8");
     const visualLoads = readMarkdownLoads(renderingText)

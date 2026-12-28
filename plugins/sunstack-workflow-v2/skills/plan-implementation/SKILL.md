@@ -65,7 +65,7 @@ In the same edit, write:
 
 The page lists no step and no dependency the record does not hold, and explains every step the record does hold, under the same id. The excuse this blocks: "the checklist item is too small to be a step."
 
-To re-plan, write a superseding plan page beside the old one, with "Changed from", and the changed step list in the same edit. The superseding plan's record keeps `originating planner: plan-implementation`, with `supersedes: <old page>`. Remove each completed step the new list drops from the deliverable's completed steps, and name it, with its evidence, in "Changed from".
+To re-plan, write a superseding plan page beside the old one, with "Changed from", and the changed step list in the same edit. Its record says `supersedes: <old page>`. Remove each completed step the new list drops from the deliverable's completed steps, and name it, with its evidence, in "Changed from".
 
 A split into several pull requests is the owner's decision, as the canonical reference says.
 

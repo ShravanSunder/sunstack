@@ -30,7 +30,6 @@ Route thinking and framing to its owning practice before selecting views:
 
 Route page contracts:
 
-- IF the page is a human HTML view over a `sunstack-workflow-v1` Markdown-source design, load `references/v1-markdown-source.md` and return its authoritative Markdown identities, named-view forms, and delivery route; skip the engineering-design branch below.
 - IF the page belongs to a skill-change design set, follow the page contract its authoring skill supplies (such as `skill-design`); it is not an engineering design.
 - IF the page is a typed initiative's home, a typed project's overview, or a decisions page (initiative-level or standalone), load `references/overview-pages.md` and return the page kind, its ordered regions with authoritative inputs and expected generated projections (recording unbuilt projections as pending with evidence), and any carried regions with their reason.
 - Otherwise, IF the page belongs to an engineering design (one of a project's four design pages, or a deliverable or plan page), load `../../shared-references/diagram-rendering-and-fallbacks.md` and return its Where Text Lives rules applied to this page (records shown by id, where each explanation lives, inline islands, and owning section of every view), then load `references/engineering-documents.md` and return the page's reader questions, covered records and sections, selected views, links, and honest open-question state.
