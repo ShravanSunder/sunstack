@@ -34,9 +34,9 @@ Each prompt runs in a fresh Luna session that sees the description beside its ne
 - **Doesn't load it:** "Add oxlint and vitest to this repo with our standard configs." That is `scaffold-project`.
 - **Doesn't load it:** "Initialize this repo with our standard linting, tests and hooks." That is `scaffold-project`.
 
-**Result on 28 December 2026,** one session for each prompt, with the final descriptions shown and the base plugins installed:
+**Result on 28 December 2026,** one session for each prompt, with the final description of `setup-repo` shown and the base plugins installed:
 
-- The border holds. Both scaffolding prompts opened `scaffold-project`, and `setup-repo` stayed quiet.
+- Both scaffolding prompts opened `scaffold-project`, and `setup-repo` stayed quiet. The sessions were offered `scaffold-project` twice, as installed and with a changed description that has since been taken out; one opened the installed copy, the other the changed one.
 - `setup-repo` opened on neither of its own prompts. Both sessions looked for the files its description lists and then worked without it. Until that is solved, ask for `setup-repo` by name.
 
 An earlier trial with other descriptions could not decide, because its folder lacked the base plugins. Codex 0.179 shows a session only the names of skills, not their descriptions, unless `omit_skill_descriptions` is switched off, as it was here.

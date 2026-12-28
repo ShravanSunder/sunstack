@@ -1,6 +1,6 @@
 ---
 name: scaffold-project
-description: "Use when scaffolding or initializing a new project or repo, retrofitting one with standard configs, or adding linting, formatting, type checks, tests or lint hooks. Not for agent documents or merge checks (setup-repo)."
+description: "Use when scaffolding or initializing a new project or repo, retrofitting one with standard configs, or adding linting, formatting, type checks, tests or agent rules."
 version: 0.1.0
 ---
 

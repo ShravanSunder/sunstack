@@ -8,7 +8,6 @@ Third commit of the shared pull request.
 | --- | --- | --- |
 | 1 | `docs-maintain` (`sunstack-dev`) | main path: its inventory; depth: `references/doc-roles.md` |
 | 2 | `setup-repo` (`sunstack-workflow-v2`) | trigger, main path, `agents/openai.yaml` |
-| 3 | `scaffold-project` (`ai-scaffold`) | trigger: "agent rules" goes, `setup-repo` is named as the neighbour |
 
 ## Trigger
 
@@ -71,6 +70,7 @@ Third-party source, scripts, credentials: none.
 | D2 | The five root files in every repository, short where there is little to say | The owner wants all repositories on the same page. One set is easier to check than exceptions. |
 | D3 | The merge rule belongs to this skill | No other skill owns it, and it decides whether a red check means anything. |
 | D4 | A host that can't enforce a merge rule is written down in `AUTOMATIONS.md` | That is where whoever merges looks at checks. |
+| D5 | `scaffold-project` stays as it is; only `setup-repo` names the border | The owner, 28 December 2026, typing fixed: "Scaffold changes are not required." |
 
 ## Coordination
 
@@ -80,7 +80,7 @@ Third-party source, scripts, credentials: none.
 
 ## Run status
 
-All three runs: `implemented`.
+Both runs: `implemented`.
 
 ## Review record
 
