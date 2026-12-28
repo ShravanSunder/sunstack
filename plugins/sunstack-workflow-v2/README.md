@@ -1,6 +1,6 @@
 # Sunstack Workflow v2
 
-`sunstack-workflow-v2` is the editable design and delivery workflow. It sits on `sunstack-dev`. It does not replace frozen v1.
+`sunstack-workflow-v2` is the editable design and delivery workflow. It sits on `sunstack-dev`.
 
 ## Install
 

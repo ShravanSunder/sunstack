@@ -1,6 +1,6 @@
 # UI Acceptance
 
-This reference owns accepting a result that includes a UI or visual claim, whoever collected its proof: you, an Implementer or a Verifier.
+This reference owns accepting a result that includes a UI or visual claim, whoever collected its proof: you, a Builder or a Verifier.
 
 Expected inputs: the claim with the surfaces, states and widths it covers, governing spec or project-required pre-code visual/render-gate requirements, any visual reference named by the governing spec or an owner decision (prototype, demo, mock, wireframe, or reference screenshot), open Reviewer UI findings when re-accepting after review, and the proof handed back with its frames captured after the last edit that can change what renders.
 

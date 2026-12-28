@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>A skill that sets up a repository and keeps it in step</title>
+  <link rel="stylesheet" href="https://demistify.getagentstudio.dev/v1/theme.css">
+  <script type="module" src="https://demistify.getagentstudio.dev/v1/runtime.js"></script>
+</head>
+<body>
+  <ex-nav for="content"></ex-nav>
+  <ex-document id="content">
+    <h1>A skill that sets up a repository and keeps it in step</h1>
+    <p><code>setup-repo</code> makes sure that <code>AGENTS.md</code> names every file the agents need, with who reads it and when, that each named file exists, and that no rule stands twice. It also reads the merge rule on the host. The writing is done by the skills that already own each file. <code>docs-maintain</code> learns what <code>VERIFICATION.md</code>, <code>RELEASE.md</code> and <code>AUTOMATIONS.md</code> hold.</p>
+    <p>Still open: the review of the written files. The first real test is a run on each of the owner's four repositories, after the release.</p>
+    <ol>
+      <li><a href="#requirements">Requirements</a>: the owner's words and what was found in four repositories.</li>
+      <li><a href="#specification">Specification</a>: what the skill must do, and its rules in two other cases.</li>
+      <li><a href="#skill-design">Skill design</a>: the trigger, the route, the calls and who owns what.</li>
+      <li><a href="#skill-verification">Skill verification</a>: the first real runs and the reader's test.</li>
+    </ol>
+    <ex-markdown id="requirements" label="Requirements" src="./requirements.md"></ex-markdown>
+    <ex-markdown id="specification" label="Specification" src="./specification.md"></ex-markdown>
+    <ex-markdown id="skill-design" label="Skill design" src="./skill-design.md"></ex-markdown>
+    <ex-markdown id="skill-verification" label="Skill verification" src="./skill-verification.md"></ex-markdown>
+  </ex-document>
+</body>
+</html>

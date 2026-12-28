@@ -163,9 +163,9 @@ describe("validateScenarioFilePlacement", () => {
   test("accepts plugin and skill folders matching skill_under_test", () => {
     const scenarioDirectory = "/repo/tests/skills/pressure-scenarios";
     const scenario = parseScenarioMarkdown({
-      filePath: `${scenarioDirectory}/sunstack-dev/spec-design/boundary.md`,
-      markdown: `scenario_id: spec-design-boundary
-skill_under_test: sunstack-dev:spec-design
+      filePath: `${scenarioDirectory}/sunstack-workflow-v2/design-specification/boundary.md`,
+      markdown: `scenario_id: design-specification-boundary
+skill_under_test: sunstack-workflow-v2:design-specification
 
 ## Prompt
 
@@ -181,9 +181,9 @@ Use the skill.
   test("rejects a flat or mismatched scenario location", () => {
     const scenarioDirectory = "/repo/tests/skills/pressure-scenarios";
     const scenario = parseScenarioMarkdown({
-      filePath: `${scenarioDirectory}/spec-design-boundary.md`,
-      markdown: `scenario_id: spec-design-boundary
-skill_under_test: sunstack-dev:spec-design
+      filePath: `${scenarioDirectory}/design-specification-boundary.md`,
+      markdown: `scenario_id: design-specification-boundary
+skill_under_test: sunstack-workflow-v2:design-specification
 
 ## Prompt
 

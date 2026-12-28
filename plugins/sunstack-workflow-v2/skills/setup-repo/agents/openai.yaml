@@ -1,0 +1,6 @@
+interface:
+  display_name: "Set Up: Repository"
+  short_description: "Set up a repository's agent files and keep them in step"
+  default_prompt: "Use $setup-repo to check that this repository's AGENTS.md names every agent file, that each file holds what its readers need, and that required checks block a merge; fix what is missing or stale."
+policy:
+  allow_implicit_invocation: true

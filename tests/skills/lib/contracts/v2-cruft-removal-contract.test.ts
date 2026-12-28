@@ -38,7 +38,7 @@ describe("sunstack-workflow-v2 0.20.0 cruft removal (structural)", () => {
     const roles = [
       "role-initiative-lead",
       "role-lead",
-      "role-implementer",
+      "role-builder",
       "role-verifier",
       "role-reviewer",
       "role-operator",
@@ -53,10 +53,25 @@ describe("sunstack-workflow-v2 0.20.0 cruft removal (structural)", () => {
     }
   });
 
+  test("every skill folder matches its frontmatter name", () => {
+    const skillsRoot = path.join(v2Root, "skills");
+    for (const folder of readdirSync(skillsRoot)) {
+      const content = readFileSync(path.join(skillsRoot, folder, "SKILL.md"), "utf8");
+      expect(content.match(/^---\n[\s\S]*?^name:\s*(\S+)\s*$/m)?.[1], folder).toBe(folder);
+    }
+  });
+
+  test("the Lead's relative load calls resolve", () => {
+    const leadRoot = path.join(v2Root, "skills/role-lead");
+    const targets = [...readFileSync(path.join(leadRoot, "SKILL.md"), "utf8").matchAll(/load `((?:\.\.\/|references\/)[^`\s]+\.md)`/g)].map((match) => match[1] ?? "");
+    expect(targets.length).toBeGreaterThan(0);
+    for (const target of targets) expect(existsSync(path.resolve(leadRoot, target)), target).toBe(true);
+  });
+
   test("all five delegated role charters resolve recipient-startup.md to an existing file", () => {
     const delegatedRoles = [
       "role-lead",
-      "role-implementer",
+      "role-builder",
       "role-verifier",
       "role-reviewer",
       "role-operator",

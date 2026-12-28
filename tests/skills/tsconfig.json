@@ -12,10 +12,7 @@
     "skipLibCheck": true,
     "noEmit": true,
     "allowImportingTsExtensions": true,
-    "types": ["node", "vitest/globals"],
-    "paths": {
-      "zod@4.6.5": ["./node_modules/zod/index.d.cts"]
-    }
+    "types": ["node", "vitest/globals"]
   },
   "include": [
     "scripts/**/*.ts",
@@ -24,7 +21,6 @@
     "evals/**/*.ts",
     "fixtures/**/cases.ts",
     "pressure-scenarios/**/cases.ts",
-    "vitest.config.ts",
-    "../../plugins/sunstack-workflow-v1/skills/*/schemas/**/*.ts"
+    "vitest.config.ts"
   ]
 }

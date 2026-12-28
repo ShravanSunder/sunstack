@@ -37,7 +37,7 @@ Rules that never bend:
 - Authority is named from its actual source, never inferred from a plan, review, or another page an agent wrote. When authority cannot be shown, record an open choice if credible options exist, otherwise an open assumption with the question in prose.
 - Agent-written wording that the owner accepted is always `owner-accepted`, never `owner-words`, even when the selection appears inside an owner message export.
 - Any reading that goes beyond quoted or accepted words is recorded as a separate open assumption citing the item whose words it interprets.
-- A helper does not write design records: the Lead records an adopted helper decision with the helper in `by` (`lead`, `implementer`, `verifier`, `reviewer`, or `advisor`; operators record none) and a rationale stating adoption from the helper's handback.
+- A helper does not write design records: the Lead records an adopted helper decision with the helper in `by` (`lead`, `implementer` for the Builder, `verifier`, `reviewer`, or `advisor`; operators record none) and a rationale stating adoption from the helper's handback.
 - A decision that changes another design kind's meaning is never recorded by an agent; return that kind's gap token instead.
 
 ### Weight

@@ -27,7 +27,6 @@ ai-tools/
 │   ├── ai-scaffold/                  # Project scaffolding (biome, ruff, vitest, pytest)
 │   ├── dev-workflow-tools/           # Common tool skills, including Peekaboo UI testing
 │   ├── sunstack-dev/                 # Maintained engineering practices, domains and principles
-│   ├── sunstack-workflow-v1/         # Frozen legacy roles, phases and orchestration
 │   ├── sunstack-workflow-v2/         # Editable six-role design and management workflow
 │   └── skill-authoring/              # Skill creation, rules, review, and audit
 ├── observability/                    # Shared local OpenTelemetry and Victoria stack
@@ -50,11 +49,7 @@ Read [docs/architecture/README.md](docs/architecture/README.md) for the current 
 
 Keep each active plugin's `README.md` to two succinct paragraphs: what the plugin is and how to install it. Historical proposals do not override shipped source.
 
-## Frozen workflow archive
-
-`plugins/sunstack-workflow-v1/` is frozen. Read its [nested AGENTS.md](plugins/sunstack-workflow-v1/AGENTS.md) before any archive change. Do not routinely edit, improve, refactor, regenerate, bump or synchronize anything there; an archive change requires explicit owner instruction naming that scope. Improvements belong in maintained base or a future workflow.
-
-The archive's base-file anchor is the advertised `sunstack-dev:presentation-html` skill and the base plugin's `skills/` and `shared-references/` layout. Preserve this compatibility while v1 depends on it; a rename is a v1 compatibility change. Its six copied references remain frozen when base originals change. This owner-approved split permits cross-plugin principle/domain reads through that base-root lookup; do not recreate local copies to satisfy older same-plugin citation guidance.
+Other plugins reach the base through its advertised skill `sunstack-dev:presentation-html`, and resolve `skills/` and `shared-references/` two levels above it. Renaming that skill or moving either folder breaks them.
 
 ## Agent Delegation
 
@@ -100,7 +95,7 @@ When doing skill work in this repo:
    - **Checked rules.** From the repository root, run `sunstack lint --config plugins/skill-authoring/skills/domain-skill-crafting/rules/skill-rules.config.json [paths]` directly (`--all` for every configured skill file). Add `--report <file>` to keep detail, then use `sunstack lint show <file> <id>` for one result. `--check` validates the rulebook without reading checked files or needing a key; `--rules` lists its active rules. The engine reports warnings, unsure results, gaps and skipped folders itself; no repository gate changes those results. Model requests need the authorized credential route.
 7. After implementation, run fitting proof and assess the current diff and evidence against the accepted need, spec, ownership, complexity, and integration before independent review. Use `sunstack-dev:practices-wrapup` for push / PR / checks / review-thread / merge-readiness proof. Refresh installed Codex/Claude caches only as an explicit post-push or release proof step; it is a home-level mutation and not a substitute for PR readiness.
 
-For execution ownership, load `sunstack-workflow-v2:practices-manage-agents` and follow it decisively. The Lead remains the default user conversation, and always authors governing Requirements, Specification, Program Design, diagrams, and implementation plans. After a ready Lead-authored plan, the assigned persistent Implementer Sidekick executes the bounded implementation and associated proof directly by default; direct contact with it is available only when the user chooses it. Material design/plan or integration questions return to the Lead with evidence, while the Lead does not relay every internal progress turn. Implementation-associated proof stays with its executor. PR wrap-up may stay with the assigned Implementer Sidekick or run as a prescribed Operator procedure; the Lead retains acceptance and the user retains merge authority.
+For execution ownership, load `sunstack-workflow-v2:practices-manage-agents` and follow it decisively. The Lead remains the default user conversation, and always authors governing Requirements, Specification, Program Design, diagrams, and implementation plans. After a ready Lead-authored plan, the assigned persistent Builder Sidekick executes the bounded implementation and associated proof directly by default; direct contact with it is available only when the user chooses it. Material design/plan or integration questions return to the Lead with evidence, while the Lead does not relay every internal progress turn. Implementation-associated proof stays with its executor. PR wrap-up may stay with the assigned Builder Sidekick or run as a prescribed Operator procedure; the Lead retains acceptance and the user retains merge authority.
 
 Other sources:
 
@@ -127,11 +122,11 @@ Maintain both. Update `ai-dev-skills` for path-level mappings, pin SHAs, and bum
 
 ## Shared Runtime References
 
-`plugins/sunstack-dev/shared-references/` contains model-readable runtime procedures loaded by two or more active skills for the same cross-skill behavior. Name each file for the specific domain and action it owns, such as `code-review-feedback-handling.md`; do not use generic names such as `common.md`, `workflow.md`, or `shared-rules.md`.
+`plugins/sunstack-dev/shared-references/` contains model-readable runtime procedures loaded by two or more active skills for the same cross-skill behavior. Name each file for the specific domain and action it owns, such as `review-rule-edit-classification.md`; do not use generic names such as `common.md`, `workflow.md`, or `shared-rules.md`.
 
 Keep this directory small. Skill-specific stages, lane contracts, packet shapes, schemas, route-backs, proof rules, and examples remain under the owning skill's `references/`. Maintainer documentation belongs in `plugins/sunstack-dev/docs/`; repository tests and evals belong under `tests/`. Do not preserve forwarding stubs when moving a runtime reference: update every active caller in the same hard cutover and let historical artifacts retain their original paths.
 
-Design-view ownership follows the same split: `shared-references/diagram-rendering-and-fallbacks.md` owns runtime medium selection, fallback, semantic preservation, and visual checks; `shared-references/generated-document-visuals.md` owns conditional Image Gen capability, durable asset/embed and pixel/preview procedure; each design skill's `SKILL.md` owns its view predicates, required semantic fields and Lead-authored visual meaning; `docs/diagram-vocabulary.md` is the maintainer index of tokens, altitude, owners, and consumers.
+Design-view ownership follows the same split: `shared-references/diagram-rendering-and-fallbacks.md` owns runtime medium selection, fallback, semantic preservation, and visual checks; `shared-references/generated-document-visuals.md` owns conditional Image Gen capability, durable asset/embed and pixel/preview procedure; each design skill's `SKILL.md` owns its view predicates, required semantic fields and Lead-authored visual meaning.
 
 ## System Observability Ownership
 
@@ -139,13 +134,13 @@ Design-view ownership follows the same split: `shared-references/diagram-renderi
 
 ### Skill layers
 
-Orchestrators route whole jobs; phases own individual steps. Roles own assigned responsibility and use practices. Practices, operations, audits, presentation and tool manuals do not call upward into phases, orchestrators or roles; role tables and charter values are data exceptions. Phases commission roles through `practices-manage-agents`. Same-layer references and cycles are allowed; when a base practice finds an upstream gap, it returns the gap and evidence to the Lead.
+Phases own individual steps. Roles own assigned responsibility and use practices. Practices, operations, audits, presentation and tool manuals do not call upward into phases or roles; role tables and charter values are data exceptions. Phases commission roles through `practices-manage-agents`. Same-layer references and cycles are allowed; when a base practice finds an upstream gap, it returns the gap and evidence to the Lead.
 
 Principles are the bottom layer: one judgment each, hidden from model invocation and read in full at their citing decision. Domains sit just above them, are hidden from model invocation and are loaded when the subject applies. The [architecture](docs/architecture/skill-system.md#layers-and-calls) explains call forms, role/form/model separation and the dependency rules. Session-level instructions remain outside this graph.
 
-The frozen v1 design cycle has four distinct documents: Requirements, Specification, Program Design and Verification Design. `plugins/sunstack-workflow-v1/shared-references/design-documents.md` owns their v1 meanings, capabilities, chunk boundaries and reading paths. The old five-document drafts are historical. The current trace-storage and reconciliation owner is `practices-show-me-your-work`.
+The current trace-storage and reconciliation owner is `practices-show-me-your-work`.
 
-Retired skill source is preserved under `plugins/sunstack-dev/retired-skills/` and is not runtime-discoverable. The old `orchestrator-goal`, `plan-creation-swarm`, `plan-review-swarm`, `implementation-execute-plan`, and `implementation-review-swarm` trees remain there as provenance and never become runtime entrypoints. The active `orchestrator-implementation-goal`, `plan-implementation`, `implement-plan`, and `implementation-review` are new minimal implementations, not aliases or revivals of the retired goal controller, planning swarm, execution controller, or review swarm. The current runtime surface is exactly the active skills enumerated above.
+Retired skill source is preserved under `plugins/sunstack-dev/retired-skills/` and is not runtime-discoverable.
 
 ### Changelog Expectations
 

@@ -1,7 +1,7 @@
 {
   "name": "sunstack-workflow-v2",
-  "version": "0.27.1",
-  "description": "Editable v2 workflow: four design skills, planning, six role skills, agent management, and bundled agent-collaboration. Requires sunstack-dev. Does not replace frozen v1.",
+  "version": "0.28.0",
+  "description": "Editable v2 workflow: four design skills, planning, repository setup, six role skills, agent management, and bundled agent-collaboration. Requires sunstack-dev.",
   "author": {
     "name": "Shravan Sunder"
   },
@@ -16,7 +16,7 @@
   "interface": {
     "displayName": "Sunstack Workflow v2",
     "shortDescription": "Editable six-role design and management workflow",
-    "longDescription": "Editable v2 workflow: design-specification, design-program, design-verification, design-review, plan-implementation, practices-manage-agents, Initiative Lead, Lead, Implementer, Verifier, Reviewer and Operator roles, and bundled agent-collaboration. Requires sunstack-dev. The host selects the active workflow through its skill index.",
+    "longDescription": "Editable v2 workflow: design-specification, design-program, design-verification, design-review, plan-delivery, practices-manage-agents, Initiative Lead, Lead, Builder, Verifier, Reviewer and Operator roles, and bundled agent-collaboration. Requires sunstack-dev. The host selects the active workflow through its skill index.",
     "developerName": "Shravan Sunder",
     "category": "Developer Tools",
     "capabilities": [
@@ -27,8 +27,8 @@
       "Use practices-manage-agents to choose a helper's role, form and model, then commission, monitor, or assess its work.",
       "Use role-initiative-lead to maintain a multi-project initiative's milestone map, deconflict shared surfaces, coordinate Milestone Leads, and record receipt-verified status.",
       "Use role-lead to own design, workstreams, sequencing and inspected acceptance for a project or milestone.",
-      "Use role-implementer to make assigned changes, product tests and associated proof.",
-      "Use role-verifier to challenge proof, maintain verify-<app> apparatus, or observe the declared target with your paired Implementer.",
+      "Use role-builder to make assigned changes, product tests and associated proof.",
+      "Use role-verifier to challenge proof, maintain verify-<app> apparatus, or observe the declared target with your paired Builder.",
       "Use role-reviewer for independent review with no authoring history, preserving protected candidates and scope-fitting access.",
       "Use role-operator to execute prescribed work and guided collection.",
       "Use design-specification to preserve authorized Why and observable What.",

@@ -19,8 +19,8 @@ Routing cases:
 
 ```text
 true:      "Help me decide how much downtime and compatibility risk we are willing to accept; that owner policy is not decided."
-near miss: "Design the zero-downtime migration components, interfaces, and cutover mechanism from these settled obligations." -> program-design
-mixed:     "Help me decide our downtime tolerance, then return that clarified constraint to program-design; do not design components or mechanisms."
+near miss: "Design the zero-downtime migration components, interfaces, and cutover mechanism from these settled obligations." -> Program Design
+mixed:     "Help me decide our downtime tolerance, then return that clarified constraint to Program Design; do not design components or mechanisms."
 ```
 
 The session keeps three layers separate:
