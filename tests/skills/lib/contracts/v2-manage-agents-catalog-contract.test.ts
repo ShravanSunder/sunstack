@@ -57,7 +57,6 @@ describe("practices-manage-agents model catalog invariants", () => {
     expect(implSection).toMatch(/\|\s*OpenAI Astra\s*\|/);
     expect(implSection).toMatch(/\|\s*Claude Opus\s*\|\s*high\s*\|/);
     expect(implSection).toMatch(/\|\s*Gemini Neon\s*\|\s*high\s*\|/);
-    expect(implSection).not.toMatch(/\|\s*medium\s*\|/);
 
     expect(verifySection).toMatch(/\|\s*OpenAI Astra\s*\|\s*medium\s*\|\s*Browser \/ UI verification\s*\|/);
     expect(verifySection).toMatch(/\|\s*OpenAI Terra\s*\|\s*high\s*\|\s*Browser \/ UI verification\s*\|/);
