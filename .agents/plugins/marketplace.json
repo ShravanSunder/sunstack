@@ -56,7 +56,7 @@
       },
       "category": "Coding",
       "version": "0.27.1",
-      "description": "Editable v2 workflow: four design skills, planning, six role skills, agent management, and bundled agent-collaboration. Requires sunstack-dev."
+      "description": "Editable v2 workflow: four design skills, planning, repository setup, six role skills, agent management, and bundled agent-collaboration. Requires sunstack-dev."
     },
     {
       "name": "skill-authoring",

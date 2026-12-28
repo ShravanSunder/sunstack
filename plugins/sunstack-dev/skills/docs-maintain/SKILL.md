@@ -51,7 +51,8 @@ docs request
    Completion: each of the four is stated, taken from the request or asked for.
 
 2. Inventory doc roles:
-   - `AGENTS.md`
+   - `AGENTS.md`, and `CLAUDE.md`, which leads Claude Code to it
+   - `REVIEW.md`, `VERIFICATION.md`, `RELEASE.md` and `AUTOMATIONS.md`
    - `README.md`
    - `docs/architecture`
    - `docs/specs` or `docs/superpowers/specs`
