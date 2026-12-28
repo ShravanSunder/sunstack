@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Plan roles, one repair list, and each role's document</title>
+  <link rel="stylesheet" href="https://demistify.getagentstudio.dev/v1/theme.css">
+  <script type="module" src="https://demistify.getagentstudio.dev/v1/runtime.js"></script>
+</head>
+<body>
+  <ex-nav for="content"></ex-nav>
+  <ex-document id="content">
+    <h1>Plan roles, one repair list, and each role's document</h1>
+    <p>A plan runs the real programs in its first step and says who does what. The Verifier hands over one list of faults. The Lead looks for the shared cause when a second round finds new ones. The Verifier's skill names <code>VERIFICATION.md</code>, and the Initiative Lead's names <code>RELEASE.md</code>.</p>
+    <p>Still open: the review of the written files, and the preview command, which the Reviewer's change waits for.</p>
+    <ol>
+      <li><a href="#requirements">Requirements</a>: what the owner asked and what happened.</li>
+      <li><a href="#specification">Specification</a>: the exact old and new text.</li>
+      <li><a href="#skill-design">Skill design</a>: the runs and where each rule lives.</li>
+      <li><a href="#skill-verification">Skill verification</a>: the questions a fresh agent must answer.</li>
+    </ol>
+    <ex-markdown id="requirements" label="Requirements" src="./requirements.md"></ex-markdown>
+    <ex-markdown id="specification" label="Specification" src="./specification.md"></ex-markdown>
+    <ex-markdown id="skill-design" label="Skill design" src="./skill-design.md"></ex-markdown>
+    <ex-markdown id="skill-verification" label="Skill verification" src="./skill-verification.md"></ex-markdown>
+  </ex-document>
+</body>
+</html>

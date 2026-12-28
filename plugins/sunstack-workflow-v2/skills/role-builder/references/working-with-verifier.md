@@ -34,7 +34,7 @@ IF you are about to change code for an observation, MUST load `sunstack-dev:prin
 - A route that can't reach the outcome calls for a change to your proof design inside the slice, or goes to the Lead when the plan's proof has to change.
 - A disagreement about the expected outcome, about whether an observation applies, or about who owns a fix is settled from the sources or sent to the Lead, as the pairing file says.
 
-When the Verifier's observation fails again after your second fix, apply the second-fix rule in The work before you write a third.
+When the Verifier's observation fails again after your second fix, apply the second-fix rule in The work before you write a third. When a second round finds new faults, start no repair before the Lead has named their shared cause, or that there is none.
 
 ## Report driver defects to the Verifier
 

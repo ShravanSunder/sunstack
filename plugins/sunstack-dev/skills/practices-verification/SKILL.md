@@ -40,7 +40,7 @@ The choice of probe and the judgment are yours, whoever makes the run. IF your g
 
 Return to your caller the claim and its expected-outcome source; the project skill used or the setup gap; the route or what it lacks, and the target; each observation run or reused, with where its evidence lives; each claim's and part's conclusion; and the gaps by kind, any unknown cause with the evidence that would decide it.
 
-For each failure you observed, whoever made the run and whether or not a pair exists, return one hand-back that carries:
+Return the failures in one hand-back. Each failure you observed, whoever made the run and whether or not a pair exists, is one entry that carries:
 
 - the failure as seen, on its target, and its kind: a product defect, a disputed expectation, a setup, driver or fixture failure, or an unknown cause;
 - the governing source that says it is wrong, or, where no product expectation decides it, exactly that: the expectation that is missing, or why none applies, as for a driver that crashed before reaching the product. Nothing is invented to fill this field;

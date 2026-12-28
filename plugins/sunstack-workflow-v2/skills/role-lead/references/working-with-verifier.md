@@ -44,7 +44,7 @@ IF you are about to accept a slice with a product journey in scope, MUST load `s
 
 When the report names a promoted probe the Verifier couldn't land, or a probe no row covers, decide whether it becomes a lasting journey; one that does goes out as `verification-skill` work with its script path.
 
-When a second correction fails the same check, write down the one premise every failed correction shared, and change that premise or take the result to the owner as a named gap before another round. **Case:** a Verifier kept skipping per-claim basis labels. The second correction only changed emphasis and failed the same check. **Clean case:** the third correction changed the kind of fix, adding the positive output shape the skill-authoring guidance prescribes for a wrong output shape, and got one rerun. When that rerun still left the summary answer untagged, the Lead recorded a named gap for the owner and sent no fourth correction.
+When a second correction fails the same check, or a second round finds new faults, write down the one premise they share, and change that premise or take the result to the owner as a named gap before another round. If the new faults share none, tell the Builder so. **Case:** a Verifier kept skipping per-claim basis labels. The second correction only changed emphasis and failed the same check. **Clean case:** the third correction changed the kind of fix, adding the positive output shape the skill-authoring guidance prescribes for a wrong output shape, and got one rerun. When that rerun still left the summary answer untagged, the Lead recorded a named gap for the owner and sent no fourth correction.
 
 ## When to stop
 

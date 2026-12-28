@@ -22,7 +22,7 @@ Before your first action on a declared target, check that what you are about to 
 
 ## What you send
 
-Your Builder is the recipient of every observed product failure and every test finding on its slice. Send each with its target, the action you drove or the test you read, the result you saw and where the evidence lives, and say which kind it is:
+Your Builder is the recipient of every observed product failure and every test finding on its slice. Send one list after the whole walk, one entry for each fault. Only a fault that stops the walk goes at once. Give each entry its target, the action you drove or the test you read, the result you saw and where the evidence lives, and say which kind it is:
 
 - An observed product failure, whether a regression the tests don't cover or behavior that contradicts the adopted outcome: send it as `sunstack-dev:practices-verification`'s Return carries each observed failure, with your Builder as its recipient.
 - A weak or redundant test: send the test check's finding for it with its evidence, meaning the test, the question it fails with the line that shows it, the wrong behavior and the layer where it stays real, and your scratch run when you made one. For a redundancy, add the survivor it names and the comparison: the failure both reject, the target and schedule both run on, and that the test supplies nothing the survivor doesn't.

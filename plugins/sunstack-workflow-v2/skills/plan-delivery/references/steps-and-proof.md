@@ -46,7 +46,9 @@ Place an integration gate at the earliest step where separately changed componen
 
 The Verification Design already chose how each rule is shown to hold. Each planned check (`V` id) gives its "proven by" statement, its journey or reused test, and its passing condition in its cases. Put each check in the step where its passing condition can first be met. Then schedule when it runs and with which command. Do not re-choose its observation, boundary, target, or passing condition. A check whose journey is `needed:` gets a build step before the step that observes through it. A step that can't earn its check as written goes back with `verification-design-gap`, the check and the evidence. That happens when no command reaches the target, or when the step's change would let a wrong build pass the condition.
 
-Place a batch boundary only where the plan schedules a required independent observation before dependent work starts: put it after the step that observation covers, and start the dependent step after the observation reports. There the Builder declares the paired Verifier's target, as its role skill says. Local proof and integration gates the executor runs keep their timing and declare no Verifier target. With no required independent observation inside an assignment, the whole assignment is one batch. One PR can hold several batches.
+When a deliverable builds or changes a path that a person or an agent uses, its first step runs that whole path thinly with the real programs, and the Verifier observes it before the next step starts. A journey that is still missing is built inside that first step. Place a batch boundary there, and elsewhere only where the plan schedules a required independent observation before dependent work starts: put it after the step that observation covers, and start the dependent step after the observation reports. There the Builder declares the paired Verifier's target, as its role skill says. Local proof and integration gates the executor runs keep their timing and declare no Verifier target. With no required independent observation inside an assignment, the whole assignment is one batch. One PR can hold several batches.
+
+The Builder builds and proves a step, the Verifier observes at each batch boundary, an Operator takes a prescribed run or collection, and the Reviewer comes last, after the Lead accepts the whole. `practices-manage-agents` owns their forms, models and commissions.
 
 For each step, name:
 
@@ -54,6 +56,7 @@ For each step, name:
 records it serves
 reads
 write surfaces
+batch boundary or Operator run, when there is one
 planned checks it earns, with the command or journey and when it runs
 pre-change signal or approved exception
 the proof it must produce: wrong behavior, layer, oracle source

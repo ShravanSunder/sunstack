@@ -1,5 +1,6 @@
 # Changelog
 
+- [2026-12-28 One workflow, two new names, and setup-repo (v2 0.28.0, dev 3.22.0)](2026-12-28-builder-plan-delivery-setup-repo.md)
 - [2026-12-25 Allow standing owner grants and authorized release processes in role-initiative-lead (v2 0.27.1)](2026-12-25-initiative-lead-standing-merge-deploy-grant.md)
 - [2026-12-21 Delegate approval duty and one-level ordinary Lead seating in sunstack-workflow-v2](2026-12-21-delegate-approval-duty-and-one-level-seating.md)
 - [2026-12-20 Replace Terra and Sol with OpenAI Astra (6.3+) in practices-manage-agents (v2 0.26.2)](2026-12-20-manage-agents-astra-catalog.md)

@@ -1,0 +1,8 @@
+# 2026-12-28 One workflow, two new names, and `setup-repo` (`sunstack-workflow-v2` `0.28.0`, `sunstack-dev` `3.22.0`)
+
+- **Deleted:** the plugin `sunstack-workflow-v1`, with the exceptions, maps and tests that existed only for it.
+- **Renamed:** 🐒 Implementer is ⚒️ Builder (`role-builder`, `role: builder`), and `plan-implementation` is `plan-delivery`. Boards and design records keep the stored word `implementer`.
+- **New:** `setup-repo` sets up a repository's agent files and keeps them in step; `docs-maintain` teaches what `VERIFICATION.md`, `RELEASE.md` and `AUTOMATIONS.md` hold.
+- **Changed:** a plan's first step runs the whole path with the real programs; the Verifier sends one list of faults; a second round with new faults waits for the Lead; the Verifier starts from `VERIFICATION.md` and a release from `RELEASE.md`.
+- **Validation:** results are on the pull request. Behavior beyond the trigger trials is not yet evaluated.
+- **Platform / refresh:** after merge, refresh every client on every Mac while no Builder is working; uninstall `sunstack-workflow-v1`.
