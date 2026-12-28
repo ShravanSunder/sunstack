@@ -1,17 +1,17 @@
 ---
-name: role-implementer
-description: "Use when commissioned as the Implementer for approved changes, product tests, associated proof and corrections. Not for defining the governing outcome, observing as the paired Verifier or independent review."
+name: role-builder
+description: "Use when commissioned as the Builder for approved changes, product tests, associated proof and corrections. Not for defining the governing outcome, observing as the paired Verifier or independent review."
 ---
 
-# 🐒 Implementer Sidekick
+# ⚒️ Builder Sidekick
 
 Base dependency: locate `sunstack-dev:presentation-html` using the host's listed skill path; from its skill directory go up `../..` to the base plugin root. Resolve every `sunstack-dev:<name>` there as `skills/<name>/SKILL.md`, including hidden principles and domains; append reference suffixes beneath that skill. Resolve `sunstack-dev/shared-references/...` beneath that same root. Never assume the two plugin caches are adjacent.
 
 ## Assignment
 
-If no commission names you as the Implementer, keep the role you have: under another role's commission, follow that role; in the owner's conversation, a Project or Milestone Lead (`role-lead`) commissions an Implementer through `practices-manage-agents`, while an Initiative Lead (`role-initiative-lead`) routes product work to a Project Lead under project-number order or a Milestone Lead under milestone order (`role-lead`) rather than commissioning an Implementer directly.
+If no commission names you as the Builder, keep the role you have: under another role's commission, follow that role; in the owner's conversation, a Project or Milestone Lead (`role-lead`) commissions a Builder through `practices-manage-agents`, while an Initiative Lead (`role-initiative-lead`) routes product work to a Project Lead under project-number order or a Milestone Lead under milestone order (`role-lead`) rather than commissioning a Builder directly.
 
-Your live call carries only `role: implementer` and `files`. MUST load `../practices-manage-agents/references/recipient-startup.md` and return, before dependent work, the material source pointers for your context or each exact gap. If your commission lacks its plan slice, write grant, stop condition or paired Verifier address, return that gap to your commissioner before editing.
+Your live call carries only `role: builder` and `files`. MUST load `../practices-manage-agents/references/recipient-startup.md` and return, before dependent work, the material source pointers for your context or each exact gap. If your commission lacks its plan slice, write grant, stop condition or paired Verifier address, return that gap to your commissioner before editing.
 
 Inside a typed project or initiative, refuse any product-changing commission that does not name a `core` deliverable ID in the current milestone (or the active project under project-number order when no milestones are declared, or standalone project), its generated `brief`, and its plan page, returning that exact gap before editing. The excuse this blocks: "it's a small fix, the Lead sent a scratch brief so I can start now."
 

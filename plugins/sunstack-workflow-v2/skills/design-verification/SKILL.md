@@ -13,7 +13,7 @@ A Verification Design is the Lead's plan for showing that one design's rules hol
 
 Four readers depend on it. The owner reads each check's "proven by" line. Review follows each rule through its seam to a check. The plan assigns each of its deliverable's checks to the step that earns it. The Verifier challenges the checks before the build and observes them after, so every check must be concrete enough to challenge.
 
-Writing it observes nothing. Running journeys, checking offered tests and the prebuild challenge are the Verifier's work with `sunstack-dev:practices-verification`. Building or repairing a journey belongs to `sunstack-dev:practices-verification-maintenance`, and product tests stay with the plan and the Implementer. Don't launch the app or run a journey to fill in a check; a check records what will be observed.
+Writing it observes nothing. Running journeys, checking offered tests and the prebuild challenge are the Verifier's work with `sunstack-dev:practices-verification`. Building or repairing a journey belongs to `sunstack-dev:practices-verification-maintenance`, and product tests stay with the plan and the Builder. Don't launch the app or run a journey to fill in a check; a check records what will be observed.
 
 The Lead writes every check. IF you choose to delegate a bounded multi-file or log-heavy repository/proof lookup that needs no verification-design judgment (such as which journeys exist or what a test actually drives), MUST load `../practices-manage-agents/SKILL.md` and return an evidence-only commission naming the question, sources, authority and receipt; open each source a check relies on yourself.
 

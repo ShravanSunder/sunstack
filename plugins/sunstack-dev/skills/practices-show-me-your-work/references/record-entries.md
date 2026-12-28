@@ -42,7 +42,7 @@ Every row carries these tags:
 | Tag | Meaning |
 | --- | --- |
 | its kind | one of the ten below |
-| `who:<role>` | who decided, did or assumed it: `owner`, `lead`, `advisor`, `implementer`, `verifier`, `reviewer`, `researcher` or `operator`. An owner decision the Lead writes is `who:owner`; the writer stamp still shows the Lead. Older rows' `who:sidekick` reads as a helper |
+| `who:<role>` | who decided, did or assumed it: `owner`, `lead`, `advisor`, `builder`, `verifier`, `reviewer`, `researcher` or `operator`. An owner decision the Lead writes is `who:owner`; the writer stamp still shows the Lead. Older rows' `who:sidekick` reads as a helper, and `who:implementer` as the Builder |
 | `stream:<workstream>` | the workstream it belongs to: the plain label the Lead gave the part of the design or plan, such as `stream:page-experiments` (lower case, spaces as hyphens). Your governing files name yours. Older rows carry `part:<id>` instead; read it as their workstream |
 | the work's tag | the tag every row of this work carries, such as `design-documents` |
 

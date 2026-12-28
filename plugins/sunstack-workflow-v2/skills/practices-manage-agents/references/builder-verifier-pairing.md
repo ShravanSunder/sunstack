@@ -1,6 +1,6 @@
 # Implementation and verification pairing
 
-Rules for the Implementer and its paired Verifier (and Lead when pinning targets or settling disputed expectations).
+Rules for the Builder and its paired Verifier (and Lead when pinning targets or settling disputed expectations).
 
 Expected inputs: the governing sources your commission names, and your pair's address from your packet.
 
@@ -32,7 +32,7 @@ Whoever declares a target for an observation names its commit, its build or inst
 
 ## Held-out evaluations
 
-When the Verifier runs a held-out evaluation of skill or agent behavior, its cases and checks stay out of everything the Implementer reads, including the plan and the pair's messages. Ordinary product proof stays visible to both sides.
+When the Verifier runs a held-out evaluation of skill or agent behavior, its cases and checks stay out of everything the Builder reads, including the plan and the pair's messages. Ordinary product proof stays visible to both sides.
 
 ## Examples
 
@@ -40,11 +40,11 @@ The tests and messages below are illustrative.
 
 ### Failed: the pair agreed on a new expected order
 
-The Implementer's ordering test fails because its assertion demands one global order and messages from two panes interleave. The Implementer proposes asserting whatever order the code produces, and the Verifier agrees. Both runs go green, and neither report keeps the earlier failure. The pair set the oracle by agreement, and the Lead never saw the question.
+The Builder's ordering test fails because its assertion demands one global order and messages from two panes interleave. The Builder proposes asserting whatever order the code produces, and the Verifier agrees. Both runs go green, and neither report keeps the earlier failure. The pair set the oracle by agreement, and the Lead never saw the question.
 
 ### Clean: a source passage settles one part, the Lead the rest
 
-The pair opens the original contract. It requires order within each pane and says nothing about order across panes. The Implementer changes the assertion to per-pane order, cites the passage and keeps the earlier failing result. The Verifier sends Lead the cross-pane question with both readings, passage and observation. Lead investigates the existing authority or takes an unsettled owner choice to the owner; both sides continue slices that do not depend on the answer.
+The pair opens the original contract. It requires order within each pane and says nothing about order across panes. The Builder changes the assertion to per-pane order, cites the passage and keeps the earlier failing result. The Verifier sends Lead the cross-pane question with both readings, passage and observation. Lead investigates the existing authority or takes an unsettled owner choice to the owner; both sides continue slices that do not depend on the answer.
 
 ## When to stop
 

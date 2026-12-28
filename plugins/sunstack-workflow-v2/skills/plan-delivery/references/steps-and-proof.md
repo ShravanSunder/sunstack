@@ -46,7 +46,7 @@ Place an integration gate at the earliest step where separately changed componen
 
 The Verification Design already chose how each rule is shown to hold. Each planned check (`V` id) gives its "proven by" statement, its journey or reused test, and its passing condition in its cases. Put each check in the step where its passing condition can first be met. Then schedule when it runs and with which command. Do not re-choose its observation, boundary, target, or passing condition. A check whose journey is `needed:` gets a build step before the step that observes through it. A step that can't earn its check as written goes back with `verification-design-gap`, the check and the evidence. That happens when no command reaches the target, or when the step's change would let a wrong build pass the condition.
 
-Place a batch boundary only where the plan schedules a required independent observation before dependent work starts: put it after the step that observation covers, and start the dependent step after the observation reports. There the Implementer declares the paired Verifier's target, as its role skill says. Local proof and integration gates the executor runs keep their timing and declare no Verifier target. With no required independent observation inside an assignment, the whole assignment is one batch. One PR can hold several batches.
+Place a batch boundary only where the plan schedules a required independent observation before dependent work starts: put it after the step that observation covers, and start the dependent step after the observation reports. There the Builder declares the paired Verifier's target, as its role skill says. Local proof and integration gates the executor runs keep their timing and declare no Verifier target. With no required independent observation inside an assignment, the whole assignment is one batch. One PR can hold several batches.
 
 For each step, name:
 
@@ -64,15 +64,15 @@ pull request: the deliverable's one PR unless the owner chose a split
 stop/replan condition
 ```
 
-A step's reads are the record ids and page sections it realizes or earns, each with its path. That one list is the Implementer's required reads for the step and the step's explanation on the plan page, so neither keeps a list of its own.
+A step's reads are the record ids and page sections it realizes or earns, each with its path. That one list is the Builder's required reads for the step and the step's explanation on the plan page, so neither keeps a list of its own.
 
-Each step names the proof it must produce, and the Implementer chooses the tests that produce it. A step's focused proof never stands in for its planned checks. MUST load `sunstack-dev:principle-write-tests-that-can-fail` before you name the steps' proof, and return, for each step, the wrong behavior its proof must fail on as its pre-change signal, the cheapest layer where that behavior stays real, and its expected value taken from the scoped record, recorded as the step's oracle. Add broader proof only for wiring or regression reach the focused proof cannot cover. A full-suite run cannot prove a behavior no planned check observes.
+Each step names the proof it must produce, and the Builder chooses the tests that produce it. A step's focused proof never stands in for its planned checks. MUST load `sunstack-dev:principle-write-tests-that-can-fail` before you name the steps' proof, and return, for each step, the wrong behavior its proof must fail on as its pre-change signal, the cheapest layer where that behavior stays real, and its expected value taken from the scoped record, recorded as the step's oracle. Add broader proof only for wiring or regression reach the focused proof cannot cover. A full-suite run cannot prove a behavior no planned check observes.
 
 When the repository defines proof-layer names, those names win; record the source. When it is silent, write `project silent` and use the ordinary unit, integration, smoke, and end-to-end names. When one rule covers the cases, plan a property or a table of that rule. A single example is enough only when the claim is that one case.
 
 When existing tests overlap the step, return `keep`, `repair`, or `remove` for each. A `remove` row carries one of three proofs: a replacement that fails on the same wrong behavior, redundancy shown by a kept test that already fails on it, or a dead contract shown by the governing change that retires it. A new test that looks similar proves none of the three. A snapshot or fixture with no live contract is a dead-contract candidate and still needs that proof before removal.
 
-The property-or-example choice and each disposition are the step's proof obligations; the Implementer writes the tests that meet them.
+The property-or-example choice and each disposition are the step's proof obligations; the Builder writes the tests that meet them.
 
 ## Catch Proof That Can Pass for the Wrong Reason
 

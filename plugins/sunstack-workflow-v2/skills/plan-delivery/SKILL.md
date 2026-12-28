@@ -1,9 +1,9 @@
 ---
-name: plan-implementation
+name: plan-delivery
 description: "Use when writing or revising the implementation plan for one deliverable of a reviewed project design: its named steps and how each is built and proven. Not for designing it (design-*)."
 ---
 
-# Plan Implementation
+# Plan Delivery
 
 Base dependency: locate `sunstack-dev:presentation-html` using the host's listed skill path; from its skill directory go up `../..` to the base plugin root. Resolve every `sunstack-dev:<name>` there as `skills/<name>/SKILL.md`, including hidden principles and domains; append reference suffixes beneath that skill. Resolve `sunstack-dev/shared-references/...` beneath that same root. Read `sunstack-dev:demistify-explainer` locally; its remote-fetch lines do not apply for ordinary `v1/` pages. Never assume the two plugin caches are adjacent.
 

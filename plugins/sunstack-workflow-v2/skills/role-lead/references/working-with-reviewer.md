@@ -30,7 +30,7 @@ Dispose of each finding at its anchor. Open the anchor, then accept it and route
 
 An inherited design or implementation defect is in scope when it invalidates this delivery's approved obligation or claim; unrelated old defects remain separate observations. If the Reviewer still shows a failure after your rejection, preserve its anchored conclusion and the disputed state. Your disposition cannot turn that into a clean review. Settle it through deciding evidence or bring an unresolved owner-meaning, scope or proof-waiver decision to the owner with both readings; do not substitute your own interpretation of correctness.
 
-For accepted findings, route product/test repairs to Implementer and apparatus repairs to Verifier, then recheck only affected acceptance and deciding proof first. Record the whole correction pass in its governing file as the procedure defines, then send only `reviewer`/`files` back to the same review lead once. It keeps its review history and verifies the corrected anchors against it. A new reviewer would start the review over and can't tell a fixed finding from a new one.
+For accepted findings, route product/test repairs to Builder and apparatus repairs to Verifier, then recheck only affected acceptance and deciding proof first. Record the whole correction pass in its governing file as the procedure defines, then send only `reviewer`/`files` back to the same review lead once. It keeps its review history and verifies the corrected anchors against it. A new reviewer would start the review over and can't tell a fixed finding from a new one.
 
 ## When to stop
 

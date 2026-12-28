@@ -60,14 +60,15 @@ describe("split role-checker into role-verifier and role-reviewer (S1-S5)", () =
       "plugins/sunstack-workflow-v2/skills/role-verifier/SKILL.md",
       "plugins/sunstack-workflow-v2/skills/role-verifier/agents/openai.yaml",
       "plugins/sunstack-workflow-v2/skills/role-verifier/references/working-with-lead.md",
-      "plugins/sunstack-workflow-v2/skills/role-verifier/references/working-with-implementer.md",
+      "plugins/sunstack-workflow-v2/skills/role-verifier/references/working-with-builder.md",
       "plugins/sunstack-workflow-v2/skills/role-reviewer/SKILL.md",
       "plugins/sunstack-workflow-v2/skills/role-reviewer/agents/openai.yaml",
       "plugins/sunstack-workflow-v2/skills/role-reviewer/references/working-with-lead.md",
-      "plugins/sunstack-workflow-v2/skills/practices-manage-agents/references/implementer-verifier-pairing.md",
+      "plugins/sunstack-workflow-v2/skills/practices-manage-agents/references/builder-verifier-pairing.md",
+      "plugins/sunstack-workflow-v2/skills/role-lead/references/working-with-builder.md",
       "plugins/sunstack-workflow-v2/skills/role-lead/references/working-with-verifier.md",
       "plugins/sunstack-workflow-v2/skills/role-lead/references/working-with-reviewer.md",
-      "plugins/sunstack-workflow-v2/skills/role-implementer/references/working-with-verifier.md",
+      "plugins/sunstack-workflow-v2/skills/role-builder/references/working-with-verifier.md",
     ];
 
     // Act & Assert
@@ -87,7 +88,7 @@ describe("split role-checker into role-verifier and role-reviewer (S1-S5)", () =
       "plugins/sunstack-workflow-v2/skills/role-verifier/references/working-with-lead.md",
     );
     const withImpl = readRepoFile(
-      "plugins/sunstack-workflow-v2/skills/role-verifier/references/working-with-implementer.md",
+      "plugins/sunstack-workflow-v2/skills/role-verifier/references/working-with-builder.md",
     );
     const offeredTests = readRepoFile(
       "plugins/sunstack-dev/skills/practices-testing/references/offered-tests.md",
@@ -104,7 +105,7 @@ describe("split role-checker into role-verifier and role-reviewer (S1-S5)", () =
     expect(offeredTests).toContain("MUST load `../../principle-write-tests-that-can-fail/SKILL.md`");
     expect(skill).toContain("`sunstack-dev:principle-prove-it-works`");
     expect(skill).toContain("`references/working-with-lead.md`");
-    expect(skill).toContain("`references/working-with-implementer.md`");
+    expect(skill).toContain("`references/working-with-builder.md`");
     expect(skill).toContain("Building or updating the skill comes first");
     expect(skill).toContain(
       "no mutation or property strategy, product-suite write grant or general verification framework follows from this role",
@@ -114,8 +115,8 @@ describe("split role-checker into role-verifier and role-reviewer (S1-S5)", () =
     const shortDesc = yaml.match(/short_description:\s*"([^"]+)"/)?.[1] ?? "";
     expect(shortDesc.length).toBeGreaterThanOrEqual(25);
     expect(shortDesc.length).toBeLessThanOrEqual(64);
-    expect(withLead).toContain("implementer-verifier-pairing.md");
-    expect(withImpl).toContain("implementer-verifier-pairing.md");
+    expect(withLead).toContain("builder-verifier-pairing.md");
+    expect(withImpl).toContain("builder-verifier-pairing.md");
   });
 
   test("S3: role-reviewer preserves its base dependency, commissioning and map-batch admission and conditionally loads practices-review", () => {

@@ -12,7 +12,7 @@ For repeated questions about storage ownership, Lead keeps the investigation and
 
 ## One owning pair, smaller native tasks
 
-The design defines a search API and settings behavior. Lead supplies workstreams, the shared contract, dependencies, sequencing and completion proof. The owning Implementer reads those docs as a `complete-design`, chooses internal code layout, private helpers and product tests, and works directly with its Verifier.
+The design defines a search API and settings behavior. Lead supplies workstreams, the shared contract, dependencies, sequencing and completion proof. The owning Builder reads those docs as a `complete-design`, chooses internal code layout, private helpers and product tests, and works directly with its Verifier.
 
 Use the whole assignment's real span to choose the owning Sidekicks. For a Cross-domain workstream, choose an Implementation catalog row paired with a different-lineage Verification catalog row from `SKILL.md`; when no eligible different-lineage Verifier Sidekick is available, stop dependent work and return the exact capability gap unless the owner cites an explicit `owner waiver`. Helpers below use their own task's span:
 
@@ -20,19 +20,19 @@ Use the whole assignment's real span to choose the owning Sidekicks. For a Cross
 - A separable Cross-domain change can use its corresponding implementation row (never downgrading below the parent's authorized model). Disjoint writes may run concurrently; coupled interfaces remain with the parent or run in order.
 - Prescribed log extraction or a CI watch can go to an Operator from the catalog as `exact-steps`. Even as a native Subagent, it uses formal role/files and current recipient startup. Its observations support the parent's proof.
 
-The implementation jobs are native tasks, not extra Implementer Sidekicks or role packets. A completed helper does not prove the settings screen uses the real search API; Implementer integrates it and the workstream Verifier observes that interaction.
+The implementation jobs are native tasks, not extra Builder Sidekicks or role packets. A completed helper does not prove the settings screen uses the real search API; Builder integrates it and the workstream Verifier observes that interaction.
 
 ## A design break versus an implementation decision
 
-The plan requires deterministic shutdown proof, but the service exposes no completion signal. Adding a new signal changes a contract: Implementer opens the shutdown source and sends Lead the failed assumption, evidence and consequence before that change. Lead settles the contract and updates the governing design/plan. Implementer then chooses the internal event handling, product tests and any bounded native tasks under the settled `complete-design`.
+The plan requires deterministic shutdown proof, but the service exposes no completion signal. Adding a new signal changes a contract: Builder opens the shutdown source and sends Lead the failed assumption, evidence and consequence before that change. Lead settles the contract and updates the governing design/plan. Builder then chooses the internal event handling, product tests and any bounded native tasks under the settled `complete-design`.
 
-An ordinary implementation defect inside the existing contract stays with Implementer and its Verifier. They do not route each repair through Lead or redefine the expected outcome between themselves.
+An ordinary implementation defect inside the existing contract stays with Builder and its Verifier. They do not route each repair through Lead or redefine the expected outcome between themselves.
 
 ## Rejected vague brief versus `complete-design`
 
-**Rejected:** Lead skims the top of an existing panel file and commissions Implementer to "add an approval panel matching existing styling". The brief omits verified existing owners (`file:line`), component reuse, empty/disabled/long-content states and allowed new files, delegating UI design. Implementer stops before editing and returns the design gap to Lead instead of inventing a parallel panel.
+**Rejected:** Lead skims the top of an existing panel file and commissions Builder to "add an approval panel matching existing styling". The brief omits verified existing owners (`file:line`), component reuse, empty/disabled/long-content states and allowed new files, delegating UI design. Builder stops before editing and returns the design gap to Lead instead of inventing a parallel panel.
 
-**Clean (`complete-design`):** Lead reads the existing panel file in full (or inspects decisive `file:line` anchors from a read-only native survey subagent), checks relevant prior specs and open PRs, and supplies the verified existing owner (`file:line`), reused component, zero unapproved new view files, settled empty/disabled/long-content states, routing, contract and proof condition. Implementer chooses internal code layout, private helpers and product tests inside that settled design.
+**Clean (`complete-design`):** Lead reads the existing panel file in full (or inspects decisive `file:line` anchors from a read-only native survey subagent), checks relevant prior specs and open PRs, and supplies the verified existing owner (`file:line`), reused component, zero unapproved new view files, settled empty/disabled/long-content states, routing, contract and proof condition. Builder chooses internal code layout, private helpers and product tests inside that settled design.
 
 ## Cross-system work stays integrated
 
@@ -44,7 +44,7 @@ A written contract enables decomposition; it does not erase the combined system 
 
 Verifier has a declared build, expected behavior and a Local or Cross-domain UI journey. Use a browser/UI verification catalog row from `SKILL.md` when the browser/computer tools and grant exist. The helper observes the real entry point and visible outcome, returning target, steps, observations, evidence and gaps. It may repair only granted verification apparatus, not product code/tests or the oracle. Use a context without authorship of that implementation.
 
-Verifier checks the evidence, resolves reproductions/rechecks directly with Implementer, and sends its original full actionable report to Lead. Native helper completion does not replace that report.
+Verifier checks the evidence, resolves reproductions/rechecks directly with Builder, and sends its original full actionable report to Lead. Native helper completion does not replace that report.
 
 ## Independent checks sharing a fixture
 
@@ -55,11 +55,11 @@ Two probes reset one database and overwrite `result.log`. Their questions differ
 Put the design, workstream, grant, pair and ending check in current governing sources. The formal live content is only:
 
 ```json
-{ "role": "implementer", "files": ["docs/specs/search/plan.md", "docs/wip/search-assignment.md"] }
+{ "role": "builder", "files": ["docs/specs/search/plan.md", "docs/wip/search-assignment.md"] }
 ```
 
 The same shape carries continuations and corrections (`role: verifier`, `role: reviewer`, etc.) against current files. A parent-owned native implementation or verification task instead receives bounded task/source context through the host interface with model/effort metadata, with no formal role startup; a native Operator still uses the formal `role`/`files` object above.
 
 ## Acceptance before outside review
 
-After required proof, Lead inspects changes and original verification evidence and authors five-condition acceptance before outside review (choosing a Reviewer from a different lineage than Implementer under the catalog's Independent review rules). If the owner paused one provider to conserve tokens while a second provider implemented and a third verified, commission a separate fresh Sidekick from that third provider for review (different lineage from Implementer, zero authoring history) instead of falling back to an ask-first or unlisted model. A prescribed push/watch/publish procedure after clean review may go to an Operator; readiness judgment stays with Lead and merge authority with the owner.
+After required proof, Lead inspects changes and original verification evidence and authors five-condition acceptance before outside review (choosing a Reviewer from a different lineage than Builder under the catalog's Independent review rules). If the owner paused one provider to conserve tokens while a second provider implemented and a third verified, commission a separate fresh Sidekick from that third provider for review (different lineage from Builder, zero authoring history) instead of falling back to an ask-first or unlisted model. A prescribed push/watch/publish procedure after clean review may go to an Operator; readiness judgment stays with Lead and merge authority with the owner.

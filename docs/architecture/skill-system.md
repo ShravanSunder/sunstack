@@ -14,8 +14,8 @@ The `sunstack-dev` layers separate decisions that change for different reasons. 
 
 | Family | Owns | Example |
 | --- | --- | --- |
-| Phases | One engineering step, its artifact and its judgment | `design-specification`, `design-program`, `plan-implementation` |
-| `role-*` | The assigned agent's responsibility, relationships and authority boundary | `role-lead`, `role-implementer`, `role-verifier` |
+| Phases | One engineering step, its artifact and its judgment | `design-specification`, `design-program`, `plan-delivery` |
+| `role-*` | The assigned agent's responsibility, relationships and authority boundary | `role-lead`, `role-builder`, `role-verifier` |
 | `practices-*` | Reusable methods used when the work calls for them | Research, tracing behavior, verification, collaboration, PR wrap-up (`practices-wrapup`) and cleanup |
 | `ops-*`, `audit-*`, `presentation-*` | Operational, audit and presentation methods alongside practices | Linear tracking, security review, HTML explainers |
 | Tool manuals | Exact calls, identities, receipts and errors for a tool | `agent-collaboration` |
@@ -45,7 +45,7 @@ The [skill-crafting model](../../plugins/skill-authoring/skills/domain-skill-cra
 
 A role answers what the agent owns. A form answers how the agent is hosted and continued. A model is selected separately for the job. The one table of roles, forms and models is in [practices-manage-agents](../../plugins/sunstack-workflow-v2/skills/practices-manage-agents/SKILL.md#roles-and-forms); each role's own skill holds its responsibility and handback.
 
-A Sidekick is a separately managed session reused by address. A subagent is a child of its parent session. The Implementer and the Verifier of a workstream are paired: the Implementer owns repairs, the Verifier observes and maintains the verification apparatus. The Reviewer stays independent of authorship. The Lead opens the decisive source and evidence before accepting. A delivery receipt proves delivery at its reported stage; it is not acceptance.
+A Sidekick is a separately managed session reused by address. A subagent is a child of its parent session. The Builder and the Verifier of a workstream are paired: the Builder owns repairs, the Verifier observes and maintains the verification apparatus. The Reviewer stays independent of authorship. The Lead opens the decisive source and evidence before accepting. A delivery receipt proves delivery at its reported stage; it is not acceptance.
 
 Loading a role file changes no filesystem or publication permission. Merge authority comes from the current request; readiness alone never grants it.
 
@@ -70,7 +70,7 @@ The [rendering reference](../../plugins/sunstack-dev/shared-references/diagram-r
 
 ## From design to delivery
 
-Design-only work ends at its reviewed design or exact gap. [plan-implementation](../../plugins/sunstack-workflow-v2/skills/plan-implementation/SKILL.md) writes the plan for one deliverable of a reviewed design, and a superseding plan when a ready plan's meaning changes. The Implementer builds it, the Verifier observes it, the Lead accepts it, and then an independent Reviewer judges it with [practices-review](../../plugins/sunstack-dev/skills/practices-review/SKILL.md). [PR wrap-up](../../plugins/sunstack-dev/skills/practices-wrapup/SKILL.md) handles publication, checks, comments, mergeability and an authorized merge. Source review, tests, real-system observation, installed delivery, PR readiness and merge are separate claims.
+Design-only work ends at its reviewed design or exact gap. [plan-delivery](../../plugins/sunstack-workflow-v2/skills/plan-delivery/SKILL.md) writes the plan for one deliverable of a reviewed design, and a superseding plan when a ready plan's meaning changes. The Builder builds it, the Verifier observes it, the Lead accepts it, and then an independent Reviewer judges it with [practices-review](../../plugins/sunstack-dev/skills/practices-review/SKILL.md). [PR wrap-up](../../plugins/sunstack-dev/skills/practices-wrapup/SKILL.md) handles publication, checks, comments, mergeability and an authorized merge. Source review, tests, real-system observation, installed delivery, PR readiness and merge are separate claims.
 
 `practices-verification` observes the adopted outcome through the project's own `verify-<app>` skill when available. [Verification maintenance](../../plugins/sunstack-dev/skills/practices-verification-maintenance/SKILL.md) builds and updates that recipe. Lasting journeys use self-describing scripts in the project's own script location; the skill indexes when, why and how to use them. Temporary probes stay with task evidence until their results are retained. The apparatus's owner does not repair product code or redefine the expected outcome to make a run pass.
 

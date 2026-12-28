@@ -28,7 +28,7 @@ describe("practices-manage-agents model catalog invariants", () => {
   const workflowV2Agents = readRepoFile("plugins/sunstack-workflow-v2/AGENTS.md");
 
   test("SKILL.md enforces Astra 6.3+ floor, removes Sol, keeps Terra browser-only, and prevents native-child downgrade", () => {
-    const implSection = sectionBetween(manageAgents, "### 🐒 Implementation", "### 🔬 Verification");
+    const implSection = sectionBetween(manageAgents, "### ⚒️ Implementation", "### 🔬 Verification");
     const verifySection = sectionBetween(
       manageAgents,
       "### 🔬 Verification",

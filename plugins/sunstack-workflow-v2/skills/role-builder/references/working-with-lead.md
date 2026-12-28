@@ -34,7 +34,7 @@ Corrections come back as role/files in the same session. Before acting on one, r
 
 IF the Lead routes a review finding to you, MUST load `sunstack-dev:principle-verify-before-accepting` and return its anchor, opened before you change anything, then the fix or the evidence that it doesn't hold.
 
-IF a Lead response addresses a disputed expected outcome, load `../../practices-manage-agents/references/implementer-verifier-pairing.md` and return its deciding original source or owner-authorized change, resulting action and unresolved dependent hold before changing tests or code. Send that sourced disposition directly to your Verifier.
+IF a Lead response addresses a disputed expected outcome, load `../../practices-manage-agents/references/builder-verifier-pairing.md` and return its deciding original source or owner-authorized change, resulting action and unresolved dependent hold before changing tests or code. Send that sourced disposition directly to your Verifier.
 
 ## Examples
 
@@ -46,11 +46,11 @@ Two helpers edit disjoint parser and display paths under your approved context. 
 
 ### Failed: green checks handed back as a finished skill
 
-An Implementer rewrites a role skill, runs the link check and the test suite, and hands back "done, all checks green". Review then finds three em dashes, a not-X-but-Y contrast, a bold label on every list item and a citation whose action repeats its link text, none of which the structural checks looked at. The handback owed the inventory, each tell and check item fixed or kept with a reason.
+A Builder rewrites a role skill, runs the link check and the test suite, and hands back "done, all checks green". Review then finds three em dashes, a not-X-but-Y contrast, a bold label on every list item and a citation whose action repeats its link text, none of which the structural checks looked at. The handback owed the inventory, each tell and check item fixed or kept with a reason.
 
 ### Clean: a correction on the same session
 
-The Lead sends the same Implementer a review finding that a reference's call site names no return. The Implementer opens the current correction source, reads the affected file in full and confirms the gap, reusing unchanged role/practice reads. It adds the return, reruns the link check and the inventory over that file, and hands back the change with the finding's anchor, the checks it reran and the one item it kept, with the reason.
+The Lead sends the same Builder a review finding that a reference's call site names no return. The Builder opens the current correction source, reads the affected file in full and confirms the gap, reusing unchanged role/practice reads. It adds the return, reruns the link check and the inventory over that file, and hands back the change with the finding's anchor, the checks it reran and the one item it kept, with the reason.
 
 ## When to stop
 

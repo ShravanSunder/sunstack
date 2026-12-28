@@ -6,7 +6,7 @@ Expected inputs: the Verifier's address from your packet, your plan slice, and t
 
 Return: the setup and target you sent your Verifier, and for each observation it returns, whose action it calls for.
 
-MUST load `../../practices-manage-agents/references/implementer-verifier-pairing.md` and return the governing sources the pair takes the expected outcome from, and any disagreement already waiting for the Lead.
+MUST load `../../practices-manage-agents/references/builder-verifier-pairing.md` and return the governing sources the pair takes the expected outcome from, and any disagreement already waiting for the Lead.
 
 ## Start the pair
 
@@ -46,15 +46,15 @@ The projects, paths and builds below are illustrative.
 
 ### Failed: the driver fixed under a product grant
 
-The Verifier's TUI driver reports no completion because it reads a prompt left over from the previous run. The Implementer holds writes to `src/` and `tests/`, edits `verify/tui/driver.ts` to clear the screen first, and tells the Verifier the driver is fixed. That path belongs to the Verifier, and the observation of the Implementer's work now runs through the Implementer's own edit. It owed the Verifier the reproduction instead, meaning the command, the captured screen with the stale prompt, and the commit.
+The Verifier's TUI driver reports no completion because it reads a prompt left over from the previous run. The Builder holds writes to `src/` and `tests/`, edits `verify/tui/driver.ts` to clear the screen first, and tells the Verifier the driver is fixed. That path belongs to the Verifier, and the observation of the Builder's work now runs through the Builder's own edit. It owed the Verifier the reproduction instead, meaning the command, the captured screen with the stale prompt, and the commit.
 
 ### Failed: the target that moved during the observation
 
-The Implementer declares commit `a1b2` and its build ready, then pushes a fix to the same branch and reinstalls the app while the Verifier is halfway through its journey. The Verifier's report names `a1b2`, but the second half of the journey ran on the new install. The observation matches no single build, so the Lead can't use it, and the Verifier has to run it again.
+The Builder declares commit `a1b2` and its build ready, then pushes a fix to the same branch and reinstalls the app while the Verifier is halfway through its journey. The Verifier's report names `a1b2`, but the second half of the journey ran on the new install. The observation matches no single build, so the Lead can't use it, and the Verifier has to run it again.
 
 ### Clean: each finding goes to its owner
 
-Before the build, the Verifier points out that the planned send test stubs the IPC call while the outcome is arrival in a declared pane. The Implementer replies with a real-path journey that checks arrival and keeps the stubbed test only for the routing rule. After the build it declares the commit, the install path, the configuration and how to start the app with the fixture, then starts the next slice in another worktree. The Verifier reports a missing case, two panes with the same title. The Implementer writes it as a regression test, sees it fail for that reason and fixes the code. It finds the driver's readiness check flaky, sends the Verifier the reproduction and leaves the driver alone.
+Before the build, the Verifier points out that the planned send test stubs the IPC call while the outcome is arrival in a declared pane. The Builder replies with a real-path journey that checks arrival and keeps the stubbed test only for the routing rule. After the build it declares the commit, the install path, the configuration and how to start the app with the fixture, then starts the next slice in another worktree. The Verifier reports a missing case, two panes with the same title. The Builder writes it as a regression test, sees it fail for that reason and fixes the code. It finds the driver's readiness check flaky, sends the Verifier the reproduction and leaves the driver alone.
 
 ## When to stop
 

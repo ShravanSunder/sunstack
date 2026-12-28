@@ -36,22 +36,22 @@ Keep the complete declared source snapshot available through the full account th
 
 These illustrative source notes teach composition, not facts or commands to copy into another project's page:
 
-- An implementer reports that `pytest tests/test_retries.py` exited `1`: the fixture reached three attempts at `assert attempts == 2`.
+- A Builder reports that `pytest tests/test_retries.py` exited `1`: the fixture reached three attempts at `assert attempts == 2`.
 - A decision report says, "Keep the existing two-attempt contract; correct the fixture configuration." Its authority is the existing contract, not a new owner choice.
-- The implementer then reports changing the fixture configuration from three attempts to the contract's two attempts.
-- A later implementer report says the same command passed five fixture cases, exit `0`, and explicitly leaves the real service untested.
-- The implementer also records its own choice to shorten the fixture's wait between attempts to 10 ms so the suite stays fast, noting that slow-response timing is no longer exercised. No owner direction or contract mentions the wait.
+- The Builder then reports changing the fixture configuration from three attempts to the contract's two attempts.
+- A later Builder report says the same command passed five fixture cases, exit `0`, and explicitly leaves the real service untested.
+- The Builder also records its own choice to shorten the fixture's wait between attempts to 10 ms so the suite stays fast, noting that slow-response timing is no longer exercised. No owner direction or contract mentions the wait.
 - The handover note says the next release relies on the real service also stopping after two attempts; no record observes that.
 
 One episode can explain the first four notes in three meaningful steps:
 
-1. **The fixture exposed an extra attempt.** Explain the expected two versus observed three, and attach the reported assertion as a Python excerpt. The failed result belongs beside it, attributed to the implementer; the record link opens the complete report.
+1. **The fixture exposed an extra attempt.** Explain the expected two versus observed three, and attach the reported assertion as a Python excerpt. The failed result belongs beside it, attributed to the Builder; the record link opens the complete report.
 2. **The correction kept the existing contract.** Explain why this is a configuration correction rather than a changed retry policy, and attach the decision's quoted sentence with its authority. This step needs no invented diff.
 3. **The local fixture passed; the real service remains untested.** Display the exact supplied command in a shell view and put its reported five-pass result and local-fixture scope beside it. Link the later report for depth without claiming a fresh run or broader acceptance.
 
-The last two notes belong in the main account too. The shortened wait is the implementer's own call: give its reason (a fast suite), its cost (slow-response timing unexercised) and that the supplied notes provide no covering authority for it, rather than presenting it as part of the retry contract. The real service's two-attempt behavior is an open assumption: name the release that depends on it and that only a real-service observation would settle it. The passing fixture does not settle it.
+The last two notes belong in the main account too. The shortened wait is the Builder's own call: give its reason (a fast suite), its cost (slow-response timing unexercised) and that the supplied notes provide no covering authority for it, rather than presenting it as part of the retry contract. The real service's two-attempt behavior is an open assumption: name the release that depends on it and that only a real-service observation would settle it. The passing fixture does not settle it.
 
-An opening such as "The implementer reported the retry fixture passing after its configuration correction; the real service remains untested" keeps the outcome and its limit together. "Retries are fixed" followed by a later disclaimer would overstate these notes. A step titled "Correction complete" with only a link would omit the evidence the reader needs to judge it. Retrieve actual Trace and code markup from the matching guide; these steps select meaning and support, not an API or a stored record shape.
+An opening such as "The Builder reported the retry fixture passing after its configuration correction; the real service remains untested" keeps the outcome and its limit together. "Retries are fixed" followed by a later disclaimer would overstate these notes. A step titled "Correction complete" with only a link would omit the evidence the reader needs to judge it. Retrieve actual Trace and code markup from the matching guide; these steps select meaning and support, not an API or a stored record shape.
 
 For a narrative-only source, attach its decisive observation as text instead: if an owner records "Defer publication until the rehearsal is reviewed," explain the hold and quote that direction with its attribution. No code or command is supplied, so none is manufactured. A source without a supporting observation remains a named evidence gap.
 
