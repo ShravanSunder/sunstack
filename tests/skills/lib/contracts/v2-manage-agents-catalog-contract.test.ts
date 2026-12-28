@@ -18,6 +18,12 @@ function sectionBetween(content: string, startHeading: string, endHeading: strin
   return content.slice(start, end);
 }
 
+/** The cells of a section's first table row below its header and divider. */
+function firstDataRow(section: string): readonly string[] {
+  const row = section.split("\n").filter((line) => line.startsWith("|"))[2] ?? "";
+  return row.split("|").slice(1, -1).map((cell) => cell.trim());
+}
+
 describe("practices-manage-agents model catalog invariants", () => {
   const manageAgents = readRepoFile(
     "plugins/sunstack-workflow-v2/skills/practices-manage-agents/SKILL.md",
@@ -54,13 +60,15 @@ describe("practices-manage-agents model catalog invariants", () => {
     expect(manageAgents).toMatch(/never use Astra `<6\.3`/);
 
     expect(implSection).not.toMatch(/\bTerra\b/);
-    expect(implSection).toMatch(/\|\s*OpenAI Astra\s*\|/);
+    expect(firstDataRow(implSection).slice(0, 2)).toEqual(["OpenAI Astra", "medium"]);
     expect(implSection).toMatch(/\|\s*Claude Opus\s*\|\s*high\s*\|/);
     expect(implSection).toMatch(/\|\s*Gemini Neon\s*\|\s*high\s*\|/);
 
+    expect(firstDataRow(verifySection).slice(0, 2)).toEqual(["Gemini Neon", "high"]);
     expect(verifySection).toMatch(/\|\s*OpenAI Astra\s*\|\s*medium\s*\|\s*Browser \/ UI verification\s*\|/);
     expect(verifySection).toMatch(/\|\s*OpenAI Terra\s*\|\s*high\s*\|\s*Browser \/ UI verification\s*\|/);
 
+    expect(firstDataRow(reviewSection).slice(0, 2)).toEqual(["Claude Opus", "high"]);
     expect(reviewSection).not.toMatch(/\bTerra\b/);
     expect(reviewSection).toMatch(/\|\s*OpenAI Astra\s*\|\s*high\s*\|/);
 

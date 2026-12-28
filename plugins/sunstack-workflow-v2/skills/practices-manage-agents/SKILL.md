@@ -105,7 +105,7 @@ Route by system span, without task-guidance classification.
 
 Require a different lineage from Builder (`Verifier lineage != Builder lineage`). If no eligible Verifier Sidekick is available, stop dependent work and report the capability gap (an explicit `owner waiver` relaxes only lineage, never the Sidekick rule). The owner currently selects no Opus verification row.
 
-**Browser and computer control:** OpenAI Astra `medium` or OpenAI Terra `high` is preferred for browser and UI verification work when the listed scope, effort and actual tools fit (use Astra `high` or Neon `high` for non-browser verification; Terra is browser/UI verification only, never implementation). This routing preference grants no browser, desktop or write access.
+**Browser and computer control:** when the Builder is not OpenAI, OpenAI Astra `medium` or OpenAI Terra `high` is preferred for browser and UI verification work when the listed scope, effort and actual tools fit; otherwise use Gemini Neon `high` (use Neon `high` or Astra `high` for non-browser verification; Terra is browser/UI verification only, never implementation). This routing preference grants no browser, desktop or write access.
 
 ### 🔎 Independent review
 
