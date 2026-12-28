@@ -37,6 +37,10 @@ Two more near misses, because these neighbours are close:
 - "Initialize this repo with our standard agent rules, linting and tests." That is `scaffold-project`.
 - "The README still describes the old CLI flags. Fix it." That is `docs-maintain`.
 
+**Tried on 28 December 2026, four sessions for each prompt:** `setup-repo` was opened in none of the four that should. On the near misses it was opened once for the linter prompt, once for "Initialize this repo", and never for the README. The trial can't decide yet. The sessions also got the owner's global instructions, which ask for the installed base skills, and the trial folder could not offer those; several agents stopped there. It has to run again after the release, with the plugins installed.
+
+Codex 0.179 shows a session only the names of skills, not their descriptions, unless `omit_skill_descriptions` is switched off. Half of the sessions ran with it off.
+
 ## Proof claim
 
 Drafted from the owner's direction; behavior not yet evaluated.

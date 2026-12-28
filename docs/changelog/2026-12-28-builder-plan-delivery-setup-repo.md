@@ -4,5 +4,5 @@
 - **Renamed:** 🐒 Implementer is ⚒️ Builder (`role-builder`, `role: builder`), and `plan-implementation` is `plan-delivery`. Boards and design records keep the stored word `implementer`.
 - **New:** `setup-repo` sets up a repository's agent files and keeps them in step; `docs-maintain` teaches what `VERIFICATION.md`, `RELEASE.md` and `AUTOMATIONS.md` hold.
 - **Changed:** a plan's first step runs the whole path with the real programs; the Verifier sends one list of faults; a second round with new faults waits for the Lead; the Verifier starts from `VERIFICATION.md` and a release from `RELEASE.md`.
-- **Validation:** results are on the pull request. Behavior beyond the trigger trials is not yet evaluated.
+- **Validation:** results are on the pull request. Behavior is not yet evaluated; the trigger trials could not decide and run again after the refresh.
 - **Platform / refresh:** after merge, refresh every client on every Mac while no Builder is working; uninstall `sunstack-workflow-v1`.

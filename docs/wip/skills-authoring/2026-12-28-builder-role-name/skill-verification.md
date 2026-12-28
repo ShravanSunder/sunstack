@@ -43,6 +43,8 @@ Each prompt runs in a fresh Luna session that sees the changed description besid
 - **Loads `plan-delivery`:** "The design for the export project is reviewed. Write the plan for its first deliverable."
 - **Doesn't load it:** "Work out which components the export project needs and who owns the queue." That is `design-program`.
 
+**Tried on 28 December 2026, four sessions for each prompt:** `role-builder` was opened in 3 of 4, and never on its near miss. `plan-delivery` was opened in none, and never on its near miss. The trial can't decide yet. The sessions also got the owner's global instructions, which ask for the installed base skills, and the trial folder could not offer those; several agents stopped there. It has to run again after the release, with the plugins installed.
+
 ## Live check after the refresh
 
 1. A fresh session receives `{ "role": "builder", "files": [...] }` for a small real slice. The host's record shows it opened `role-builder/SKILL.md`.
