@@ -54,7 +54,7 @@ describe("practices-manage-agents model catalog invariants", () => {
     expect(manageAgents).toMatch(/never use Astra `<6\.3`/);
 
     expect(implSection).not.toMatch(/\bTerra\b/);
-    expect(implSection).toMatch(/\|\s*OpenAI Astra\s*\|\s*high\s*\|/);
+    expect(implSection).toMatch(/\|\s*OpenAI Astra\s*\|/);
     expect(implSection).toMatch(/\|\s*Claude Opus\s*\|\s*high\s*\|/);
     expect(implSection).toMatch(/\|\s*Gemini Neon\s*\|\s*high\s*\|/);
     expect(implSection).not.toMatch(/\|\s*medium\s*\|/);

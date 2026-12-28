@@ -32,4 +32,4 @@ Put each correction and its anchor in the governing correction/review file, then
 
 ## When to stop
 
-The relationship closes when the workstream and required proof support your completed acceptance and the final independent review is clean. Findings reopen only affected work/proof/acceptance before correction checking; a clean review starts no second wholesale acceptance phase. Stop sending corrections when the next one would change design meaning, scope or a contract; that goes back to the plan or to the owner.
+The relationship closes when the workstream and required proof support your completed acceptance and the final independent review is clean. Findings reopen only affected work/proof/acceptance before correction checking; a clean review starts no second wholesale acceptance phase. Stop sending corrections when the next one would change design meaning, scope or a contract; that goes back to the plan or to the owner. A correction that adds, drops or changes a row of the command table goes to the owner.
