@@ -35,7 +35,15 @@ Old:
 
 New:
 
-> When a deliverable builds or changes a path that a person or an agent uses, its first step runs that whole path thinly with the real programs, and the Verifier observes it before the next step starts. A journey that is still missing is built inside that first step. Place a batch boundary there, and elsewhere only where the plan schedules a required independent observation before dependent work starts:
+> When a deliverable builds or changes a path that a person or an agent uses, its first step runs that whole path thinly with the real programs, and the Verifier observes it before the next step starts. Place a batch boundary there, and elsewhere only where the plan schedules a required independent observation before dependent work starts:
+
+In the paragraph above it, old:
+
+> A check whose journey is `needed:` gets a build step before the step that observes through it.
+
+New:
+
+> A check whose journey is `needed:` is built inside the first step when that step uses it, otherwise in a build step before the step that observes through it.
 
 New paragraph, before "For each step, name:":
 
@@ -79,7 +87,7 @@ New:
 
 `role-builder/references/working-with-verifier.md`, end of "Act on what comes back", new:
 
-> When a second round finds new faults, start no repair before the Lead has named their shared cause, or that there is none.
+> When a second round finds new faults, send them to the Lead and start no repair before the Lead has named their shared cause, or that there is none.
 
 ### 4. `role-reviewer/SKILL.md`, "Discover and reconstruct", after the first paragraph. Lands when the preview command works.
 

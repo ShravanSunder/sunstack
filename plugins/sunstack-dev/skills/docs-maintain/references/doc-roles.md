@@ -24,7 +24,7 @@ Use this to decide where content belongs.
 
 Each of these is an index an agent opens in the middle of a task. It answers one question for this repository and links to the recipe. In an unknown repository, take the facts from its CI, deploy configuration, tests and verify skill; an approval or rollback rule nobody wrote down is left open for the owner, never guessed.
 
-- **`VERIFICATION.md`: what must be tried for this change?** A table from what the change touches to the checks it owes, each linked to its recipe in the verify skill. Then what the receipt must name, and what CI does not cover. How a check is driven stays in the verify skill; what blocks a merge stays in `REVIEW.md`.
+- **`VERIFICATION.md`: what must be tried for this change?** A table from what the change touches to the checks it owes, each linked to its recipe, in the verify skill where the repository has one. Then what the receipt must name, and what CI does not cover. How a check is driven stays in the recipe; what blocks a merge stays in `REVIEW.md`.
 - **`RELEASE.md`: what comes next, and may I?** What needs the owner's approval and what does not. Then the steps in order, each with the result that lets the next one start, the way back when one fails, and what to record. A step shared with another repository stands in one of them, and the other links to it.
 - **`AUTOMATIONS.md`: this check is red, what does that mean?** One row for each job: when it runs, what it proves, what it leaves open, how a failure shows and where its repair starts. It names the checks a merge requires, or says that the host enforces none.
 

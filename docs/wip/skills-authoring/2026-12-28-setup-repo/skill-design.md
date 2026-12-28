@@ -8,12 +8,13 @@ Third commit of the shared pull request.
 | --- | --- | --- |
 | 1 | `docs-maintain` (`sunstack-dev`) | main path: its inventory; depth: `references/doc-roles.md` |
 | 2 | `setup-repo` (`sunstack-workflow-v2`) | trigger, main path, `agents/openai.yaml` |
+| 3 | `scaffold-project` (`ai-scaffold`) | trigger: "agent rules" goes, `setup-repo` is named as the neighbour |
 
 ## Trigger
 
-Model- and user-invocable: the owner asks for it by its job, not by its name. The description has 221 characters:
+Model- and user-invocable: the owner asks for it by its job, not by its name. The description:
 
-> Use when setting up a repository for agents, or checking that its AGENTS.md, REVIEW.md, VERIFICATION.md, RELEASE.md, AUTOMATIONS.md and required checks fit together. Not for scaffolding tools or config (scaffold-project).
+> Use when setting up or checking a repo's agent documents and merge checks: AGENTS.md, CLAUDE.md, REVIEW.md, VERIFICATION.md, RELEASE.md, AUTOMATIONS.md. Not for linters, tests, hooks or project scaffolding (scaffold-project).
 
 ## Main path
 
@@ -79,7 +80,7 @@ Third-party source, scripts, credentials: none.
 
 ## Run status
 
-Both runs: `implemented`.
+All three runs: `implemented`.
 
 ## Review record
 

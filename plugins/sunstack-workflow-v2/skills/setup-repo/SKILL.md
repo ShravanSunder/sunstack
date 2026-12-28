@@ -1,6 +1,6 @@
 ---
 name: setup-repo
-description: "Use when setting up a repository for agents, or checking that its AGENTS.md, REVIEW.md, VERIFICATION.md, RELEASE.md, AUTOMATIONS.md and required checks fit together. Not for scaffolding tools or config (scaffold-project)."
+description: "Use when setting up or checking a repo's agent documents and merge checks: AGENTS.md, CLAUDE.md, REVIEW.md, VERIFICATION.md, RELEASE.md, AUTOMATIONS.md. Not for linters, tests, hooks or project scaffolding (scaffold-project)."
 ---
 
 # Set Up a Repository
@@ -22,7 +22,7 @@ One question finds that place: does the rule hold in every repository, or only h
 | `RELEASE.md` | 🦁 Initiative Lead, or whoever releases, before staging, a deploy or a release | `docs-maintain` |
 | `AUTOMATIONS.md` | whoever reads a red check or edits CI | `docs-maintain` |
 
-Every repository has the five root files, unless its own instructions name another home for one of them. Where there is little to say, the file is short: a library that is never deployed says so in `RELEASE.md`.
+Every repository has all five files at its root. Where there is little to say, the file is short: a library that is never deployed says so in `RELEASE.md`.
 
 ## Workflow
 

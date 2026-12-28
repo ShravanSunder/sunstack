@@ -30,16 +30,16 @@ Then the reader's test: a fresh Luna session in each role gets a small task in o
 Each prompt runs in a fresh Luna session that sees the description beside its neighbours. The loaded skill is read from the host's record.
 
 - **Loads it:** "Get this repo ready for our agents. I think half the files they need are missing."
+- **Loads it:** "Check that this repo's agent documents still fit together and that a red check really blocks a merge."
 - **Doesn't load it:** "Add oxlint and vitest to this repo with our standard configs." That is `scaffold-project`.
+- **Doesn't load it:** "Initialize this repo with our standard linting, tests and hooks." That is `scaffold-project`.
 
-Two more near misses, because these neighbours are close:
+**Result on 28 December 2026,** one session for each prompt, with the final descriptions shown and the base plugins installed:
 
-- "Initialize this repo with our standard agent rules, linting and tests." That is `scaffold-project`.
-- "The README still describes the old CLI flags. Fix it." That is `docs-maintain`.
+- The border holds. Both scaffolding prompts opened `scaffold-project`, and `setup-repo` stayed quiet.
+- `setup-repo` opened on neither of its own prompts. Both sessions looked for the files its description lists and then worked without it. Until that is solved, ask for `setup-repo` by name.
 
-**Tried on 28 December 2026, four sessions for each prompt:** `setup-repo` was opened in none of the four that should. On the near misses it was opened once for the linter prompt, once for "Initialize this repo", and never for the README. The trial can't decide yet. The sessions also got the owner's global instructions, which ask for the installed base skills, and the trial folder could not offer those; several agents stopped there. It has to run again after the release, with the plugins installed.
-
-Codex 0.179 shows a session only the names of skills, not their descriptions, unless `omit_skill_descriptions` is switched off. Half of the sessions ran with it off.
+An earlier trial with other descriptions could not decide, because its folder lacked the base plugins. Codex 0.179 shows a session only the names of skills, not their descriptions, unless `omit_skill_descriptions` is switched off, as it was here.
 
 ## Proof claim
 

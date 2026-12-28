@@ -18,7 +18,7 @@
 | --- | --- | --- | --- |
 | A file `AGENTS.md` does not name counts as missing | A Python service with a careful `RELEASE.md` that nobody linked: found and named. | A link only from the README. Refused: agents don't always read that. | Passes |
 | Does the rule hold everywhere, or only here? | A data team's "never load on Mondays": only here, so it stays in the file. | A `VERIFICATION.md` that explains what a good test is. Refused: true everywhere. | Passes |
-| Every repository has the five root files | A library that is never deployed: `RELEASE.md` says so in one line. | Leaving `AUTOMATIONS.md` out because CI is "obvious". Refused. | Passes, for repositories whose owner adopts this set; other homes named by a repository's instructions stay |
+| Every repository has the five root files | A library that is never deployed: `RELEASE.md` says so in one line. | Leaving `AUTOMATIONS.md` out because CI is "obvious". Refused. | Passes, for repositories whose owner adopts this set |
 | Facts come from this repository | A second mobile app: its steps come from its own workflow file. | The Router's release steps pasted and renamed. Refused. | Passes |
 
 ## The text
