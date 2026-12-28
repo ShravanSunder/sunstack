@@ -59,7 +59,15 @@ Title formal sessions `<emoji> <Role> Sidekick · <purpose>` and Operator native
 
 ## Model catalog
 
-Use these owner-selected model/effort rows for both Sidekicks and native tasks. Select by responsibility and actual span, within the parent grant and host capability. Only models in the default role tables below are eligible without asking. The first row of each table is the default for new Leads; an already assigned Sidekick keeps its model/effort and finishes as it is. **Lineage** means provider family (`OpenAI`, `Claude`, or `Gemini`), so OpenAI Astra and OpenAI Luna share one lineage. **Astra version floor:** `OpenAI Astra` always means Astra `6.3` or later; never use Astra `<6.3`. If no row, transport, or different-lineage route fits, stop dependent work and report the capability gap instead of substituting a subagent, same-lineage seat, or unlisted provider model. An explicit `owner waiver` relaxes only the lineage check (never the Sidekick rule) or authorizes an ask-first or unlisted model by name for that task. The owner may name an override; Lead's model remains owner-chosen.
+Use these owner-selected rows for Sidekicks and native tasks. Pick by responsibility and span, within the parent's grant and what the host can do.
+
+- **Default:** the first row of each table, for new Leads. A Sidekick that is already assigned keeps its model and effort.
+- **Allowed without asking:** only the models in the role tables below. The Lead's model stays the owner's choice.
+- **Lineage:** the provider family, `OpenAI`, `Claude` or `Gemini`. OpenAI Astra and OpenAI Luna share one lineage.
+- **When nothing fits:** if no row, route or different lineage is available, stop the dependent work and report the gap. Don't fall back to a subagent, a model of the same lineage or an unlisted model.
+- **Owner waiver:** For one task, the owner can allow the same lineage, name an ask-first or unlisted model, or set another effort. A waiver covers only what it names. Builder, Verifier and Reviewer still run as separate Sidekick sessions, never as subagents.
+
+> `OpenAI Astra` always means Astra `6.3` or later; never use Astra `<6.3`.
 
 Workhorse means prescribed or bounded execution; Daily driver means execution requiring judgment; Frontier is demanding judgment and grants no automatic eligibility to ask-first models. The owner's selections below supply the reason for using these rows.
 
