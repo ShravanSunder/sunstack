@@ -65,7 +65,7 @@ Use these owner-selected rows for Sidekicks and native tasks. Pick by responsibi
 - **Allowed without asking:** only the models in the role tables below. The Lead's model stays the owner's choice.
 - **Lineage:** the provider family, `OpenAI`, `Claude` or `Gemini`. OpenAI Astra and OpenAI Luna share one lineage.
 - **When nothing fits:** if no row, route or different lineage is available, stop the dependent work and report the gap. Don't fall back to a subagent, a model of the same lineage or an unlisted model.
-- **Owner waiver:** For one task, the owner can allow the same lineage, name an ask-first or unlisted model, or set another effort. A waiver covers only what it names. Builder, Verifier and Reviewer still run as separate Sidekick sessions, never as subagents.
+- **Owner waiver:** For one task, the owner can allow the same lineage, name any other model, ask-first and unlisted ones included, or set another effort. A waiver covers only what it names. Builder, Verifier and Reviewer still run as separate Sidekick sessions, never as subagents.
 
 > `OpenAI Astra` always means Astra `6.3` or later; never use Astra `<6.3`.
 
@@ -113,7 +113,7 @@ Route by system span, without task-guidance classification.
 
 Require a different lineage from Builder (`Verifier lineage != Builder lineage`). If no eligible Verifier Sidekick is available, stop dependent work and report the capability gap (the owner can waive the lineage, but the Verifier stays a separate Sidekick session). The owner currently selects no Opus verification row.
 
-**Browser and computer control:** when the Builder is not OpenAI, OpenAI Astra `medium` or OpenAI Terra `high` is preferred for browser and UI verification work when the listed scope, effort and actual tools fit; otherwise use Gemini Neon `high` (use Neon `high` or Astra `high` for non-browser verification; Terra is browser/UI verification only, never implementation). This routing preference grants no browser, desktop or write access.
+**Browser and computer control:** OpenAI Astra `medium` or OpenAI Terra `high` is preferred for browser and UI verification work when the listed scope, effort and actual tools fit (use Astra `high` or Neon `high` for non-browser verification; Terra is browser/UI verification only, never implementation). This routing preference grants no browser, desktop or write access.
 
 ### 🔎 Independent review
 
