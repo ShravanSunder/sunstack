@@ -55,7 +55,7 @@ function initSourceRepo(files: Record<string, { content: string; executable?: bo
     }
   }
   runGit(dir, ["add", "-A"]);
-  runGit(dir, ["commit", "-q", "-m", "initial"]);
+  runGit(dir, ["-c", "commit.gpgsign=false", "commit", "-q", "-m", "initial"]);
   const commit = runGit(dir, ["rev-parse", "HEAD"]);
   return { dir, commit };
 }

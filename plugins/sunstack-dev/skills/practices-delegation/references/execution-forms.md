@@ -27,7 +27,7 @@ Keep one current row per Sidekick before any prompt that relies on its history: 
 
 The exact model id follows the exact-id rule in `SKILL.md`.
 
-- IF the form is Sidekick, load `agent-collaboration` and return the session address.
+- IF the form is Sidekick, load `sunstack-workflow-v2:agent-collaboration` and return the session address.
 - IF Codex spawns a Subagent, load `references/native-providers-codex.md` and return the spawn encoding.
 - IF Claude spawns a Subagent, load `references/native-providers-claude.md` and return the spawn encoding.
 - IF Cursor spawns a Subagent, load `references/native-providers-cursor.md` and return the spawn encoding.

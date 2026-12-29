@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 import { z } from "zod";
 
 export const repositoryRoot = fileURLToPath(new URL("../../../../", import.meta.url));
-export const kitRelative = "plugins/skill-authoring/skills/domain-skill-crafting/rules";
+const kitRelative = "plugins/skill-authoring/skills/domain-skill-crafting/rules";
 export const configRelative = `${kitRelative}/skill-rules.config.json`;
 const roots: string[] = [];
 export const jsonObject = z.record(z.string(), z.unknown());

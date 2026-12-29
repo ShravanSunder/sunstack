@@ -4,9 +4,7 @@ Lite maintainer map for `sunstack-dev` design. It is not a runtime skill referen
 
 ## Full admired-source index (canonical)
 
-Detailed per-skill provenance, upstream pins, and date-pinned From/To changelog compare live in the `ai-dev-skills` meta-repo:
-
-`/Users/shravansunder/Documents/dev/open-source/agent-skills/ai-dev-skills/`
+Detailed per-skill provenance, upstream pins, and date-pinned From/To changelog compare live in the separate `ai-dev-skills` meta-repo.
 
 | Index | Path in ai-dev-skills | Use for |
 |-------|----------------------|---------|

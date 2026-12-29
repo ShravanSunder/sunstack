@@ -59,7 +59,15 @@ Title formal sessions `<emoji> <Role> Sidekick · <purpose>` and Operator native
 
 ## Model catalog
 
-Use these owner-selected model/effort rows for both Sidekicks and native tasks. Select by responsibility and actual span, within the parent grant and host capability. Only models in the default role tables below are eligible without asking. An already assigned Sidekick keeps its model/effort. **Lineage** means provider family (`OpenAI`, `Claude`, or `Gemini`), so OpenAI Astra and OpenAI Luna share one lineage. **Astra version floor:** `OpenAI Astra` always means Astra `6.3` or later; never use Astra `<6.3`. If no row, transport, or different-lineage route fits, stop dependent work and report the capability gap instead of substituting a subagent, same-lineage seat, or unlisted provider model. An explicit `owner waiver` relaxes only the lineage check (never the Sidekick rule) or authorizes an ask-first or unlisted model by name for that task. The owner may name an override; Lead's model remains owner-chosen.
+Use these owner-selected rows for Sidekicks and native tasks. Pick by responsibility and span, within the parent's grant and what the host can do.
+
+- **Default:** the first row of each table, for new Leads. A Sidekick that is already assigned keeps its model and effort.
+- **Allowed without asking:** only the models in the role tables below. The Lead's model stays the owner's choice.
+- **Lineage:** the provider family, `OpenAI`, `Claude` or `Gemini`. OpenAI Astra and OpenAI Luna share one lineage.
+- **When nothing fits:** if no row, route or different lineage is available, stop the dependent work and report the gap. Don't fall back to a subagent, a model of the same lineage or an unlisted model.
+- **Owner waiver:** For one task, the owner can allow the same lineage, name any other model, ask-first and unlisted ones included, or set another effort. A waiver covers only what it names. Builder, Verifier and Reviewer still run as separate Sidekick sessions, never as subagents.
+
+> `OpenAI Astra` always means Astra `6.3` or later; never use Astra `<6.3`.
 
 Workhorse means prescribed or bounded execution; Daily driver means execution requiring judgment; Frontier is demanding judgment and grants no automatic eligibility to ask-first models. The owner's selections below supply the reason for using these rows.
 
@@ -88,7 +96,7 @@ Every row takes a **`complete-design`** by default (or **`exact-steps`** for sur
 
 | Model        | Thinking effort | Span                               |
 | ------------ | --------------- | ---------------------------------- |
-| OpenAI Astra | high            | Local, Cross-domain, Cross-system  |
+| OpenAI Astra | medium          | Local, Cross-domain, Cross-system  |
 | Claude Opus  | high            | Local, Cross-domain, Cross-system  |
 | Gemini Neon  | high            | Local, Cross-domain, Cross-system  |
 
@@ -98,23 +106,23 @@ Route by system span, without task-guidance classification.
 
 | Model        | Thinking effort | System span                       |
 | ------------ | --------------- | --------------------------------- |
+| Gemini Neon  | high            | Local, Cross-domain, Cross-system |
 | OpenAI Astra | high            | Local, Cross-domain, Cross-system |
 | OpenAI Astra | medium          | Browser / UI verification         |
 | OpenAI Terra | high            | Browser / UI verification         |
-| Gemini Neon  | high            | Local, Cross-domain, Cross-system |
 
-Require a different lineage from Builder (`Verifier lineage != Builder lineage`). If no eligible Verifier Sidekick is available, stop dependent work and report the capability gap (an explicit `owner waiver` relaxes only lineage, never the Sidekick rule). The owner currently selects no Opus verification row.
+Require a different lineage from Builder (`Verifier lineage != Builder lineage`). If no eligible Verifier Sidekick is available, stop dependent work and report the capability gap (the owner can waive the lineage, but the Verifier stays a separate Sidekick session). The owner currently selects no Opus verification row.
 
 **Browser and computer control:** OpenAI Astra `medium` or OpenAI Terra `high` is preferred for browser and UI verification work when the listed scope, effort and actual tools fit (use Astra `high` or Neon `high` for non-browser verification; Terra is browser/UI verification only, never implementation). This routing preference grants no browser, desktop or write access.
 
 ### 🔎 Independent review
 
-Review standalone project deliveries, vertical Milestone deliveries, Initiative Lead map/milestone batches, and affected corrections, not every private implementation task. Design/proposal review follows its owning procedure. Every delivery review needs a reviewer from a family other than the Builder's lineage (`Reviewer lineage != Builder lineage`), and every design, proposal, or map-batch review needs at least one different-lineage reviewer from Lead/author. If no eligible Reviewer Sidekick is available, stop dependent review and report the capability gap (an explicit `owner waiver` relaxes only lineage, never the Sidekick rule).
+Review standalone project deliveries, vertical Milestone deliveries, Initiative Lead map/milestone batches, and affected corrections, not every private implementation task. Design/proposal review follows its owning procedure. Every delivery review needs a reviewer from a family other than the Builder's lineage (`Reviewer lineage != Builder lineage`), and every design, proposal, or map-batch review needs at least one different-lineage reviewer from Lead/author. If no eligible Reviewer Sidekick is available, stop dependent review and report the capability gap (the owner can waive the lineage, but the Reviewer stays a separate Sidekick session).
 
 | Model        | Thinking effort |
 | ------------ | --------------- |
-| OpenAI Astra | high            |
 | Claude Opus  | high            |
+| OpenAI Astra | high            |
 | Gemini Neon  | high            |
 
 ### Ask-first models (owner must name)

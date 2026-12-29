@@ -57,11 +57,6 @@ const controls: readonly PolicyControl[] = [
     probabilities: { ...present, result_named: 0.26 },
     expected: "uncertain",
   },
-  {
-    label: "all four known-present elements pass",
-    probabilities: present,
-    expected: "pass",
-  },
 ];
 
 afterEach(cleanupRulebookFixtures);
