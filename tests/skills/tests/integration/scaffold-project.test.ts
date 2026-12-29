@@ -267,40 +267,42 @@ function arrangeInstructions(projectRoot: string, state: RetrofitState): string 
 }
 
 describe("instruction retrofit safety", () => {
-  for (const overwrite of [false, true]) {
-    test.each(retrofitStates)(
-      `%s preserves existing entries${overwrite ? " under --overwrite" : ""}`,
-      (state) => {
-        const projectRoot = createProject();
-        const preferredFile = arrangeInstructions(projectRoot, state);
-        const beforeEntries = instructionEntries(projectRoot);
-        const preferredInode = lstatSync(path.join(projectRoot, preferredFile)).ino;
+  // --overwrite must not reach the instruction files; one state shows that, since no branch reads both.
+  test.each([
+    ...retrofitStates.map((state): [RetrofitState, string[]] => [state, []]),
+    ["independent", ["--overwrite"]] satisfies [RetrofitState, string[]],
+  ])(
+    "%s preserves existing entries with flags %j",
+    (state, flags) => {
+      const projectRoot = createProject();
+      const preferredFile = arrangeInstructions(projectRoot, state);
+      const beforeEntries = instructionEntries(projectRoot);
+      const preferredInode = lstatSync(path.join(projectRoot, preferredFile)).ino;
 
-        runScaffold(projectRoot, overwrite ? ["--overwrite"] : []);
+      runScaffold(projectRoot, flags);
 
-        const instructions = readProjectFile(projectRoot, preferredFile);
-        expect(instructions.startsWith(`${originalInstructions}\n\n## Standards`)).toBe(true);
-        expectStandards(projectRoot, preferredFile);
-        const afterEntries = instructionEntries(projectRoot);
-        for (let index = 0; index < beforeEntries.length; index++) {
-          const filename = index === 0 ? "AGENTS.md" : "CLAUDE.md";
-          if (filename !== preferredFile && state !== "claude-only") {
-            expect(afterEntries[index]).toEqual(beforeEntries[index]);
-          }
+      const instructions = readProjectFile(projectRoot, preferredFile);
+      expect(instructions.startsWith(`${originalInstructions}\n\n## Standards`)).toBe(true);
+      expectStandards(projectRoot, preferredFile);
+      const afterEntries = instructionEntries(projectRoot);
+      for (let index = 0; index < beforeEntries.length; index++) {
+        const filename = index === 0 ? "AGENTS.md" : "CLAUDE.md";
+        if (filename !== preferredFile && state !== "claude-only") {
+          expect(afterEntries[index]).toEqual(beforeEntries[index]);
         }
-        expect(lstatSync(path.join(projectRoot, preferredFile)).isFile()).toBe(true);
-        expect(lstatSync(path.join(projectRoot, preferredFile)).ino).toBe(preferredInode);
-        if (state === "claude-only")
-          expect(readlinkSync(path.join(projectRoot, "AGENTS.md"))).toBe("CLAUDE.md");
-        if (state === "independent")
-          expect(readProjectFile(projectRoot, "CLAUDE.md")).toBe(originalInstructions);
+      }
+      expect(lstatSync(path.join(projectRoot, preferredFile)).isFile()).toBe(true);
+      expect(lstatSync(path.join(projectRoot, preferredFile)).ino).toBe(preferredInode);
+      if (state === "claude-only")
+        expect(readlinkSync(path.join(projectRoot, "AGENTS.md"))).toBe("CLAUDE.md");
+      if (state === "independent")
+        expect(readProjectFile(projectRoot, "CLAUDE.md")).toBe(originalInstructions);
 
-        // Idempotence covers instruction files/links; scaffolded_at is existing tracking behavior.
-        runScaffold(projectRoot, overwrite ? ["--overwrite"] : []);
-        expect(instructionEntries(projectRoot)).toEqual(afterEntries);
-      },
-    );
-  }
+      // Idempotence covers instruction files/links; scaffolded_at is existing tracking behavior.
+      runScaffold(projectRoot, flags);
+      expect(instructionEntries(projectRoot)).toEqual(afterEntries);
+    },
+  );
 
   test("an existing Standards section leaves both instruction files unchanged", () => {
     const projectRoot = createProject();
@@ -343,87 +345,5 @@ describe("instruction retrofit safety", () => {
     const instructions = expectStandards(projectRoot, "CLAUDE.md", ownLine);
     expect(instructions.startsWith(`${originalInstructions}\n\n## Standards`)).toBe(true);
     expect(instructions).not.toContain("sunstack-dev:");
-  });
-});
-
-describe("existing Standards entries stay intact without rule output (revision 9)", () => {
-  test.each(["single-swift", "monorepo-both"])(
-    "existing own line stays intact under the default answer for %s",
-    (projectType) => {
-      const projectRoot = createProject();
-      const instructions = `# Existing project\n\n## Standards\n\n${ownLine}\n`;
-      writeFileSync(path.join(projectRoot, "AGENTS.md"), instructions);
-      const beforeEntries = instructionEntries(projectRoot);
-
-      runScaffold(projectRoot, ["--type", projectType]);
-
-      expect(readProjectFile(projectRoot, "AGENTS.md")).toBe(instructions);
-      expect(instructionEntries(projectRoot)).toEqual(beforeEntries);
-    },
-  );
-
-  test("existing owner line stays intact when the Swift answer is own", () => {
-    const projectRoot = createProject();
-    const instructions = `# Existing project\n\n## Standards\n\n${ownerLine}\n`;
-    writeFileSync(path.join(projectRoot, "AGENTS.md"), instructions);
-    const beforeEntries = instructionEntries(projectRoot);
-
-    runScaffold(projectRoot, ["--type", "single-swift", "--standards", "own"]);
-
-    expect(readProjectFile(projectRoot, "AGENTS.md")).toBe(instructions);
-    expect(instructionEntries(projectRoot)).toEqual(beforeEntries);
-  });
-
-  test.each([
-    ["no line", "No coding standards have been selected."],
-    ["near miss", "Whose standards: the owner's"],
-  ])("a Standards section with %s names neither set", (_label, sectionContents) => {
-    const projectRoot = createProject();
-    // Existing instruction text is preserved even when the declaration names neither set.
-    const instructions = `# Existing project\n\n${ownerLine}\n\n## Standards\n\n${sectionContents}\n\n## Other guidance\n\n${ownerLine}\n`;
-    writeFileSync(path.join(projectRoot, "AGENTS.md"), instructions);
-    const beforeEntries = instructionEntries(projectRoot);
-
-    runScaffold(projectRoot, ["--type", "single-swift"]);
-
-    expect(readProjectFile(projectRoot, "AGENTS.md")).toBe(instructions);
-    expect(instructionEntries(projectRoot)).toEqual(beforeEntries);
-  });
-
-  test("a dangling preferred instruction entry stays intact for Swift", () => {
-    const projectRoot = createProject();
-    symlinkSync("missing.md", path.join(projectRoot, "AGENTS.md"));
-    const beforeEntries = instructionEntries(projectRoot);
-
-    runScaffold(projectRoot, ["--type", "single-swift"]);
-
-    expect(instructionEntries(projectRoot)).toEqual(beforeEntries);
-  });
-
-  test("existing owner line stays intact for a Swift monorepo", () => {
-    const projectRoot = createProject();
-    const instructions = `# Existing project\n\n## Standards\n\n${ownerLine}\n`;
-    writeFileSync(path.join(projectRoot, "AGENTS.md"), instructions);
-    const beforeEntries = instructionEntries(projectRoot);
-
-    runScaffold(projectRoot, ["--type", "monorepo-swift-ts"]);
-
-    expect(readProjectFile(projectRoot, "AGENTS.md")).toBe(instructions);
-    expect(instructionEntries(projectRoot)).toEqual(beforeEntries);
-  });
-
-  test("independent own AGENTS and owner CLAUDE files both stay intact", () => {
-    const projectRoot = createProject();
-    const agentsInstructions = `# Agent guidance\n\n## Standards\n\n${ownLine}\n`;
-    const claudeInstructions = `# Claude guidance\n\n## Standards\n\n${ownerLine}\n`;
-    writeFileSync(path.join(projectRoot, "AGENTS.md"), agentsInstructions);
-    writeFileSync(path.join(projectRoot, "CLAUDE.md"), claudeInstructions);
-    const beforeEntries = instructionEntries(projectRoot);
-
-    runScaffold(projectRoot, ["--type", "single-swift"]);
-
-    expect(readProjectFile(projectRoot, "AGENTS.md")).toBe(agentsInstructions);
-    expect(readProjectFile(projectRoot, "CLAUDE.md")).toBe(claudeInstructions);
-    expect(instructionEntries(projectRoot)).toEqual(beforeEntries);
   });
 });

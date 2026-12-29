@@ -30,7 +30,7 @@ Nothing in the skills makes a Lead show the owner what users will meet that the 
 ## Coordination
 
 - **Base:** `main` at `7298f63f`. `sunstack-workflow-v2` goes to 0.28.1.
-- **Tests:** a separate audit decides which tests stay. Its result is the last commit.
+- **Tests:** a separate reader audited them. The result, checked case by case, is the last commit. Its new structure check found one skill call without its plugin name in `practices-delegation`; that is fixed, and `sunstack-dev` goes to 3.22.1.
 
 ## Run status
 
