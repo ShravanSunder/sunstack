@@ -63,6 +63,7 @@ Use these owner-selected rows for Sidekicks and native tasks. Pick by responsibi
 
 - **Default:** the first row of each table, for new Leads. A Sidekick that is already assigned keeps its model and effort.
 - **Allowed without asking:** only the models in the role tables below. The Lead's model stays the owner's choice.
+- **Paused:** a row marked `paused` takes no new work until the owner lifts the pause. OpenAI Astra is paused because its tokens are short.
 - **Lineage:** the provider family, `OpenAI`, `Claude` or `Gemini`. OpenAI Astra and OpenAI Luna share one lineage.
 - **When nothing fits:** if no row, route or different lineage is available, stop the dependent work and report the gap. Don't fall back to a subagent, a model of the same lineage or an unlisted model.
 - **Owner waiver:** For one task, the owner can allow the same lineage, name any other model, ask-first and unlisted ones included, or set another effort. A waiver covers only what it names. Builder, Verifier and Reviewer still run as separate Sidekick sessions, never as subagents.
@@ -85,45 +86,46 @@ Owner-chosen default for Projects and owner-opened ordinary Milestone Leads (inc
 
 Always **`exact-steps`** (prescribed work or quick bounded tasks). No span selector.
 
-| Model           | Thinking effort |
-| --------------- | --------------- |
-| OpenAI Luna     | high            |
-| Gemini Hydrogen | high            |
+| Model         | Thinking effort |
+| ------------- | --------------- |
+| Gemini Helium | high            |
+| OpenAI Luna   | high            |
 
 ### ⚒️ Implementation
 
 Every row takes a **`complete-design`** by default (or **`exact-steps`** for surgical prescribed edits). A child uses its own task's span, not the whole parent's deliverable.
 
-| Model        | Thinking effort | Span                               |
-| ------------ | --------------- | ---------------------------------- |
-| OpenAI Astra | medium          | Local, Cross-domain, Cross-system  |
-| Claude Opus  | high            | Local, Cross-domain, Cross-system  |
-| Gemini Neon  | high            | Local, Cross-domain, Cross-system  |
+| Model                   | Thinking effort | Span                              |
+| ----------------------- | --------------- | --------------------------------- |
+| Gemini Neon             | high            | Local, Cross-domain, Cross-system |
+| Claude Opus             | high            | Local, Cross-domain, Cross-system |
+| OpenAI Astra (`paused`) | medium          | Local, Cross-domain, Cross-system |
 
 ### 🔬 Verification
 
 Route by system span, without task-guidance classification.
 
-| Model        | Thinking effort | System span                       |
-| ------------ | --------------- | --------------------------------- |
-| Gemini Neon  | high            | Local, Cross-domain, Cross-system |
-| OpenAI Astra | high            | Local, Cross-domain, Cross-system |
-| OpenAI Astra | medium          | Browser / UI verification         |
-| OpenAI Terra | high            | Browser / UI verification         |
+| Model                   | Thinking effort | System span                                                  |
+| ----------------------- | --------------- | ------------------------------------------------------------ |
+| Claude Opus 5.5         | medium          | Local, Cross-domain, Cross-system, Browser / UI verification |
+| Gemini Neon             | high            | Local, Cross-domain, Cross-system                            |
+| OpenAI Astra (`paused`) | high            | Local, Cross-domain, Cross-system                            |
+| OpenAI Astra (`paused`) | medium          | Browser / UI verification                                    |
+| OpenAI Terra            | high            | Browser / UI verification                                    |
 
-Require a different lineage from Builder (`Verifier lineage != Builder lineage`). If no eligible Verifier Sidekick is available, stop dependent work and report the capability gap (the owner can waive the lineage, but the Verifier stays a separate Sidekick session). The owner currently selects no Opus verification row.
+Require a different lineage from Builder (`Verifier lineage != Builder lineage`). If no eligible Verifier Sidekick is available, stop dependent work and report the capability gap (the owner can waive the lineage, but the Verifier stays a separate Sidekick session).
 
-**Browser and computer control:** OpenAI Astra `medium` or OpenAI Terra `high` is preferred for browser and UI verification work when the listed scope, effort and actual tools fit (use Astra `high` or Neon `high` for non-browser verification; Terra is browser/UI verification only, never implementation). This routing preference grants no browser, desktop or write access.
+**Browser and computer control:** OpenAI Terra is for browser and UI verification only, never implementation or other verification. Choosing a row grants no browser, desktop or write access.
 
 ### 🔎 Independent review
 
 Review standalone project deliveries, vertical Milestone deliveries, Initiative Lead map/milestone batches, and affected corrections, not every private implementation task. Design/proposal review follows its owning procedure. Every delivery review needs a reviewer from a family other than the Builder's lineage (`Reviewer lineage != Builder lineage`), and every design, proposal, or map-batch review needs at least one different-lineage reviewer from Lead/author. If no eligible Reviewer Sidekick is available, stop dependent review and report the capability gap (the owner can waive the lineage, but the Reviewer stays a separate Sidekick session).
 
-| Model        | Thinking effort |
-| ------------ | --------------- |
-| Claude Opus  | high            |
-| OpenAI Astra | high            |
-| Gemini Neon  | high            |
+| Model                   | Thinking effort |
+| ----------------------- | --------------- |
+| Claude Opus             | high            |
+| OpenAI Astra (`paused`) | high            |
+| Gemini Neon             | high            |
 
 ### Ask-first models (owner must name)
 
@@ -165,11 +167,11 @@ Formal delivery roles stay separate Sidekicks (only `Operator` runs as a formal 
 - Lead and Initiative Lead may use read-only native subagents for codebase, spec, or PR surveys (`sunstack-dev:practices-research`), opening key `file:line` anchors themselves before designing or making claims. Neither delegates design decisions, product edits, verification, or review to a subagent.
 - Builder and Verifier may split independent subtasks into native subagents without asking Lead per child (keep tightly coupled work in the parent). Builder subtasks inherit the parent's `complete-design` or `exact-steps` slice.
 
-Use a subagent when its piece can be checked on its own and the handoff is worthwhile. Give it the relevant files, allowed paths/commands, isolation or ordering, and an ending check. Do not paste the catalog or build a formal role packet for it. **Inherit parent model by default (no downgrade):** a native child inherits its parent's already-authorized model and effort unless intentionally spawning an `exact-steps` Operator (Luna/Hydrogen) or a browser/UI verification helper; never downgrade a native child to a lower or older model than the parent's own authorized model to match a lower or stale catalog row. If the catalog lags behind the parent's owner-authorized model, keep inheriting the parent's model and note the catalog drift in the handback.
+Use a subagent when its piece can be checked on its own and the handoff is worthwhile. Give it the relevant files, allowed paths/commands, isolation or ordering, and an ending check. Do not paste the catalog or build a formal role packet for it. **Inherit parent model by default (no downgrade):** a native child inherits its parent's already-authorized model and effort unless intentionally spawning an `exact-steps` Operator or a browser/UI verification helper; never downgrade a native child to a lower or older model than the parent's own authorized model to match a lower or stale catalog row. If the catalog lags behind the parent's owner-authorized model, keep inheriting the parent's model and note the catalog drift in the handback.
 
 If a parent-owned native task cannot run with the selected model or access, return the capability gap to the parent.
 
-The parent's grant bounds every child. Builder owns product changes/tests and combined integration proof; Verifier owns permitted observations/apparatus, never product repairs, an altered oracle or independent proof of its own implementation. Keep held-out cases from implementation authors. Parallel checks need isolated fixtures/evidence when they mutate the same state. Host limits still apply; Luna and Hydrogen remain Operator-only.
+The parent's grant bounds every child. Builder owns product changes/tests and combined integration proof; Verifier owns permitted observations/apparatus, never product repairs, an altered oracle or independent proof of its own implementation. Keep held-out cases from implementation authors. Parallel checks need isolated fixtures/evidence when they mutate the same state. Host limits still apply; the models in the Operator table remain Operator-only.
 
 Native tasks require no standalone role packet, trace or pair; the workstream Verifier still reports on the integrated target. Only the Operator runs as a formal role in native form. Its native message carries only the serialized role/files object, and an Operator running prescribed review proof starts with no parent history, so the reviewer's history stays out.
 

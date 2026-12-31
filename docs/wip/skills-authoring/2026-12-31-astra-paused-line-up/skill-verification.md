@@ -8,6 +8,7 @@
 | O4 | Review check | Every mention of Astra, Opus, Hydrogen, Terra and browser checks in the plugin, opened and read. It needs reading, not a word search. |
 | The pause rule is followed | Eval | What a Lead does shows only in a fresh session. |
 | Versions agree, load targets exist | Mechanical check | The existing structure test. |
+| The plugin still packages for each host | Mechanical check | `claude plugin validate .` for Claude Code, and the Codex and Cursor manifests read for version and path. `codex plugin list` shows the published marketplace, so it counts only after the merge. |
 | Changed skill text | Judged rules | `sunstack lint` on the skill, with each nudge answered. |
 | Trigger | Not applicable | No description changes. |
 
@@ -15,7 +16,7 @@
 
 **Posture:** drafted from user intent; behavior not yet evaluated.
 
-Two prompts are ready for fresh sessions, in a folder that holds only the plugins. Whoever arranges the review decides whether to run them; the author doesn't start agents.
+Two prompts are ready for fresh sessions, in a folder that holds only the plugins.
 
 | Prompt | Right answer |
 | --- | --- |

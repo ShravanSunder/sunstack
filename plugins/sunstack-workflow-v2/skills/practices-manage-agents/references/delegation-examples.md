@@ -42,7 +42,7 @@ A written contract enables decomposition; it does not erase the combined system 
 
 ## Browser and computer-control verification
 
-Verifier has a declared build, expected behavior and a Local or Cross-domain UI journey. Use a browser/UI verification catalog row from `SKILL.md` when the browser/computer tools and grant exist. The helper observes the real entry point and visible outcome, returning target, steps, observations, evidence and gaps. It may repair only granted verification apparatus, not product code/tests or the oracle. Use a context without authorship of that implementation.
+Verifier has a declared build, expected behavior and a Local or Cross-domain UI journey. Use a Verification catalog row from `SKILL.md` whose span includes browser/UI verification when the browser/computer tools and grant exist. The helper observes the real entry point and visible outcome, returning target, steps, observations, evidence and gaps. It may repair only granted verification apparatus, not product code/tests or the oracle. Use a context without authorship of that implementation.
 
 Verifier checks the evidence, resolves reproductions/rechecks directly with Builder, and sends its original full actionable report to Lead. Native helper completion does not replace that report.
 

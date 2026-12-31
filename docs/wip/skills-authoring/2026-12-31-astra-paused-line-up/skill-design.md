@@ -4,7 +4,7 @@
 
 | Run | Skill | Surface | Status |
 | --- | --- | --- | --- |
-| 1 | `practices-manage-agents` | main path: `Model catalog`, and two mentions in `Parent-owned native tasks`; depth: one sentence in `references/delegation-examples.md` | proposed |
+| 1 | `practices-manage-agents` | main path: `Model catalog`, and two mentions in `Parent-owned native tasks`; depth: one sentence in `references/delegation-examples.md` | implemented |
 
 One companion edit outside the skill: the plugin's `AGENTS.md`.
 
@@ -47,9 +47,9 @@ Spans stay as they are. The new Opus row gets all three system spans and `Browse
 
 | # | Default taken | Why |
 | --- | --- | --- |
-| D1 | Mark the row and explain the mark once. Rows are neither removed nor moved | `design-review` and `role-reviewer` send their reader to the review section alone, where only a mark on the row is seen. Removing the rows would say Astra is gone, and a finished Astra session would fail the check that its model is in the catalog. |
+| D1 | Mark the row and explain the mark once. The rows stay in their tables; where another model becomes the default, Astra's row moves down | `design-review` and `role-reviewer` send their reader to the review section alone, where only a mark on the row is seen. Removing the rows would say Astra is gone, and a finished Astra session would fail the check that its model is in the catalog. |
 | D2 | The Verifier row says "Claude Opus 5.5"; the other Opus rows keep "Claude Opus" | The owner gave the version for the Verifier only. Without it, the exact-id rule takes the newest Opus on a host that has no model map. |
-| D3 | Helium replaces Hydrogen and goes first; Luna stays second | "Helium, not Hydrogen." The owner said nothing about Luna. |
+| D3 | Helium replaces Hydrogen and goes first; Luna moves from first to second | "Helium, not Hydrogen." The owner said it about the Operator in the line-up, and nothing about removing Luna. |
 | D4 | The browser paragraph points to the rows and no longer names Astra | It then stays true when a row is paused or released. Terra keeps its preference. **Superseded by D8.** |
 | D5 | The two mentions of Operator models point to the table | They repeated the table and would go stale again. |
 | D6 | The Claude line in the plugin's `AGENTS.md` goes | It tells whoever works on this plugin not to start the Verifier and Reviewer the owner just chose. |
@@ -70,4 +70,13 @@ Spans stay as they are. The new Opus row gets all three system spans and `Browse
 
 ## Review record
 
-Waiting for the independent design review.
+**Design review, 31 December 2026,** of the set at `bb028c2b`, by two Gemini Neon reviewers with no part in writing it. Decision: `accepted-to-implement`, with three small repairs, all made in this set.
+
+| Finding | Result |
+| --- | --- |
+| D1 said that no row moves, but Astra's and Luna's do | Accepted; D1 and D3 corrected |
+| The verification part didn't name the packaging checks | Accepted; added |
+| The verification part said who arranges the review and who starts agents | Accepted; removed |
+| Helium as the first Operator row is not the owner's choice | Rejected: the owner said "Helium, not Hydrogen" about the Operator in the line-up they had just been shown |
+
+The run is implemented. Its implementation review is still to come.
