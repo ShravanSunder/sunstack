@@ -6,7 +6,7 @@ Inputs: the task, governing design/proof sources, actual grant and supported hos
 
 Lead needs owner decisions about review rounds from old session notes. “Tell me what the owner decided” requires interpreting authorship and adoption: pasted agent proposals are not owner decisions.
 
-Give an Operator (from the Operator catalog table in `SKILL.md`) `exact-steps`: run the named extraction procedure, return matching excerpts with file/line/context and candidate labels under supplied criteria, and mark ambiguous material. Lead opens decisive originals and determines adoption. A zero-exit scraper returning a login page reports missing content, not successful extraction. On a host without a native Operator model, use the supported Operator Sidekick route; do not substitute a coding model for the procedure or invent a continuing-research role.
+Give an Operator (from the Operator row of the catalog in `SKILL.md`) `exact-steps`: run the named extraction procedure, return matching excerpts with file/line/context and candidate labels under supplied criteria, and mark ambiguous material. Lead opens decisive originals and determines adoption. A zero-exit scraper returning a login page reports missing content, not successful extraction. On a host without a native Operator model, use the supported Operator Sidekick route; do not substitute a coding model for the procedure or invent a continuing-research role.
 
 For repeated questions about storage ownership, Lead keeps the investigation and design judgment. A Lead may use a bounded read-only native survey subagent (using `sunstack-dev:practices-research`, with no formal role seat) for open-ended code/spec discovery or an `exact-steps` Operator for prescribed source excerpts, opening decisive `file:line` anchors itself before designing; neither redesigns storage.
 
@@ -14,10 +14,10 @@ For repeated questions about storage ownership, Lead keeps the investigation and
 
 The design defines a search API and settings behavior. Lead supplies workstreams, the shared contract, dependencies, sequencing and completion proof. The owning Builder reads those docs as a `complete-design`, chooses internal code layout, private helpers and product tests, and works directly with its Verifier.
 
-Use the whole assignment's real span to choose the owning Sidekicks. For a Cross-domain workstream, choose an Implementation catalog row paired with a different-lineage Verification catalog row from `SKILL.md`; when no eligible different-lineage Verifier Sidekick is available, stop dependent work and return the exact capability gap unless the owner cites an explicit `owner waiver`. Helpers below use their own task's span:
+Use the whole assignment's real span to choose the owning Sidekicks. For a Cross-domain workstream, take the Builder row that fits its work and a Verifier of a different lineage from the catalog in `SKILL.md`; when no eligible different-lineage Verifier Sidekick is available, stop dependent work and return the exact capability gap unless the owner cites an explicit `owner waiver`. Helpers below use their own task's span:
 
 - A Local component inside the settled interface can run as a native child inheriting the parent's authorized model/effort and settled `complete-design`. Give its relevant design section, write paths and ending check; inspect its changes and tests before integration.
-- A separable Cross-domain change can use its corresponding implementation row (never downgrading below the parent's authorized model). Disjoint writes may run concurrently; coupled interfaces remain with the parent or run in order.
+- A separable Cross-domain change can use its corresponding Builder row (never downgrading below the parent's authorized model). Disjoint writes may run concurrently; coupled interfaces remain with the parent or run in order.
 - Prescribed log extraction or a CI watch can go to an Operator from the catalog as `exact-steps`. Even as a native Subagent, it uses formal role/files and current recipient startup. Its observations support the parent's proof.
 
 The implementation jobs are native tasks, not extra Builder Sidekicks or role packets. A completed helper does not prove the settings screen uses the real search API; Builder integrates it and the workstream Verifier observes that interaction.
@@ -42,7 +42,7 @@ A written contract enables decomposition; it does not erase the combined system 
 
 ## Browser and computer-control verification
 
-Verifier has a declared build, expected behavior and a Local or Cross-domain UI journey. Use a Verification catalog row from `SKILL.md` whose span includes browser/UI verification when the browser/computer tools and grant exist. The helper observes the real entry point and visible outcome, returning target, steps, observations, evidence and gaps. It may repair only granted verification apparatus, not product code/tests or the oracle. Use a context without authorship of that implementation.
+Verifier has a declared build, expected behavior and a Local or Cross-domain UI journey. Use the Verifier row of the catalog in `SKILL.md` when the browser/computer tools and grant exist. The helper observes the real entry point and visible outcome, returning target, steps, observations, evidence and gaps. It may repair only granted verification apparatus, not product code/tests or the oracle. Use a context without authorship of that implementation.
 
 Verifier checks the evidence, resolves reproductions/rechecks directly with Builder, and sends its original full actionable report to Lead. Native helper completion does not replace that report.
 
