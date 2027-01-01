@@ -1,5 +1,6 @@
 # Changelog
 
+- [2027-01-01 The model catalog is one table, and says when to take the next choice (v2 0.28.2)](2027-01-01-model-line-up.md)
 - [2026-12-29 The owner's default line-up for new Leads (v2 0.28.1, dev 3.22.1)](2026-12-29-default-line-up.md)
 - [2026-12-28 One workflow, two new names, and setup-repo (v2 0.28.0, dev 3.22.0)](2026-12-28-builder-plan-delivery-setup-repo.md)
 - [2026-12-25 Allow standing owner grants and authorized release processes in role-initiative-lead (v2 0.27.1)](2026-12-25-initiative-lead-standing-merge-deploy-grant.md)

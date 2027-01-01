@@ -59,75 +59,32 @@ Title formal sessions `<emoji> <Role> Sidekick · <purpose>` and Operator native
 
 ## Model catalog
 
-Use these owner-selected rows for Sidekicks and native tasks. Pick by responsibility and span, within the parent's grant and what the host can do.
+This line-up is the owner's, of 1 January 2027. It follows their subscriptions and measurements of that day and changes with them; it is no lasting ranking of the models. Use it for Sidekicks and native tasks.
 
-- **Default:** the first row of each table, for new Leads. A Sidekick that is already assigned keeps its model and effort.
-- **Allowed without asking:** only the models in the role tables below. The Lead's model stays the owner's choice.
-- **Lineage:** the provider family, `OpenAI`, `Claude` or `Gemini`. OpenAI Astra and OpenAI Luna share one lineage.
+| Role | Work | First choice | Next choice |
+| --- | --- | --- | --- |
+| 🦁 Lead | any, unless the owner picks another model | Gemini Neon `high` | Claude Opus 5.6 `high` |
+| 🔧 Operator | `exact-steps` only | OpenAI Luna `high` | Gemini Helium `high` |
+| ⚒️ Builder | `complete-design` that is Cross-domain or Cross-system, unless it is only website, tests or documents | OpenAI Astra `medium` | Claude Opus 5.6 `high` |
+| ⚒️ Builder | everything else | Gemini Neon `high` | Claude Opus 5.6 `high` |
+| 🔬 Verifier | any span, browser checks included | Claude Opus 5.6 `medium` | Gemini Neon `high`; after it, for browser checks only, OpenAI Terra `high` |
+| 🔎 Reviewer | any | Claude Opus 5.6 `high` | Gemini Neon `high` |
+
+- **Next choice:** take it only when lineage rules out the first, or when the first one's provider has no usable account left: the weekly limit or the owner's weekly floor is reached, or the sign-in is broken. "It will probably run short" is not a reason. `codex-router quota --format plain` names the next usable OpenAI and Claude account, or `none`, and shows each account's weekly limit, floor and sign-in; for Google, `agy usage` shows the weekly limit under `Gemini Models`.
+- **Lineage:** the provider family, `OpenAI`, `Claude` or `Gemini`. Verifier and Reviewer come from another one than the Builder, so when Opus builds, Neon checks.
+- **Allowed without asking:** only the models in the role's own rows. A Sidekick assigned under an earlier line-up keeps its model and effort, and still counts as an allowed catalog model.
 - **When nothing fits:** if no row, route or different lineage is available, stop the dependent work and report the gap. Don't fall back to a subagent, a model of the same lineage or an unlisted model.
 - **Owner waiver:** For one task, the owner can allow the same lineage, name any other model, ask-first and unlisted ones included, or set another effort. A waiver covers only what it names. Builder, Verifier and Reviewer still run as separate Sidekick sessions, never as subagents.
 
-> `OpenAI Astra` always means Astra `6.3` or later; never use Astra `<6.3`.
-
-Workhorse means prescribed or bounded execution; Daily driver means execution requiring judgment; Frontier is demanding judgment and grants no automatic eligibility to ask-first models. The owner's selections below supply the reason for using these rows.
-
-Resolve the exact id with the exact-id rule in `sunstack-dev:practices-delegation`.
-
-### 🦁 Lead
-
-Owner-chosen default for Projects and owner-opened ordinary Milestone Leads (including those directed by the Initiative Lead via `{ role: "lead", files }`). The owner may pick other models for Lead.
-
-| Model       | Thinking effort |
-| ----------- | --------------- |
-| Gemini Neon | high            |
-
-### 🔧 Operator
-
-Always **`exact-steps`** (prescribed work or quick bounded tasks). No span selector.
-
-| Model           | Thinking effort |
-| --------------- | --------------- |
-| OpenAI Luna     | high            |
-| Gemini Hydrogen | high            |
-
-### ⚒️ Implementation
-
-Every row takes a **`complete-design`** by default (or **`exact-steps`** for surgical prescribed edits). A child uses its own task's span, not the whole parent's deliverable.
-
-| Model        | Thinking effort | Span                               |
-| ------------ | --------------- | ---------------------------------- |
-| OpenAI Astra | medium          | Local, Cross-domain, Cross-system  |
-| Claude Opus  | high            | Local, Cross-domain, Cross-system  |
-| Gemini Neon  | high            | Local, Cross-domain, Cross-system  |
-
-### 🔬 Verification
-
-Route by system span, without task-guidance classification.
-
-| Model        | Thinking effort | System span                       |
-| ------------ | --------------- | --------------------------------- |
-| Gemini Neon  | high            | Local, Cross-domain, Cross-system |
-| OpenAI Astra | high            | Local, Cross-domain, Cross-system |
-| OpenAI Astra | medium          | Browser / UI verification         |
-| OpenAI Terra | high            | Browser / UI verification         |
-
-Require a different lineage from Builder (`Verifier lineage != Builder lineage`). If no eligible Verifier Sidekick is available, stop dependent work and report the capability gap (the owner can waive the lineage, but the Verifier stays a separate Sidekick session). The owner currently selects no Opus verification row.
-
-**Browser and computer control:** OpenAI Astra `medium` or OpenAI Terra `high` is preferred for browser and UI verification work when the listed scope, effort and actual tools fit (use Astra `high` or Neon `high` for non-browser verification; Terra is browser/UI verification only, never implementation). This routing preference grants no browser, desktop or write access.
+`OpenAI Astra` always means Astra `6.3` or later. Resolve the exact id with the exact-id rule in `sunstack-dev:practices-delegation`. Choosing a row grants no browser, desktop or write access.
 
 ### 🔎 Independent review
 
-Review standalone project deliveries, vertical Milestone deliveries, Initiative Lead map/milestone batches, and affected corrections, not every private implementation task. Design/proposal review follows its owning procedure. Every delivery review needs a reviewer from a family other than the Builder's lineage (`Reviewer lineage != Builder lineage`), and every design, proposal, or map-batch review needs at least one different-lineage reviewer from Lead/author. If no eligible Reviewer Sidekick is available, stop dependent review and report the capability gap (the owner can waive the lineage, but the Reviewer stays a separate Sidekick session).
-
-| Model        | Thinking effort |
-| ------------ | --------------- |
-| Claude Opus  | high            |
-| OpenAI Astra | high            |
-| Gemini Neon  | high            |
+Review standalone project deliveries, vertical Milestone deliveries, Initiative Lead map/milestone batches, and affected corrections, not every private implementation task. Design/proposal review follows its owning procedure. A delivery review follows the lineage rule above (`Reviewer lineage != Builder lineage`); every design, proposal, or map-batch review needs at least one different-lineage reviewer from Lead/author.
 
 ### Ask-first models (owner must name)
 
-These models, plus any other model a provider advertises outside the default role tables above, are off-limits unless the owner explicitly names that exact model for that task. This rule applies to both Sidekicks (cited in `Sidekick provenance`) and native tasks (recorded in the parent's trace). A broad instruction like "use an AGY reviewer" or "don't use Neon" never authorizes an ask-first or unlisted model. When an owner restriction removes your default model on a provider, either use a separate fresh Sidekick from another allowed catalog provider that meets the lineage rule, or stop and ask the owner. The excuse this blocks: `"The owner paused Neon and said use an AGY reviewer, so I picked another advertised model on that endpoint."`
+These models, plus any other model a provider advertises outside the table above, are off-limits unless the owner explicitly names that exact model for that task. This rule applies to both Sidekicks (cited in `Sidekick provenance`) and native tasks (recorded in the parent's trace). A broad instruction like "use an AGY reviewer" or "don't use Neon" never authorizes an ask-first or unlisted model. When an owner restriction removes your default model on a provider, either use a separate fresh Sidekick from another allowed catalog provider that meets the lineage rule, or stop and ask the owner. The excuse this blocks: `"The owner paused Neon and said use an AGY reviewer, so I picked another advertised model on that endpoint."`
 
 | Model         | Thinking effort | Authorization                |
 | ------------- | --------------- | ---------------------------- |
@@ -165,11 +122,11 @@ Formal delivery roles stay separate Sidekicks (only `Operator` runs as a formal 
 - Lead and Initiative Lead may use read-only native subagents for codebase, spec, or PR surveys (`sunstack-dev:practices-research`), opening key `file:line` anchors themselves before designing or making claims. Neither delegates design decisions, product edits, verification, or review to a subagent.
 - Builder and Verifier may split independent subtasks into native subagents without asking Lead per child (keep tightly coupled work in the parent). Builder subtasks inherit the parent's `complete-design` or `exact-steps` slice.
 
-Use a subagent when its piece can be checked on its own and the handoff is worthwhile. Give it the relevant files, allowed paths/commands, isolation or ordering, and an ending check. Do not paste the catalog or build a formal role packet for it. **Inherit parent model by default (no downgrade):** a native child inherits its parent's already-authorized model and effort unless intentionally spawning an `exact-steps` Operator (Luna/Hydrogen) or a browser/UI verification helper; never downgrade a native child to a lower or older model than the parent's own authorized model to match a lower or stale catalog row. If the catalog lags behind the parent's owner-authorized model, keep inheriting the parent's model and note the catalog drift in the handback.
+Use a subagent when its piece can be checked on its own and the handoff is worthwhile. Give it the relevant files, allowed paths/commands, isolation or ordering, and an ending check. Do not paste the catalog or build a formal role packet for it. **Inherit parent model by default (no downgrade):** a native child inherits its parent's already-authorized model and effort unless intentionally spawning an `exact-steps` Operator or a browser/UI verification helper; never downgrade a native child to a lower or older model than the parent's own authorized model to match a lower or stale catalog row. If the catalog lags behind the parent's owner-authorized model, keep inheriting the parent's model and note the catalog drift in the handback.
 
 If a parent-owned native task cannot run with the selected model or access, return the capability gap to the parent.
 
-The parent's grant bounds every child. Builder owns product changes/tests and combined integration proof; Verifier owns permitted observations/apparatus, never product repairs, an altered oracle or independent proof of its own implementation. Keep held-out cases from implementation authors. Parallel checks need isolated fixtures/evidence when they mutate the same state. Host limits still apply; Luna and Hydrogen remain Operator-only.
+The parent's grant bounds every child. Builder owns product changes/tests and combined integration proof; Verifier owns permitted observations/apparatus, never product repairs, an altered oracle or independent proof of its own implementation. Keep held-out cases from implementation authors. Parallel checks need isolated fixtures/evidence when they mutate the same state. Host limits still apply; the models in the Operator row remain Operator-only.
 
 Native tasks require no standalone role packet, trace or pair; the workstream Verifier still reports on the integrated target. Only the Operator runs as a formal role in native form. Its native message carries only the serialized role/files object, and an Operator running prescribed review proof starts with no parent history, so the reviewer's history stays out.
 
