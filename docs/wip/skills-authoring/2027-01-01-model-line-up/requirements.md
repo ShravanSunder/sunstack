@@ -35,8 +35,8 @@ The model catalog of `practices-manage-agents` becomes one table. A Lead reads o
 | --- | --- |
 | `complete-design` work. Local: no difference between the models. Cross-domain and Cross-system work in the product itself: about 2 corrections a job for Astra, 3 for Opus, 5 for Neon. Website, tests and documents: no gain from Astra at any span | 212 finished jobs since 1 December 2026, reported by the commissioner; the records were not opened for this set |
 | Opus 5.6 found clearly more than Opus 5.5 as Verifier and as Reviewer, at the same price | the same report |
-| `codex-router quota` prints the next usable OpenAI and Claude account, or `none`, and each account's weekly limit, floor and sign-in | run on 1 January 2027, and the code that prints it |
-| `agy usage` prints Google's weekly limit | run on 1 January 2027 |
+| `codex-router quota --format plain` prints the next usable OpenAI and Claude account, or `none`, and each account's weekly limit, floor and sign-in, and ends. Without `--format plain` it stays open on a terminal | both run on a terminal on 1 January 2027, and the code that prints `none` |
+| `agy usage` prints Google's weekly limit under `Gemini Models`, and ends | run on a terminal on 1 January 2027 |
 | No table uses Workhorse, Daily driver or Frontier, and no other file in the repository uses them for a model. "Work level" in `practices-delegation` is another thing: project, milestone, task | text search over the repository |
 | `role-reviewer` and `design-review` send their reader to `Independent review` and `Ask-first models` only | both files |
 

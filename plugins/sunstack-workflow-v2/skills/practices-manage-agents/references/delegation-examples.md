@@ -36,7 +36,7 @@ An ordinary implementation defect inside the existing contract stays with Builde
 
 ## Cross-system work stays integrated
 
-Server and mobile app must change a shared price representation together. Lead settles the wire contract and release dependency. The owning implementation/verification assignment is Cross-system even when its code can be split into Local pieces. Choose the current Cross-system parent rows; a bounded Local piece against the settled contract may still run as a native child inheriting the parent's authorized model. Parent proof must exercise the actual server/app exchange and release prerequisite, not just isolated component greens.
+Server and mobile app must change a shared price representation together. Lead settles the wire contract and release dependency. The owning implementation/verification assignment is Cross-system even when its code can be split into Local pieces. Choose the parent pair from the catalog by that span; a bounded Local piece against the settled contract may still run as a native child inheriting the parent's authorized model. Parent proof must exercise the actual server/app exchange and release prerequisite, not just isolated component greens.
 
 A written contract enables decomposition; it does not erase the combined system boundary or authorize shipping one incompatible side first.
 

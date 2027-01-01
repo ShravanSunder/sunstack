@@ -66,13 +66,13 @@ This line-up is the owner's, of 1 January 2027. It follows their subscriptions a
 | 🦁 Lead | any, unless the owner picks another model | Gemini Neon `high` | Claude Opus 5.6 `high` |
 | 🔧 Operator | `exact-steps` only | OpenAI Luna `high` | Gemini Helium `high` |
 | ⚒️ Builder | `complete-design` that is Cross-domain or Cross-system, unless it is only website, tests or documents | OpenAI Astra `medium` | Claude Opus 5.6 `high` |
-| ⚒️ Builder | everything else: `exact-steps`, Local, and website, tests or documents at any span | Gemini Neon `high` | Claude Opus 5.6 `high` |
+| ⚒️ Builder | everything else | Gemini Neon `high` | Claude Opus 5.6 `high` |
 | 🔬 Verifier | any span, browser checks included | Claude Opus 5.6 `medium` | Gemini Neon `high`; after it, for browser checks only, OpenAI Terra `high` |
 | 🔎 Reviewer | any | Claude Opus 5.6 `high` | Gemini Neon `high` |
 
-- **Next choice:** take it only when lineage rules out the first, or when the first one's provider has no usable account left: the weekly limit or the owner's weekly floor is reached, or the sign-in is broken. "It will probably run short" is not a reason. `codex-router quota` names the next usable OpenAI and Claude account, or `none`, and shows each account's weekly limit, floor and sign-in; `agy usage` shows Google's weekly limit.
+- **Next choice:** take it only when lineage rules out the first, or when the first one's provider has no usable account left: the weekly limit or the owner's weekly floor is reached, or the sign-in is broken. "It will probably run short" is not a reason. `codex-router quota --format plain` names the next usable OpenAI and Claude account, or `none`, and shows each account's weekly limit, floor and sign-in; for Google, `agy usage` shows the weekly limit under `Gemini Models`.
 - **Lineage:** the provider family, `OpenAI`, `Claude` or `Gemini`. Verifier and Reviewer come from another one than the Builder, so when Opus builds, Neon checks.
-- **Allowed without asking:** only the models in this table. A Sidekick that is already assigned keeps its model and effort, and still counts as an allowed catalog model.
+- **Allowed without asking:** only the models in the role's own rows. A Sidekick assigned under an earlier line-up keeps its model and effort, and still counts as an allowed catalog model.
 - **When nothing fits:** if no row, route or different lineage is available, stop the dependent work and report the gap. Don't fall back to a subagent, a model of the same lineage or an unlisted model.
 - **Owner waiver:** For one task, the owner can allow the same lineage, name any other model, ask-first and unlisted ones included, or set another effort. A waiver covers only what it names. Builder, Verifier and Reviewer still run as separate Sidekick sessions, never as subagents.
 
@@ -80,7 +80,7 @@ This line-up is the owner's, of 1 January 2027. It follows their subscriptions a
 
 ### 🔎 Independent review
 
-Review standalone project deliveries, vertical Milestone deliveries, Initiative Lead map/milestone batches, and affected corrections, not every private implementation task. Design/proposal review follows its owning procedure. Every delivery review needs a reviewer from a family other than the Builder's lineage (`Reviewer lineage != Builder lineage`), and every design, proposal, or map-batch review needs at least one different-lineage reviewer from Lead/author.
+Review standalone project deliveries, vertical Milestone deliveries, Initiative Lead map/milestone batches, and affected corrections, not every private implementation task. Design/proposal review follows its owning procedure. A delivery review follows the lineage rule above (`Reviewer lineage != Builder lineage`); every design, proposal, or map-batch review needs at least one different-lineage reviewer from Lead/author.
 
 ### Ask-first models (owner must name)
 
