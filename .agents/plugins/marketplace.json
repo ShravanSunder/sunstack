@@ -41,7 +41,7 @@
         "authentication": "ON_USE"
       },
       "category": "Coding",
-      "version": "3.22.2",
+      "version": "3.23.0",
       "description": "Shared engineering practices, principles, language standards, research, debugging, docs, operations and presentation."
     },
     {
@@ -55,8 +55,8 @@
         "authentication": "ON_USE"
       },
       "category": "Coding",
-      "version": "0.29.0",
-      "description": "Editable v2 workflow: four design skills, planning, repository setup, six role skills and agent management. Requires sunstack-dev."
+      "version": "0.30.0",
+      "description": "Editable v2 workflow: four design skills, planning, repository setup, seven role skills and agent management. Requires sunstack-dev."
     },
     {
       "name": "skill-authoring",

@@ -27,7 +27,7 @@ ai-tools/
 │   ├── ai-scaffold/                  # Project scaffolding (biome, ruff, vitest, pytest)
 │   ├── dev-workflow-tools/           # Common tool skills, including Peekaboo UI testing
 │   ├── sunstack-dev/                 # Maintained engineering practices, domains and principles
-│   ├── sunstack-workflow-v2/         # Editable six-role design and management workflow
+│   ├── sunstack-workflow-v2/         # Editable design and management workflow with roles
 │   └── skill-authoring/              # Skill creation, rules, review, and audit
 ├── observability/                    # Shared local OpenTelemetry and Victoria stack
 ├── agent-scripts/                    # Host agent scripts (not plugin skills)

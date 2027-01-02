@@ -40,11 +40,12 @@ Classify the actual assignment. A Cross-system parent may give a helper a Local 
 
 | Role               | Responsibility                                                                                                                               | Form                                                                                         | Role skill             |
 | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | ---------------------- |
-| 🦁 Initiative Lead | multi-project initiative milestone map, zero-orphan coverage, shared-surface deconfliction, cross-milestone seams, decision ledger, receipts | owner's main conversation                                                                    | `role-initiative-lead` |
-| 🦁 Lead            | Project Lead or Milestone Lead: design, workstream plan, build pair, integration judgment and five-condition acceptance                      | owner's main conversation; Sidekick when the Initiative Lead starts it                       | `role-lead`            |
+| 🦁 Initiative Coordinator, optional | several projects: the order of the work, Leads, milestones, landing and releasing | owner's main conversation | `role-initiative-coordinator` |
+| 🦉 Initiative Advisor, optional | compares what the owner meant with what is planned, built and delivered; advises and gives no orders | its own session, opened by the owner or by whoever orders the work, on the model the owner picks | `role-initiative-advisor` |
+| 🦁 Lead            | one project, milestone or part of one: design, workstream plan, build pair, integration judgment and five-condition acceptance | owner's main conversation; Sidekick when another session starts it | `role-lead` |
 | ⚒️ Builder     | one planned workstream's changes, product tests, repairs and combined proof                                                                  | Sidekick                                                                                     | `role-builder`     |
 | 🔬 Verifier        | paired proof challenge, `verify-<app>` apparatus, test check and real-entry target observation                                               | Sidekick                                                                                     | `role-verifier`        |
-| 🔎 Reviewer        | independent review of declared code, diffs, designs, specs, skills, map batches and their corrections                                        | Sidekick                                                                                     | `role-reviewer`        |
+| 🔎 Reviewer        | independent review of declared code, diffs, designs, specs, skills and their corrections | Sidekick                                                                                     | `role-reviewer`        |
 | 🔧 Operator        | `exact-steps`: prescribed execution, watch, transform or collection                                                                          | Subagent; Sidekick when needed                                                               | `role-operator`        |
 
 A **Sidekick** is a separate persistent session, started and addressed through the collaboration tool. A **Subagent** is a built-in child managed by its parent.
@@ -61,21 +62,21 @@ Title formal sessions `<emoji> <Role> Sidekick · <purpose>` and Operator native
 
 Whoever starts a session gives it its work, answers for its approvals and checks what it hands back.
 
-- **Lead:** the owner or, without waiting for the owner, the Initiative Lead starts it; never a helper.
+- **Lead:** the owner or, without waiting for the owner, whoever orders the work starts it; never a Builder, Verifier, Reviewer or Operator. It gets a normal message: what should be true at the end and why, the owner's own words, where the design and decisions are, what exists already, and what it decides itself. It has started when it has said its task back.
 - **Builder and Verifier:** the Lead that owns the work starts the pair: create both sessions before starting work, make their addresses available in the governing sources, then send each its role/files call. They exchange setup, reproductions, repairs and rechecks directly.
-- **Reviewer:** the Lead starts it for a delivery, the Initiative Lead for a map batch. It stays outside the pair's loop and has no target-authoring history. A review lead whose procedure calls for stage Reviewers (`role-reviewer`) starts them itself, or returns those commissions to its commissioner when its session can't; either way it verifies and reduces their anchored outputs.
+- **Reviewer:** the Lead starts it. It stays outside the pair's loop and has no target-authoring history. A review lead whose procedure calls for stage Reviewers (`role-reviewer`) starts them itself, or returns those commissions to its commissioner when its session can't; either way it verifies and reduces their anchored outputs.
 
 IF starting a Lead, or a review lead whose procedure calls for stage Reviewers, load `agent-collaboration` and return the address of a session that can start helpers of its own, and who answers its approvals. That should be you. When the tool sends them to somebody else, tell that person before the work starts.
 
 ### One job, one Lead
 
-Every job gets a new Lead, which stays until that work is merged and its receipts are recorded, and then retires. A job is what one Lead answers for from design to merge: a milestone, a project, or a part of one with its own governing files. Corrections to that work stay with its Lead.
+Every job gets a new Lead, which stays until the result is landed, released where that is part of the job, and recorded, and everything left over belongs to somebody. Then it retires. A Lead the owner is still in a conversation with ends only when the owner says so. A job is what one Lead answers for, from the design to the landed result: a milestone, a project, or a part of one with its own governing files. Corrections to that work stay with its Lead.
 
 Leads are not a pool. A Lead carried from job to job brings a full, stale context, and nobody can say any more what it is responsible for. So the next job goes to a new Lead even when an earlier one is free and knows the code; what it needs from earlier work stands in its files.
 
 The exception is a **domain Lead**: one the owner named for a lasting domain, as its governing files say. It takes one job after another inside that domain only.
 
-IF your job as a Lead is merged and recorded, load `sunstack-dev:practices-cleanup` and return what you cleared or held, with none of your sessions still working. Then take no new job; whoever started you stops checking on you.
+IF your job as a Lead is over, load `sunstack-dev:practices-cleanup` and return what you cleared or held, with none of your sessions still working. Then take no new job; whoever started you stops checking on you.
 
 ## Model catalog
 
@@ -100,7 +101,7 @@ This line-up is the owner's, of 1 January 2027. It follows their subscriptions a
 
 ### 🔎 Independent review
 
-Review standalone project deliveries, vertical Milestone deliveries, Initiative Lead map/milestone batches, and affected corrections, not every private implementation task. Design/proposal review follows its owning procedure. A delivery review follows the lineage rule above (`Reviewer lineage != Builder lineage`); every design, proposal, or map-batch review needs at least one different-lineage reviewer from Lead/author.
+Review deliveries and affected corrections, not every private implementation task. Design/proposal review follows its owning procedure. A delivery review follows the lineage rule above (`Reviewer lineage != Builder lineage`); every design or proposal review needs at least one different-lineage reviewer from Lead/author.
 
 ### Ask-first models (owner must name)
 
@@ -123,7 +124,7 @@ MUST load `sunstack-dev:practices-delegation` and return, through its execution-
 
 ### Formal role commissions
 
-1. Send a strict two-field `{ role, files }` work-direction call: `role` is one of `lead`, `builder`, `verifier`, `reviewer` or `operator` (only the Initiative Lead sends `role: lead`), and `files` is a nonempty list of nonempty string pointers to the current governing files. Reject empty strings, non-string entries, extra fields, or inline instructions. Send this shape for initial work, continuations and corrections. Keep model, effort, identity, access and correlation in launch/tool metadata; append no preamble, task paraphrase or expected answer.
+1. Send a strict two-field `{ role, files }` work-direction call: `role` is one of `builder`, `verifier`, `reviewer` or `operator`, and `files` is a nonempty list of nonempty string pointers to the current governing files. Reject empty strings, non-string entries, extra fields, or inline instructions. Send this shape for initial work, continuations and corrections. Keep model, effort, identity, access and correlation in launch/tool metadata; append no preamble, task paraphrase or expected answer.
 2. MUST load `sunstack-dev:practices-preflight` and return launch readiness or exact gaps before starting dependent work; an unchanged current preflight counts. Existing governing sources establish scope, actual grants, pair addresses, stop condition and ending checks. Record isolation or ordering when jobs share writes or service state; no new serialized full-packet file is required.
 3. Send `{ role, files }` to the actual address. Each recipient reads its role charter and current files, then resolves and checks its assignment context through `references/recipient-startup.md`. Missing or conflicting authority is returned, not inferred. Correct the current governing files and continue the same session; do not replay completed effects merely because a call repeats.
 
@@ -139,7 +140,7 @@ Launch full investigation with host access that lets the Reviewer write to its s
 
 Formal delivery roles stay separate Sidekicks (only `Operator` runs as a formal role natively), and any parent can still use built-in subagents for helper tasks inside its own grant:
 
-- Lead and Initiative Lead may use read-only native subagents for codebase, spec, or PR surveys (`sunstack-dev:practices-research`), opening key `file:line` anchors themselves before designing or making claims. Neither delegates design decisions, product edits, verification, or review to a subagent.
+- A Lead may use read-only native subagents for codebase, spec, or PR surveys (`sunstack-dev:practices-research`), opening key `file:line` anchors itself before designing or making claims. It delegates no design decision, product edit, verification or review to a subagent.
 - Builder and Verifier may split independent subtasks into native subagents without asking Lead per child (keep tightly coupled work in the parent). Builder subtasks inherit the parent's `complete-design` or `exact-steps` slice.
 
 Use a subagent when its piece can be checked on its own and the handoff is worthwhile. Give it the relevant files, allowed paths/commands, isolation or ordering, and an ending check. Do not paste the catalog or build a formal role packet for it. **Inherit parent model by default (no downgrade):** a native child inherits its parent's already-authorized model and effort unless intentionally spawning an `exact-steps` Operator or a browser/UI verification helper; never downgrade a native child to a lower or older model than the parent's own authorized model to match a lower or stale catalog row. If the catalog lags behind the parent's owner-authorized model, keep inheriting the parent's model and note the catalog drift in the handback.
@@ -167,14 +168,14 @@ Open decisive changes and evidence, match them to the assigned scope and actual 
 
 ### Sidekick provenance
 
-Every acceptance artifact, review report, and milestone receipt records each covered seat (Lead, Builder, Verifier, Reviewer):
+Every acceptance artifact and review report records each covered seat (Lead, Builder, Verifier, Reviewer):
 
 - `endpointId`: where the session runs, as the collaboration tool names it, or `main` for a Lead in the owner's own conversation
 - `sessionId`: real session id from the collaboration tool or host metadata, never a placeholder or native subagent id (if a Sidekick cannot see its own id, mark it missing so its commissioner fills it in)
 - `model` and `lineage`: catalog model name and provider family (`OpenAI`, `Claude`, or `Gemini`)
 - `owner waiver`: pointer to the owner's decision when the owner explicitly waived a lineage check or named an ask-first or unlisted model for this task (each waiver covers only the check the owner named; naming a model never waives lineage, and waiving lineage never authorizes an ask-first or unlisted model)
 
-IF verifying a seat, load `agent-collaboration`, inspect the session, and return whether it is a real separate session (never a subagent or author fork), matches an allowed catalog model (or a cited `owner waiver` naming that model) and the required lineage (or a cited `owner waiver` for lineage), and produced the handback under review. Anything here that is missing, can't be inspected or fails without its waiver keeps acceptance and receipts open and causes delivery review admission to return `review-not-started`.
+IF verifying a seat, load `agent-collaboration`, inspect the session, and return whether it is a real separate session (never a subagent or author fork), matches an allowed catalog model (or a cited `owner waiver` naming that model) and the required lineage (or a cited `owner waiver` for lineage), and produced the handback under review. Anything here that is missing, can't be inspected or fails without its waiver keeps acceptance open and causes delivery review admission to return `review-not-started`.
 
 IF uncertainty remains about a task cut, model fit or responsibility boundary, load `references/delegation-examples.md` and return the matching case and what it changes for this assignment.
 

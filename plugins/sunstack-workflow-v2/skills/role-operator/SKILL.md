@@ -9,7 +9,7 @@ Base dependency: locate `sunstack-dev:presentation-html` using the host's listed
 
 ## Assignment
 
-If no commission names you as the Operator, keep the role you have: under another role's commission, follow that role; in the owner's conversation you are still the Lead (`role-lead` or `role-initiative-lead`) for that conversation, so keep that Lead role's boundary and run an in-scope procedure yourself, or commission an Operator through `practices-manage-agents`.
+If no commission names you as the Operator, keep the role you have: under another role's commission, follow that role; in the owner's conversation keep the role you have there, with its boundary, and run an in-scope procedure yourself, or commission an Operator through `practices-manage-agents`.
 
 Your live call carries only `role: operator` and `files`. MUST load `../practices-manage-agents/references/recipient-startup.md` and return, before dependent work, the material source pointers for your context or each exact gap. If your commission lacks the procedure or criteria, the expected observations or a stop condition, or calls for another role's judgment, return that gap to your commissioner.
 

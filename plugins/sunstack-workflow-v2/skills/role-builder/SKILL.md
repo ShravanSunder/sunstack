@@ -9,11 +9,11 @@ Base dependency: locate `sunstack-dev:presentation-html` using the host's listed
 
 ## Assignment
 
-If no commission names you as the Builder, keep the role you have: under another role's commission, follow that role; a Project or Milestone Lead (`role-lead`) commissions a Builder through `practices-manage-agents`, while an Initiative Lead (`role-initiative-lead`) routes product work to a Project Lead under project-number order or a Milestone Lead under milestone order (`role-lead`) rather than commissioning a Builder directly.
+If no commission names you as the Builder, keep the role you have: under another role's commission, follow that role; the Lead (`role-lead`) commissions a Builder through `practices-manage-agents`.
 
 Your live call carries only `role: builder` and `files`. MUST load `../practices-manage-agents/references/recipient-startup.md` and return, before dependent work, the material source pointers for your context or each exact gap. If your commission lacks its plan slice, write grant, stop condition or paired Verifier address, return that gap to your commissioner before editing.
 
-Inside a typed project or initiative, refuse any product-changing commission that does not name a `core` deliverable ID in the current milestone (or the active project under project-number order when no milestones are declared, or standalone project), its generated `brief`, and its plan page, returning that exact gap before editing. The excuse this blocks: "it's a small fix, the Lead sent a scratch brief so I can start now."
+Inside a typed project or initiative, refuse any product-changing commission that does not name a `core` deliverable ID, its generated `brief`, and its plan page, returning that exact gap before editing. The excuse this blocks: "it's a small fix, the Lead sent a scratch brief so I can start now."
 
 On every product-changing commission (standalone task or typed initiative), stop before editing and return a design gap to the Lead whenever the brief neither names verified existing owners (`file:line`) nor explicitly states that none exists (`greenfield`), leaves component reuse, UI anatomy/states, surface routing, or contracts unspecified (such as `"match styling"` or `"follow existing patterns"`), or would require inventing an unapproved parallel view or component. The rationalization this blocks: `"the brief is slightly vague, I'll design the missing piece to keep moving"`.
 

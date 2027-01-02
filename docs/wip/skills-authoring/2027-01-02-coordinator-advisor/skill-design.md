@@ -8,22 +8,22 @@ Each run names one skill. The new shared page comes first, because most runs cal
 
 | Run | Skill | What changes | Surface | Status |
 | --- | --- | --- | --- | --- |
-| 1 | `practices-wrapup` (dev) | The new shared page `shared-references/work-order.md`, and `publish-pr.md` section 4: a pull request that builds on an open one is stacked now, without asking. `canonical-implementation-plan.md` says the same where it speaks of dependent work | depth, shared pages | proposed |
-| 2 | `design-specification` (v2) | The later-milestone hold goes out of step 1, the `deferred` line and the self-review page. What stays: a project that has only `later` deliverables keeps to its needs until one becomes `core` or the owner asks for its design, because that is scope, not order. `design-documents.md` gets O11: milestones and numbers are priority, `blockedBy` holds acceptance, and `work-order.md` decides what begins; "current milestone" and "active project" go out | main path, shared page | proposed |
-| 3 | `plan-delivery` (v2) | Step 1's sentence about the status, step 4 and the completion blocker: real use instead of milestone order | main path | proposed |
-| 4 | `design-review` (v2) | The dependency check looks for a missing or a false dependency, not for milestone order; "held by its number" in step 2 goes out | main path | proposed |
-| 5 | `practices-decisions` (dev) | One new section, `What the owner's words cover` (W1 to W3) | main path | proposed |
-| 6 | `role-initiative-coordinator` (v2) | Replaces `role-initiative-lead`: name, trigger, a much shorter main path, three references | all | proposed |
-| 7 | `role-initiative-advisor` (v2) | New, one file | all | proposed |
-| 8 | `role-lead` (v2) | Any commissioner; orders its own work; one condition for a Coordinator, whose page is renamed to `working-with-coordinator.md`; the milestone wait and the third-correction rule go out. `initiative status` is read for what exists and what blocks acceptance, not for what may begin. In its page about Reviewers, the map review and the changelog case go out | trigger, main path, depth | proposed |
-| 9 | `practices-manage-agents` (v2) | Role table with both optional roles; a Lead is started with a normal message, and `recipient-startup.md` is only for helpers; the map review goes out. `One job, one Lead` stays the one home of when a Lead ends, and says it as C4 does. The model section, its ask-first part included, is not touched | main path, `recipient-startup.md` | proposed |
-| 10 | `role-reviewer` (v2) | The map review goes out. Admission asks for a `core` deliverable with brief and plan, not for the current milestone. It names no Coordinator | trigger, main path, `working-with-lead.md` | proposed |
-| 11 | `role-builder` (v2) | It no longer refuses work outside the current milestone, and names no Coordinator | main path | proposed |
-| 12 | `role-operator` (v2) | It names no Coordinator | main path, one sentence | proposed |
-| 13 | `practices-preflight` (dev) | In `unattended-readiness.md`, pieces that write in the same place are no collision: who changes the shared part is agreed before the owner leaves | depth, one sentence | proposed |
-| 14 | `practices-collaboration` (dev) | Seat table and the paragraph under it: a Lead's own root, under a Coordinator's where there is one; the Advisor's seat names the Coordinator's or the Lead's thread | main path | proposed |
-| 15 | `discuss-clarify-mental-models` (dev) | The route "rotate to a fresh session" goes out | main path, one line | proposed |
-| 16 | `setup-repo` (v2) | The reader of `RELEASE.md` is whoever lands or releases | main path, one word | proposed |
+| 1 | `practices-wrapup` (dev) | The new shared page `shared-references/work-order.md`, and `publish-pr.md` section 4: a pull request that builds on an open one is stacked now, without asking. `canonical-implementation-plan.md` says the same where it speaks of dependent work | depth, shared pages | implemented |
+| 2 | `design-specification` (v2) | The later-milestone hold goes out of step 1, the `deferred` line and the self-review page. What stays: a project that has only `later` deliverables keeps to its needs until one becomes `core` or the owner asks for its design, because that is scope, not order. `design-documents.md` gets O11: milestones and numbers are priority, `blockedBy` holds acceptance, and `work-order.md` decides what begins; "current milestone" and "active project" go out | main path, shared page | implemented |
+| 3 | `plan-delivery` (v2) | Step 1's sentence about the status, step 4 and the completion blocker: real use instead of milestone order | main path | implemented |
+| 4 | `design-review` (v2) | The dependency check looks for a missing or a false dependency, not for milestone order; "held by its number" in step 2 goes out | main path | implemented |
+| 5 | `practices-decisions` (dev) | One new section, `What the owner's words cover` (W1 to W3) | main path | implemented |
+| 6 | `role-initiative-coordinator` (v2) | Replaces `role-initiative-lead`: name, trigger, a much shorter main path, three references | all | implemented |
+| 7 | `role-initiative-advisor` (v2) | New, one file | all | implemented |
+| 8 | `role-lead` (v2) | Any commissioner; orders its own work; one condition for a Coordinator, whose page is renamed to `working-with-coordinator.md`; the milestone wait and the third-correction rule go out. `initiative status` is read for what exists and what blocks acceptance, not for what may begin. In its page about Reviewers, the map review and the changelog case go out | trigger, main path, depth | implemented |
+| 9 | `practices-manage-agents` (v2) | Role table with both optional roles; a Lead is started with a normal message, and `recipient-startup.md` is only for helpers; the map review goes out. `One job, one Lead` stays the one home of when a Lead ends, and says it as C4 does. The model section, its ask-first part included, is not touched | main path, `recipient-startup.md` | implemented |
+| 10 | `role-reviewer` (v2) | The map review goes out. Admission asks for a `core` deliverable with brief and plan, not for the current milestone. It names no Coordinator | trigger, main path, `working-with-lead.md` | implemented |
+| 11 | `role-builder` (v2) | It no longer refuses work outside the current milestone, and names no Coordinator | main path | implemented |
+| 12 | `role-operator` (v2) | It names no Coordinator | main path, one sentence | implemented |
+| 13 | `practices-preflight` (dev) | In `unattended-readiness.md`, pieces that write in the same place are no collision: who changes the shared part is agreed before the owner leaves | depth, one sentence | implemented |
+| 14 | `practices-collaboration` (dev) | Seat table and the paragraph under it: a Lead's own root, under a Coordinator's where there is one; the Advisor's seat names the Coordinator's or the Lead's thread | main path | implemented |
+| 15 | `discuss-clarify-mental-models` (dev) | The route "rotate to a fresh session" goes out | main path, one line | implemented |
+| 16 | `setup-repo` (v2) | The reader of `RELEASE.md` is whoever lands or releases | main path, one word | implemented |
 
 Beside the skills: the plugin's `AGENTS.md` (the role list, and the sentence that every work direction holds only role and files, which no longer covers Leads), the manifests and marketplaces, and `AGENTS.md`, `README.md` and `docs/architecture/skill-system.md` of this repository where they count or name the roles.
 
@@ -186,4 +186,6 @@ None. No script, network, secret, install or third-party text. The text about la
 
 **Round 1,** `506f1040`: `targeted-revision`, `revise-first`; 23 findings accepted, five rejected, none needing the owner. Two fresh stage reviewers and a separate review lead, started with the host's own agent tool and from the author's model family, as the order for this work allows; no reviewer from another family has read it yet. 
 
-**Round 2,** `bf9e75fc`: all 23 closed, four new ones accepted (one blocker: an owner's hold without a reason must hold). This revision takes the four fixes as worded.
+**Round 2,** `bf9e75fc`: all 23 closed, four new ones accepted (one blocker: an owner's hold without a reason must hold). It took the four fixes as worded.
+
+**Round 3,** `ca20c56b`: `great`, `accepted-to-implement`; no open finding, all five checks complete.

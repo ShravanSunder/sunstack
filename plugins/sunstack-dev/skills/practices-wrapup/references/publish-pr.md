@@ -49,7 +49,9 @@ Follow repository-specific PR templates when the repository requires one; otherw
 
 ## 4. Stacked PRs (`gh stack`)
 
-When a split into stacked PRs has been chosen, use a linear `gh stack` in the same repository (each PR bases on the layer below, with trunk at the bottom). Worktrees own parallel independent tracks; `gh stack` owns one dependent chain, and parallel tracks use separate stacks.
+IF the change builds on one that has not landed, load `../../../shared-references/work-order.md` and return its base, or why it is not stacked. Building on an open pull request needs no separate approval; splitting one deliverable into several does.
+
+For a stack, use a linear `gh stack` in the same repository (each PR bases on the layer below, with trunk at the bottom). Worktrees own parallel independent tracks; `gh stack` owns one dependent chain, and parallel tracks use separate stacks.
 
 - Lifecycle: `gh stack init` -> `gh stack add` per slice -> `gh stack submit`. Navigate with `view`, `up`, `down`, or `switch`. After editing a lower layer, run `gh stack rebase` then `gh stack submit` (reference: https://docs.github.com/en/pull-requests/reference/stacked-prs-cli-commands).
 - Draft state: `gh stack submit --auto` opens new PRs as drafts unless `--open` is passed. After submitting, check each PR's draft state and mark one ready with `gh pr ready` only when it is meant for review now; Main judges readiness.

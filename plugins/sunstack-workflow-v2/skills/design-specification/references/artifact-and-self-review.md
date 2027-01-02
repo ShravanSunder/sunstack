@@ -127,7 +127,7 @@ Complete when: each need and rule has one record and no copy on the page, every 
 
 ## Requirements-only return
 
-For an explicitly Requirements-only request (or a needs-only hold under the single order rule), finish the need records and the Requirements page's why part before returning `deferred` for Specification:
+For an explicitly Requirements-only request (or a needs-only run), finish the need records and the Requirements page's why part before returning `deferred` for Specification:
 
 1. State the Requirements reader question at Requirements altitude (affected people, their job, current pain, and desired outcome).
 2. Apply the `capability map` row of the Required Why/What Views table in `SKILL.md` to the needs; when it fires, make the map the first view request carrying that row's need fields.

@@ -129,7 +129,6 @@ Bright line: the ten definition labels and every label this skill coined (the fi
 - `program-design-gap`: a durable structural How is needed once observable obligations are settled.
 - `verification-design-gap`: how each requirement will be proven is needed, once structural How is settled.
 - planning, implementation, or independent review: hand back the settled picture to the Lead or caller; do not invoke a retired workflow.
-- rotate to a fresh session (through the caller or owning role): the same split has recurred a third time in a long or compacted session. Stay read-only, state the confirmed picture and open questions in the close verdict (IF a trace is open, load `../practices-show-me-your-work/SKILL.md` and return the recorded checkpoint reference), and route to the caller or owning role to write the handoff file and start a fresh session.
 - open in this skill: blocked work, broken model, conflicting artifacts, repeated loop, or missing authority when no shipped owner exists yet.
 
 ## Red Flags

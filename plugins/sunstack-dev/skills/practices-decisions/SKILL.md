@@ -65,10 +65,21 @@ IF recording typed design decisions or auditing authority, assumptions, or owner
 
 Completion: every relied-on decision or assumption carries its honest record, authority, and state, with rejected options kept intact on settled choices.
 
+## What the owner's words cover
+
+- **A remark counts for its situation** and ends with it. It becomes a rule only when the owner calls it one.
+- **A permission counts for what it names** until the owner takes it back. Don't ask again for it, and don't stretch it to something else.
+- **A new standing limit, or a new reason to refuse work from now on, needs the owner's yes.** Stopping one thing for a present cause doesn't; it ends with its cause.
+
+"Skip the long tests today" covers today. "You may publish once it's checked" covers every checked publication until it is withdrawn, and no deletion. "They liked the short version" is no limit on the length of the next text. When you can't tell whether the owner means this once or always, take it as this once, and ask when the next case comes.
+
+Return what the words cover here, and what they don't.
+
 ## Completion boundary
 
 Not done while:
 
+- a remark about one situation was written down or applied as a rule, or the owner was asked again for something they had allowed;
 - authority or door class was skipped, or a one-way door or owner-controlled choice was settled silently;
 - an escalation bypassed the commissioner or work Lead without a verified `rejected` or `notSubmitted` receipt or missing Lead;
 - a brief lacks the drawn current model before its options, omits concrete costs and payers, bundles unrelated decisions, or preselects an answer;
