@@ -10,16 +10,6 @@
         "agents/openai.yaml"
       ]
     },
-    "agent-collaboration": {
-      "status": "current",
-      "repository": "https://github.com/agentswitchboard/agent-collaboration",
-      "commit": "cd598c0527aaa57cd76ab5785e8392424f9dee9e",
-      "sourcePath": "agent-skills/agent-collaboration",
-      "destinationPath": "plugins/sunstack-workflow-v2/skills/agent-collaboration",
-      "preservePaths": [
-        "agents/openai.yaml"
-      ]
-    },
     "agentstudio": {
       "status": "current",
       "repository": "https://github.com/getagentstudio/agentstudio",

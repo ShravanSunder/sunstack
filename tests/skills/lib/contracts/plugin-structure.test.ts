@@ -22,16 +22,24 @@ const skillEntrypoints = pluginFiles.filter((file) =>
 const runtimeDocuments = pluginFiles.filter((file) =>
   /^plugins\/[^/]+\/(?:skills|shared-references)\/.+\.md$/.test(file),
 );
+/** Skills that a tool installs in the clients it finds. Skills here load them by name, and no plugin carries a copy that could go stale. */
+const skillsInstalledByTheirTool: readonly string[] = ["agent-collaboration"];
 const frontmatterOf = (file: string): string =>
   /^---\n([\s\S]*?)\n---/.exec(readRepoFile(file))?.[1] ?? "";
 
-/** What a document tells its reader to open in this repository: `load` calls, and the "-> file.md" lines of a decision tree. */
+/**
+ * What a document tells its reader to open in this repository: `load` calls, and the "-> file.md" lines of a decision tree.
+ * A call can name a list: load `a` (`## Part`), `b`, and `c`. The words in parentheses say where to read inside a target.
+ */
 function readTargets(markdown: string): readonly string[] {
   const withoutExamples = markdown.replace(/^\s*```[\s\S]*?^\s*```/gm, "").replace(/"[^"\n]*"|``.+?``/g, "");
-  return [
-    ...withoutExamples.matchAll(/\bload `([^`\s<~]+)`/g),
-    ...markdown.matchAll(/^\s*-> (\S+\.md)$/gm),
-  ].map(([, target = ""]) => target);
+  const calledLists = withoutExamples.matchAll(
+    /\bload ((?:(?:, and | and |, )?`[^`\n]+`(?: \((?:`[^`\n]*`|[^()`\n])*\))?)+)/g,
+  );
+  const calledTargets = [...calledLists].flatMap(([, list = ""]) => [
+    ...list.replace(/ \((?:`[^`\n]*`|[^()`\n])*\)/g, "").matchAll(/`([^`\s<~]+)`/g),
+  ]);
+  return [...calledTargets, ...markdown.matchAll(/^\s*-> (\S+\.md)$/gm)].map(([, target = ""]) => target);
 }
 
 /** The files a target can mean: another skill, a path from this file or its skill's folder, or a plugin's own path. */
@@ -72,7 +80,18 @@ describe("plugin structure", () => {
     );
 
     expect(calls, "a reader that recognizes no calls proves nothing").not.toHaveLength(0);
-    expect(calls.filter(({ caller, target }) => !possibleFiles(caller, target).some(isFile))).toEqual([]);
+    const callsInThisRepository = calls.filter(({ target }) => !skillsInstalledByTheirTool.includes(target));
+    expect(
+      callsInThisRepository.filter(({ caller, target }) => !possibleFiles(caller, target).some(isFile)),
+    ).toEqual([]);
+  });
+
+  test("no plugin carries a copy of a skill that its tool installs", () => {
+    const copies = pluginFiles.filter((file) =>
+      skillsInstalledByTheirTool.includes(/^plugins\/[^/]+\/skills\/([^/]+)\//.exec(file)?.[1] ?? ""),
+    );
+
+    expect(copies).toEqual([]);
   });
 
   test("a plugin has the same version in every manifest and marketplace that states one", () => {

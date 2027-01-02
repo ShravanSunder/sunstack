@@ -1,5 +1,6 @@
 # Changelog
 
+- [2027-01-01 The tool's limits leave the workflow skills (v2 0.29.0, dev 3.22.2)](2027-01-01-tool-limits-out.md)
 - [2027-01-01 The model catalog is one table, and says when to take the next choice (v2 0.28.2)](2027-01-01-model-line-up.md)
 - [2026-12-29 The owner's default line-up for new Leads (v2 0.28.1, dev 3.22.1)](2026-12-29-default-line-up.md)
 - [2026-12-28 One workflow, two new names, and setup-repo (v2 0.28.0, dev 3.22.0)](2026-12-28-builder-plan-delivery-setup-repo.md)
