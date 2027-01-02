@@ -53,7 +53,7 @@ Other plugins reach the base through its advertised skill `sunstack-dev:presenta
 
 ## Agent Delegation
 
-For helpers, sessions and their models, use `sunstack-workflow-v2:practices-manage-agents`; for Router sessions, boards and messages, use `agent-collaboration`.
+For helpers, sessions and their models, use `sunstack-workflow-v2:practices-manage-agents`; for Router sessions, boards and messages, use `agent-collaboration`, which the Router installs and no plugin here carries.
 
 ## Skill work
 

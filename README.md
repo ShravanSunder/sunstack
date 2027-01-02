@@ -28,7 +28,7 @@ codex plugin add <name>@sunstack
 | Plugin | Description |
 |--------|-------------|
 | [`sunstack-dev`](plugins/sunstack-dev/) | 54 maintained engineering practices (including `practices-decisions`, `practices-testing`, `audit-tests`, `practices-review-maintenance`, `audit-verification-and-review`, `practices-wrapup`, and vendored `demistify-explainer`, `hegel` and `hegel-review`), principles, domains, discussion, presentation, debugging, docs and operations |
-| [`sunstack-workflow-v2`](plugins/sunstack-workflow-v2/) | Four design skills, planning, repository setup, six role skills and agent management, plus bundled `agent-collaboration`; requires sunstack-dev |
+| [`sunstack-workflow-v2`](plugins/sunstack-workflow-v2/) | Four design skills, planning, repository setup, six role skills and agent management; requires sunstack-dev |
 | [`dev-workflow-tools`](plugins/dev-workflow-tools/) | Common development tool skills, including native macOS UI testing with Peekaboo CLI |
 | [`scaffold-project`](plugins/ai-scaffold/) | AI Scaffold project scaffolding with standard dev configs (biome, ruff, vitest, pytest, cursor rules, claude hooks) |
 

@@ -10,7 +10,7 @@ A Subagent is a native subagent its parent spawns and manages. It lives for one 
 
 ## Sidekick
 
-A Sidekick is a separately managed session, addressed through agent-router and reused across related work. Keep the model and effort it was created with. Reuse it across follow-ups, idle time and a cold cache; replace it only when its context is wrong or it is gone, and record why. Apply the title the commissioner supplies, and check that it saved.
+A Sidekick is a separately managed session, addressed through agent-router and reused across related work. Keep the model and effort it was created with. Reuse it across follow-ups, idle time and a cold cache; replace it only when its context is wrong or it is gone, and record why. When the host's agent-management practice gives a role a new session for each job, that rule decides. Apply the title the commissioner supplies, and check that it saved.
 
 To create a session without starting its work, use agent-router's conversation create, which returns the address and starts nothing.
 
@@ -27,7 +27,7 @@ Keep one current row per Sidekick before any prompt that relies on its history: 
 
 The exact model id follows the exact-id rule in `SKILL.md`.
 
-- IF the form is Sidekick, load `sunstack-workflow-v2:agent-collaboration` and return the session address.
+- IF the form is Sidekick, load `agent-collaboration`, which the Router installs, and return the session address, or `skill unavailable: agent-collaboration` when the host does not list it.
 - IF Codex spawns a Subagent, load `references/native-providers-codex.md` and return the spawn encoding.
 - IF Claude spawns a Subagent, load `references/native-providers-claude.md` and return the spawn encoding.
 - IF Cursor spawns a Subagent, load `references/native-providers-cursor.md` and return the spawn encoding.

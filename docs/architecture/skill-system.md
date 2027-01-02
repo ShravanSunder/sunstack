@@ -18,13 +18,13 @@ The `sunstack-dev` layers separate decisions that change for different reasons. 
 | `role-*` | The assigned agent's responsibility, relationships and authority boundary | `role-lead`, `role-builder`, `role-verifier` |
 | `practices-*` | Reusable methods used when the work calls for them | Research, tracing behavior, verification, collaboration, PR wrap-up (`practices-wrapup`) and cleanup |
 | `ops-*`, `audit-*`, `presentation-*` | Operational, audit and presentation methods alongside practices | Linear tracking, security review, HTML explainers |
-| Tool manuals | Exact calls, identities, receipts and errors for a tool | `agent-collaboration` |
+| Tool manuals | Exact calls, identities, receipts, errors and present limits of a tool | `agent-collaboration`, installed by the Router itself |
 | `domain-*` | Subject-specific knowledge a caller loads | Shared code standards; TypeScript, Python, Rust and Swift standards |
 | `principle-*` | One engineering judgment applied at a concrete decision | One owner per truth; verify before accepting |
 
 Each plugin's `skills/` folder is its inventory. The [principles index](../../plugins/sunstack-dev/docs/principles-index.md) explains the judgment each principle teaches. Neither replaces reading the selected skill.
 
-A phase may use other skills at its own layer and methods below it. Practices and tool manuals do not route upward into phases or roles. They return the supported result or a gap. A [phase return token](../../plugins/sunstack-dev/shared-references/phase-return-tokens.md) carries the gap and its evidence to the caller, which selects its owner within the existing task. A token never grants new scope.
+A phase may use other skills at its own layer and methods below it. Practices and tool manuals do not route upward into phases or roles. They return the supported result or a gap. A role, phase or practice says what must happen and why, and loads the tool manual where a call is needed; it repeats none of the tool's kinds, commands or limits, because those change with the tool's releases. A manual that its tool installs has one copy, the tool's: no plugin here carries another, and a host without it gets `skill unavailable: <name>`. A [phase return token](../../plugins/sunstack-dev/shared-references/phase-return-tokens.md) carries the gap and its evidence to the caller, which selects its owner within the existing task. A token never grants new scope.
 
 Roles sit above practices. A role skill can call practices, operations, presentation, tool manuals, domains and principles, plus the phase its no-commission route names. Phases commission agents through `practices-manage-agents`, whose role table is data, not an upward workflow call. Skills in one layer may refer to one another; cycles within a layer are permitted.
 

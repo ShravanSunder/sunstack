@@ -22,6 +22,8 @@ const skillEntrypoints = pluginFiles.filter((file) =>
 const runtimeDocuments = pluginFiles.filter((file) =>
   /^plugins\/[^/]+\/(?:skills|shared-references)\/.+\.md$/.test(file),
 );
+/** Skills that a tool puts into every client itself. Skills here load them by name, and no plugin carries a copy that could go stale. */
+const skillsInstalledByTheirTool: readonly string[] = ["agent-collaboration"];
 const frontmatterOf = (file: string): string =>
   /^---\n([\s\S]*?)\n---/.exec(readRepoFile(file))?.[1] ?? "";
 
@@ -72,7 +74,18 @@ describe("plugin structure", () => {
     );
 
     expect(calls, "a reader that recognizes no calls proves nothing").not.toHaveLength(0);
-    expect(calls.filter(({ caller, target }) => !possibleFiles(caller, target).some(isFile))).toEqual([]);
+    const callsInThisRepository = calls.filter(({ target }) => !skillsInstalledByTheirTool.includes(target));
+    expect(
+      callsInThisRepository.filter(({ caller, target }) => !possibleFiles(caller, target).some(isFile)),
+    ).toEqual([]);
+  });
+
+  test("no plugin carries a copy of a skill that its tool installs", () => {
+    const copies = skillEntrypoints.filter((file) =>
+      skillsInstalledByTheirTool.includes(path.basename(path.dirname(file))),
+    );
+
+    expect(copies).toEqual([]);
   });
 
   test("a plugin has the same version in every manifest and marketplace that states one", () => {
