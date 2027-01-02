@@ -7,8 +7,7 @@ Return: a new Lead, a domain Lead or none, with the reason; then the Lead's own 
 
 MUST load `../../practices-manage-agents/SKILL.md` (`### One job, one Lead`) and return whether this is a new job, a domain Lead's, or a correction that stays with its Lead.
 
-- **Most work is an outcome:** a project, a milestone or a part of one. It gets a new Lead.
-- **A subject the owner chose,** such as how the app looks, has a domain Lead, because the owner keeps working with it. The owner chooses those subjects.
+- **The owner chooses the subjects** that get a domain Lead, such as how the app looks.
 - **Thinking something through** with the owner is a job too. That Lead builds nothing.
 - **Work with written steps,** such as a release, needs a helper and no Lead.
 
@@ -18,14 +17,7 @@ A Lead with nothing to do is not spare capacity. The designer does not repair th
 
 Start it yourself; the owner doesn't have to open it. The same skill (`## Roles and forms`, `## Model catalog`) gives you the form and the model; note the session's address and who answers its approvals.
 
-Write it a normal message:
-
-- what should be true at the end, and why;
-- the owner's own words on it, quoted and dated;
-- where the design, the decisions and the plan are;
-- what exists already, resting branches included;
-- which branch it starts from, and who changes the parts it shares with others;
-- what it decides itself, and what goes to the owner.
+Write it the message `### Who starts whom` describes, with the owner's words quoted and dated. Add the branch it starts from, and who changes the parts it shares with others.
 
 **Started means it has answered:** it can be reached, and has said its task back in its own words. Read that answer against the owner's words. A Lead the owner wants to talk to is open where the owner works. IF a message fails or no answer comes, write its content to a file, name the file to the Lead another way, and look at the session yourself; silence is not an answer.
 

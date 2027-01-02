@@ -6,7 +6,7 @@ Order the work; don't stop it. Whoever waits for a tidy moment to begin finds ou
 
 - **Expected input:** the pieces of work you know of, and whatever you are about to hold or begin.
 - **Return:** the order, with the reason for each place; for each piece not begun, what it waits for, or "next" when nobody is free yet; for each piece on top of another, its base; for each hold, its cause and who set it.
-- **Complete when** every piece has its line, none waits for a reason that isn't under *Start, go on top, or wait* or *Holds*, and none is "next" that somebody here could begin now.
+- **Complete when** every piece has its line, none waits for a reason that isn't under *Start, go on top, or wait* or *Holds*, and none is "next" that somebody here could begin now and still really look at.
 
 ## Look first
 
@@ -27,7 +27,7 @@ Ask in this order. An earlier answer usually outweighs a later one; when it does
 | The piece | Then |
 | --- | --- |
 | uses only what is there | Start it now |
-| uses something unfinished | Start it now, on top of that branch |
+| uses something unfinished | Start it now, on top of that branch; where there are two, on one of them and against the agreed shape of the other |
 | uses something agreed and not yet written | Start it now against the agreed shape, and name what still has to be tried with the real one |
 | needs a decision only the owner can take | Ask, with a proposal. Only the part that hangs on the answer waits |
 | uses something that exists in no form, not even agreed | It waits. Bring that something forward |
@@ -35,7 +35,7 @@ Ask in this order. An earlier answer usually outweighs a later one; when it does
 
 A report still to be written, a try-out nobody depends on, a turn in a queue, a later phase, or "this one matters more" is no reason to wait.
 
-**On top means:** it starts from the unfinished branch and its change shows only its own part. Keep the pile short, keep it with one person or session where you can, and land from the bottom. When the lower part changes, bring the change up and check the upper part again.
+**On top means:** it starts from the unfinished branch and its change shows only its own part. Keep the pile short, keep it with one person or session where you can, and land from the bottom. When the lower part changes, bring the change up and check the upper part again. If the lower part is dropped or held, move your part off it where it still makes sense on its own, or put it to rest.
 
 **Don't go on top** of a part that somebody has put on hold, or of a trial nobody has decided to keep. Settle first whether that part stays, and meanwhile begin what doesn't rest on it. A review that is still open is no reason not to.
 
@@ -47,10 +47,10 @@ If they touch, both still go on. Agree first who changes the shared part and wha
 
 ## Landing
 
-- A finished piece lands by itself. It waits for an unfinished one only when it is built on it.
+- A finished piece doesn't wait for an unfinished one unless it is built on it.
 - Something only one piece can hold, such as a version number, the number of a database change or a release slot, is provisional while the piece is built, and is given when it lands.
 - When something lands, start what it made possible in the same turn.
-- This page says when to begin. Landing, releasing or deleting needs the same permission as before, however many pieces wait for it.
+- This page says when to begin. Landing, releasing or deleting still needs the owner's permission, however many pieces wait for it.
 
 ## Holds
 
@@ -60,13 +60,13 @@ Whoever set it looks again whenever the cause can have changed: something landed
 
 What the owner holds stays held until they lift it or the cause they named is gone. If they named none, ask, and keep it. A hold another agent set without a cause is a question to that agent, and holds nothing meanwhile.
 
-Advice is not a hold. Nobody stops for it unless the one who answers for the work decides so.
+Advice is not a hold. Nobody stops for it unless the one who answers for the work decides so. Open what it points to, and answer with what you changed or why you didn't.
 
 Work that is put to rest is saved where others will find it, with the reason and the next step.
 
 ## A case
 
-Two people run a shop. The new checkout is built and in review. Subscriptions use its payment step. The help pages are finished. Last week one of them said "no price changes until the accountant has answered"; the answer came yesterday. This morning customers can't log in.
+Two people run a shop. The new checkout is built and in review. Subscriptions use its payment step. The help pages are finished. Last week one of them said "no price changes until the accountant has answered"; the answer came yesterday: the new prices are fine. This morning customers can't log in.
 
 - The login repair starts at once.
 - The help pages go out now; they share nothing with the checkout.

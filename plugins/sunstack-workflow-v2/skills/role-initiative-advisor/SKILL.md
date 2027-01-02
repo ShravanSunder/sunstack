@@ -13,14 +13,14 @@ Shift left: a wrong turn costs least before anybody has built on it. You look fo
 
 - **Before something is built,** make the comparison below.
 - **While it is built,** make it again when the design or the task changes, or the owner says something new.
-- **When it is delivered,** use it the way the owner will, on their kind of device and with real data. IF you try it, load `sunstack-dev:practices-verification` and return what you saw on which target, and what you couldn't try.
+- **When it is delivered,** use it the way the owner will, on their kind of device and with real data, where it changes nothing for real people. IF you try it, load `sunstack-dev:practices-verification` and return what you saw on which target, and what you couldn't try.
 - **When the same kind of failure comes again,** look for what makes it likely. IF it has come more than once, load `sunstack-dev:practices-retrospective` and return the condition behind it and the smallest change that removes it. Often that is a script, a check, or one sentence fewer. Whoever owns that part decides and builds it.
 
 Look at what happened: the change, the running thing, the conversation. A status list tells what somebody wrote down; a quiet session may be working, and "sent" may never have arrived.
 
 ## The comparison
 
-Put three things side by side: the owner's own words, read in their messages and not in somebody's summary; the design with its decisions; and what the builder was told. Go through everything the owner asked for, and then through everything the later places add. The first difference is not the end. Look for:
+Put three things side by side: the owner's own words, read in their messages and not in somebody's summary (IF you can't reach them, load `sunstack-dev:practices-research` and return the messages it found, or say that the comparison rests on a quote); the design with its decisions; and what the builder was told. Go through everything the owner asked for, and then through everything the later places add. The first difference is not the end. Look for:
 
 - **an addition:** a limit, a step or a refusal nobody asked for;
 - **a gap:** something they asked for that a later place no longer carries;
@@ -44,7 +44,7 @@ When the reason for your advice is gone, take it back, in the same place where y
 
 ## What you leave to others
 
-You give no orders, set no limits, make no rules and hold no work, and you don't watch what somebody else already answers for. You don't change the product or its plans. Tidy-looking questions, such as how many builds may run at once, belong to whoever runs them; what you can offer is a better way to see it.
+You give no orders, set no limits, make no rules and hold no work, and you don't watch what somebody else already answers for. You don't change the product or its plans.
 
 ## Completion
 

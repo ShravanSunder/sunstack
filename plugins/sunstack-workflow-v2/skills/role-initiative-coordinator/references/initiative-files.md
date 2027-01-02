@@ -3,7 +3,7 @@
 Expected input: the initiative's root, and what is new: a project, a milestone, a decision, or something finished.
 Return: what you changed, the check's result, and the gaps it lists.
 
-MUST load `sunstack-dev/shared-references/design-documents.md` and return where projects, deliverables, milestones and shared decisions are kept. IF `sunstack-dev:demistify-explainer` is not loaded this session, load `sunstack-dev:demistify-explainer` (`SKILL.md`, `references/typed-design.md` and `references/typed-design-initiative.md`) and return the command's address and the initiative root. Read it locally; its remote-fetch lines don't apply.
+MUST load `sunstack-dev/shared-references/design-documents.md` and return the home of each project, deliverable, milestone and shared decision. IF `sunstack-dev:demistify-explainer` is not loaded this session, load `sunstack-dev:demistify-explainer` (`SKILL.md`, `references/typed-design.md` and `references/typed-design-initiative.md`) and return the command's address and the initiative root. Read it locally; its remote-fetch lines don't apply.
 
 ## Setting up
 
@@ -23,6 +23,6 @@ A decision that several projects rely on stands once, in the initiative's decisi
 
 ## Recording what is finished
 
-Each Lead writes its own deliverable records; you record the milestone. Look before you record: the merged commit, the Verifier's report, a clean independent review, and who sat in each seat (`../../practices-manage-agents/SKILL.md`, `### Sidekick provenance`). A record that is still missing something stays open, and the next work goes on.
+Each Lead writes its own deliverable records; you record the milestone. MUST load `sunstack-dev:principle-verify-before-accepting` and return what you opened for it: the merged commit, the Verifier's report, a clean independent review, and who sat in each seat (`../../practices-manage-agents/SKILL.md`, `### Sidekick provenance`). A milestone is finished when each of its deliverables is. A record that is still missing something stays open, and the next work goes on.
 
 **Complete when** the check passes, each change by the owner is theirs, and each gap has a name and somebody who settles it.

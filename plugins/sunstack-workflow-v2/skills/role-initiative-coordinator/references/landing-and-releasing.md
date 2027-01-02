@@ -7,21 +7,21 @@ Return: the permission that covers it; what you saw in the change and in the rea
 
 The owner allows landing, deploying and releasing: with a standing permission, with a release process they approved, or for this one. Green checks are no permission, and neither is the number of pieces that wait. A permission covers what it names; for that, don't ask again.
 
-Before production, the change has been tried on a target where nobody is harmed. Trying it there is your work and needs no owner, unless access is missing or it can't be undone.
+Before production, the change has been tried on a target where nobody is harmed. Trying it there is your work once the owner's permission or the repository's `RELEASE.md` covers that target.
 
 ## Look at it yourself
 
 MUST load `sunstack-dev:principle-verify-before-accepting` and return each claim with what you opened:
 
 - **The change.** Is it built the way this repository and the owner want it? Read the repository's rules from its main branch now.
-- **The real thing.** Somebody used it on a real target at this commit. For a screen, look at the screen, and at the Lead's two verdicts on it.
+- **The real thing.** Somebody used it on a real target at this commit. For a screen, look at the screen; the Lead's two verdicts on it both pass for this commit, or the owner accepted the gap.
 - **The Lead's completed acceptance and the clean independent review,** both for exactly this commit.
 - **Who built, checked and reviewed it.** MUST load `../../practices-manage-agents/SKILL.md` (`### Sidekick provenance`) and return each seat's session, model and lineage check, or the owner's waiver.
 - **Nothing quietly left out.** Anything deferred was already a separate piece in the plan, or the owner decided it. A change that was narrowed on the way and renamed goes back.
 
 ## Order across repositories
 
-First the side that receives learns to understand the change and goes live; then the side that sends it. Numbers that only one change can have are given now, at landing.
+First the side that receives learns to understand the change and goes live; then the side that sends it. When something goes away, first nobody uses it any more. Numbers that only one change can have are given now, at landing. That makes a new commit: the Lead and the Reviewer look at the difference, so that both stand for the commit that lands.
 
 ## Do it
 

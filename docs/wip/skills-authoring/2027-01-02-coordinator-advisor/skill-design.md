@@ -45,10 +45,9 @@ Beside the skills: the plugin's `AGENTS.md` (the role list, and the sentence tha
 | --- | --- |
 | `role-lead`, `role-initiative-coordinator` | IF you are deciding what comes next, something has landed, or a piece seems to have to wait, load it and return the order, each wait with its cause, and what starts now |
 | `plan-delivery` step 4 | IF the deliverable uses another that isn't finished, load it and return whether this one starts on top, waits, and for what |
-| `design-review` step 5 | IF a deliverable names a dependency or uses another's result, load it and return each dependency that is missing or names nothing used |
 | `publish-pr.md` section 4 | IF the change builds on one that has not landed, load it and return its base, or why it is not stacked |
 
-`design-documents.md` and `canonical-implementation-plan.md` point at it in the sentence that relies on it.
+`design-documents.md` and `canonical-implementation-plan.md` point at it in the sentence that relies on it. `design-review` needs only what a dependency is, which stands in `design-documents.md`. `work-order.md` also says how to answer an Advisor, so a Lead alone has it.
 
 ## The Coordinator (run 6)
 

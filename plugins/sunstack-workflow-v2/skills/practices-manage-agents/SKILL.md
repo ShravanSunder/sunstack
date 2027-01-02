@@ -62,7 +62,7 @@ Title formal sessions `<emoji> <Role> Sidekick · <purpose>` and Operator native
 
 Whoever starts a session gives it its work, answers for its approvals and checks what it hands back.
 
-- **Lead:** the owner or, without waiting for the owner, whoever orders the work starts it; never a Builder, Verifier, Reviewer or Operator. It gets a normal message: what should be true at the end and why, the owner's own words, where the design and decisions are, what exists already, and what it decides itself. It has started when it has said its task back.
+- **Lead:** the owner or, without waiting for the owner, whoever orders the work starts it; never a Builder, Verifier, Reviewer or Operator. It gets a normal message: what should be true at the end and why, the owner's own words, where the design and decisions are, what exists already, and what it decides itself. It has started when it has said its task back. An Advisor is started the same way.
 - **Builder and Verifier:** the Lead that owns the work starts the pair: create both sessions before starting work, make their addresses available in the governing sources, then send each its role/files call. They exchange setup, reproductions, repairs and rechecks directly.
 - **Reviewer:** the Lead starts it. It stays outside the pair's loop and has no target-authoring history. A review lead whose procedure calls for stage Reviewers (`role-reviewer`) starts them itself, or returns those commissions to its commissioner when its session can't; either way it verifies and reduces their anchored outputs.
 

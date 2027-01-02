@@ -9,7 +9,7 @@ Base dependency: locate `sunstack-dev:presentation-html` using the host's listed
 
 IF no work reference is in context and the task qualifies, open or resume the trace through `sunstack-dev:practices-show-me-your-work` before phase work.
 
-A deliverable is one node of the delivery graph: a scope over its project's reviewed records, with its steps and the deliverables it waits on held in its record. A plan is the detail inside that node: it explains, step by step, how the deliverable goes from its brief to a build its checks can pass. The record names each step once; the plan explains it under the same id and keeps no list of its own. The plan adds no rule, realization or check; what it needs and the records lack goes back to the phase that owns it. The Lead writes the plan; helpers return evidence.
+A deliverable is one node of the delivery graph: a scope over its project's reviewed records, with its steps and the deliverables it depends on held in its record. A plan is the detail inside that node: it explains, step by step, how the deliverable goes from its brief to a build its checks can pass. The record names each step once; the plan explains it under the same id and keeps no list of its own. The plan adds no rule, realization or check; what it needs and the records lack goes back to the phase that owns it. The Lead writes the plan; helpers return evidence.
 
 ## Workflow
 
@@ -39,7 +39,7 @@ Completion: each scoped realization has its current owner and path, or a gap; a 
 
 Start from the steps the record already lists. MUST load `references/steps-and-proof.md` with the brief, the record's current steps and the re-anchor result, and return the step graph: each step's id, reads and write surfaces; the planned checks it earns, with the command or journey and when it runs; the proof it must produce (the wrong behavior, the layer and the oracle); a disposition for each overlapping test; its pull request (the deliverable's one PR unless the owner chose a split); the order of steps inside the deliverable; integration gates; and stop conditions.
 
-- Every check the deliverable scopes is earned by exactly one step. The checks of the deliverables it waits on are named as prerequisites, earned there.
+- Every check the deliverable scopes is earned by exactly one step. The checks of the deliverables it depends on are named as prerequisites, earned there.
 - Every step serves a scoped record.
 - A check no step can earn as written returns `verification-design-gap`; the plan never re-chooses a check's observation, target or passing condition.
 - Do not plan any step that deletes working product behavior or its existing behavior tests on the integration branch before the replacement carries a verified end-to-end journey proving parity on that branch, unless the owner explicitly retires that behavior with a cited owner decision.
@@ -61,7 +61,7 @@ MUST load `sunstack-dev/shared-references/canonical-implementation-plan.md` and 
 In the same edit, write:
 
 - the deliverable record's step list, changed only where step 3 changed it;
-- the plan page in the project's `plans/` folder, through `sunstack-dev:presentation-html`, passing the reader's question ("what gets built, in which steps, and how is each proven?") and the deliverable and record ids. The page explains each step under its id (its write surfaces, the proof it must produce, its pull request and the checks it earns) and the order between its steps, names the deliverables it waits on from the record, shows progress from the records, links to the project page and the deliverable's anchor, and restates no record.
+- the plan page in the project's `plans/` folder, through `sunstack-dev:presentation-html`, passing the reader's question ("what gets built, in which steps, and how is each proven?") and the deliverable and record ids. The page explains each step under its id (its write surfaces, the proof it must produce, its pull request and the checks it earns) and the order between its steps, names the deliverables it depends on from the record, shows progress from the records, links to the project page and the deliverable's anchor, and restates no record.
 
 The page lists no step and no dependency the record does not hold, and explains every step the record does hold, under the same id. The excuse this blocks: "the checklist item is too small to be a step."
 

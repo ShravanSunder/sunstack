@@ -27,7 +27,7 @@ The step that gets forgotten is the last one: a piece lands, and nobody starts t
    | --- | --- | --- |
    | Design with the owner | a Lead the owner can talk to | the owner has seen it and it holds together |
    | Building | one Lead | it works for real, not only in tests |
-   | Urgent repair | the Lead who knows that part; only the repair | it works again where it broke, and the lasting repair is on the list |
+   | Urgent repair | the Lead whose open job or domain that part is, otherwise a new one; only the repair | it works again where it broke, and the lasting repair is on the list |
    | Release | a helper with exact steps | it runs everywhere it should and was tried there |
    | Finding something out | a helper that only reads | the answer was read and used |
    | Upkeep | the Lead for that subject, or a helper | it is done; it never holds up the product |
@@ -46,11 +46,9 @@ The step that gets forgotten is the last one: a piece lands, and nobody starts t
 
 Bring the owner designs, choices that can't be undone and broken mental models, one at a time and each with a proposal. IF a choice is theirs, load `sunstack-dev:practices-decisions` and return the brief you gave them. IF you are about to apply the owner's words to another situation, ask again for something they allowed, or add a limit, load `sunstack-dev:practices-decisions` (`## What the owner's words cover`) and return what they cover.
 
-IF the owner says or hints that they are leaving, load `sunstack-dev:practices-preflight` at its unattended gate and return, first, the few things only they can do, then what runs and what doesn't. Ready work goes on meanwhile.
+IF the owner says or hints that they are leaving, load `sunstack-dev:practices-preflight` at its unattended gate and return, first, the few things only they can do, then `unattended-ready` or `unattended-gaps` with what runs and what doesn't. Work already checked goes on meanwhile.
 
 Your to-do list holds work and nothing else. An entry leaves it when it is done, or when it has a home in a design or a deliverable.
-
-IF an Advisor sends you something, open both places it names and answer with what you changed, or why you didn't. It is advice and holds nothing.
 
 ## Methods
 
