@@ -11,7 +11,7 @@ Create `initiative.ts`, register each project after `design init` has made its f
 
 ## Milestones
 
-A milestone is something people can use, made of deliverables from any project. The owner decides when milestones are added, cut, reordered or dropped; bring a proposal. Placing a deliverable where the owner already wanted it, and noting what is finished, needs no yes.
+A milestone is something people can use, made of deliverables from any project. The owner decides when milestones are added, cut, reordered or dropped, and when a deliverable moves or is retired; bring a proposal. Placing a deliverable where the owner already wanted it, and noting what is finished, needs no yes.
 
 ## Gaps
 
@@ -19,7 +19,7 @@ List what has no home: a repository or running work that belongs to no deliverab
 
 ## Shared decisions
 
-A decision that several projects rely on stands once, in the initiative's decision file. Projects link to it and keep no copy. Leads hand you such decisions when the owner has made them with them. Open ones go to the owner one at a time, and only what hangs on the answer waits.
+A decision that several projects rely on stands once, in the initiative's decision file. Projects link to it and keep no copy. Leads hand you such decisions when the owner has made them with them. Open ones go to the owner one at a time, and only what hangs on the answer waits. List beside them the design decisions agents took that nobody has reviewed.
 
 ## Recording what is finished
 

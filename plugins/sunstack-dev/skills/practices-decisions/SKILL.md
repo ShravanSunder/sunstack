@@ -19,7 +19,7 @@ When the owner asked you directly, answer the owner here, even as a helper; answ
 
 For a decision you raise yourself, check authority first. A choice on a line the owner owns, or outside your assignment's authority, goes up the chain even if it can be undone. Inside your authority, a two-way door is yours: make it, record it and its reason in the trace, and keep going. A one-way door goes up the chain.
 
-Send the full brief up the chain, including for `decision-needed`. The Lead briefs the owner. An agent-commissioned helper briefs its commissioner. An owner-assigned helper checks the commission and the work's thread, then briefs the work's Lead. That helper briefs the owner and gives the reason only when neither source names a Lead, or when the Lead's delivery receipt says `rejected` or `notSubmitted` and no next action it names can deliver the brief. A denied or unfinished lookup isn't an absent Lead: follow the access or discovery path. A held, queued, delivered-without-a-reply or uncertain message is pending: keep the brief in the work's record, reconcile the delivery, hold the work that depends on it and continue the rest. A commissioner passes the brief on with its options and recommendation intact, or settles it only within its own authority; only the owner decides an owner decision.
+Send the full brief up the chain, including for `decision-needed`. The Lead briefs the owner. An agent-commissioned helper briefs its commissioner. An owner-assigned helper checks the commission and the work's thread, then briefs whoever leads that work. An Advisor may also speak to the owner directly at any time. Any other such helper briefs the owner and gives the reason only when neither source names one, or when the delivery receipt says `rejected` or `notSubmitted` and no next action it names can deliver the brief. A denied or unfinished lookup isn't an absent Lead: follow the access or discovery path. A held, queued, delivered-without-a-reply or uncertain message is pending: keep the brief in the work's record, reconcile the delivery, hold the work that depends on it and continue the rest. A commissioner passes the brief on with its options and recommendation intact, or settles it only within its own authority; only the owner decides an owner decision.
 
 A PR-shape decision goes to the owner: at plan review for a first plan, and through the plan update's owner stop during delivery. While the owner is away, the decision stays pending in the work's record, and work that doesn't depend on it continues.
 
@@ -82,7 +82,7 @@ Not done while:
 
 - a remark about one situation was written down or applied as a rule, or the owner was asked again for something they had allowed;
 - authority or door class was skipped, or a one-way door or owner-controlled choice was settled silently;
-- an escalation bypassed the commissioner or work Lead without a verified `rejected` or `notSubmitted` receipt or missing Lead;
+- an escalation, other than an Advisor's, bypassed the commissioner or whoever leads the work without a verified `rejected` or `notSubmitted` receipt or nobody leading it;
 - a brief lacks the drawn current model before its options, omits concrete costs and payers, bundles unrelated decisions, or preselects an answer;
 - an HTML decision page bypassed `references/html-decisions.md` or `presentation-html`'s binding, static check, and nudges;
 - a question tool fired before the full brief was on the owner's screen, or asked a second time instead of pointing back to the open brief;

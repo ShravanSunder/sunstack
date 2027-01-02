@@ -29,4 +29,4 @@ A long chat is no reason for a new Lead, and that goes for you too. Before the c
 
 ## Ending
 
-`One job, one Lead` says when a job is over. Before you stop looking after a Lead, check that everything left over belongs to somebody. IF its job is over, load `sunstack-dev:practices-cleanup` and return what was cleared and what was held. A Lead the owner is still in a conversation with ends only when the owner says so.
+`One job, one Lead` says when a job is over. Before you stop looking after a Lead, check that everything left over belongs to somebody. Ask it what it cleared and what it held. A Lead the owner is still in a conversation with ends only when the owner says so.

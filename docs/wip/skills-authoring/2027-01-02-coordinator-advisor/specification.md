@@ -2,12 +2,13 @@
 
 ## The order of work
 
-Home of O1 to O10 and O12: one shared page, `sunstack-dev/shared-references/work-order.md`. Everybody who orders work reads it there. Home of O11: `sunstack-dev/shared-references/design-documents.md`, which says what milestones and project numbers are.
+Home of O1 to O10 and O12: one shared page, `sunstack-dev/shared-references/work-order.md`. Home of O13: `practices-preflight`. Everybody who orders work reads it there. Home of O11: `sunstack-dev/shared-references/design-documents.md`, which says what milestones and project numbers are.
 
 - **O1 Order.** What comes next is a judgement from five questions, in this order: what is broken for people now, what others need before they can go on, what makes the real thing usable sooner, what is nearly finished, and what else can start.
 - **O2 Start.** Work that builds on unfinished work starts now, on top of it.
 - **O3 Wait.** A piece waits only for a decision only the owner can take (then only the part that needs it), something it uses that exists in no form, another side that has to be live first (then only going live waits), or a live hold; a piece that could begin and has nobody yet is next, not waiting.
 - **O4 Look it up.** Whether two pieces touch is looked up in what they change and use, and looked up again after one of them lands or changes its scope.
+- **O13 Gates.** When a required check lacks something, such as a key, a device or a finished other part, the lack is raised at once; passing the check or going live waits, building does not.
 - **O5 Touching.** Two pieces that touch both go on: who changes the shared part is agreed first, and whoever lands second takes the other's change in and checks again.
 - **O6 At landing.** A number, slot or name that only one piece can hold is provisional while the piece is built, and is given when it lands.
 - **O7 Land and go on.** A finished piece waits for an unfinished one only when it is built on it, and what a landing makes possible starts in the same turn.
@@ -19,7 +20,7 @@ Home of O1 to O10 and O12: one shared page, `sunstack-dev/shared-references/work
 
 ## The roles
 
-- **R1 Optional.** A project with the owner and one Lead is complete: its Lead orders the work by O1 to O12, and its skill names a Coordinator in one condition only, which loads one page.
+- **R1 Optional.** A project with the owner and one Lead is complete: its Lead orders the work by O1 to O13, lands and ends its job by the same texts a Coordinator uses, and its skill names a Coordinator in one condition only, which loads one page.
 - **R2 Any commissioner.** A Lead confirms its job with whoever started it. A Builder, Verifier, Reviewer or Operator starts no Lead.
 - **R3 No Advisor needed.** A Coordinator's work is complete without an Advisor.
 
@@ -31,7 +32,7 @@ Home of O1 to O10 and O12: one shared page, `sunstack-dev/shared-references/work
 - **C4 Started and ended.** A Lead has started when it has answered and said its task back from the owner's words, the design and what exists; it has ended when its result is landed, released where that is part of the job, and recorded, and everything left over has a new home. A domain Lead stays, and a Lead the owner is still in a conversation with ends only with the owner's word.
 - **C5 Moving.** Progress is the last real change, never a status word.
 - **C6 Landing.** Before landing it looks at the change itself and at the real thing in use, not only at receipts, and checks that nothing was quietly left out.
-- **C7 Place.** Work goes where the owner needs to see it, then where its access and devices are, then where there is room; work that builds on each other stays in one place and is shared the same day.
+- **C7 Place.** Work goes where the owner needs to see it, then where its access and devices are, then where there is room; work that builds on each other stays in one place where it can, and its base branch is shared as soon as another piece needs it.
 - **C8 Repository rules.** It reads each repository's rules from its main branch when it gives out work and again when it lands it.
 - **C9 Owner.** The owner gets designs, choices that can't be undone and broken mental models, each with a proposal; before they leave they get, first, the few things only they can do.
 - **C10 List.** Its list holds work only.
@@ -66,6 +67,7 @@ Home: `practices-decisions`.
 | O1 | A shop whose checkout fails while a redesign is half done: the checkout first, the redesign goes on beside it | "This one feels more important, so the other waits" |
 | O2, O8 | A mobile screen starts on the unmerged branch that adds its field | Starting it on a trial branch nobody has decided to keep |
 | O3 | An app waits to go live until the server understands its new message; it is built meanwhile | Waiting until last month's report is written; nine ready pieces and one person, called "blocked" |
+| O13 | A payment connection is built against a stand-in while the key for the test account is on its way | "We start when everything for the last test is here" |
 | O4, O5 | Two people change the same price module: one owns the function's shape, both go on | "They sound related, so one after the other" |
 | O6 | A database change is tried under a provisional number and gets its real one when it is merged | Two branches that both reserve the next invoice template id |
 | O7 | A finished price fix goes out although the open redesign edits the same file; the redesign takes it in | "Everything goes out together on Friday", with no reason |

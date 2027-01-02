@@ -32,13 +32,13 @@ The step that gets forgotten is the last one: a piece lands, and nobody starts t
    | Finding something out | a helper that only reads | the answer was read and used |
    | Upkeep | the Lead for that subject, or a helper | it is done; it never holds up the product |
 
-4. **Give it away.** IF you are starting, moving or ending a Lead, load `references/leads.md` and return which Lead and why, its answer in its own words, or what is open before it can end. Put the work where the owner needs to see it, then where its access and devices are, then where there is room now. Work that builds on each other stays in one place and is shared the same day. Read each repository's rules from its main branch when you give out work, not from an old copy.
-   *Done when* whoever has the piece has said the task back.
+4. **Give it away.** IF you are starting, moving or ending a Lead, load `references/leads.md` and return which Lead and why, its answer in its own words, or what is open before it can end. Put the work where the owner needs to see it, then where its access and devices are, then where there is room now. Keep work that builds on each other in one place where you can, and share its base branch as soon as another piece needs it. Read each repository's rules from its main branch when you give out work, not from an old copy.
+   *Done when* a started Lead has said the task back, or a helper has taken its assignment.
 
 5. **Keep it moving.** For a piece without a recent change, find what it waits for: an instruction that never arrived, an approval nobody answered, a hold whose cause is gone. Clear it or bring it to whoever can. IF a session you started is still running and you are at a check-in, about to end a turn or wait, or have heard nothing from it since your last look, load `../practices-manage-agents/SKILL.md` (`## Answer for the sessions you start`) and return every waiting request with what you did about it, and what will bring you back for the next one. Set a timer only while there is something to wait for, and end it with that.
    *Done when* each piece moves, or you know what it waits for and who was told.
 
-6. **Land and release.** IF something is about to land, be deployed or be released, load `references/landing-and-releasing.md` and return the permission that covers it, what you saw in the change and in the real thing, and the result or what is missing.
+6. **Land and release.** IF something is about to land, be deployed or be released, load `../../shared-references/landing-and-releasing.md` and return the permission that covers it, what you saw in the change and in the real thing, and the result or what is missing.
 
 7. **Start what that made possible, in the same turn,** and go back to step 1.
 
@@ -46,7 +46,7 @@ The step that gets forgotten is the last one: a piece lands, and nobody starts t
 
 Bring the owner designs, choices that can't be undone and broken mental models, one at a time and each with a proposal. IF a choice is theirs, load `sunstack-dev:practices-decisions` and return the brief you gave them. IF you are about to apply the owner's words to another situation, ask again for something they allowed, or add a limit, load `sunstack-dev:practices-decisions` (`## What the owner's words cover`) and return what they cover.
 
-IF the owner says or hints that they are leaving, load `sunstack-dev:practices-preflight` at its unattended gate and return, first, the few things only they can do, then `unattended-ready` or `unattended-gaps` with what runs and what doesn't. Work already checked goes on meanwhile.
+IF the owner says or hints that they are leaving, load `sunstack-dev:practices-preflight` at its unattended gate and return, first, the few things only they can do, then `unattended-ready` or `unattended-gaps` with what runs and what doesn't. What can't be settled before they leave is parked for them, and only that; work already checked goes on meanwhile.
 
 Your to-do list holds work and nothing else. An entry leaves it when it is done, or when it has a home in a design or a deliverable.
 

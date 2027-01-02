@@ -1,6 +1,8 @@
 # Landing and releasing
 
-Expected input: the change with its exact commit, its Lead's handback, and the target.
+This reference owns the last look before a change lands, is deployed or is released. Whoever lands it uses it: the Lead for its own job, or somebody who lands for several Leads.
+
+Expected input: the change with its exact commit, the Lead's acceptance, and the target.
 Return: the permission that covers it; what you saw in the change and in the real thing; then the verified result, or what is missing and who supplies it.
 
 ## Permission
@@ -16,7 +18,7 @@ MUST load `sunstack-dev:principle-verify-before-accepting` and return each claim
 - **The change.** Is it built the way this repository and the owner want it? Read the repository's rules from its main branch now.
 - **The real thing.** Somebody used it on a real target at this commit. For a screen, look at the screen; the Lead's two verdicts on it both pass for this commit, or the owner accepted the gap.
 - **The Lead's completed acceptance and the clean independent review,** both for exactly this commit.
-- **Who built, checked and reviewed it.** MUST load `../../practices-manage-agents/SKILL.md` (`### Sidekick provenance`) and return each seat's session, model and lineage check, or the owner's waiver.
+- **Who built, checked and reviewed it.** MUST load `../skills/practices-manage-agents/SKILL.md` (`### Sidekick provenance`) and return each seat's session, model and lineage check, or the owner's waiver.
 - **Nothing quietly left out.** Anything deferred was already a separate piece in the plan, or the owner decided it. A change that was narrowed on the way and renamed goes back.
 
 ## Order across repositories

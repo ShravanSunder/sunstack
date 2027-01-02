@@ -20,9 +20,10 @@ Each run names one skill. The new shared page comes first, because most runs cal
 | 10 | `role-reviewer` (v2) | The map review goes out. Admission asks for a `core` deliverable with brief and plan, not for the current milestone. It names no Coordinator | trigger, main path, `working-with-lead.md` | reviewed |
 | 11 | `role-builder` (v2) | It no longer refuses work outside the current milestone, and names no Coordinator | main path | reviewed |
 | 12 | `role-operator` (v2) | It names no Coordinator | main path, one sentence | reviewed |
-| 13 | `practices-preflight` (dev) | In `unattended-readiness.md`, pieces that write in the same place are no collision: who changes the shared part is agreed before the owner leaves | depth, one sentence | reviewed |
+| 13 | `practices-preflight` (dev) | In `unattended-readiness.md`, pieces that write in the same place are no collision: who changes the shared part is agreed before the owner leaves. In `SKILL.md`, a missing key or a stand-in holds the gate and not the building (O13), and the worked example loses the names of our products | main path, depth | implemented |
 | 14 | `practices-collaboration` (dev) | Seat table and the paragraph under it: a Lead's own root, under a Coordinator's where there is one; the Advisor's seat names the Coordinator's or the Lead's thread | main path | reviewed |
 | 15 | `discuss-clarify-mental-models` (dev) | The route "rotate to a fresh session" goes out | main path, one line | reviewed |
+| 17 | `practices-delegation` (dev) | Two jobs that change the same files both go on, each on its branch; only what is shared while it runs needs its own copy or an order | main path, one sentence | implemented |
 | 16 | `setup-repo` (v2) | The reader of `RELEASE.md` is whoever lands or releases | main path, one word | reviewed |
 
 Beside the skills: the plugin's `AGENTS.md` (the role list, and the sentence that every work direction holds only role and files, which no longer covers Leads), the manifests and marketplaces, and `AGENTS.md`, `README.md` and `docs/architecture/skill-system.md` of this repository where they count or name the roles.
@@ -64,7 +65,7 @@ Beside the skills: the plugin's `AGENTS.md` (the role list, and the sentence tha
 | File | Holds | Call and return |
 | --- | --- | --- |
 | `leads.md` | New Lead, domain Lead or none; the starting message; taking over; compaction; ending, with `One job, one Lead` as its home | IF starting, moving or ending a Lead: which one and why, and its answer in its own words, or what is open before it can end |
-| `landing-and-releasing.md` | The permission; acceptance and clean review for this exact commit; every postponed item matched to an approved piece or an owner decision; the verdicts on the screens; who built, checked and reviewed it; the repository's release page; order across repositories | IF something is about to land, be deployed or be released: the permission that covers it, what was seen in the change and in the real thing, and the result or what is missing |
+| `landing-and-releasing.md`, a shared page of this plugin, because a Lead that lands its own work uses it too | The permission; acceptance and clean review for this exact commit; every postponed item matched to an approved piece or an owner decision; the verdicts on the screens; who built, checked and reviewed it; the repository's release page; order across repositories | IF something is about to land, be deployed or be released: the permission that covers it, what was seen in the change and in the real thing, and the result or what is missing |
 | `initiative-files.md` | Setting up, milestones, the one list of decisions, gaps, recording what is finished | IF creating or changing the initiative's files: what changed, the check's result and the gaps |
 
 **Other calls**
@@ -170,6 +171,10 @@ None. No script, network, secret, install or third-party text. The text about la
 | D9 | The design tool's warning about project numbers, its guide's sentences about numbers and `blockedBy`, and its list of what is ready stay as they are; our text says what they mean for beginning work | The guide is carried unchanged from the tool; changing the tool is not part of this |
 | D10 | `role-verifier` line 12 stays: it names the old skill twice and keeps the old order of projects and milestones | The order leaves that skill out; the report says so |
 | D18 | Replaces D10: that one sentence of `role-verifier` loses the old names and the milestone order, and nothing else in the file changes | Asked for by the commissioner after the review, so that no dead name ships |
+| D19 | Replaces D14: a missing credential is raised at once and holds its gate, not the building | The review of the other model family; decided by the commissioner. It is the same rule as O3 |
+| D20 | Landing and releasing is one shared page of the workflow plugin; ending a job stays in `One job, one Lead`, which the Lead now loads | The same review: a Lead alone never reached either |
+| D21 | An Advisor may speak to the owner directly at any time | The same review: `practices-decisions` forbade what the Advisor's skill asks for. What else the Advisor does is still a question to the owner |
+| D22 | The old completion lists of the Initiative Lead don't come back | The same review named them as lost; the commissioner decided that the steps themselves are enough |
 | D11 | The old skill name goes everywhere at once, without an alias | One name per role |
 | D13 | A hold needs no yes from the owner; a standing limit does | The Coordinator page asks for a yes to both. The order of 2 January is newer and lets a hold stand while its cause does |
 | D14 | The preflight rule stays that a missing credential for a required check holds the work that needs the check | It is a rule of its own about proof, and pull request #280 edits the same skill. The report names it |
@@ -196,3 +201,5 @@ None. No script, network, secret, install or third-party text. The text about la
 **File review, round 1,** `01866e87`: `targeted-revision`; 29 findings accepted (8 important, 20 minor, 1 observation), all inside this design. All are corrected; D15 to D17 and the sentence in W2 came from it and from the retests.
 
 **File review, round 2,** `1c855558`: all 29 closed, three minor new ones, `PR-ready candidate`. The three are corrected as worded; the release case was run again with the final text. The order allows two rounds, so these last three were not read again.
+
+**Another model family,** `df278442`: "ready after small fixes", eight findings. All eight are corrected, the seventh in part (D22).
