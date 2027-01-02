@@ -33,7 +33,7 @@ Ask in this order. An earlier answer usually outweighs a later one; when it does
 | uses something that exists in no form, not even agreed | It waits. Bring that something forward |
 | can only go live after the other side, such as an app after its server | Build it now. Only going live waits |
 
-A report still to be written, a try-out nobody depends on, a turn in a queue, a later phase, or "this one matters more" is no reason to wait.
+A report still to be written, a try-out nobody depends on, a turn in a queue, a later phase, or "this one matters more" is no reason to wait. "It can only go live after that release" is a reason to wait with going live, never with building.
 
 **On top means:** it starts from the unfinished branch and its change shows only its own part. Keep the pile short, keep it with one person or session where you can, and land from the bottom. When the lower part changes, bring the change up and check the upper part again. If the lower part is dropped or held, move your part off it where it still makes sense on its own, or put it to rest.
 
