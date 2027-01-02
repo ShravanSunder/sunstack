@@ -169,6 +169,7 @@ None. No script, network, secret, install or third-party text. The text about la
 | D8 | The stand-in file for milestones loses the fields for prerequisites and writers | Dependencies are kept per deliverable, in one place |
 | D9 | The design tool's warning about project numbers, its guide's sentences about numbers and `blockedBy`, and its list of what is ready stay as they are; our text says what they mean for beginning work | The guide is carried unchanged from the tool; changing the tool is not part of this |
 | D10 | `role-verifier` line 12 stays: it names the old skill twice and keeps the old order of projects and milestones | The order leaves that skill out; the report says so |
+| D18 | Replaces D10: that one sentence of `role-verifier` loses the old names and the milestone order, and nothing else in the file changes | Asked for by the commissioner after the review, so that no dead name ships |
 | D11 | The old skill name goes everywhere at once, without an alias | One name per role |
 | D13 | A hold needs no yes from the owner; a standing limit does | The Coordinator page asks for a yes to both. The order of 2 January is newer and lets a hold stand while its cause does |
 | D14 | The preflight rule stays that a missing credential for a required check holds the work that needs the check | It is a rule of its own about proof, and pull request #280 edits the same skill. The report names it |

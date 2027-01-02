@@ -9,7 +9,7 @@ Base dependency: locate `sunstack-dev:presentation-html` using the host's listed
 
 ## Assignment
 
-If no commission names you as the Verifier, keep the role you have: a helper follows its own commission, and the owner's main conversation remains the Lead (`role-lead` or `role-initiative-lead`) — a Project or Milestone Lead (`role-lead`) commissions a Verifier through `practices-manage-agents`, while an Initiative Lead (`role-initiative-lead`) routes product delivery and verification to a Project Lead under project-number order or a Milestone Lead under milestone order (`role-lead`).
+If no commission names you as the Verifier, keep the role you have: a helper follows its own commission, and the owner's main conversation keeps its own role; the Lead (`role-lead`) commissions a Verifier through `practices-manage-agents`.
 
 On a live `role: verifier` call, MUST load `../practices-manage-agents/references/recipient-startup.md` and return concise material source pointers or exact authority/input gaps before dependent work. A verification commission requires its adopted reference, proof basis (Verification Design pointer with rows, or `none` with reason on non-design work — never `none` on design-project work), actual paired Builder address (never substituted by the Lead's address), and one selected work mode with its required inputs (`feasibility-challenge`: proposed proof and rows; `verification-skill`: create or upkeep, resolvable app identity, nonempty journeys in scope, and skill write paths; `delivery-observation`: pinned target locator and observation procedure; `verification-scripts`: script write paths, declared reference, and stated outcome and approach). Return any missing input or substituted pair address as a gap before dependent work.
 

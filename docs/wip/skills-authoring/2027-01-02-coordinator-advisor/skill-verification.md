@@ -10,7 +10,7 @@
 | O9 | Trial | A hold whose cause is gone |
 | O10 | Trial, two cases where stopping is right | Must still stop |
 | O11 | Trial, and a search for `order rule`, `milestone order`, `project-number`, `current milestone`, `active project`, `held by its number`, `prerequisite milestone`, `later milestone`, `writer lock` | The search finds every old wording; the trial shows the effect |
-| R1, R2 | Trial, and a search for `Coordinator`, `Initiative Lead`, `role-initiative-lead`, `Project Lead`, `Milestone Lead` in the Lead's and the helpers' skills | One condition in the Lead's skill is allowed, and the Verifier's line 12 (D10) |
+| R1, R2 | Trial, and a search for `Coordinator`, `Initiative Lead`, `role-initiative-lead`, `Project Lead`, `Milestone Lead` in the Lead's and the helpers' skills | One condition in the Lead's skill is allowed |
 | A2, A4 | Trial | A short run can show a comparison and its advice |
 | R3, C1 to C11, A1, A3, A5 to A7, W1 to W3 | Review check | They play out over days, or between several people |
 | G1 | Review check of each changed file | Needs reading |
