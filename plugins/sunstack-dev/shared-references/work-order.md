@@ -50,7 +50,7 @@ If they touch, both still go on. Agree first who changes the shared part and wha
 - A finished piece doesn't wait for an unfinished one unless it is built on it.
 - Something only one piece can hold, such as a version number, the number of a database change or a release slot, is provisional while the piece is built, and is given when it lands.
 - When something lands, start what it made possible in the same turn.
-- This page says when to begin. Landing, releasing or deleting still needs the owner's permission, in words that name it, however many pieces wait for it.
+- This page says when to begin. Landing, releasing or deleting needs the permission it always needs, however many pieces wait for it; what can't be undone needs words that name it.
 
 ## Holds
 
