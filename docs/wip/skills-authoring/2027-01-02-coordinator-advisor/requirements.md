@@ -41,7 +41,7 @@ Typing fixed.
 | A hold for lack of disk space outlived the shortage by a night, because nobody looked again | the same record |
 | A plan put one change after another one that it shared nothing with, and missed 33 files it shared with a third | the same record |
 | Advice was read as a limit on how much may run | the Advisor's record of 29 December |
-| The single order rule, the writer locks and the review of the milestone map each tell an agent to hold work | `design-documents.md`, `role-initiative-lead`, `role-lead`, `plan-delivery`, `design-review` and `design-specification` at the baseline |
+| The single order rule, the writer locks and the review of the milestone map each tell an agent to hold work | `design-documents.md`, `role-initiative-lead`, `role-lead`, `plan-delivery`, `design-review`, `design-specification`, `role-builder` and `role-reviewer` at the baseline |
 | `role-lead` makes every Lead somebody started confirm that the Initiative Lead directed it | `role-lead/SKILL.md` line 17 at the baseline |
 
 **Authoring basis:** the owner's direction, `user-directed intent`. The signals show what went wrong; none was reproduced before this design. The trials in the verification part compare old and new text on representative cases.

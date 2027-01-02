@@ -9,27 +9,33 @@ Each run names one skill. The new shared page comes first, because most runs cal
 | Run | Skill | What changes | Surface | Status |
 | --- | --- | --- | --- | --- |
 | 1 | `practices-wrapup` (dev) | The new shared page `shared-references/work-order.md`, and `publish-pr.md` section 4: a pull request that builds on an open one is stacked now, without asking. `canonical-implementation-plan.md` says the same where it speaks of dependent work | depth, shared pages | proposed |
-| 2 | `design-specification` (v2) | The later-milestone hold goes out of step 1, the `deferred` line and the self-review page. `design-documents.md`, which every design phase reads, says what milestones are and no longer says that they hold work | main path, shared page | proposed |
-| 3 | `plan-delivery` (v2) | Step 4 checks real use instead of milestone order | main path | proposed |
-| 4 | `design-review` (v2) | The dependency check looks for a missing or a false dependency, not for milestone order | main path | proposed |
+| 2 | `design-specification` (v2) | The later-milestone hold goes out of step 1, the `deferred` line and the self-review page. What stays: a project that has only `later` deliverables keeps to its needs until one becomes `core` or the owner asks for its design, because that is scope, not order. `design-documents.md` gets O11: milestones and numbers are priority, `blockedBy` holds acceptance, and `work-order.md` decides what begins; "current milestone" and "active project" go out | main path, shared page | proposed |
+| 3 | `plan-delivery` (v2) | Step 1's sentence about the status, step 4 and the completion blocker: real use instead of milestone order | main path | proposed |
+| 4 | `design-review` (v2) | The dependency check looks for a missing or a false dependency, not for milestone order; "held by its number" in step 3 goes out | main path | proposed |
 | 5 | `practices-decisions` (dev) | One new section, `What the owner's words cover` (W1 to W3) | main path | proposed |
 | 6 | `role-initiative-coordinator` (v2) | Replaces `role-initiative-lead`: name, trigger, a much shorter main path, three references | all | proposed |
 | 7 | `role-initiative-advisor` (v2) | New, one file | all | proposed |
-| 8 | `role-lead` (v2) | Any commissioner; orders its own work; one condition for a Coordinator, whose page is renamed to `working-with-coordinator.md`; the milestone wait and the third-correction rule go out; the map review goes out of its page about Reviewers | trigger, main path, depth | proposed |
-| 9 | `practices-manage-agents` (v2) | Role table with both optional roles; a Lead is started with a normal message; the map review goes out. The model table is not touched | main path, `recipient-startup.md` | proposed |
-| 10 | `role-reviewer` (v2) | The map review goes out | trigger, main path, `working-with-lead.md` | proposed |
+| 8 | `role-lead` (v2) | Any commissioner; orders its own work; one condition for a Coordinator, whose page is renamed to `working-with-coordinator.md`; the milestone wait and the third-correction rule go out. `initiative status` is read for what exists and what blocks acceptance, not for what may begin. In its page about Reviewers, the map review and the changelog case go out | trigger, main path, depth | proposed |
+| 9 | `practices-manage-agents` (v2) | Role table with both optional roles; a Lead is started with a normal message, and `recipient-startup.md` is only for helpers; the map review goes out. `One job, one Lead` stays the one home of when a Lead ends, and says it as C4 does. The model section, its ask-first part included, is not touched | main path, `recipient-startup.md` | proposed |
+| 10 | `role-reviewer` (v2) | The map review goes out. Admission asks for a `core` deliverable with brief and plan, not for the current milestone. It names no Coordinator | trigger, main path, `working-with-lead.md` | proposed |
 | 11 | `role-builder` (v2) | It no longer refuses work outside the current milestone, and names no Coordinator | main path | proposed |
 | 12 | `role-operator` (v2) | It names no Coordinator | main path, one sentence | proposed |
+| 13 | `practices-preflight` (dev) | In `unattended-readiness.md`, pieces that write in the same place are no collision: who changes the shared part is agreed before the owner leaves | depth, one sentence | proposed |
+| 14 | `practices-collaboration` (dev) | Seat table and the paragraph under it: a Lead's own root, under a Coordinator's where there is one; the Advisor's seat names the Coordinator's or the Lead's thread | main path | proposed |
+| 15 | `discuss-clarify-mental-models` (dev) | The route "rotate to a fresh session" goes out | main path, one line | proposed |
+| 16 | `setup-repo` (v2) | The reader of `RELEASE.md` is whoever lands or releases | main path, one word | proposed |
 
-Name only: `practices-collaboration` (seat table), `setup-repo` (who reads `RELEASE.md`), the plugin's `AGENTS.md` and manifests, the marketplaces, `AGENTS.md`, `README.md` and `docs/architecture/skill-system.md` of this repository where they count or name the roles.
+Beside the skills: the plugin's `AGENTS.md` (the role list, and the sentence that every work direction holds only role and files, which no longer covers Leads), the manifests and marketplaces, and `AGENTS.md`, `README.md` and `docs/architecture/skill-system.md` of this repository where they count or name the roles.
+
+**G1, per run.** Each run reads its files for sentences that only answer one past incident. Found so far: the changelog case in `role-lead/references/working-with-reviewer.md`, and the quoted excuses in `role-lead` and the old Initiative Lead that retell one event. Others found while writing are listed in the report.
 
 ## The shared page `work-order.md`
 
-**Job.** What comes next, what may wait, what goes on top of what, and when a hold ends. O1 to O10.
+**Job.** What comes next, what may wait, what goes on top of what, and when a hold ends. O1 to O10 and O12.
 
 **Why a shared page and not a skill.** Its readers arrive from a role, a plan or a pull request and know they have this question. A skill would add one more description to every session.
 
-**From the caller:** the pieces known to it. **Returned:** the order with the reason for each place; for each piece not begun, the one thing it waits for; for each piece on top of another, its base; each hold with its cause and who takes it back. **Complete when** every piece has one of these, and nothing waits for a reason outside O3.
+**From the caller:** the pieces known to it. **Returned:** the order with the reason for each place; for each piece not begun, what it waits for, or "next" when nobody is free yet; for each piece on top of another, its base; each hold with its cause and who set it. **Complete when** every piece has one of these, nothing waits for a reason outside O3, and nothing is "next" that somebody here could take and still really look at. That last part is a judgement and has no number.
 
 **Parts, broad first:** the idea (order, don't stop); look first; the five questions; start, wait or go on top, as one table; pieces that touch; landing; holds; a small worked case, a web shop with two people.
 
@@ -46,21 +52,35 @@ Name only: `practices-collaboration` (seat table), `setup-repo` (who reads `RELE
 
 ## The Coordinator (run 6)
 
-**Trigger.** "Use when coordinating several projects or Leads at once: ordering their work, starting and ending Leads, milestones, landing and releasing, or the owner going offline. Not for leading one project or writing product code."
+**Trigger.** "Use when coordinating several projects or Leads, or setting up an initiative: ordering work, starting and ending Leads, milestones, landing and releasing. Not for leading one project or writing product code."
 
-**The idea.** Flow: what is ready moves, and what others need moves first. The Coordinator orders, places and lands; it builds nothing.
+**The idea.** Flow: everything that can move, moves, in the right order. The Coordinator orders, places and lands; it builds nothing.
 
 **The loop.** 1 look at what is real (C1, C5). 2 order, by the shared page. 3 name the kind of work (C2, as a table of six kinds with who and when it is finished). 4 give it to a Lead or a helper, in the right place (C3, C4, C7). 5 clear what blocks it, and answer the approvals of sessions it started. 6 land and release (C6, C8). 7 start what that made possible, and go to 1. Each step ends with what must be true.
 
+**Beside the loop, a short part about the owner** (C9, C10, W1 to W3): what they get and how; the branch for their absence; the list of work.
+
 **References**
 
-| File | Holds | Call |
+| File | Holds | Call and return |
 | --- | --- | --- |
-| `leads.md` | New Lead, existing Lead or none; the starting message; taking over; compaction; when a Lead has ended | IF starting, moving or ending a Lead |
-| `landing-and-releasing.md` | Looking at the change and the real thing; the permission; who built and checked it; the repository's release page; order across repositories | IF something is about to land, be deployed or be released |
-| `initiative-files.md` | Setting up, milestones, the one list of decisions, gaps, recording what is finished | IF creating or changing the initiative's files |
+| `leads.md` | New Lead, domain Lead or none; the starting message; taking over; compaction; ending, with `One job, one Lead` as its home | IF starting, moving or ending a Lead: which one and why, and its answer in its own words, or what is open before it can end |
+| `landing-and-releasing.md` | The permission; acceptance and clean review for this exact commit; every postponed item matched to an approved piece or an owner decision; the verdicts on the screens; who built, checked and reviewed it; the repository's release page; order across repositories | IF something is about to land, be deployed or be released: the permission that covers it, what was seen in the change and in the real thing, and the result or what is missing |
+| `initiative-files.md` | Setting up, milestones, the one list of decisions, gaps, recording what is finished | IF creating or changing the initiative's files: what changed, the check's result and the gaps |
 
-Kept calls: `practices-manage-agents`, `practices-collaboration`, `practices-show-me-your-work`, `practices-preflight`, `practices-research`, `practices-decisions`, `practices-wrapup`, `practices-cleanup`, `principle-verify-before-accepting`, `demistify-explainer`, `design-documents.md`.
+**Other calls**
+
+| Skill | When | Return |
+| --- | --- | --- |
+| `practices-manage-agents` | a helper or Lead is started; a session it started is running at a check-in | the role, form, model and address; every waiting request with what was done |
+| `practices-preflight` | the owner says or hints that they are leaving | first the few things only they can do, then what runs and what doesn't |
+| `practices-decisions` | a choice is the owner's; or their words are applied beyond their situation | the brief; what the words cover |
+| `practices-wrapup` | a pull request lands | fresh gate evidence, authorization, verified outcome |
+| `practices-cleanup` (new here) | a Lead has ended | what was cleared and held |
+| `principle-verify-before-accepting` | before landing or recording | each claim with what was opened |
+| `practices-collaboration`, `practices-show-me-your-work` | the work spans sessions | the work thread or the gap; the trace and its last checkpoint |
+| `practices-research` | a question from source changes the order | sources and gaps |
+| `design-documents.md`, `demistify-explainer`, `presentation-html` | inside `initiative-files.md` | where things are kept; the command's address; each page's path and check |
 
 **Not finished while** something ready stands still without a cause from the shared page; a hold has no cause or outlived it; a Lead was told and has not answered; something landed without permission or without anybody having looked at the real thing; or an owner decision isn't in front of them.
 
@@ -73,18 +93,40 @@ Kept calls: `practices-manage-agents`, `practices-collaboration`, `practices-sho
 | Builds nothing, starts no Builder, Verifier or delivery Reviewer, writes no plan and no record of a Lead | main path, what it never does |
 | A Lead is its own session and starts its own helpers; messages checked both ways; a file named when a message fails | `leads.md` |
 | Whether Leads really move; approvals; empty timers | main path, step 5 |
-| Checks before landing, releasing and recording | `landing-and-releasing.md`; recording in `initiative-files.md` |
+| The owner's absence | the part about the owner, through `practices-preflight` |
+| Permission; acceptance and clean review for the exact commit; postponed items; screen verdicts; provenance; `RELEASE.md` | `landing-and-releasing.md`, to which `working-with-coordinator.md` points |
+| Checks before recording | `initiative-files.md` |
 | Map review, writer locks, third correction | out, see the specification |
 
 ## The Advisor (run 7)
 
-**Trigger.** "Use when advising on a project or initiative: checking whether plans, running work or deliveries match what the owner meant, or why the same failure repeats. Not for leading the work or reviewing one change."
+**Trigger.** "Use when advising on a project or initiative: checking early whether plans, running work or deliveries match what the owner meant. Not for leading the work, reviewing one change or a retrospective."
 
 **The idea.** Shift left: a wrong turn costs least before anybody has built on it. So the question is always how early this could have been seen.
 
-**The route,** four moments, in any order: before building, compare; while it is built, compare again when the order or the design changes; at delivery, use the real thing as the owner would; when a failure repeats, find its cause. Then how to give advice, and when it ends (A2, A4, A6, A7). One small case inline.
+**Form.** Its own session, opened by the owner, on a model the owner picks. `practices-manage-agents` says so in the role table; the model table gets no row. Its seat is `advisor`, as `practices-collaboration` has it already.
 
-**Calls.** IF something delivered has to be tried, `practices-verification`. IF a failure repeats, `practices-retrospective`. IF the owner's words are used beyond their situation or a finding needs the owner, `practices-decisions`. IF messages or a seat are needed, `practices-collaboration`.
+**The route,** four moments, in any order:
+
+| Moment | What it does | Done when |
+| --- | --- | --- |
+| Before building | The comparison, below | Each difference has both places opened, or it can say what it compared and that it matches |
+| While it is built | The comparison again, when the order, the design or the owner's words change | The same |
+| At delivery | Uses the real thing as the owner would | It can say what it did and saw, and what it couldn't try |
+| A failure repeats | Finds the condition behind it and the smallest change | The one who owns that part has the proposal, or there is none to make |
+
+**The comparison, taught inline.** Three things side by side: the owner's own words, found in their messages and not in a summary; the design and its decisions; what the builder was told. Read them for an *addition* (a limit, step or refusal nobody asked for), a *gap* (something asked for that no later place carries) and a *change* (the same thing, now meaning something else). Go through the whole list of what was asked; the first difference is not the end.
+
+Then how to give advice, and when it ends (A2, A4, A6, A7), with one small case.
+
+**Not finished while** a difference rests on something it didn't open; a finding has neither a change in the work nor a reason against it; advice still stands whose reason is gone; or the owner doesn't know of something that goes against what they meant and isn't being repaired.
+
+| Call | When | Return |
+| --- | --- | --- |
+| `practices-verification` | something delivered is tried | what was seen on which target, and what couldn't be tried |
+| `practices-retrospective` | the same kind of failure comes again | the condition behind it and the smallest change |
+| `practices-decisions` | the owner's words are applied beyond their situation, or a finding needs the owner | what the words cover, or the brief |
+| `practices-collaboration` | a seat, a thread or a message is needed | the work thread, and the delivery it checked |
 
 **Shape.** One file. Every run needs the comparison, so it stays on the main path; the methods for trying and looking back already have their homes.
 
@@ -97,6 +139,10 @@ Kept calls: `practices-manage-agents`, `practices-collaboration`, `practices-sho
 - **The one condition:** IF a 🦁 Initiative Coordinator leads the work your job belongs to, load `references/working-with-coordinator.md` and return what you send up, what you decide yourself and how you hand back.
 - **Order:** the shared page, and its own work continues when something lands.
 - **Contracts others use:** tell those who use it before you change it; the owner decides when it can't be undone.
+
+## The Reviewer's trigger (run 10)
+
+"Use when commissioned as an independent Reviewer (no authoring history) to review code, diffs, designs or skills and their corrections. Not for product edits, verification or acceptance."
 
 ## The owner's words (run 5)
 
@@ -122,9 +168,11 @@ None. No script, network, secret, install or third-party text. The text about la
 | D6 | The two-field form `{ role, files }` stays for helpers and goes for Leads | The Coordinator page decides only about Leads |
 | D7 | The words "Project Lead" and "Milestone Lead" go out | They split one role in two, and a Lead alone has no milestone to ask about |
 | D8 | The stand-in file for milestones loses the fields for prerequisites and writers | Dependencies are kept per deliverable, in one place |
-| D9 | The design tool's warning about project numbers stays visible and holds nothing | The tool still prints it; changing the tool is not part of this |
-| D10 | `role-verifier` keeps one mention of the old role name | The order leaves that skill out; the report says so |
+| D9 | The design tool's warning about project numbers, its guide's sentences about numbers and `blockedBy`, and its list of what is ready stay as they are; our text says what they mean for beginning work | The guide is carried unchanged from the tool; changing the tool is not part of this |
+| D10 | `role-verifier` line 12 stays: it names the old skill twice and keeps the old order of projects and milestones | The order leaves that skill out; the report says so |
 | D11 | The old skill name goes everywhere at once, without an alias | One name per role |
+| D13 | A hold needs no yes from the owner; a standing limit does | The Coordinator page asks for a yes to both. The order of 2 January is newer and lets a hold stand while its cause does |
+| D14 | The preflight rule stays that a missing credential for a required check holds the work that needs the check | It is a rule of its own about proof, and pull request #280 edits the same skill. The report names it |
 | D12 | Splitting one deliverable into several pull requests stays the owner's decision | That is a different question from building one deliverable on another |
 
 ## Coordination
@@ -136,4 +184,4 @@ None. No script, network, secret, install or third-party text. The text about la
 
 ## Review record
 
-Design review: pending.
+**Round 1,** `506f1040`: `targeted-revision`, `revise-first`; 23 findings accepted, five rejected, none needing the owner. Two fresh stage reviewers and a separate review lead, started with the host's own agent tool and from the author's model family, as the order for this work allows; no reviewer from another family has read it yet. This revision answers all 23.
