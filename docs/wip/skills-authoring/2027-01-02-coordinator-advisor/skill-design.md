@@ -12,8 +12,8 @@ Each run names one skill. The new shared page comes first, because most runs cal
 | 2 | `design-specification` (v2) | The later-milestone hold goes out of step 1, the `deferred` line and the self-review page. What stays: a project that has only `later` deliverables keeps to its needs until one becomes `core` or the owner asks for its design, because that is scope, not order. `design-documents.md` gets O11: milestones and numbers are priority, `blockedBy` holds acceptance, and `work-order.md` decides what begins; "current milestone" and "active project" go out | main path, shared page | reviewed |
 | 3 | `plan-delivery` (v2) | Step 1's sentence about the status, step 4 and the completion blocker: real use instead of milestone order | main path | reviewed |
 | 4 | `design-review` (v2) | The dependency check looks for a missing or a false dependency, not for milestone order; "held by its number" in step 2 goes out | main path | reviewed |
-| 5 | `practices-decisions` (dev) | One new section, `What the owner's words cover` (W1 to W3) | main path | reviewed |
-| 6 | `role-initiative-coordinator` (v2) | Replaces `role-initiative-lead`: name, trigger, a much shorter main path, three references | all | reviewed |
+| 5 | `practices-decisions` (dev) | One new section, `What the owner's words cover` (W1 to W3); in section 1, an Advisor may speak to the owner directly (D21) | main path | reviewed |
+| 6 | `role-initiative-coordinator` (v2) | Replaces `role-initiative-lead`: name, trigger, a much shorter main path, two references and a shared page | all | reviewed |
 | 7 | `role-initiative-advisor` (v2) | New, one file | all | reviewed |
 | 8 | `role-lead` (v2) | Any commissioner; orders its own work; one condition for a Coordinator, whose page is renamed to `working-with-coordinator.md`; the milestone wait and the third-correction rule go out. `initiative status` is read for what exists and what blocks acceptance, not for what may begin. In its page about Reviewers, the map review and the changelog case go out | trigger, main path, depth | reviewed |
 | 9 | `practices-manage-agents` (v2) | Role table with both optional roles; a Lead is started with a normal message, and `recipient-startup.md` is only for helpers; the map review goes out. `One job, one Lead` stays the one home of when a Lead ends, and says it as C4 does. The model section, its ask-first part included, is not touched | main path, `recipient-startup.md` | reviewed |
@@ -76,7 +76,6 @@ Beside the skills: the plugin's `AGENTS.md` (the role list, and the sentence tha
 | `practices-preflight` | the owner says or hints that they are leaving | first the few things only they can do, then what runs and what doesn't |
 | `practices-decisions` | a choice is the owner's; or their words are applied beyond their situation | the brief; what the words cover |
 | `practices-wrapup` | a pull request lands | fresh gate evidence, authorization, verified outcome |
-| `practices-cleanup` (new here) | a Lead has ended | what was cleared and held |
 | `principle-verify-before-accepting` | before landing or recording | each claim with what was opened |
 | `practices-collaboration`, `practices-show-me-your-work` | the work spans sessions | the work thread or the gap; the trace and its last checkpoint |
 | `practices-research` | a question from source changes the order | sources and gaps |
@@ -192,7 +191,7 @@ None. No script, network, secret, install or third-party text. The text about la
 
 ## Review record
 
-**Round 1,** `506f1040`: `targeted-revision`, `revise-first`; 23 findings accepted, five rejected, none needing the owner. Two fresh stage reviewers and a separate review lead, started with the host's own agent tool and from the author's model family, as the order for this work allows; no reviewer from another family has read it yet. 
+**Round 1,** `506f1040`: `targeted-revision`, `revise-first`; 23 findings accepted, five rejected, none needing the owner. Two fresh stage reviewers and a separate review lead, started with the host's own agent tool and from the author's model family, as the order for this work allows; no reviewer from another family had read it then. 
 
 **Round 2,** `bf9e75fc`: all 23 closed, four new ones accepted (one blocker: an owner's hold without a reason must hold). It took the four fixes as worded.
 
@@ -202,4 +201,4 @@ None. No script, network, secret, install or third-party text. The text about la
 
 **File review, round 2,** `1c855558`: all 29 closed, three minor new ones, `PR-ready candidate`. The three are corrected as worded; the release case was run again with the final text. The order allows two rounds, so these last three were not read again.
 
-**Another model family,** `df278442`: "ready after small fixes", eight findings. All eight are corrected, the seventh in part (D22).
+**Another model family,** `df278442`: "ready after small fixes", eight findings. All eight are corrected, the seventh in part (D22). A fresh agent then read these corrections (`f6c58d57`): all eight carried out, permission as strict as before, one important finding (two writers also need their own working folder) and four small ones, all corrected as worded.

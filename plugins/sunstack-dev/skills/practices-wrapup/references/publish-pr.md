@@ -51,7 +51,7 @@ Follow repository-specific PR templates when the repository requires one; otherw
 
 IF the change builds on one that has not landed, load `../../../shared-references/work-order.md` and return its base, or why it is not stacked. Building on an open pull request needs no separate approval; splitting one deliverable into several does.
 
-Plain branches are enough: start from the lower branch, open the pull request against it (`gh pr create --base <lower-branch>`), and when the lower one lands, point the upper one at the main branch and check it again.
+Plain branches are enough: start from the lower branch, open the pull request against it (`gh pr create --base <lower-branch>`), and when the lower one lands, point the upper one at the main branch, merge the main branch into it, and check that it shows only its own part and still works.
 
 Where the `gh stack` extension is installed, it does the same for a linear stack in one repository (each PR bases on the layer below, with trunk at the bottom). Worktrees own parallel independent tracks; `gh stack` owns one dependent chain, and parallel tracks use separate stacks.
 
