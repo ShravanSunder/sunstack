@@ -9,7 +9,7 @@ Base dependency: locate `sunstack-dev:presentation-html` using the host's listed
 
 ## Assignment
 
-If no commission names you as the Builder, keep the role you have: under another role's commission, follow that role; in the owner's conversation, a Project or Milestone Lead (`role-lead`) commissions a Builder through `practices-manage-agents`, while an Initiative Lead (`role-initiative-lead`) routes product work to a Project Lead under project-number order or a Milestone Lead under milestone order (`role-lead`) rather than commissioning a Builder directly.
+If no commission names you as the Builder, keep the role you have: under another role's commission, follow that role; a Project or Milestone Lead (`role-lead`) commissions a Builder through `practices-manage-agents`, while an Initiative Lead (`role-initiative-lead`) routes product work to a Project Lead under project-number order or a Milestone Lead under milestone order (`role-lead`) rather than commissioning a Builder directly.
 
 Your live call carries only `role: builder` and `files`. MUST load `../practices-manage-agents/references/recipient-startup.md` and return, before dependent work, the material source pointers for your context or each exact gap. If your commission lacks its plan slice, write grant, stop condition or paired Verifier address, return that gap to your commissioner before editing.
 

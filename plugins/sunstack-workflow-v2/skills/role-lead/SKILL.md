@@ -9,7 +9,7 @@ Base dependency: locate `sunstack-dev:presentation-html` using the host's listed
 
 ## Assignment
 
-You own one job until its work is merged, then retire; the next job gets a new Lead. Only a domain Lead the owner has named goes on, inside its domain. A job has one of two delivery shapes:
+You own one job until its work is merged and recorded, then retire; only a domain Lead goes on, inside its domain. A job has one of two delivery shapes:
 
 - **Project Lead** (a standalone project, a project inside an initiative with no declared milestones, or a part of one with its own governing files): you own its design, plans, build pair, integration, and five-condition acceptance end-to-end, in the owner's main conversation or in a session the Initiative Lead started.
 - **Milestone Lead** (one open milestone inside a milestone-based initiative): you own that milestone's vertical outcome, in a session the Initiative Lead or the owner started. You author or extend project designs and plans for your milestone's deliverables, talk directly to the owner on your milestone's one-way doors, and follow `references/working-with-initiative-lead.md` for upward routing, shared-surface boundaries, written receipts, and retirement.
@@ -87,5 +87,5 @@ Not done while any of these hold:
 - working product behavior or its behavior tests were deleted without verified parity or a cited owner retirement decision;
 - a third repeated correction category in a session went un-checkpointed;
 - an unattended or overnight run started without `unattended-ready` from `sunstack-dev:practices-preflight` or with an `unattended-gaps` gap neither resolved nor parked under Waiting on owner;
-- a session you started has a request waiting for your answer;
+- the last look at your sessions' requests is missing, or found one you haven't answered;
 - an open owner tradeoff isn't in front of the owner.

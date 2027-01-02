@@ -1,6 +1,6 @@
 # Execution forms
 
-This reference owns how a helper's conversation is created, reused, continued and recovered. Inputs: the chosen form and model, and the role when the host's workflow gives one. Return the supported route, the lifecycle and the history boundary for that form. Complete when the route, lifecycle and history boundary are chosen and the identities you'll keep are named. For a Sidekick, that means a suitable existing session was looked for and reused if found; only when none exists is a new one created, and a failed lookup is not proof that none exists. A native Subagent is spawned through its host's tool, with no existing session to look for.
+This reference owns how a helper's conversation is created, reused, continued and recovered. Inputs: the chosen form and model, and the role when the host's workflow gives one. Return the supported route, the lifecycle and the history boundary for that form. Complete when the route, lifecycle and history boundary are chosen and the identities you'll keep are named. For a Sidekick, unless its role gets a new session for each job, that means a suitable existing session was looked for and reused if found; only when none exists is a new one created, and a failed lookup is not proof that none exists. A native Subagent is spawned through its host's tool, with no existing session to look for.
 
 The role, when there is one, decides what the helper owns. The form decides only who manages its conversation and how long it lives; neither form grants design, acceptance or wider work.
 
@@ -10,7 +10,7 @@ A Subagent is a native subagent its parent spawns and manages. It lives for one 
 
 ## Sidekick
 
-A Sidekick is a separately managed session, addressed through agent-router and reused across related work. Keep the model and effort it was created with. Reuse it across follow-ups, idle time and a cold cache; replace it only when its context is wrong or it is gone, and record why. When the host's agent-management practice gives a role a new session for each job, that rule decides. Apply the title the commissioner supplies, and check that it saved.
+A Sidekick is a separately managed session, addressed through the collaboration tool and reused across related work. Keep the model and effort it was created with. Reuse it across follow-ups, idle time and a cold cache; replace it only when its context is wrong or it is gone, and record why. When the host's agent-management practice gives a role a new session for each job, that rule decides. Apply the title the commissioner supplies, and check that it saved.
 
 To create a session without starting its work, use agent-router's conversation create, which returns the address and starts nothing.
 
@@ -21,13 +21,13 @@ Keep one current row per Sidekick before any prompt that relies on its history: 
 | reconnect requested, or the local record is missing | find the session for the same worktree and resume it |
 | auth or permission failure | fix it or report blocked; never widen permissions unasked |
 | selected model or effort rejected or substituted | verify the effective model ID and effort, then report any mismatch as a capability gap |
-| provider session limit | reuse or resume; stop creating new ones |
+| provider session limit | reuse or resume where the role allows it, otherwise report the capability gap; stop creating new ones |
 
 ## Choose the route
 
 The exact model id follows the exact-id rule in `SKILL.md`.
 
-- IF the form is Sidekick, load `agent-collaboration`, which the Router installs, and return the session address, or `skill unavailable: agent-collaboration` when the host does not list it.
+- IF the form is Sidekick, load `agent-collaboration` and return the session address, or `skill unavailable: agent-collaboration` when the host does not list it.
 - IF Codex spawns a Subagent, load `references/native-providers-codex.md` and return the spawn encoding.
 - IF Claude spawns a Subagent, load `references/native-providers-claude.md` and return the spawn encoding.
 - IF Cursor spawns a Subagent, load `references/native-providers-cursor.md` and return the spawn encoding.
