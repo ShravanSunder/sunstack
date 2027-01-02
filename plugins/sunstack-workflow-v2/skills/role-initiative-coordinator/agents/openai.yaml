@@ -1,0 +1,6 @@
+interface:
+  display_name: "Role: Initiative Coordinator"
+  short_description: "Order, place and land the work of several projects"
+  default_prompt: "Use $role-initiative-coordinator to order the work of several projects, start and end Leads, keep ready work moving, and land it."
+policy:
+  allow_implicit_invocation: true

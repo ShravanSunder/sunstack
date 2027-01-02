@@ -1,7 +1,7 @@
 {
   "name": "sunstack-workflow-v2",
-  "version": "0.29.0",
-  "description": "Editable v2 workflow: four design skills, planning, repository setup, six role skills and agent management. Requires sunstack-dev.",
+  "version": "0.30.0",
+  "description": "Editable v2 workflow: four design skills, planning, repository setup, seven role skills and agent management. Requires sunstack-dev.",
   "author": {
     "name": "Shravan Sunder"
   },
@@ -15,8 +15,8 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "Sunstack Workflow v2",
-    "shortDescription": "Editable six-role design and management workflow",
-    "longDescription": "Editable v2 workflow: design-specification, design-program, design-verification, design-review, plan-delivery, practices-manage-agents, Initiative Lead, Lead, Builder, Verifier, Reviewer and Operator roles. Requires sunstack-dev. The host selects the active workflow through its skill index.",
+    "shortDescription": "Editable design and management workflow with roles",
+    "longDescription": "Editable v2 workflow: design-specification, design-program, design-verification, design-review, plan-delivery, practices-manage-agents, and the Lead, Builder, Verifier, Reviewer and Operator roles, with an optional Initiative Coordinator and Initiative Advisor. Requires sunstack-dev. The host selects the active workflow through its skill index.",
     "developerName": "Shravan Sunder",
     "category": "Developer Tools",
     "capabilities": [
@@ -25,7 +25,8 @@
     ],
     "defaultPrompt": [
       "Use practices-manage-agents to choose a helper's role, form and model, then commission, monitor, or assess its work.",
-      "Use role-initiative-lead to maintain a multi-project initiative's milestone map, deconflict shared surfaces, coordinate Milestone Leads, and record receipt-verified status.",
+      "Use role-initiative-coordinator to order the work of several projects, start and end Leads, and land and release what is proven.",
+      "Use role-initiative-advisor to compare what the owner meant with what is planned, built and delivered.",
       "Use role-lead to own design, workstreams, sequencing and inspected acceptance for a project or milestone.",
       "Use role-builder to make assigned changes, product tests and associated proof.",
       "Use role-verifier to challenge proof, maintain verify-<app> apparatus, or observe the declared target with your paired Builder.",

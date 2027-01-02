@@ -24,7 +24,7 @@ Hand off a piece that can be checked on its own. Name the highest level the help
 | Task | subtasks | the assigned acceptance check |
 | Subtask | edits or prescribed commands | the expected result |
 
-Keep tightly coupled edits with yourself. Independent pieces may run at the same time within host limits. Two jobs that write the same files or reset the same state need separate fixtures and output paths, or an order.
+Keep tightly coupled edits with yourself. Independent pieces may run at the same time within host limits. IF two jobs change the same files, give each its own branch and its own working folder, load `../../shared-references/work-order.md`, and return who changes the shared part and who takes the other's change in; both go on. Two jobs that share something while it runs, such as one database, one device or one output file, need their own copy of it, or take turns with it; only the step that uses it waits.
 
 ## Brief the helper
 

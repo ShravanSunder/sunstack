@@ -19,7 +19,7 @@ One question finds that place: does the rule hold in every repository, or only h
 | `REVIEW.md`, and a `review-<repo>` skill where its practice calls for one | 🔎 Reviewer before judging a change, ⚒️ Builder before opening a pull request | `practices-review-maintenance` |
 | `VERIFICATION.md` | 🔬 Verifier before observing a change, ⚒️ Builder before handing one over | `docs-maintain` |
 | a `verify-<app>` skill, where its practice calls for one | 🔬 Verifier, sent there by `VERIFICATION.md` | `practices-verification-maintenance` |
-| `RELEASE.md` | 🦁 Initiative Lead, or whoever releases, before staging, a deploy or a release | `docs-maintain` |
+| `RELEASE.md` | whoever lands or releases, before staging, a deploy or a release | `docs-maintain` |
 | `AUTOMATIONS.md` | whoever reads a red check or edits CI | `docs-maintain` |
 
 Every repository has all five files at its root. Where there is little to say, the file is short: a library that is never deployed says so in `RELEASE.md`.

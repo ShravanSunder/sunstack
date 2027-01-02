@@ -41,7 +41,7 @@ On the initiative's pictures, a milestone or project node carries its title on o
 | Region, in order | What it shows | Generated from |
 | --- | --- | --- |
 | Header | the title, the initiative's progress ring, the one status key | the initiative's generated view |
-| Milestones | the milestone chain as a Mermaid flowchart: milestones in order, a release milestone as a hexagon, the current milestone with a thick border | the generated milestone view |
+| Milestones | the milestone chain as a Mermaid flowchart: milestones in order, a release milestone as a hexagon, the first open milestone with a thick border | the generated milestone view |
 | Projects | the projects grouped by initiative level, with an arrow only for a live project-to-project dependency the records hold, never for order alone | the generated project dependency view |
 | Project status | one table: status chip, project, its milestones, its ring | the generated initiative view |
 | Pending decisions | every pending decision (open owner choices, and agent decisions the owner has not reviewed), as a direct link to its placement on the decisions page, ordered by milestone and then urgency | the generated decision records |

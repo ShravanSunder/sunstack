@@ -1,0 +1,6 @@
+interface:
+  display_name: "Role: Initiative Advisor"
+  short_description: "Compare what was meant with what is planned and built"
+  default_prompt: "Use $role-initiative-advisor to compare what the owner meant with what is planned, built and delivered, early enough that a wrong turn is cheap."
+policy:
+  allow_implicit_invocation: true
