@@ -172,6 +172,9 @@ None. No script, network, secret, install or third-party text. The text about la
 | D11 | The old skill name goes everywhere at once, without an alias | One name per role |
 | D13 | A hold needs no yes from the owner; a standing limit does | The Coordinator page asks for a yes to both. The order of 2 January is newer and lets a hold stand while its cause does |
 | D14 | The preflight rule stays that a missing credential for a required check holds the work that needs the check | It is a rule of its own about proof, and pull request #280 edits the same skill. The report names it |
+| D15 | The Lead checks a landing, deploy or release itself when no Coordinator does, by one call in its methods | Found by the file review: without a Coordinator nobody checked a release |
+| D16 | A step that can't be undone needs words of the owner that name it (W2) | Seen in the trials: "finish the checkout" was taken as the yes to a release |
+| D17 | Trying a change on a test target stays under the owner's permission, as today | The Coordinator page lets it go without. The owner confirmed only its order of work and stacking, so that one is left open for them |
 | D12 | Splitting one deliverable into several pull requests stays the owner's decision | That is a different question from building one deliverable on another |
 
 ## Coordination
@@ -188,3 +191,5 @@ None. No script, network, secret, install or third-party text. The text about la
 **Round 2,** `bf9e75fc`: all 23 closed, four new ones accepted (one blocker: an owner's hold without a reason must hold). It took the four fixes as worded.
 
 **Round 3,** `ca20c56b`: `great`, `accepted-to-implement`; no open finding, all five checks complete.
+
+**File review, round 1,** `01866e87`: `targeted-revision`; 29 findings accepted (8 important, 20 minor, 1 observation), all inside this design. All are corrected; D15 to D17 and the sentence in W2 came from it and from the retests.
