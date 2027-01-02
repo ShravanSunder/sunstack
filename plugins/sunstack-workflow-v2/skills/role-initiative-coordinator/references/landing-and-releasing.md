@@ -5,7 +5,7 @@ Return: the permission that covers it; what you saw in the change and in the rea
 
 ## Permission
 
-The owner allows landing, deploying and releasing: with a standing permission, with a release process they approved, or for this one. Green checks are no permission, and neither is the number of pieces that wait. A permission covers what it names; for that, don't ask again.
+The owner allows landing, deploying and releasing: with a standing permission, with a release process they approved, or for this one. Green checks are no permission, and neither is the number of pieces that wait. A permission covers what it names; for that, don't ask again. "Finish it" or "carry on" names no release.
 
 Before production, the change has been tried on a target where nobody is harmed. Trying it there is your work once the owner's permission or the repository's `RELEASE.md` covers that target.
 

@@ -50,7 +50,7 @@ Home of O1 to O10 and O12: one shared page, `sunstack-dev/shared-references/work
 ## The owner's words
 
 - **W1 Scope.** What the owner says about one situation counts for that situation; it becomes a rule only when the owner calls it one.
-- **W2 Permission.** A permission counts for what it names until the owner takes it back, without asking again.
+- **W2 Permission.** A permission counts for what it names until the owner takes it back, without asking again; a step that can't be undone needs words that name that step.
 - **W3 New limits.** A standing limit, or a new reason to refuse work from now on, needs the owner's yes; a hold for a present cause follows O9.
 
 Home: `practices-decisions`.
@@ -81,7 +81,7 @@ Home: `practices-decisions`.
 | A1, A2, A3 | Payroll rounding compared with what the accountant said | "The board says it matches" |
 | A4, A6, A7 | A small library: "I would test the upgrade first, because two users run the old version" | "Nobody merges until I have looked" |
 | A5 | Five support tickets with one unclear button behind them | A template everybody has to fill in |
-| W1, W2, W3 | "Skip the long tests today" in any project; stopping tonight's import because the disk is full needs no yes | "They liked the short version, so nothing may be longer than 100 words" |
+| W1, W2, W3 | "Skip the long tests today" in any project; stopping tonight's import because the disk is full needs no yes; "you may publish once it's checked" needs no second yes | "They said to finish the newsletter, so I sent it to all customers"; "They liked the short version, so nothing may be longer than 100 words" |
 
 Each rule passes both.
 
