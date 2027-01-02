@@ -11,7 +11,7 @@ Each run names one skill. The new shared page comes first, because most runs cal
 | 1 | `practices-wrapup` (dev) | The new shared page `shared-references/work-order.md`, and `publish-pr.md` section 4: a pull request that builds on an open one is stacked now, without asking. `canonical-implementation-plan.md` says the same where it speaks of dependent work | depth, shared pages | proposed |
 | 2 | `design-specification` (v2) | The later-milestone hold goes out of step 1, the `deferred` line and the self-review page. What stays: a project that has only `later` deliverables keeps to its needs until one becomes `core` or the owner asks for its design, because that is scope, not order. `design-documents.md` gets O11: milestones and numbers are priority, `blockedBy` holds acceptance, and `work-order.md` decides what begins; "current milestone" and "active project" go out | main path, shared page | proposed |
 | 3 | `plan-delivery` (v2) | Step 1's sentence about the status, step 4 and the completion blocker: real use instead of milestone order | main path | proposed |
-| 4 | `design-review` (v2) | The dependency check looks for a missing or a false dependency, not for milestone order; "held by its number" in step 3 goes out | main path | proposed |
+| 4 | `design-review` (v2) | The dependency check looks for a missing or a false dependency, not for milestone order; "held by its number" in step 2 goes out | main path | proposed |
 | 5 | `practices-decisions` (dev) | One new section, `What the owner's words cover` (W1 to W3) | main path | proposed |
 | 6 | `role-initiative-coordinator` (v2) | Replaces `role-initiative-lead`: name, trigger, a much shorter main path, three references | all | proposed |
 | 7 | `role-initiative-advisor` (v2) | New, one file | all | proposed |
@@ -104,7 +104,7 @@ Beside the skills: the plugin's `AGENTS.md` (the role list, and the sentence tha
 
 **The idea.** Shift left: a wrong turn costs least before anybody has built on it. So the question is always how early this could have been seen.
 
-**Form.** Its own session, opened by the owner, on a model the owner picks. `practices-manage-agents` says so in the role table; the model table gets no row. Its seat is `advisor`, as `practices-collaboration` has it already.
+**Form.** Its own session, opened by the owner or started by whoever orders the work, on a model the owner picks. `practices-manage-agents` says so in the role table; the model table gets no row. Its seat is `advisor`; run 14 makes that row of `practices-collaboration` say the same.
 
 **The route,** four moments, in any order:
 
@@ -184,4 +184,6 @@ None. No script, network, secret, install or third-party text. The text about la
 
 ## Review record
 
-**Round 1,** `506f1040`: `targeted-revision`, `revise-first`; 23 findings accepted, five rejected, none needing the owner. Two fresh stage reviewers and a separate review lead, started with the host's own agent tool and from the author's model family, as the order for this work allows; no reviewer from another family has read it yet. This revision answers all 23.
+**Round 1,** `506f1040`: `targeted-revision`, `revise-first`; 23 findings accepted, five rejected, none needing the owner. Two fresh stage reviewers and a separate review lead, started with the host's own agent tool and from the author's model family, as the order for this work allows; no reviewer from another family has read it yet. 
+
+**Round 2,** `bf9e75fc`: all 23 closed, four new ones accepted (one blocker: an owner's hold without a reason must hold). This revision takes the four fixes as worded.

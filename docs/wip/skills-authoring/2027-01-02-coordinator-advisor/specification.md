@@ -2,7 +2,7 @@
 
 ## The order of work
 
-Home of O1 to O10: one shared page, `sunstack-dev/shared-references/work-order.md`. Everybody who orders work reads it there. Home of O11: `sunstack-dev/shared-references/design-documents.md`, which says what milestones and project numbers are.
+Home of O1 to O10 and O12: one shared page, `sunstack-dev/shared-references/work-order.md`. Everybody who orders work reads it there. Home of O11: `sunstack-dev/shared-references/design-documents.md`, which says what milestones and project numbers are.
 
 - **O1 Order.** What comes next is a judgement from five questions, in this order: what is broken for people now, what others need before they can go on, what makes the real thing usable sooner, what is nearly finished, and what else can start.
 - **O2 Start.** Work that builds on unfinished work starts now, on top of it.
@@ -12,15 +12,15 @@ Home of O1 to O10: one shared page, `sunstack-dev/shared-references/work-order.m
 - **O6 At landing.** A number, slot or name that only one piece can hold is provisional while the piece is built, and is given when it lands.
 - **O7 Land and go on.** A finished piece waits for an unfinished one only when it is built on it, and what a landing makes possible starts in the same turn.
 - **O8 Not on top.** Nothing is stacked on a part that somebody has put on hold, or on a trial nobody has decided to keep; whether that part stays is settled first, and what doesn't rest on it begins. An open review is neither.
-- **O9 Holds.** A hold stops work for a present cause, which it names, and is over when the cause is gone, whoever notices. Whoever asked for it looks again when the cause can have changed and takes it back; somebody else who finds it gone goes on and tells them. A hold without a cause is a question to whoever set it, and holds nothing meanwhile. Advice is not a hold.
+- **O9 Holds.** A hold stops work for a present cause, which it names, and is over when the cause is gone, whoever notices. Whoever asked for it looks again when the cause can have changed and takes it back; somebody else who finds it gone goes on and tells them. A hold another agent set without a cause is a question to that agent, and holds nothing meanwhile. What the owner holds stays held until they lift it or the cause they named is gone; if no cause was named, ask, and keep it. Advice is not a hold.
 - **O12 Rest.** Work that is put to rest is saved where others will find it, with the reason and the next step.
 - **O10 No new permission.** The order of work says when to begin, and never allows landing, releasing or deleting that wasn't allowed already.
 - **O11 Milestones.** Milestones and project numbers say what the owner wants first; neither holds design, planning, building or review of a piece that can be begun.
 
 ## The roles
 
-- **R1 Optional.** A project with the owner and one Lead is complete: its Lead orders the work by O1 to O10, and its skill names a Coordinator in one condition only, which loads one page.
-- **R2 Any commissioner.** A Lead confirms its job with whoever started it: the owner, or a session the owner put in charge of the work. A Builder, Verifier, Reviewer or Operator starts no Lead.
+- **R1 Optional.** A project with the owner and one Lead is complete: its Lead orders the work by O1 to O12, and its skill names a Coordinator in one condition only, which loads one page.
+- **R2 Any commissioner.** A Lead confirms its job with whoever started it. A Builder, Verifier, Reviewer or Operator starts no Lead.
 - **R3 No Advisor needed.** A Coordinator's work is complete without an Advisor.
 
 ## The Coordinator
@@ -28,7 +28,7 @@ Home of O1 to O10: one shared page, `sunstack-dev/shared-references/work-order.m
 - **C1 Real state.** Before ordering or claiming anything it looks at the owner's last words on it, the design, the main branch, unfinished branches and what runs.
 - **C2 Kind of work.** It names the kind of work before it starts it, because each kind has its own person and its own end.
 - **C3 Leads.** A Lead has one outcome, or as a domain Lead one subject the owner chose, and keeps it; an idle Lead is not spare capacity.
-- **C4 Started and ended.** A Lead has started when it has answered and said its task back from the owner's words, the design and what exists; it has ended when its result is landed, released where that is part of the job, and recorded, and everything left over has a new home. A domain Lead stays, and a Lead the owner talks with ends only with the owner's word.
+- **C4 Started and ended.** A Lead has started when it has answered and said its task back from the owner's words, the design and what exists; it has ended when its result is landed, released where that is part of the job, and recorded, and everything left over has a new home. A domain Lead stays, and a Lead the owner is still in a conversation with ends only with the owner's word.
 - **C5 Moving.** Progress is the last real change, never a status word.
 - **C6 Landing.** Before landing it looks at the change itself and at the real thing in use, not only at receipts, and checks that nothing was quietly left out.
 - **C7 Place.** Work goes where the owner needs to see it, then where its access and devices are, then where there is room; work that builds on each other stays in one place and is shared the same day.
@@ -69,7 +69,7 @@ Home: `practices-decisions`.
 | O4, O5 | Two people change the same price module: one owns the function's shape, both go on | "They sound related, so one after the other" |
 | O6 | A database change is tried under a provisional number and gets its real one when it is merged | Two branches that both reserve the next invoice template id |
 | O7 | A finished price fix goes out although the open redesign edits the same file; the redesign takes it in | "Everything goes out together on Friday", with no reason |
-| O9, O12 | "No imports until the supplier fixes the file": the file is fixed, the next person imports and says so | A freeze from last quarter that everybody still follows, because the one who set it has left |
+| O9, O12 | "No imports until the supplier fixes the file": the file is fixed, the next person imports and says so | A freeze from last quarter that everybody still follows, because the one who set it has left; "the owner gave no reason, so I merged" |
 | O10 | A release that is next in the order still waits for the permission | "It unblocks three others, so I deleted the old backup" |
 | O11 | A book publisher starts the index of volume 2 while volume 1 is printed | "That belongs to phase two" |
 | R1, R2 | A library with one maintainer and one agent | A Lead that refuses to begin because no Coordinator sent it |

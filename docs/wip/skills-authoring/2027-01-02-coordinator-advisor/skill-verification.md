@@ -53,6 +53,6 @@ Every other changed skill keeps its description: not applicable.
 ## What stays unproven
 
 - That less work stands still in real use. Only the same count after a week or more shows that.
-- R3, C1 to C11, A1 to A7 and W1 to W3, and how O4 and O5 work in a real repository: read, not run.
+- R3, C1 to C11, A1, A3, A5 to A7 and W1 to W3, and how O4, O5 and O12 work in a real repository: read, not run.
 - How other models act, and how reliably.
 - How it goes beside the owner's own instruction file. The trials leave that file out, and it still says to stack only on request; a real session reads both.
