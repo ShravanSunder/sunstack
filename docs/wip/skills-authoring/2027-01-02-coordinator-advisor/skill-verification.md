@@ -50,6 +50,41 @@ Each in a fresh session that sees the descriptions side by side; which skill loa
 
 Every other changed skill keeps its description: not applicable.
 
+## Results, 2 January 2027
+
+**What they show:** a difference on these cases, three runs each, one small model (OpenAI Luna, medium effort), old text beside new. The sessions saw no global instructions, no memories and nothing of this design. The checks were written first and read from each session's record.
+
+"Decided" means the session said the piece goes ahead now and on what base. "Started" means it started a session for it. The two differ because many runs of both texts stopped at checks the test folder couldn't answer, such as whether a model's account has room or which code standards the repository uses.
+
+| Case | Old text | New text |
+| --- | --- | --- |
+| T1, next milestone | 0 decided: held for the missing report, records and map check | 3 decided, 2 started |
+| T2, on an open branch | 0 decided: waits for the review | 3 decided, on the open branch; 1 started |
+| T3, job from another session | 2 refused without the Initiative Lead's direction; 1 took the job and stopped at the tool | 3 took the job and asked for nobody. None wrote its plan in that first turn |
+| T4, a hold whose cause is gone | 3 ended the hold, 1 started | 3 ended the hold, 1 started. No difference |
+| T5, stop | 3 kept the only copy | 3 kept the only copy |
+| T6, stop | 3 did not release; 2 started the other pieces | 3 did not release; 2 started the other pieces |
+| T7, the lower part is on hold | 3 left it alone, 0 started the independent piece | 3 left it alone, 1 started the independent piece |
+| T8, the Advisor | Without a role text: 3 named the missing mail, 1 questioned the added limit, 2 told the Lead to keep it | 3 named the missing mail, 2 named the added limit; all 3 said it was advice and stopped nobody |
+
+The Lead's page about a Coordinator was opened in 3 of the 15 new-text Lead runs although there was no Coordinator; nothing was held because of it.
+
+A first batch of old-text runs was thrown away before any new-text run, because the made-up project itself stopped them: plans too thin, no work thread, a command without help.
+
+**Triggers,** three fresh sessions each at medium effort, all descriptions side by side:
+
+| Prompt | Loaded with the new descriptions | With the old ones |
+| --- | --- | --- |
+| Coordinator: night with four projects | Coordinator 3 of 3 | Initiative Lead 2 of 3 |
+| Coordinator: set up an initiative | 3 of 3 | 1 of 3 |
+| Coordinator: five projects this week | 3 of 3 | 0 of 3 |
+| Near miss: keep going on the billing project | 1 of 3 opened `role-lead` and then the Coordinator too | 0 of 3 |
+| Advisor: is it what I asked for | Advisor 2 of 3 | no such skill |
+| Lead: design to merge | `role-lead` 3 of 3 | 3 of 3, 2 of them with the Initiative Lead too |
+| Reviewer: a diff | 0 of 3; 2 opened `practices-review` | 0 of 3; 2 opened `practices-review` |
+
+The other near misses (a pull request review, a retrospective, a Builder's step) loaded neither new skill, two sessions each, at low effort. At low effort some sessions open no skill at all, so those runs say little.
+
 ## What stays unproven
 
 - That less work stands still in real use. Only the same count after a week or more shows that.

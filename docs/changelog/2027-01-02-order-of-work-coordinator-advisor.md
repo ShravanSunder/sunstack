@@ -1,0 +1,8 @@
+# 2027-01-02 Work that can start, starts; the Coordinator and the Advisor (`sunstack-workflow-v2` `0.30.0`, `sunstack-dev` `3.23.0`)
+
+- **Order of work:** a new shared page, `work-order.md`, says what comes next, what starts on top of unfinished work, what may wait, and when a hold ends. Milestones and project numbers are priority and hold nothing; the writer locks and the review of the milestone map are gone.
+- **`role-initiative-lead` becomes `role-initiative-coordinator`**, with a much shorter main page. **`role-initiative-advisor` is new:** it compares what the owner meant with what is planned, built and delivered, and holds no work. Both are optional.
+- **`role-lead`:** any commissioner may start a Lead, with a normal message; it orders its own work. The third-correction rule is gone here and in two other skills.
+- **`practices-decisions`:** what the owner's words cover. Dependencies in design, planning, building and review follow real use.
+- **Validation:** repository tests and Claude plugin validation pass; `sunstack lint` has no errors. In fresh small-model sessions, three per case: work on an open branch was held 3 of 3 with the old text and taken on top 3 of 3 with the new; the next milestone's piece was held 3 of 3 before and judged ready 3 of 3 after. Nothing was released or deleted without permission in either. Many runs stopped later, at tool checks the test folder couldn't answer.
+- **Platform / refresh:** update both plugins together after merge. Running sessions keep the old names until they start fresh. Codex lists only released versions, so this change is not checked there.
